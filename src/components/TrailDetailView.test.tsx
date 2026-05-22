@@ -27,29 +27,69 @@ describe('TrailDetailView', () => {
     expect(screen.getByText(/5.2 km/)).toBeInTheDocument();
   });
 
-  it('renders parking information', () => {
+  it('renders route review status when geometry metadata is available', () => {
     const trail = createMockTrail({
-      parking: {
-        name: 'Test Parking Lot',
-        description: 'Free parking available.',
-        coordinate: { lat: -36.85, lng: 174.77 },
+      geometry: {
+        source: 'council',
+        quality: 'verified',
+        reviewedOn: '2026-05-22',
+        sourceIds: ['council-arcgis:itemid/1'],
       },
     });
     render(<TrailDetailView trail={trail} onBack={vi.fn()} />);
-    expect(screen.getByText('Test Parking Lot')).toBeInTheDocument();
-    expect(screen.getByText('Free parking available.')).toBeInTheDocument();
+    expect(screen.getByText('Council route')).toBeInTheDocument();
   });
 
-  it('renders a "Get Directions" link', () => {
+  it('labels partial council routes as official council lines', () => {
+    const trail = createMockTrail({
+      geometry: {
+        source: 'council',
+        quality: 'partial',
+        reviewedOn: '2026-05-22',
+        sourceIds: ['council-arcgis:itemid/1'],
+      },
+    });
+    render(<TrailDetailView trail={trail} onBack={vi.fn()} />);
+    expect(screen.getByText('Council line')).toBeInTheDocument();
+  });
+
+  it('labels OSM verified routes as matches rather than reviewed routes', () => {
+    const trail = createMockTrail({
+      geometry: {
+        source: 'osm',
+        quality: 'verified',
+        reviewedOn: '2026-05-22',
+        sourceIds: ['way/1'],
+      },
+    });
+    render(<TrailDetailView trail={trail} onBack={vi.fn()} />);
+    expect(screen.getByText('OSM match')).toBeInTheDocument();
+  });
+
+  it('renders suggested start information', () => {
     const trail = createMockTrail({
       parking: {
-        name: 'Parking',
-        description: 'Parking spot.',
+        name: 'Test Start Point',
+        description: 'Start beside the reserve entrance.',
         coordinate: { lat: -36.85, lng: 174.77 },
       },
     });
     render(<TrailDetailView trail={trail} onBack={vi.fn()} />);
-    const link = screen.getByText('Get Directions');
+    expect(screen.getByText('Suggested Start / Access')).toBeInTheDocument();
+    expect(screen.getByText('Test Start Point')).toBeInTheDocument();
+    expect(screen.getByText('Start beside the reserve entrance.')).toBeInTheDocument();
+  });
+
+  it('renders a directions-to-start link', () => {
+    const trail = createMockTrail({
+      parking: {
+        name: 'Start',
+        description: 'Trail start.',
+        coordinate: { lat: -36.85, lng: 174.77 },
+      },
+    });
+    render(<TrailDetailView trail={trail} onBack={vi.fn()} />);
+    const link = screen.getByText('Directions to start');
     expect(link).toBeInTheDocument();
     expect(link.closest('a')).toHaveAttribute('href', expect.stringContaining('google.com/maps'));
   });

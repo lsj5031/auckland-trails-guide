@@ -1,5 +1,25 @@
 import { describe, it, expect } from 'vitest';
 import { getAllTrails, getTrailById } from './trail-repository';
+import type { Coordinate, Trail } from './types';
+
+function haversineKm(a: Coordinate, b: Coordinate) {
+  const earthRadiusKm = 6371;
+  const dLat = (b.lat - a.lat) * Math.PI / 180;
+  const dLng = (b.lng - a.lng) * Math.PI / 180;
+  const lat1 = a.lat * Math.PI / 180;
+  const lat2 = b.lat * Math.PI / 180;
+  const h = Math.sin(dLat / 2) ** 2
+    + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+  return earthRadiusKm * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+}
+
+function pathDistanceKm(path: Coordinate[]) {
+  return path.slice(1).reduce((total, point, index) => total + haversineKm(path[index], point), 0);
+}
+
+function parkingDistanceKm(trail: Trail) {
+  return Math.min(...trail.path.map((point) => haversineKm(point, trail.parking.coordinate)));
+}
 
 describe('trail-repository', () => {
   describe('getAllTrails', () => {
@@ -31,10 +51,51 @@ describe('trail-repository', () => {
       }
     });
 
-    it('returns the same reference as the last call (singleton-like)', () => {
-      const a = getAllTrails();
-      const b = getAllTrails();
-      expect(a).toBe(b);
+    it('keeps route coordinates in the repository unchanged', () => {
+      const trails = getAllTrails();
+      for (const trail of trails) {
+        expect(getTrailById(trail.id)?.path).toBe(trail.path);
+      }
+    });
+
+    it('has geometry review metadata for every trail', () => {
+      const trails = getAllTrails();
+      for (const trail of trails) {
+        expect(trail.geometry).toBeTruthy();
+        expect(['council', 'official-map-trace', 'osm', 'manual']).toContain(trail.geometry!.source);
+        expect(['verified', 'partial', 'manual-review-needed']).toContain(trail.geometry!.quality);
+        expect(trail.geometry!.reviewedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(trail.geometry!.sourceIds.length).toBeGreaterThan(0);
+      }
+    });
+
+    it('keeps verified council route lengths close to displayed distances', () => {
+      const verifiedTrails = getAllTrails().filter((trail) => (
+        trail.geometry?.source === 'council' && trail.geometry.quality === 'verified'
+      ));
+      expect(verifiedTrails.length).toBeGreaterThan(0);
+      for (const trail of verifiedTrails) {
+        const ratio = pathDistanceKm(trail.path) / trail.distanceKm;
+        expect(ratio).toBeGreaterThanOrEqual(0.8);
+        expect(ratio).toBeLessThanOrEqual(1.2);
+      }
+    });
+
+    it('has enough point density for accepted route geometry', () => {
+      const trails = getAllTrails();
+      for (const trail of trails) {
+        if (trail.geometry?.quality !== 'verified') continue;
+        expect(trail.path.length).toBeGreaterThanOrEqual(50);
+      }
+    });
+
+    it('starts or passes near the listed parking location', () => {
+      const trails = getAllTrails();
+      for (const trail of trails) {
+        if (trail.geometry?.quality !== 'verified') continue;
+        if (/ferry|terminal/i.test(trail.parking.name + ' ' + trail.parking.description)) continue;
+        expect(parkingDistanceKm(trail)).toBeLessThanOrEqual(1.25);
+      }
     });
   });
 
@@ -55,11 +116,12 @@ describe('trail-repository', () => {
       expect(trail).toBeUndefined();
     });
 
-    it('works for every trail returned by getAllTrails', () => {
+    it('returns a trail for every id from getAllTrails', () => {
       const all = getAllTrails();
       for (const t of all) {
         const found = getTrailById(t.id);
-        expect(found).toBe(t);
+        expect(found).toBeTruthy();
+        expect(found!.name).toBe(t.name);
       }
     });
   });
