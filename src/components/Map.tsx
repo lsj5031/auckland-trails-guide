@@ -14,8 +14,28 @@ interface TrailMapProps {
   searchQuery: string;
 }
 
-// Custom hook to fit bounds when active trail changes
-function BoundsController({ trails, activeTrailId }: { trails: Trail[]; activeTrailId: string | null }) {
+function trailMatchesFilters(trail: Trail, filterFamilyBiking: boolean, searchQuery: string) {
+  const query = searchQuery.toLowerCase().trim();
+  const matchesSearch = !query || (trail.name + ' ' + trail.description).toLowerCase().includes(query);
+  return matchesSearch && (!filterFamilyBiking || trail.familyBiking);
+}
+
+function getTrailBounds(trails: Trail[]) {
+  const points = trails.flatMap((trail) => trail.path.map((p) => [p.lat, p.lng] as L.LatLngTuple));
+  return points.length > 0 ? L.latLngBounds(points) : null;
+}
+
+function BoundsController({
+  trails,
+  activeTrailId,
+  filterFamilyBiking,
+  searchQuery,
+}: {
+  trails: Trail[];
+  activeTrailId: string | null;
+  filterFamilyBiking: boolean;
+  searchQuery: string;
+}) {
   const map = useMap();
   useEffect(() => {
     if (activeTrailId) {
@@ -24,8 +44,15 @@ function BoundsController({ trails, activeTrailId }: { trails: Trail[]; activeTr
         const leafletBounds = L.latLngBounds(trail.path.map((p) => [p.lat, p.lng]));
         map.fitBounds(leafletBounds, { padding: [80, 80] });
       }
+      return;
     }
-  }, [activeTrailId, trails, map]);
+
+    const visibleTrails = trails.filter((trail) => trailMatchesFilters(trail, filterFamilyBiking, searchQuery));
+    const leafletBounds = getTrailBounds(visibleTrails);
+    if (leafletBounds?.isValid()) {
+      map.fitBounds(leafletBounds, { padding: [80, 80], maxZoom: searchQuery || filterFamilyBiking ? 13 : 11 });
+    }
+  }, [activeTrailId, filterFamilyBiking, searchQuery, trails, map]);
   return null;
 }
 
@@ -77,6 +104,7 @@ export default function TrailMap({
   searchQuery,
 }: TrailMapProps) {
   const tileProvider = getTileProvider();
+  const hasActiveFilter = filterFamilyBiking || searchQuery.trim().length > 0;
 
   return (
     <div className="flex-1 relative h-full w-full bg-parchment-base">
@@ -89,13 +117,18 @@ export default function TrailMap({
       >
         <TileLayer attribution={tileProvider.attribution} url={tileProvider.url} />
 
-        <BoundsController trails={trails} activeTrailId={activeTrailId} />
+        <BoundsController
+          trails={trails}
+          activeTrailId={activeTrailId}
+          filterFamilyBiking={filterFamilyBiking}
+          searchQuery={searchQuery}
+        />
 
         {trails.map((trail) => {
           const isActive = trail.id === activeTrailId;
-          const query = searchQuery.toLowerCase().trim();
-          const matchesSearch = !query || (trail.name + ' ' + trail.description).toLowerCase().includes(query);
-          const isDim = (activeTrailId !== null && !isActive) || (filterFamilyBiking && !trail.familyBiking) || (!matchesSearch);
+          const matchesFilters = trailMatchesFilters(trail, filterFamilyBiking, searchQuery);
+          const shouldRenderRoute = activeTrailId ? isActive : hasActiveFilter && matchesFilters;
+          if (!shouldRenderRoute) return null;
 
           const positions: L.LatLngTuple[] = trail.path.map((p) => [p.lat, p.lng]);
 
@@ -105,9 +138,9 @@ export default function TrailMap({
               <Polyline
                 positions={positions}
                 pathOptions={{
-                  color: isActive ? '#000000' : isDim ? '#e2e2e7' : '#27262b',
-                  weight: isActive ? 10 : isDim ? 2 : 5,
-                  opacity: isDim ? 0.3 : 0.8,
+                  color: isActive ? '#000000' : '#27262b',
+                  weight: isActive ? 10 : 3,
+                  opacity: isActive ? 0.8 : 0.35,
                   lineCap: 'round',
                   lineJoin: 'round',
                 }}
@@ -117,8 +150,8 @@ export default function TrailMap({
                 positions={positions}
                 pathOptions={{
                   color: isActive ? '#f9a916' : '#ffffff',
-                  weight: isActive ? 4 : isDim ? 1 : 3,
-                  opacity: isDim ? 0.3 : 0.9,
+                  weight: isActive ? 4 : 2,
+                  opacity: isActive ? 0.9 : 0.55,
                   lineCap: 'round',
                   lineJoin: 'round',
                 }}
@@ -134,7 +167,7 @@ export default function TrailMap({
         {trails.map((trail) => {
           const isActive = trail.id === activeTrailId;
           if (activeTrailId && !isActive) return null;
-          if (filterFamilyBiking && !trail.familyBiking) return null;
+          if (!trailMatchesFilters(trail, filterFamilyBiking, searchQuery)) return null;
 
           return (
             <Marker
