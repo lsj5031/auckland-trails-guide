@@ -1,26 +1,27 @@
 import React, { useEffect } from 'react';
 import { MapContainer, TileLayer, Polyline, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Trail } from '../types';
+import type { Trail } from '../types';
 import L from 'leaflet';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { getTileProvider } from '../tile-provider';
 
 interface TrailMapProps {
   trails: Trail[];
   activeTrailId: string | null;
   onTrailSelect: (id: string | null) => void;
+  filterFamilyBiking: boolean;
+  searchQuery: string;
 }
 
 // Custom hook to fit bounds when active trail changes
-function BoundsController({ trails, activeTrailId }: { trails: Trail[], activeTrailId: string | null }) {
+function BoundsController({ trails, activeTrailId }: { trails: Trail[]; activeTrailId: string | null }) {
   const map = useMap();
   useEffect(() => {
     if (activeTrailId) {
-      const trail = trails.find(t => t.id === activeTrailId);
+      const trail = trails.find((t) => t.id === activeTrailId);
       if (trail && trail.path.length > 0) {
-        const leafletBounds = L.latLngBounds(
-          trail.path.map(p => [p.lat, p.lng])
-        );
+        const leafletBounds = L.latLngBounds(trail.path.map((p) => [p.lat, p.lng]));
         map.fitBounds(leafletBounds, { padding: [80, 80] });
       }
     }
@@ -31,7 +32,7 @@ function BoundsController({ trails, activeTrailId }: { trails: Trail[], activeTr
 // Marker icon using Lucide rendering
 function createCustomIcon(isActive: boolean) {
   const html = renderToStaticMarkup(
-    <div 
+    <div
       style={{
         width: '32px',
         height: '32px',
@@ -44,19 +45,39 @@ function createCustomIcon(isActive: boolean) {
         backgroundColor: isActive ? '#f9a916' : '#27262b',
       }}
     >
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={isActive ? '#000000' : '#ffffff'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-    </div>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={isActive ? '#000000' : '#ffffff'}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <polygon points="3 11 22 2 13 21 11 13 3 11" />
+      </svg>
+    </div>,
   );
 
   return L.divIcon({
     html,
-    className: '', // remove default leaflet class
+    className: '',
     iconSize: [32, 32],
     iconAnchor: [16, 32],
   });
 }
 
-export default function TrailMap({ trails, activeTrailId, onTrailSelect }: TrailMapProps) {
+export default function TrailMap({
+  trails,
+  activeTrailId,
+  onTrailSelect,
+  filterFamilyBiking,
+  searchQuery,
+}: TrailMapProps) {
+  const tileProvider = getTileProvider();
+
   return (
     <div className="flex-1 relative h-full w-full bg-parchment-base">
       <MapContainer
@@ -66,18 +87,17 @@ export default function TrailMap({ trails, activeTrailId, onTrailSelect }: Trail
         className="w-full h-full"
         style={{ zIndex: 0 }}
       >
-        <TileLayer
-          attribution='&copy; <a href="https://carto.com/">Carto</a>'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-        />
-        
+        <TileLayer attribution={tileProvider.attribution} url={tileProvider.url} />
+
         <BoundsController trails={trails} activeTrailId={activeTrailId} />
 
-        {trails.map(trail => {
+        {trails.map((trail) => {
           const isActive = trail.id === activeTrailId;
-          const isDim = activeTrailId !== null && !isActive;
-          
-          const positions: L.LatLngTuple[] = trail.path.map(p => [p.lat, p.lng]);
+          const query = searchQuery.toLowerCase().trim();
+          const matchesSearch = !query || (trail.name + ' ' + trail.description).toLowerCase().includes(query);
+          const isDim = (activeTrailId !== null && !isActive) || (filterFamilyBiking && !trail.familyBiking) || (!matchesSearch);
+
+          const positions: L.LatLngTuple[] = trail.path.map((p) => [p.lat, p.lng]);
 
           return (
             <React.Fragment key={`route-${trail.id}`}>
@@ -85,21 +105,22 @@ export default function TrailMap({ trails, activeTrailId, onTrailSelect }: Trail
               <Polyline
                 positions={positions}
                 pathOptions={{
-                  color: isActive ? "#000000" : (isDim ? "#e2e2e7" : "#27262b"),
-                  weight: isActive ? 10 : (isDim ? 3 : 5),
-                  opacity: isDim ? 0.4 : 0.8,
-                  lineCap: "round",
-                  lineJoin: "round"
+                  color: isActive ? '#000000' : isDim ? '#e2e2e7' : '#27262b',
+                  weight: isActive ? 10 : isDim ? 2 : 5,
+                  opacity: isDim ? 0.3 : 0.8,
+                  lineCap: 'round',
+                  lineJoin: 'round',
                 }}
               />
               {/* Inner stroke */}
               <Polyline
                 positions={positions}
                 pathOptions={{
-                  color: isActive ? "#f9a916" : (isDim ? "#ffffff" : "#ffffff"),
-                  weight: isActive ? 4 : (isDim ? 2 : 3),
-                  lineCap: "round",
-                  lineJoin: "round"
+                  color: isActive ? '#f9a916' : '#ffffff',
+                  weight: isActive ? 4 : isDim ? 1 : 3,
+                  opacity: isDim ? 0.3 : 0.9,
+                  lineCap: 'round',
+                  lineJoin: 'round',
                 }}
                 eventHandlers={{
                   click: () => onTrailSelect(trail.id),
@@ -112,7 +133,8 @@ export default function TrailMap({ trails, activeTrailId, onTrailSelect }: Trail
         {/* Parking Markers */}
         {trails.map((trail) => {
           const isActive = trail.id === activeTrailId;
-          if (activeTrailId && !isActive) return null; // Only show parking for active trail or all if none selected
+          if (activeTrailId && !isActive) return null;
+          if (filterFamilyBiking && !trail.familyBiking) return null;
 
           return (
             <Marker

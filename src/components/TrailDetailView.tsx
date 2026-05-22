@@ -1,0 +1,93 @@
+import React from 'react';
+import type { Trail } from '../types';
+import ElevationProfile from './ElevationProfile';
+import { Clock, Map as MapIcon, Bike, Navigation, ChevronLeft } from 'lucide-react';
+
+interface TrailDetailViewProps {
+  trail: Trail;
+  onBack: () => void;
+}
+
+export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps) {
+  return (
+    <div className="w-full h-full bg-parchment-base text-midnight-ink border-r border-subtle-ash flex flex-col transition-all">
+      <div className="p-6 border-b border-subtle-ash bg-clean-canvas text-midnight-ink">
+        <button
+          onClick={onBack}
+          className="flex items-center text-sm text-charcoal-accent hover:text-midnight-ink transition-colors mb-4 group"
+        >
+          <ChevronLeft className="w-4 h-4 mr-1 group-hover:-translate-x-1 transition-transform" />
+          Back to trails
+        </button>
+
+        <h2 className="text-[30px] leading-[1.15] tracking-[-0.017em] font-bold text-midnight-ink mb-2">
+          {trail.name}
+        </h2>
+
+        <div className="flex flex-wrap gap-2 mb-4">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-wider bg-pale-earth text-midnight-ink border border-subtle-ash">
+            {trail.difficulty}
+          </span>
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-wider bg-parchment-base text-midnight-ink border border-subtle-ash">
+            <Clock className="w-3 h-3 mr-1" />
+            ~{trail.durationMinutes} mins
+          </span>
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-wider bg-parchment-base text-midnight-ink border border-subtle-ash">
+            <MapIcon className="w-3 h-3 mr-1" />
+            {trail.distanceKm} km
+          </span>
+        </div>
+
+        <p className="text-midnight-ink text-[16px] leading-[1.5] tracking-[-0.006em]">
+          {trail.description}
+        </p>
+      </div>
+
+      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        {trail.familyBiking && (
+          <div className="bg-clean-canvas rounded-[4px] p-4 flex items-start border border-subtle-ash">
+            <div className="bg-goldenrod-pop p-2 rounded-[4px] mr-3 text-midnight-ink shrink-0">
+              <Bike className="w-5 h-5" />
+            </div>
+            <div>
+              <h4 className="text-[16px] font-bold text-midnight-ink leading-[1.5]">
+                Great for Family Biking
+              </h4>
+              <p className="text-[14px] text-midnight-ink mt-1 opacity-80 leading-[1.71]">
+                This trail profile is optimal for kids and family bike rides.
+              </p>
+            </div>
+          </div>
+        )}
+
+        <div>
+          <h3 className="text-[18px] font-bold text-midnight-ink leading-[1.33] tracking-[-0.014em] flex items-center mb-3">
+            <Navigation className="w-4 h-4 mr-2" />
+            Parking Location
+          </h3>
+          <div className="bg-clean-canvas rounded-[4px] p-4 border border-subtle-ash">
+            <h4 className="font-bold text-midnight-ink text-[16px] leading-[1.5] tracking-[-0.006em]">
+              {trail.parking.name}
+            </h4>
+            <p className="text-[14px] text-midnight-ink opacity-80 mt-2 leading-[1.71]">
+              {trail.parking.description}
+            </p>
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${trail.parking.coordinate.lat},${trail.parking.coordinate.lng}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex items-center px-4 py-1.5 text-[14px] leading-[1.71] font-bold bg-sunset-orange text-midnight-ink hover:opacity-90 transition-opacity rounded-full border border-charcoal-accent/20"
+            >
+              <Navigation className="w-3 h-3 mr-2" />
+              Get Directions
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <ElevationProfile data={trail.elevationProfile} />
+        </div>
+      </div>
+    </div>
+  );
+}

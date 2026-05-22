@@ -2,7 +2,7 @@
 
 ## Domain
 
-An interactive web app for discovering ~1.5 hour walking trails in Auckland, New Zealand. Targets locals and visitors looking for accessible, family-friendly walks with practical info (parking, duration, difficulty, biking suitability).
+An interactive web app for discovering accessible walking and biking trails in Auckland, New Zealand. Targets locals and visitors looking for ~1.5 hour walks with practical info (parking, duration, difficulty, biking suitability).
 
 ## Data Model
 
@@ -12,40 +12,97 @@ Core entity is `Trail` (defined in `src/types.ts`):
 - **name** — Display name (bilingual Māori/English where official)
 - **description** — 2-3 sentence natural-language summary
 - **durationMinutes / distanceKm** — Estimated time and length
-- **familyBiking** — Boolean; if true, the trail card shows "Family Bike" badge, and a filter button hides non-bike trails
+- **familyBiking** — Boolean; if true, the trail card shows a "Family Bike" badge, and a filter button hides non-bike trails
 - **difficulty** — One of "Easy" / "Moderate" / "Hard" (shown as a badge)
 - **parking** — `{ name, description, coordinate }` rendered in the detail card with a "Get Directions" link (Google Maps)
 - **path** — Array of `{ lng, lat }` waypoints rendered as Leaflet polylines
-- **elevationProfile** — Array of `{ distance(km), elevation(m) }` points rendered as a Recharts area chart
+- **elevationProfile** — Array of `{ distance(km), elevation(m) }` points rendered as a hand-rolled SVG area chart
 
 ## Architecture
 
 ```
-src/data.ts  ──→  App.tsx  ──→  Sidebar.tsx  (list/detail views)
-                    │
-                    └──→  Map.tsx  (Leaflet polylines + parking markers)
-                              │
-                              └──→  ElevationProfile.tsx  (Recharts chart)
+trail-repository.ts  ──→  App.tsx  ──→  Sidebar.tsx  (thin shell)
+     ↑                                    ├── TrailListView.tsx   (list + filter)
+  data.ts                                 └── TrailDetailView.tsx  (detail card + parking + elevation chart)
+     │                                           │
+     │                                           └── ElevationProfile.tsx  (SVG area chart — no Recharts)
+     │
+     └──→  Map.tsx  (Leaflet polylines + parking markers)
+               ↑
+          tile-provider.ts  (CartoDB tile URL/attribution)
+
+ErrorBoundary.tsx  (wraps entire App)
 ```
 
-State is minimal: a single `activeTrailId` (string | null) in `useState`. Null shows the trail list; set shows the detail view. Map always renders all trails, dimming inactive ones.
+### Data flow
+
+- **App.tsx** calls `getAllTrails()` from the trail-repository seam, holds two pieces of `useState`: `activeTrailId` (string | null) and `filterFamilyBiking` (boolean).
+- **Sidebar** is a thin shell that reads `activeTrailId` to decide which view to render:
+  - `null` → `TrailListView` (shows filtered list, filter toggle button, trail count footer)
+  - set → `TrailDetailView` (shows trail name, badges, description, parking with directions, elevation chart)
+- **Map.tsx** reads both state values. It dims inactive trails and also dims non-family-biking trails when the filter is active. Parking markers are hidden for dimmed/filtered trails.
+- **trail-repository.ts** wraps `TRAILS` from `data.ts` behind `getAllTrails()` and `getTrailById()` — a seam that isolates data source decisions. Today it returns static data; a future API adapter would implement the same interface.
+- **tile-provider.ts** wraps the CartoDB raster tile URL and attribution behind `getTileProvider()`. Configurable via the `VITE_TILE_PROVIDER` env var.
+- **ErrorBoundary.tsx** wraps the entire app with a styled fallback UI (refresh button, expandable error details).
+
+### Architectural seams
+
+1. **TrailRepository** (`src/trail-repository.ts`) — Interface: `getAllTrails(): Trail[]` and `getTrailById(id: string): Trail | undefined`. Currently returns static data from `data.ts`. To swap in a remote API, replace the implementation behind these two functions — no callers need to change.
+
+2. **TileProvider** (`src/tile-provider.ts`) — Interface: `getTileProvider(): { url: string, attribution: string }`. Currently returns CartoDB Voyager. Additional providers can be added to the `providers` map. Switched via `VITE_TILE_PROVIDER` env var.
 
 ## Design Decisions
 
 - **No router**: Single-page app with declarative list/detail toggle — no need for react-router
-- **Leaflet over Mapbox**: CartoDB raster tiles are free and don't require an API key; Mapbox GL is included for future swap but not active
-- **Static SPA**: No server-side rendering needed. The app is a pure static site that deploys to Cloudflare Pages
-- **No state library**: useState is sufficient for this scope
-- **Tailwind v4**: Uses `@theme` for a custom palette (parchment-base, muted-sage, goldenrod-pop, etc.) and `@tailwindcss/vite` plugin
+- **CartoDB raster tiles over Mapbox**: Free, no API key required; attribution bundled as a seam for future swaps
+- **Static SPA**: No server-side rendering needed. Deploys to Cloudflare Pages as a pure static site
+- **No state library**: Two useState hooks in App.tsx are sufficient for this scope
+- **Hand-rolled SVG chart over Recharts**: The elevation profile renders 5-9 data points. Adding a ~200 KB Recharts + D3 dependency was overkill. The SVG chart is 100 lines of React and handles hover/tooltip natively.
+- **Tailwind v4**: Uses `@theme` for a custom palette (parchment-base, muted-sage, goldenrod-pop, etc.) and the `@tailwindcss/vite` plugin
 - **All coordinates use** `{ lng, lat }` order (GeoJSON convention)
+
+## State Management
+
+`App.tsx` manages two pieces of state:
+
+| State | Type | Default | Purpose |
+|-------|------|---------|---------|
+| `activeTrailId` | `string \| null` | `null` | Null shows the trail list; set shows the detail view. The map fits bounds to the selected trail. |
+| `filterFamilyBiking` | `boolean` | `false` | When true, both the Sidebar list and Map dim/hide trails that aren't family-biking suitable. |
+
+Both are passed to both `Sidebar` and `Map` — the filter is applied consistently across the entire UI.
+
+## Trails Index
+
+The app includes **33 trails** spanning these Auckland regions:
+
+- **Central isthmus**: Mt Eden, Auckland Domain, Cornwall Park, Dove-Myer Robinson Park / Judges Bay
+- **Eastern waterfront**: Tamaki Drive, Ōrākei Basin, Bastion Point, Tahuna Tōrea
+- **North Shore**: North Head, Onepoto Domain, Tuff Crater, Milford to Takapuna, Te Atatū Peninsula
+- **West Coast**: Kitekite Falls (Waitākere), Muriwai Gannet Colony, Mercer Bay Loop, Bethells Beach
+- **South**: Ambury Regional Park, Māngere Lagoon
+- **North of Auckland**: Long Bay, Shakespear Regional Park, Wenderholm, Tāwharanui, Ōrewa Estuary
+- **South-East**: Howick Foreshore, Maraetai Beach, Waitawa Regional Park, Duder Farm, Ōmana Regional Park, Blockhouse Bay
+- **North-West**: Western Springs / Meola Reef, Hobsonville Point
+- **Central**: Waiatarua Wetland
 
 ## Adding Trails
 
 Edit `src/data.ts` (the `TRAILS` array). Each trail needs:
-1. Accurate GPS waypoints along the route (the map draws polylines between them)
-2. Elevation samples at key distance points
-3. Correct parking coordinates (verified against Google Maps / Auckland Council data)
-4. Realistic `familyBiking` assessment: generally true if the trail is fully paved with gentle grades and no stairs
+1. A unique URL-safe `id` (used as a slug)
+2. Accurate GPS waypoints along the route (the map draws polylines between them)
+3. Elevation samples at key distance points
+4. Correct parking coordinates (verified against Google Maps / Auckland Council data)
+5. Realistic `familyBiking` assessment: generally true if the trail is fully paved with gentle grades and no stairs
+
+## Testing
+
+- **Framework**: Vitest + React Testing Library + jsdom
+- **Command**: `npm test` (runs `vitest run`)
+- **Test files** are co-located next to their source files (e.g., `ElevationProfile.test.tsx` next to `ElevationProfile.tsx`)
+- **Test helpers**: `src/__tests__/trail-helpers.ts` provides `createMockTrail()` and `createMockTrails()` for reusable test data
+- **Setup**: `src/test-setup.ts` imports jest-dom matchers for Vitest
+- **Coverage**: trail-repository, tile-provider, ElevationProfile, TrailListView, TrailDetailView
 
 ## Deploy
 
@@ -53,12 +110,3 @@ Edit `src/data.ts` (the `TRAILS` array). Each trail needs:
 - **Config**: `wrangler.toml` (build command, output dir)
 - **SPA fallback**: `public/_redirects` → `/* /index.html 200`
 - **Build**: `npm run build` → outputs to `dist/`
-
-## Trails Index
-
-All 11 trails span these Auckland regions:
-- **Central isthmus**: Mt Eden, Auckland Domain, Cornwall Park
-- **Eastern waterfront**: Tamaki Drive, Ōrākei Basin, Bastion Point
-- **Devonport / North Shore**: North Head
-- **West Coast**: Kitekite Falls (Waitākere), Muriwai Gannet Colony
-- **South**: Ambury Regional Park (Māngere)
