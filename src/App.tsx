@@ -2,12 +2,21 @@ import React, { useState, Suspense } from 'react';
 import { getAllTrails } from './trail-repository';
 import Sidebar from './components/Sidebar';
 import ErrorBoundary from './components/ErrorBoundary';
+import RouteAuditView from './components/RouteAuditView';
 
 const loadMap = () => import('./components/Map');
 const TrailMap = React.lazy(loadMap);
 const loadDetailView = () => import('./components/TrailDetailView');
 
 export default function App() {
+  if (window.location.pathname === '/route-audit') {
+    return (
+      <ErrorBoundary>
+        <RouteAuditView />
+      </ErrorBoundary>
+    );
+  }
+
   const preloadMap = React.useCallback(() => { loadMap(); }, []);
   const preloadDetailView = React.useCallback(() => { loadDetailView(); }, []);
   const [activeTrailId, setActiveTrailId] = useState<string | null>(null);

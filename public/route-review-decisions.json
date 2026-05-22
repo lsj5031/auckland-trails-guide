@@ -1,0 +1,390 @@
+{
+  "exportedOn": "2026-05-22T10:08:18.191Z",
+  "source": "route-audit",
+  "decisions": {
+    "cornwall-park-loop": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 626,
+      "candidateItemId": 320,
+      "candidateName": "Cornwall Park Loop Path",
+      "reviewedOn": "2026-05-22T10:05:19.210Z",
+      "notes": ""
+    },
+    "tamaki-drive": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 92,
+      "candidateItemId": 209,
+      "candidateName": "Tamaki Drive Coastal Path",
+      "reviewedOn": "2026-05-22T10:05:23.225Z",
+      "notes": ""
+    },
+    "orakei-basin": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 1,
+      "candidateItemId": 161,
+      "candidateName": "Ōrākei Basin Path",
+      "reviewedOn": "2026-05-22T10:05:26.191Z",
+      "notes": ""
+    },
+    "western-springs": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 31,
+      "candidateItemId": 69,
+      "candidateName": "Meola Reef Path",
+      "reviewedOn": "2026-05-22T10:05:32.090Z",
+      "notes": ""
+    },
+    "mt-eden-summit": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 640,
+      "candidateItemId": 393,
+      "candidateName": "Maungawhau / Mt Eden Path",
+      "reviewedOn": "2026-05-22T10:05:35.615Z",
+      "notes": ""
+    },
+    "auckland-domain": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 532,
+      "candidateItemId": 306,
+      "candidateName": "Pukekawa Trail Lovers Path",
+      "reviewedOn": "2026-05-22T10:05:41.787Z",
+      "notes": ""
+    },
+    "bastion-point": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 92,
+      "candidateItemId": 209,
+      "candidateName": "Tamaki Drive Coastal Path",
+      "reviewedOn": "2026-05-22T10:05:54.387Z",
+      "notes": ""
+    },
+    "north-head": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 778,
+      "candidateItemId": 401,
+      "candidateName": "Maungauika / North Head Path",
+      "reviewedOn": "2026-05-22T10:05:57.993Z",
+      "notes": ""
+    },
+    "kitekite-falls": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 585,
+      "candidateItemId": 379,
+      "candidateName": "Kitekite Falls Path",
+      "reviewedOn": "2026-05-22T10:06:02.281Z",
+      "notes": ""
+    },
+    "muriwai-gannet": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 1025,
+      "candidateItemId": 4,
+      "candidateName": "Maukatia Gannet Path",
+      "reviewedOn": "2026-05-22T10:06:06.184Z",
+      "notes": ""
+    },
+    "ambury-park": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 4,
+      "candidateItemId": 22,
+      "candidateName": "Ambury Foreshore Path",
+      "reviewedOn": "2026-05-22T10:06:10.673Z",
+      "notes": ""
+    },
+    "hobsonville-point-coastal": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 609,
+      "candidateItemId": 72,
+      "candidateName": "Hobsonville Point Path",
+      "reviewedOn": "2026-05-22T10:06:13.935Z",
+      "notes": ""
+    },
+    "blockhouse-bay-coastal": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 207,
+      "candidateItemId": 159,
+      "candidateName": "Gittos Domain Path",
+      "reviewedOn": "2026-05-22T10:06:20.852Z",
+      "notes": ""
+    },
+    "long-bay-coastal": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 651,
+      "candidateItemId": 388,
+      "candidateName": "Long Bay Path",
+      "reviewedOn": "2026-05-22T10:06:24.163Z",
+      "notes": ""
+    },
+    "howick-foreshore": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 4,
+      "candidateItemId": 22,
+      "candidateName": "Ambury Foreshore Path",
+      "reviewedOn": "2026-05-22T10:06:31.023Z",
+      "notes": ""
+    },
+    "shakespear-heritage": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 357,
+      "candidateItemId": 280,
+      "candidateName": "Shakespear Heritage Path",
+      "reviewedOn": "2026-05-22T10:06:33.419Z",
+      "notes": ""
+    },
+    "waitawa-kereru": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 425,
+      "candidateItemId": 237,
+      "candidateName": "Waitawa Kererū Path",
+      "reviewedOn": "2026-05-22T10:06:42.468Z",
+      "notes": ""
+    },
+    "wenderholm-perimeter": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 361,
+      "candidateItemId": 288,
+      "candidateName": "Wenderholm Perimeter Track",
+      "reviewedOn": "2026-05-22T10:06:45.145Z",
+      "notes": ""
+    },
+    "parnell-judges-bay": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 582,
+      "candidateItemId": 373,
+      "candidateName": "Judges Bay Path",
+      "reviewedOn": "2026-05-22T10:06:47.141Z",
+      "notes": ""
+    },
+    "tuff-crater": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 101,
+      "candidateItemId": 44,
+      "candidateName": "Tuff Crater Path",
+      "reviewedOn": "2026-05-22T10:06:49.625Z",
+      "notes": ""
+    },
+    "duder-farm-loop": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 423,
+      "candidateItemId": 323,
+      "candidateName": "Duder Farm Path",
+      "reviewedOn": "2026-05-22T10:06:53.095Z",
+      "notes": ""
+    },
+    "te-atatu-peninsula": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 205,
+      "candidateItemId": 150,
+      "candidateName": "Te Atatu Peninsula North Path",
+      "reviewedOn": "2026-05-22T10:06:57.343Z",
+      "notes": ""
+    },
+    "milford-takapuna-coastal": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 982,
+      "candidateItemId": null,
+      "candidateName": "Milford to Takapuna Path",
+      "reviewedOn": "2026-05-22T10:06:59.932Z",
+      "notes": ""
+    },
+    "maraetai-beach": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 157,
+      "candidateItemId": 114,
+      "candidateName": "Maraetai Beach Path",
+      "reviewedOn": "2026-05-22T10:07:03.130Z",
+      "notes": ""
+    },
+    "tahuna-torea": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 34,
+      "candidateItemId": 156,
+      "candidateName": "Glendowie Park to Tahuna Torea Path",
+      "reviewedOn": "2026-05-22T10:07:06.617Z",
+      "notes": ""
+    },
+    "mangere-lagoon": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 6,
+      "candidateItemId": 10,
+      "candidateName": "Māngere Lagoon Path",
+      "reviewedOn": "2026-05-22T10:07:16.427Z",
+      "notes": ""
+    },
+    "onepoto-domain": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 608,
+      "candidateItemId": 63,
+      "candidateName": "Onepoto Path",
+      "reviewedOn": "2026-05-22T10:07:19.584Z",
+      "notes": ""
+    },
+    "waiatarua-reserve": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 62,
+      "candidateItemId": 62,
+      "candidateName": "Waiatarua Path",
+      "reviewedOn": "2026-05-22T10:07:24.442Z",
+      "notes": ""
+    },
+    "mercer-bay-loop": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 586,
+      "candidateItemId": 380,
+      "candidateName": "Mercer Bay Path",
+      "reviewedOn": "2026-05-22T10:07:26.429Z",
+      "notes": ""
+    },
+    "orewa-estuary": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 67,
+      "candidateItemId": 27,
+      "candidateName": "Ōrewa Estuary Path",
+      "reviewedOn": "2026-05-22T10:07:28.144Z",
+      "notes": ""
+    },
+    "omana-perimeter": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 305,
+      "candidateItemId": 182,
+      "candidateName": "Ōmana Perimeter Path",
+      "reviewedOn": "2026-05-22T10:07:32.057Z",
+      "notes": ""
+    },
+    "bethells-beach": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 651,
+      "candidateItemId": 388,
+      "candidateName": "Long Bay Path",
+      "reviewedOn": "2026-05-22T10:07:36.103Z",
+      "notes": ""
+    },
+    "tawharanui-ecology": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 538,
+      "candidateItemId": 297,
+      "candidateName": "Tāwharanui Ecology Path",
+      "reviewedOn": "2026-05-22T10:07:38.420Z",
+      "notes": ""
+    },
+    "westhaven-promenade": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 619,
+      "candidateItemId": 243,
+      "candidateName": "Westhaven Path",
+      "reviewedOn": "2026-05-22T10:07:40.632Z",
+      "notes": ""
+    },
+    "henderson-creek": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 204,
+      "candidateItemId": 83,
+      "candidateName": "Henderson Creek Path",
+      "reviewedOn": "2026-05-22T10:07:43.646Z",
+      "notes": ""
+    },
+    "opanuku-stream": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 201,
+      "candidateItemId": 95,
+      "candidateName": "Opanuku Stream Path",
+      "reviewedOn": "2026-05-22T10:07:46.218Z",
+      "notes": ""
+    },
+    "totara-bridle": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 455,
+      "candidateItemId": 34,
+      "candidateName": "Tōtara Bridle Path",
+      "reviewedOn": "2026-05-22T10:07:48.302Z",
+      "notes": ""
+    },
+    "coxs-bay-reserve": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 634,
+      "candidateItemId": 310,
+      "candidateName": "Ponsonby to Victoria Park Path",
+      "reviewedOn": "2026-05-22T10:07:50.410Z",
+      "notes": ""
+    },
+    "rangitoto-summit": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 473,
+      "candidateItemId": 329,
+      "candidateName": "Medland's Beach Path",
+      "reviewedOn": "2026-05-22T10:07:52.615Z",
+      "notes": ""
+    },
+    "mt-victoria": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 648,
+      "candidateItemId": 397,
+      "candidateName": "Takarunga / Mt Victoria Path",
+      "reviewedOn": "2026-05-22T10:07:58.514Z",
+      "notes": ""
+    },
+    "lake-pupuke": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 193,
+      "candidateItemId": 43,
+      "candidateName": "Te Toki Circuit Path",
+      "reviewedOn": "2026-05-22T10:08:00.389Z",
+      "notes": ""
+    },
+    "achilles-point-walk": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 266,
+      "candidateItemId": 233,
+      "candidateName": "St Heliers to Achilles Point Path",
+      "reviewedOn": "2026-05-22T10:08:03.716Z",
+      "notes": ""
+    },
+    "devonport-waterfront": {
+      "action": "approved-council-candidate",
+      "candidateObjectId": 114,
+      "candidateItemId": 203,
+      "candidateName": "Devonport Waterfront Path",
+      "reviewedOn": "2026-05-22T10:08:05.880Z",
+      "notes": ""
+    },
+    "mangere-mountain": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 641,
+      "candidateItemId": 398,
+      "candidateName": "Te Pane o Mataho / Te Ara Pueru / Māngere Mountain Path",
+      "reviewedOn": "2026-05-22T10:08:09.254Z",
+      "notes": ""
+    },
+    "maungarei-mt-wellington": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 777,
+      "candidateItemId": 400,
+      "candidateName": "Maungarei / Mt Wellington Path",
+      "reviewedOn": "2026-05-22T10:08:11.771Z",
+      "notes": ""
+    },
+    "hunua-falls": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 548,
+      "candidateItemId": 192,
+      "candidateName": "Hunua Falls Path",
+      "reviewedOn": "2026-05-22T10:08:13.679Z",
+      "notes": ""
+    },
+    "arataki-nature-trail": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 382,
+      "candidateItemId": 289,
+      "candidateName": "Centennial Park Nature Path",
+      "reviewedOn": "2026-05-22T10:08:15.378Z",
+      "notes": ""
+    },
+    "piha-to-karekare": {
+      "action": "rejected-council-candidate",
+      "candidateObjectId": 586,
+      "candidateItemId": 380,
+      "candidateName": "Mercer Bay Path",
+      "reviewedOn": "2026-05-22T10:08:18.191Z",
+      "notes": ""
+    }
+  }
+}
