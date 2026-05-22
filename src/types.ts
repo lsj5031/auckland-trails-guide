@@ -8,6 +8,17 @@ export interface ElevationPoint {
   elevation: number; // in meters
 }
 
+export type TrailGeometryQuality = "verified" | "partial" | "manual-review-needed";
+
+export interface TrailGeometrySource {
+  source: "council" | "official-map-trace" | "osm" | "manual";
+  quality: TrailGeometryQuality;
+  reviewedOn: string;
+  sourceIds: string[];
+  sourceUrl?: string;
+  notes?: string;
+}
+
 export interface Trail {
   id: string;
   name: string;
@@ -22,5 +33,6 @@ export interface Trail {
     coordinate: Coordinate;
   };
   path: Coordinate[];
+  geometry?: TrailGeometrySource;
   elevationProfile: ElevationPoint[];
 }
