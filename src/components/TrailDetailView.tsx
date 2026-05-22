@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Trail } from '../types';
 import ElevationProfile from './ElevationProfile';
-import { Clock, Map as MapIcon, Bike, Navigation, ChevronLeft } from 'lucide-react';
+import { Clock, Map as MapIcon, Bike, Navigation, ChevronLeft, ShieldCheck, AlertTriangle } from 'lucide-react';
 
 interface TrailDetailViewProps {
   trail: Trail;
@@ -36,6 +36,16 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
             <MapIcon className="w-3 h-3 mr-1" />
             {trail.distanceKm} km
           </span>
+          {trail.geometry && (
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-wider bg-parchment-base text-midnight-ink border border-subtle-ash">
+              {trail.geometry.quality === 'verified' ? (
+                <ShieldCheck className="w-3 h-3 mr-1" />
+              ) : (
+                <AlertTriangle className="w-3 h-3 mr-1" />
+              )}
+              {getGeometryLabel(trail.geometry)}
+            </span>
+          )}
         </div>
 
         <p className="text-midnight-ink text-[16px] leading-[1.5] tracking-[-0.006em]">
@@ -63,7 +73,7 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
         <div>
           <h3 className="text-[18px] font-bold text-midnight-ink leading-[1.33] tracking-[-0.014em] flex items-center mb-3">
             <Navigation className="w-4 h-4 mr-2" />
-            Parking Location
+            Suggested Start / Access
           </h3>
           <div className="bg-clean-canvas rounded-[4px] p-4 border border-subtle-ash">
             <h4 className="font-bold text-midnight-ink text-[16px] leading-[1.5] tracking-[-0.006em]">
@@ -72,6 +82,11 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
             <p className="text-[14px] text-midnight-ink opacity-80 mt-2 leading-[1.71]">
               {trail.parking.description}
             </p>
+            {trail.geometry?.source === 'council' && (
+              <p className="text-[12px] text-midnight-ink opacity-65 mt-2 leading-[1.5]">
+                From Auckland Council suggested start data. Check nearby signs for current parking rules.
+              </p>
+            )}
             <a
               href={`https://www.google.com/maps/dir/?api=1&destination=${trail.parking.coordinate.lat},${trail.parking.coordinate.lng}`}
               target="_blank"
@@ -79,8 +94,13 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
               className="mt-3 inline-flex items-center px-4 py-1.5 text-[14px] leading-[1.71] font-bold bg-sunset-orange text-midnight-ink hover:opacity-90 transition-opacity rounded-full border border-charcoal-accent/20"
             >
               <Navigation className="w-3 h-3 mr-2" />
-              Get Directions
+              Directions to start
             </a>
+            {trail.geometry?.source === 'council' && trail.geometry.quality === 'partial' && trail.geometry.notes && (
+              <p className="text-[12px] text-midnight-ink opacity-65 mt-3 leading-[1.5]">
+                {trail.geometry.notes}
+              </p>
+            )}
           </div>
         </div>
 
@@ -90,4 +110,27 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
       </div>
     </div>
   );
+}
+
+function getGeometryLabel(geometry: NonNullable<Trail['geometry']>) {
+  if (geometry.source === 'council' && geometry.quality === 'verified') {
+    return 'Council route';
+  }
+
+  if (geometry.source === 'council' && geometry.quality === 'partial') {
+    return 'Council line';
+  }
+
+  if (geometry.source === 'osm' && geometry.quality === 'verified') {
+    return 'OSM match';
+  }
+
+  switch (geometry.quality) {
+    case 'verified':
+      return 'Route reviewed';
+    case 'partial':
+      return 'Partial route';
+    case 'manual-review-needed':
+      return 'Needs review';
+  }
 }
