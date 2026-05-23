@@ -23,13 +23,11 @@ Core entity is `Trail` (defined in `src/types.ts`):
 ```
 trail-repository.ts  ──→  App.tsx  ──→  Sidebar.tsx  (thin shell)
      ↑                                    ├── TrailListView.tsx   (list + filter)
-  data.ts                                 └── TrailDetailView.tsx  (detail card + parking + elevation chart)
-     │                                           │
-     │                                           └── ElevationProfile.tsx  (SVG area chart — no Recharts)
-     │
-     └──→  Map.tsx  (Leaflet polylines + parking markers)
-               ↑
-          tile-provider.ts  (CartoDB tile URL/attribution)
+  generated-trails.ts                     └── TrailDetailView.tsx  (detail card + parking + elevation chart)
+     ↑                                           │
+  sync-trails.mjs                                └── ElevationProfile.tsx  (SVG area chart — no Recharts)
+     ↑
+  trails/*.yaml
 
 ErrorBoundary.tsx  (wraps entire App)
 ```
@@ -41,13 +39,13 @@ ErrorBoundary.tsx  (wraps entire App)
   - `null` → `TrailListView` (shows filtered list, filter toggle button, trail count footer)
   - set → `TrailDetailView` (shows trail name, badges, description, parking with directions, elevation chart)
 - **Map.tsx** reads both state values. It dims inactive trails and also dims non-family-biking trails when the filter is active. Parking markers are hidden for dimmed/filtered trails.
-- **trail-repository.ts** wraps `TRAILS` from `data.ts` behind `getAllTrails()` and `getTrailById()` — a seam that isolates data source decisions. Today it returns static data; a future API adapter would implement the same interface.
+- **trail-repository.ts** wraps `GENERATED_TRAILS` from `generated-trails.ts` behind `getAllTrails()` and `getTrailById()` — a seam that isolates data source decisions. Today it returns static data from the generated file; a future API adapter would implement the same interface.
 - **tile-provider.ts** wraps the CartoDB raster tile URL and attribution behind `getTileProvider()`. Configurable via the `VITE_TILE_PROVIDER` env var.
 - **ErrorBoundary.tsx** wraps the entire app with a styled fallback UI (refresh button, expandable error details).
 
 ### Architectural seams
 
-1. **TrailRepository** (`src/trail-repository.ts`) — Interface: `getAllTrails(): Trail[]` and `getTrailById(id: string): Trail | undefined`. Currently returns static data from `data.ts`. To swap in a remote API, replace the implementation behind these two functions — no callers need to change.
+1. **TrailRepository** (`src/trail-repository.ts`) — Interface: `getAllTrails(): Trail[]` and `getTrailById(id: string): Trail | undefined`. Currently returns static data from `generated-trails.ts`. To swap in a remote API, replace the implementation behind these two functions — no callers need to change.
 
 2. **TileProvider** (`src/tile-provider.ts`) — Interface: `getTileProvider(): { url: string, attribution: string }`. Currently returns CartoDB Voyager. Additional providers can be added to the `providers` map. Switched via `VITE_TILE_PROVIDER` env var.
 
@@ -74,26 +72,28 @@ Both are passed to both `Sidebar` and `Map` — the filter is applied consistent
 
 ## Trails Index
 
-The app includes **33 trails** spanning these Auckland regions:
+The app includes **43 trails** spanning these Auckland regions:
 
 - **Central isthmus**: Mt Eden, Auckland Domain, Cornwall Park, Dove-Myer Robinson Park / Judges Bay
-- **Eastern waterfront**: Tamaki Drive, Ōrākei Basin, Bastion Point, Tahuna Tōrea
+- **Eastern waterfront**: Tamaki Drive, Ōrākei Basin, Bastion Point, Tahuna Tōrea, Achilles Point to St Heliers
 - **North Shore**: North Head, Onepoto Domain, Tuff Crater, Milford to Takapuna, Te Atatū Peninsula
-- **West Coast**: Kitekite Falls (Waitākere), Muriwai Gannet Colony, Mercer Bay Loop, Bethells Beach
+- **West Coast**: Kitekite Falls (Waitākere), Muriwai Gannet Colony, Mercer Bay Loop, Bethells Beach, Omanawanui Track, Comans Track and Mercer Bay Loop, Te Waha Point, Slip/Pipeline/Beveridge Loop, Te Henga Walkway, Karamatura to Mount Donald McLean
 - **South**: Ambury Regional Park, Māngere Lagoon
-- **North of Auckland**: Long Bay, Shakespear Regional Park, Wenderholm, Tāwharanui, Ōrewa Estuary
-- **South-East**: Howick Foreshore, Maraetai Beach, Waitawa Regional Park, Duder Farm, Ōmana Regional Park, Blockhouse Bay
+- **North of Auckland**: Long Bay, Shakespear Regional Park, Wenderholm, Tāwharanui, Tāwharanui Point Loop, Ōrewa Estuary
+- **South-East**: Howick Foreshore, Maraetai Beach, Waitawa Regional Park, Duder Farm, Ōmana Regional Park, Blockhouse Bay, Cossey Massey Loop (Hunua), Wairoa Loop and Suspension Bridge (Hunua)
 - **North-West**: Western Springs / Meola Reef, Hobsonville Point
 - **Central**: Waiatarua Wetland
 
 ## Adding Trails
 
-Edit `src/data.ts` (the `TRAILS` array). Each trail needs:
-1. A unique URL-safe `id` (used as a slug)
-2. Accurate GPS waypoints along the route (the map draws polylines between them)
-3. Elevation samples at key distance points
-4. Correct parking coordinates (verified against Google Maps / Auckland Council data)
-5. Realistic `familyBiking` assessment: generally true if the trail is fully paved with gentle grades and no stairs
+Create a new `trails/<id>.yaml` file with metadata and geometry source, then run `npm run sync-trails`:
+
+1. A unique URL-safe `id` (used as a slug and filename)
+2. Accurate GPS waypoints as the geometry source (manual coords, OSM relation/ways, or GPX file)
+3. Parking coordinates (verified against Google Maps / Auckland Council data)
+4. Realistic `familyBiking` assessment: generally true if the trail is fully paved with gentle grades and no stairs
+
+See README.md "Syncing trail geometry" and "Adding a Trail" sections for the full YAML schema and workflow.
 
 ## Testing
 

@@ -5,9 +5,9 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 ## Features
 
 - **Interactive Map** — Leaflet map with CartoDB tiles (no API key required)
-- **11 Auckland Trails** — curated walks from central city to west coast
+- **43 Auckland Trails** — curated walks from central city to west coast
 - **Family Biking Filter** — shows only trails suitable for kids on bikes
-- **Elevation Profiles** — per-trail elevation charts (recharts)
+- **Elevation Profiles** — per-trail elevation charts (hand-rolled SVG)
 - **Parking Locations** — pinpoints with Google Maps directions link
 - **Responsive Layout** — sidebar on desktop, stacked on mobile
 
@@ -19,7 +19,7 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 | Build | Vite 6 |
 | Styling | Tailwind CSS v4 |
 | Maps | Leaflet + react-leaflet (CartoDB tiles) |
-| Charts | Recharts |
+| Charts | Hand-rolled SVG |
 | Icons | Lucide React |
 | Deploy | Cloudflare Pages |
 
@@ -32,28 +32,80 @@ npm run build      # production build to dist/
 npm run preview    # preview production build
 ```
 
+### Verifying trail data
+
+Run the trail data sanity checks after pulling new changes or before opening a PR:
+
+```bash
+npm run verify           # quick data sanity report (exit 1 only on hard errors)
+npm run verify -- --strict   # also fail on warnings (use in CI)
+npm run check            # tsc + verify-trails + vitest, all together
+```
+
+`npm run verify` checks every entry in `src/generated-trails.ts` for:
+
+- required fields (id, name, parking, path, elevation profile, etc.)
+- coordinates inside the Auckland bounding box
+- path distance vs declared `distanceKm`
+- long straight-line segments and sparse traces
+- parking near the path start
+- monotonically-increasing elevation profile distances
+- consistency between `trails/*.yaml` and `src/generated-trails.ts`
+- staleness of `public/route-audit-data.json` vs the trails
+
+If the audit JSON is stale, regenerate it with:
+
+```bash
+node scripts/build-route-audit-view.mjs   # fetches latest Auckland Council paths
+```
+
+### Syncing trail geometry
+
+Trail geometry is managed with a YAML-driven pipeline. `sync-trails.mjs` reads metadata from `trails/*.yaml` and resolves geometry from OSM, GPX files, or manual coordinates, writing the result to `src/generated-trails.ts`.
+
+```bash
+npm run sync-trails              # sync all trails (fetches OSM data, calls elevation API)
+npm run sync-trails -- --only <id>   # sync just one trail
+npm run sync-trails -- --offline     # use cached data only, no network
+npm run sync-trails -- --no-elevation # skip elevation API
+```
+
+After the first run, OSM data and elevations are cached locally (`.osm-cache/`, `.elevation-cache/`), so subsequent runs are fast and offline-capable.
+
 ## Adding a Trail
 
-Trails are defined in `src/data.ts` as an array of `Trail` objects. The type is in `src/types.ts`:
+### Quick workflow
 
-```typescript
-interface Trail {
-  id: string;                    // url-friendly slug
-  name: string;                  // display name
-  description: string;           // 2-3 sentence description
-  durationMinutes: number;       // estimated time
-  distanceKm: number;            // total distance
-  familyBiking: boolean;         // suitable for family cycling?
-  difficulty: "Easy" | "Moderate" | "Hard";
-  parking: {
-    name: string;
-    description: string;
-    coordinate: { lng: number; lat: number };
-  };
-  path: Coordinate[];            // GPS waypoints for the trail line
-  elevationProfile: ElevationPoint[];  // { distance(km), elevation(m) } samples
-}
+1. Create `trails/<id>.yaml` with metadata and geometry source
+2. Run `npm run sync-trails -- --only <id>` to resolve geometry
+3. Run `npm run dev` to preview on the map
+
+### Trail metadata (YAML)
+
+Trails are authored in `trails/*.yaml` files. The schema (see `src/types.ts` `TrailInput`):
+
+```yaml
+id: my-new-trail
+name: "My New Trail"
+description: "A scenic walk through native bush…"
+distanceKm: 5.2
+difficulty: Moderate
+familyBiking: false
+parking:
+  name: "Trailhead carpark"
+  description: "Gravel carpark at the end of Road"
+  coordinate: { lng: 174.5, lat: -36.8 }
+source:
+  # Choose ONE of the following:
+  osmRelation: 12345           # OSM route=hiking relation
+  osmWays: [567, 890, 1234]    # OSM way IDs (greedy-chained from parking)
+  gpxFile: my-new-trail.gpx   # GPX file in trails/ directory
+  manual:                      # raw [lng, lat] pairs
+    - [174.507819, -37.039490]
+    - [174.508133, -37.039974]
 ```
+
+Legacy trails were migrated to YAML in the `trails/` directory. Adding a trail now means creating a `trails/<id>.yaml` file and running `npm run sync-trails`.
 
 ## Deploying to Cloudflare Pages
 
@@ -81,28 +133,28 @@ Set `VITE_MAPBOX_ACCESS_TOKEN` in the Cloudflare Pages dashboard if you switch t
 
 ```
 src/
-  data.ts              Trail data (all 11 walks)
-  types.ts             TypeScript interfaces
-  App.tsx              Root layout: sidebar + map
-  utils.ts             cn() helper, bounding-box math
+  generated-trails.ts      Auto-generated by sync-trails (do not edit)
+  trail-repository.ts      Returns trails from generated-trails.ts
+  types.ts                 TypeScript interfaces (Trail, TrailInput, etc.)
+  App.tsx                  Root layout: sidebar + map
+  utils.ts                 cn() helper, bounding-box math
   components/
-    Map.tsx            Leaflet map with trail polylines + markers
-    Sidebar.tsx        Trail list, detail view, parking card
-    ElevationProfile.tsx  Recharts elevation area chart
+    Map.tsx                Leaflet map with trail polylines + markers
+    Sidebar.tsx            Trail list, detail view, parking card
+    ElevationProfile.tsx   Hand-rolled SVG elevation chart
+trails/
+  *.yaml                   Authored trail metadata + geometry source
+scripts/
+  sync-trails.mjs          Generates src/generated-trails.ts from trails/*.yaml
+  verify-trails.mjs        Trail data sanity checks
+  lib/
+    overpass.mjs           OSM Overpass API client + caching
+    stitch-ways.mjs        Greedy way-chain algorithm
+    gpx.mjs                GPX file parser
+    elevation.mjs          Open-elevation API client + caching
+    utils.mjs              Shared helpers (haversine, simplify, format)
 ```
 
-## Trails
+## License
 
-| # | Trail | Location | Distance | Duration | Difficulty | Bike |
-|---|-------|----------|----------|----------|------------|------|
-| 1 | Cornwall Park & One Tree Hill Loop | Epsom | 5.2 km | 90 min | Moderate | Yes |
-| 2 | Tamaki Drive Coastal Path | Ōrākei → Mission Bay | 6.0 km | 80 min | Easy | Yes |
-| 3 | Ōrākei Basin Walkway | Ōrākei | 3.5 km | 60 min | Easy | No |
-| 4 | Western Springs to Meola Reef | Western Springs | 4.8 km | 75 min | Easy | Yes |
-| 5 | Maungawhau / Mount Eden Summit Path | Mount Eden | 2.1 km | 45 min | Easy | No |
-| 6 | Pukekawa / Auckland Domain Heritage Loop | Grafton | 4.0 km | 90 min | Easy | Yes |
-| 7 | Takaparawhau / Bastion Point & Savage Memorial | Ōrākei | 3.0 km | 60 min | Easy | Yes |
-| 8 | Maungauika / North Head Historic Walk | Devonport | 2.5 km | 60 min | Moderate | No |
-| 9 | Kitekite Falls Track | Piha | 2.8 km | 75 min | Moderate | No |
-| 10 | Muriwai Gannet Colony Walk | Muriwai | 2.5 km | 45 min | Easy | No |
-| 11 | Ambury Regional Park Farm Walk | Māngere Bridge | 3.5 km | 60 min | Easy | Yes |
+MIT

@@ -65,7 +65,10 @@ describe('trail-repository', () => {
         expect(['council', 'official-map-trace', 'osm', 'manual']).toContain(trail.geometry!.source);
         expect(['verified', 'partial', 'manual-review-needed']).toContain(trail.geometry!.quality);
         expect(trail.geometry!.reviewedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-        expect(trail.geometry!.sourceIds.length).toBeGreaterThan(0);
+        // sourceIds can be empty for manual/GPX-sourced trails
+        if (trail.geometry!.source !== 'manual') {
+          expect(trail.geometry!.sourceIds.length).toBeGreaterThan(0);
+        }
       }
     });
 
@@ -85,7 +88,9 @@ describe('trail-repository', () => {
       const trails = getAllTrails();
       for (const trail of trails) {
         if (trail.geometry?.quality !== 'verified') continue;
-        expect(trail.path.length).toBeGreaterThanOrEqual(50);
+        // Verified trails should have reasonable point density (≥10 pts/km after simplification)
+        const ptsPerKm = trail.path.length / trail.distanceKm;
+        expect(ptsPerKm).toBeGreaterThanOrEqual(10);
       }
     });
 

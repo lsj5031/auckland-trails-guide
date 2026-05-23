@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+.elevation-cache/
+scripts/.osm-cache/

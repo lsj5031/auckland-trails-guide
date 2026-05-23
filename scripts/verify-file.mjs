@@ -1,6 +1,7 @@
 import fs from 'fs';
 
-const source = fs.readFileSync('src/data.ts', 'utf8');
+// Verify generated-trails.ts since all trails now live there.
+const source = fs.readFileSync('src/generated-trails.ts', 'utf8');
 
 const openBraces = (source.match(/\{/g)||[]).length;
 const closeBraces = (source.match(/\}/g)||[]).length;

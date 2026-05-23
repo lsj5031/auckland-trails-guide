@@ -80,7 +80,8 @@ export default function ElevationProfile({ data }: ElevationProfileProps) {
 
   // X-axis ticks
   const xTickCount = Math.min(points.length, 5);
-  const xTickStep = (xMax - xMin) / (xTickCount - 1) || 1;
+  const xTickDenom = Math.max(xTickCount - 1, 1);
+  const xTickStep = (xMax - xMin) / xTickDenom || 1;
 
   return (
     <div className="h-40 w-full mt-4 bg-clean-canvas rounded-[4px] p-4 border border-subtle-ash">
@@ -134,7 +135,7 @@ export default function ElevationProfile({ data }: ElevationProfileProps) {
           {/* X-axis labels */}
           {Array.from({ length: xTickCount }, (_, i) => {
             const val = xMin + i * xTickStep;
-            const x = PAD.left + (i / (xTickCount - 1)) * PLOT_W;
+            const x = PAD.left + (i / xTickDenom) * PLOT_W;
             return (
               <text
                 key={`x-${i}`}

@@ -9,7 +9,10 @@
     "preview": "vite preview",
     "clean": "node -e \"const fs=require('fs');['dist'].forEach(d=>fs.rmSync(d,{recursive:true,force:true}))\"",
     "lint": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync-trails": "node scripts/sync-trails.mjs",
+    "verify": "node scripts/verify-trails.mjs",
+    "check": "npm run lint && npm run verify && npm test"
   },
   "dependencies": {
     "clsx": "^2.1.1",

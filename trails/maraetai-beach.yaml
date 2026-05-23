@@ -1,0 +1,56 @@
+# Maraetai Beach Path
+# Maraetai Beach Path approved in route audit; 1.50 km traced line vs 3.0 km council distance
+
+id: maraetai-beach
+name: "Maraetai Beach Path"
+description: "Maraetai Beach Path is an Auckland Council AKL Paths there and back. Suggested start: 194 Maraetai Drive, Maraetai. Walking time is about 60 minutes. Path type: Walking. Council start marker: Maraetai Beach Path."
+difficulty: Easy
+distanceKm: 3
+familyBiking: false
+parking:
+  name: "194 Maraetai Drive, Maraetai"
+  description: "Auckland Council suggested start for Maraetai Beach Path."
+  coordinate: { lng: 175.042427, lat: -36.879899 }
+source:
+  manual:
+    - [175.042413, -36.87989]
+    - [175.042467, -36.879937]
+    - [175.042722, -36.880137]
+    - [175.043104, -36.880326]
+    - [175.043329, -36.880418]
+    - [175.043572, -36.880528]
+    - [175.04407, -36.880725]
+    - [175.044315, -36.880702]
+    - [175.044705, -36.880846]
+    - [175.045334, -36.881059]
+    - [175.045762, -36.881166]
+    - [175.046137, -36.881231]
+    - [175.046352, -36.881261]
+    - [175.046462, -36.881269]
+    - [175.04715, -36.881374]
+    - [175.047448, -36.881388]
+    - [175.047603, -36.881435]
+    - [175.047756, -36.88148]
+    - [175.047821, -36.881486]
+    - [175.047863, -36.881499]
+    - [175.048595, -36.881509]
+    - [175.049328, -36.881511]
+    - [175.050542, -36.881433]
+    - [175.051247, -36.881253]
+    - [175.051564, -36.881049]
+    - [175.052208, -36.880886]
+    - [175.052453, -36.881074]
+    - [175.052861, -36.88176]
+    - [175.05327, -36.882112]
+    - [175.05418, -36.882659]
+    - [175.054833, -36.882847]
+    - [175.055671, -36.882864]
+    - [175.055804, -36.882815]
+    - [175.056468, -36.883828]
+    - [175.05654, -36.884049]
+
+geometrySource: "council"
+quality: "partial"
+reviewedOn: "2026-05-22"
+sourceIds: ["council-arcgis:itemid/114:objectid/157", "review-decision:approved-council-candidate"]
+reviewNotes: "Maraetai Beach Path approved in route audit; 1.50 km traced line vs 3.0 km council distance"

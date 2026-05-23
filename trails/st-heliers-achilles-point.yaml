@@ -1,0 +1,15 @@
+# St Heliers to Achilles Point Path
+# Synced from: OSM Tāmaki Drive + Cliff Road ways stitched into one-way trace (1.05 km); displayed distance reflects out-and-back. Original straight-line path replaced.
+id: st-heliers-achilles-point
+name: "St Heliers to Achilles Point Path"
+description: "An easy coastal stroll along Cliff Road from St Heliers Beach to Achilles Point with spectacular views over St Heliers Bay, Rangitoto Island and Browns Island. The paved path is popular for walking, running, and family outings."
+difficulty: Easy
+distanceKm: 2
+familyBiking: true
+parking:
+  name: "425-405 Tamaki Drive, St Heliers"
+  description: "Street parking near St Heliers Beach at the intersection of Cliff Road and Tamaki Drive."
+  coordinate: { lng: 174.8569, lat: -36.8502 }
+source:
+  osmWays: [149330449, 150995949, 50945678, 671272515]
+  sourceUrl: "https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/aklpaths/path-detail/233.html"

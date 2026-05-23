@@ -19,6 +19,32 @@ export interface TrailGeometrySource {
   notes?: string;
 }
 
+/** Where the trail geometry comes from — authored in trails/*.yaml. */
+export interface TrailSource {
+  osmRelation?: number;
+  osmWays?: number[];
+  gpxFile?: string;
+  manual?: Coordinate[];
+  sourceUrl?: string;
+}
+
+/** What an author writes in trails/*.yaml (the input to sync-trails). */
+export interface TrailInput {
+  id: string;
+  name: string;
+  description: string;
+  distanceKm: number;
+  difficulty: "Easy" | "Moderate" | "Hard";
+  familyBiking: boolean;
+  paceMinPerKm?: number;
+  parking: {
+    name: string;
+    description: string;
+    coordinate: Coordinate;
+  };
+  source: TrailSource;
+}
+
 export interface Trail {
   id: string;
   name: string;

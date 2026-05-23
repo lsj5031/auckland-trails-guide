@@ -1,0 +1,72 @@
+# Devonport Waterfront Path
+# Devonport Waterfront Path approved in route audit; 1.61 km traced line vs 2.0 km council distance
+
+id: devonport-waterfront
+name: "Devonport Waterfront Path"
+description: "Devonport Waterfront Path is an Auckland Council AKL Paths there and back. Suggested start: 2 Marine Square, Devonport. Walking time is about 40 minutes. Path type: Walking. Council start marker: Devonport Waterfront Path."
+difficulty: Easy
+distanceKm: 2
+familyBiking: false
+parking:
+  name: "2 Marine Square, Devonport"
+  description: "Auckland Council suggested start for Devonport Waterfront Path."
+  coordinate: { lng: 174.796315, lat: -36.832444 }
+source:
+  manual:
+    - [174.796292, -36.832444]
+    - [174.797118, -36.832573]
+    - [174.797802, -36.832662]
+    - [174.797862, -36.832437]
+    - [174.797971, -36.832191]
+    - [174.798158, -36.831933]
+    - [174.798443, -36.83174]
+    - [174.798716, -36.831633]
+    - [174.799205, -36.831684]
+    - [174.800159, -36.831822]
+    - [174.800625, -36.831753]
+    - [174.800977, -36.831682]
+    - [174.801326, -36.831597]
+    - [174.801694, -36.831495]
+    - [174.802144, -36.831276]
+    - [174.802552, -36.831079]
+    - [174.802643, -36.831027]
+    - [174.802649, -36.830911]
+    - [174.802944, -36.830761]
+    - [174.803137, -36.830667]
+    - [174.803276, -36.830559]
+    - [174.803711, -36.830199]
+    - [174.804065, -36.829928]
+    - [174.804655, -36.829568]
+    - [174.805309, -36.829181]
+    - [174.80569, -36.828958]
+    - [174.806286, -36.828614]
+    - [174.8065, -36.828438]
+    - [174.806645, -36.828297]
+    - [174.806838, -36.828172]
+    - [174.806999, -36.82811]
+    - [174.80716, -36.828073]
+    - [174.807557, -36.828047]
+    - [174.8078, -36.828031]
+    - [174.807878, -36.828053]
+    - [174.807915, -36.828074]
+    - [174.80791, -36.828119]
+    - [174.808025, -36.828148]
+    - [174.808478, -36.828263]
+    - [174.808601, -36.828295]
+    - [174.808725, -36.828352]
+    - [174.808883, -36.828488]
+    - [174.808979, -36.828591]
+    - [174.808899, -36.828665]
+    - [174.808822, -36.828716]
+    - [174.809023, -36.828894]
+    - [174.809325, -36.829152]
+    - [174.809449, -36.829274]
+    - [174.809523, -36.829419]
+    - [174.809737, -36.829934]
+    - [174.809977, -36.830441]
+  sourceUrl: "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D114"
+geometrySource: "council"
+quality: "verified"
+reviewedOn: "2026-05-22"
+sourceIds: ["council-arcgis:itemid/203:objectid/114", "review-decision:approved-council-candidate"]
+reviewNotes: "Devonport Waterfront Path approved in route audit; 1.61 km traced line vs 2.0 km council distance"

@@ -1,8 +1,8 @@
 import https from 'https';
 import fs from 'fs';
 
-// Read the data.ts file to get trail names and locations
-const dataTs = fs.readFileSync('src/data.ts', 'utf8');
+// Read generated-trails.ts since all trails now live there.
+const dataTs = fs.readFileSync('src/generated-trails.ts', 'utf8');
 
 // Extract trail IDs and path coordinates
 const trailRegex = /id:\s*"([^"]+)",\s*\n\s*name:\s*"([^"]+)",[\s\S]*?path:\s*\[([\s\S]*?)\],/g;

@@ -1,0 +1,73 @@
+# Maungauika / North Head Path
+# Maungauika / North Head Path approved in route audit; 1.08 km traced line vs 1.8 km council distance
+
+id: north-head
+name: "Maungauika / North Head Path"
+description: "Maungauika / North Head Path is an Auckland Council AKL Paths there and back. Suggested start: 2 Cheltenham Road, Devonport. Walking time is about 40 minutes. Path type: Walking. Council start marker: Maungauika / North Head Path."
+difficulty: Moderate
+distanceKm: 1.8
+familyBiking: false
+parking:
+  name: "2 Cheltenham Road, Devonport"
+  description: "Auckland Council suggested start for Maungauika / North Head Path."
+  coordinate: { lng: 174.808067, lat: -36.827926 }
+source:
+  manual:
+    - [174.80806, -36.827948]
+    - [174.808178, -36.827054]
+    - [174.808237, -36.826707]
+    - [174.808312, -36.826728]
+    - [174.810082, -36.827072]
+    - [174.810253, -36.827098]
+    - [174.810319, -36.827094]
+    - [174.810382, -36.827041]
+    - [174.810527, -36.826905]
+    - [174.810649, -36.826796]
+    - [174.810778, -36.826685]
+    - [174.810959, -36.826529]
+    - [174.811252, -36.826331]
+    - [174.811335, -36.826274]
+    - [174.811429, -36.826269]
+    - [174.81146, -36.826296]
+    - [174.811434, -36.826329]
+    - [174.811397, -36.826407]
+    - [174.811297, -36.826503]
+    - [174.811037, -36.826737]
+    - [174.81096, -36.826851]
+    - [174.810908, -36.826964]
+    - [174.810871, -36.827411]
+    - [174.810833, -36.827565]
+    - [174.81083, -36.827655]
+    - [174.810871, -36.827742]
+    - [174.810983, -36.827854]
+    - [174.811105, -36.827974]
+    - [174.811254, -36.828116]
+    - [174.81178, -36.828398]
+    - [174.812005, -36.828482]
+    - [174.812126, -36.828527]
+    - [174.812241, -36.828527]
+    - [174.812416, -36.828461]
+    - [174.812491, -36.828371]
+    - [174.812515, -36.828218]
+    - [174.812459, -36.828098]
+    - [174.812375, -36.828029]
+    - [174.812306, -36.827995]
+    - [174.812231, -36.82798]
+    - [174.812113, -36.827937]
+    - [174.812062, -36.827849]
+    - [174.812019, -36.827454]
+    - [174.811976, -36.827424]
+    - [174.811898, -36.827383]
+    - [174.811826, -36.827426]
+    - [174.811745, -36.827587]
+    - [174.811611, -36.827561]
+    - [174.811477, -36.827544]
+    - [174.811413, -36.827544]
+    - [174.811219, -36.827535]
+    - [174.810844, -36.827514]
+  sourceUrl: "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D778"
+geometrySource: "council"
+quality: "partial"
+reviewedOn: "2026-05-22"
+sourceIds: ["council-arcgis:itemid/401:objectid/778", "review-decision:approved-council-candidate"]
+reviewNotes: "Maungauika / North Head Path approved in route audit; 1.08 km traced line vs 1.8 km council distance"
