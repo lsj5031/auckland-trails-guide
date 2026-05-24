@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import https from 'node:https';
 import path from 'node:path';
+import { haversineKm } from './utils.mjs';
 
 const OVERPASS_HOST = 'overpass-api.de';
 const WALKABLE_HIGHWAYS = 'footway|path|cycleway|track|pedestrian|steps|service|residential|living_street|unclassified';
