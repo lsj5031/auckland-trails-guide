@@ -3,6 +3,7 @@
  * All queries are cached in scripts/.osm-cache/ so a trail only needs
  * to hit the network once.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import https from 'node:https';
 import path from 'node:path';
@@ -64,7 +65,8 @@ out geom;`;
  */
 export async function fetchWaysById(wayIds) {
   const ids = wayIds.join(',');
-  const cacheFile = path.join(CACHE_DIR, `ways-${ids.replace(/,/g, '_')}.json`);
+  const hash = crypto.createHash('md5').update(ids).digest('hex').slice(0, 12);
+  const cacheFile = path.join(CACHE_DIR, `ways-${hash}.json`);
   if (fs.existsSync(cacheFile)) {
     const cached = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
     return parseOverpassWays(cached);
