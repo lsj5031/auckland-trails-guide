@@ -103,7 +103,7 @@ function createCustomIcon(isActive: boolean, trailName: string): L.DivIcon {
 }
 
 function getOrCreateIcon(cache: Map<string, L.DivIcon>, isActive: boolean, trailName: string): L.DivIcon {
-  const key = `${isActive ? 'active' : 'inactive'}:${trailName}`;
+  const key = isActive ? `a\0${trailName}` : `i\0${trailName}`;
   let icon = cache.get(key);
   if (!icon) {
     icon = createCustomIcon(isActive, trailName);
