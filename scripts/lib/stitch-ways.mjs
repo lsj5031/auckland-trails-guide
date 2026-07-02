@@ -29,7 +29,8 @@ import { haversineKm } from './utils.mjs';
  * @param {number} [options.directionWeight=0.2]  km-equivalent penalty for direction reversal (0 disables)
  * @param {number} [options.lookbackPoints=5]    how many recent path points determine current direction
  * @param {boolean} [options.closeLoop=true]     shift target back to seed as chaining progresses
- * @param {number} [options.closeLoopStartFraction=0.3] when to begin the target blend
+ * @param {number} [options.closeLoopStartFraction=0.3] start blending target → seed at this usedFraction
+ * @param {number} [options.closeLoopEndFraction=0.8]   finish blending (blendT=1.0) at this usedFraction, leaving the last 20% of the chain to be evaluated strictly toward closure
  */
 export function chainWays(ways, seed, target = null, maxGapMeters = 200, options = {}) {
   const {
@@ -37,7 +38,14 @@ export function chainWays(ways, seed, target = null, maxGapMeters = 200, options
     lookbackPoints = 5,
     closeLoop = true,
     closeLoopStartFraction = 0.3,
+    closeLoopEndFraction = 0.8,
   } = options;
+
+  if (closeLoop && closeLoopEndFraction <= closeLoopStartFraction) {
+    throw new Error(
+      `closeLoopEndFraction (${closeLoopEndFraction}) must be greater than closeLoopStartFraction (${closeLoopStartFraction})`,
+    );
+  }
 
   const maxGapKm = maxGapMeters / 1000;
   const totalWays = ways.length;
@@ -77,7 +85,10 @@ export function chainWays(ways, seed, target = null, maxGapMeters = 200, options
     if (closeLoop && usedFraction > closeLoopStartFraction) {
       const blendT = Math.min(
         1,
-        (usedFraction - closeLoopStartFraction) / (1 - closeLoopStartFraction),
+        Math.max(
+          0,
+          (usedFraction - closeLoopStartFraction) / (closeLoopEndFraction - closeLoopStartFraction),
+        ),
       );
       if (target) {
         effectiveTarget = {

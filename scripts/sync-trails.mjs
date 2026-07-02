@@ -229,15 +229,19 @@ async function resolveFromOsmWays(wayIds, parking, pathKm) {
   //    which walk out to an endpoint and retrace.
   //
   // 2. **targetless + closeLoop** (true loops): no geometric target,
-  //    closeLoop = true. After ~30% of ways consumed, a fade-in
+  //    closeLoop = true. After a fraction of ways consumed, a fade-in
   //    progress weight pulls the chain back toward parking. Suits
   //    branching loops like Slip/Pipeline/Beveridge where the farthest
   //    point lies along only one branch.
   const targeted = chainWays(ways, parking, farthest, 500, { ...baseOpts, closeLoop: false });
   const targetless = chainWays(ways, parking, null, 500, { ...baseOpts, closeLoop: true });
 
-  // Pick whichever chains more ways.
-  const best = targeted.usedIds.length >= targetless.usedIds.length ? targeted : targetless;
+  // Pick the better of the two: prefer the chain whose endpoint actually
+  // closed back to parking (strongest loop-success signal), otherwise fall
+  // back to targeted for a clean out-and-back. We deliberately do NOT use
+  // "more usedIds wins" anymore — a targetless run can zigzag through many
+  // nearby fragments without producing a meaningful loop.
+  const best = pickBestChain(targeted, targetless, parking);
   const { path: chained, usedIds } = best;
   if (chained.length < 2) throw new Error('Failed to chain OSM ways');
   return {
@@ -246,6 +250,35 @@ async function resolveFromOsmWays(wayIds, parking, pathKm) {
     sourceRef: `OSM ways: ${usedIds.join(', ')}`,
     sourceIds: usedIds,
   };
+}
+
+/**
+ * Decide which of the two chainWays attempts to keep.
+ *
+ * Loop closure (path-end near parking) is the strongest signal that
+ * targetless+closeLoop produced a valid loop. We only prefer targetless
+ * when that signal is present — falling back to targeted for out-and-back
+ * trails. The old "more usedIds wins" tie-breaker was misleading because
+ * a targetless run can zigzag through many small fragments without ever
+ * closing the loop.
+ *
+ * @param {{path: Array, usedIds: Array}} targeted
+ * @param {{path: Array, usedIds: Array}} targetless
+ * @param {{lng:number, lat:number}} parking
+ */
+function pickBestChain(targeted, targetless, parking) {
+  if (targeted.path.length < 2) return targetless;
+  if (targetless.path.length < 2) return targeted;
+
+  const targetlessClosedGapKm = haversineKm(
+    targetless.path[targetless.path.length - 1],
+    parking,
+  );
+  // 150 m is well below maxGapKm=0.5 and consistent with the loop detector
+  // in syncTrail that treats <100 m as "looks loop".
+  if (targetlessClosedGapKm < 0.15) return targetless;
+
+  return targeted;
 }
 
 async function resolveFromGpx(gpxFile, parking) {
