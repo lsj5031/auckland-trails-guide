@@ -17,7 +17,7 @@ interface TrailListViewProps {
 
 export default function TrailListView({
   trails,
-  activeTrailId,
+  activeTrailId: _activeTrailId,
   onTrailSelect,
   filterFamilyBiking,
   onFilterChange,

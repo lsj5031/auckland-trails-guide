@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
 // We import the module dynamically so we can manipulate env vars before it loads
 // But since the providerKey is evaluated at module load time, we'll test the

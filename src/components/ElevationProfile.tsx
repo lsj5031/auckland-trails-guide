@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useId } from 'react';
 import type { ElevationPoint } from '../types';
 
 interface ElevationProfileProps {
@@ -20,6 +20,7 @@ const PLOT_H = HEIGHT - PAD.top - PAD.bottom;
 
 export default function ElevationProfile({ data }: ElevationProfileProps) {
   const [hovered, setHovered] = useState<Point | null>(null);
+  const gradientId = useId();
 
   const { points, pathD, areaD, yMin, yMax, xMin, xMax } = useMemo(() => {
     if (!data || data.length === 0) {
@@ -99,7 +100,7 @@ export default function ElevationProfile({ data }: ElevationProfileProps) {
           className="select-none"
         >
           <defs>
-            <linearGradient id="svgElGrad" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#e2e2e7" stopOpacity={0.6} />
               <stop offset="95%" stopColor="#e2e2e7" stopOpacity={0.1} />
             </linearGradient>
@@ -151,7 +152,7 @@ export default function ElevationProfile({ data }: ElevationProfileProps) {
           })}
 
           {/* Area fill */}
-          <path d={areaD} fill="url(#svgElGrad)" />
+          <path d={areaD} fill={`url(#${gradientId})`} />
 
           {/* Line */}
           <path d={pathD} fill="none" stroke="#000000" strokeWidth={2} strokeLinejoin="round" />

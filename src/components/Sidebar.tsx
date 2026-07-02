@@ -1,5 +1,6 @@
 import React, { Suspense } from 'react';
 import type { Trail } from '../types';
+import { getTrailById } from '../trail-repository';
 import TrailListView from './TrailListView';
 
 const TrailDetailView = React.lazy(() => import('./TrailDetailView'));
@@ -27,7 +28,7 @@ export default function Sidebar({
   onPreloadMap,
   onPreloadDetailView,
 }: SidebarProps) {
-  const activeTrail = trails.find((t) => t.id === activeTrailId);
+  const activeTrail = activeTrailId ? getTrailById(activeTrailId) : undefined;
 
   if (activeTrail) {
     return (

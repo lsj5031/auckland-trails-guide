@@ -11,8 +11,7 @@ const providers: Record<string, TileProvider> = {
 };
 
 // Read tile provider from Vite env var; falls back to CartoDB
-const providerKey: string = (import.meta as unknown as Record<string, Record<string, string>>).env
-    ?.VITE_TILE_PROVIDER ?? 'carto';
+const providerKey: string = import.meta.env.VITE_TILE_PROVIDER ?? 'carto';
 
 export function getTileProvider(): TileProvider {
   return providers[providerKey] ?? providers.carto;

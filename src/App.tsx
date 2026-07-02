@@ -9,6 +9,12 @@ const TrailMap = React.lazy(loadMap);
 const loadDetailView = () => import('./components/TrailDetailView');
 
 export default function App() {
+  const preloadMap = React.useCallback(() => { loadMap(); }, []);
+  const preloadDetailView = React.useCallback(() => { loadDetailView(); }, []);
+  const [activeTrailId, setActiveTrailId] = useState<string | null>(null);
+  const [filterFamilyBiking, setFilterFamilyBiking] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
   if (window.location.pathname === '/route-audit') {
     return (
       <ErrorBoundary>
@@ -16,12 +22,6 @@ export default function App() {
       </ErrorBoundary>
     );
   }
-
-  const preloadMap = React.useCallback(() => { loadMap(); }, []);
-  const preloadDetailView = React.useCallback(() => { loadDetailView(); }, []);
-  const [activeTrailId, setActiveTrailId] = useState<string | null>(null);
-  const [filterFamilyBiking, setFilterFamilyBiking] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
 
   const trails = getAllTrails();
 

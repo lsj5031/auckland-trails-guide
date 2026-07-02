@@ -7,6 +7,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { haversineKm } from './utils.mjs';
 
 const API_URL = 'https://api.open-elevation.com/api/v1/lookup';
 const CACHE_DIR = path.join(import.meta.dirname, '..', '..', '.elevation-cache');
@@ -121,12 +122,4 @@ export function buildElevationProfile(path, elevations, totalKm) {
   return profile;
 }
 
-function haversineKm(a, b) {
-  const R = 6371;
-  const toRad = (d) => (d * Math.PI) / 180;
-  const dLat = toRad(b.lat - a.lat);
-  const dLng = toRad(b.lng - a.lng);
-  const x = Math.sin(dLat / 2) ** 2
-    + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(x));
-}
+

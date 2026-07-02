@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer, Polyline, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Trail } from '../types';
@@ -57,9 +57,12 @@ function BoundsController({
 }
 
 // Marker icon using Lucide rendering
-function createCustomIcon(isActive: boolean) {
-  const html = renderToStaticMarkup(
+function createCustomIconHtml(isActive: boolean, trailName: string): string {
+  const label = `Parking: ${trailName}`;
+  return renderToStaticMarkup(
     <div
+      role="img"
+      aria-label={label}
       style={{
         width: '32px',
         height: '32px',
@@ -82,18 +85,31 @@ function createCustomIcon(isActive: boolean) {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
       >
         <polygon points="3 11 22 2 13 21 11 13 3 11" />
       </svg>
     </div>,
   );
+}
 
+function createCustomIcon(isActive: boolean, trailName: string): L.DivIcon {
   return L.divIcon({
-    html,
+    html: createCustomIconHtml(isActive, trailName),
     className: '',
     iconSize: [32, 32],
     iconAnchor: [16, 32],
   });
+}
+
+function getOrCreateIcon(cache: Map<string, L.DivIcon>, isActive: boolean, trailName: string): L.DivIcon {
+  const key = `${isActive ? 'active' : 'inactive'}:${trailName}`;
+  let icon = cache.get(key);
+  if (!icon) {
+    icon = createCustomIcon(isActive, trailName);
+    cache.set(key, icon);
+  }
+  return icon;
 }
 
 export default function TrailMap({
@@ -105,6 +121,7 @@ export default function TrailMap({
 }: TrailMapProps) {
   const tileProvider = getTileProvider();
   const hasActiveFilter = filterFamilyBiking || searchQuery.trim().length > 0;
+  const iconCache = useMemo(() => new Map<string, L.DivIcon>(), []);
 
   return (
     <div className="flex-1 relative h-full w-full bg-parchment-base">
@@ -173,7 +190,7 @@ export default function TrailMap({
             <Marker
               key={`parking-${trail.id}`}
               position={[trail.parking.coordinate.lat, trail.parking.coordinate.lng]}
-              icon={createCustomIcon(isActive)}
+              icon={getOrCreateIcon(iconCache, isActive, trail.name)}
               eventHandlers={{
                 click: () => onTrailSelect(trail.id),
               }}

@@ -210,15 +210,14 @@ export default function RouteAuditView() {
 
   async function copyDecisions() {
     try {
-      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
       await navigator.clipboard.writeText(reviewJson);
+      setCopyState('copied');
     } catch {
+      // Fallback: select the textarea so the user can press Ctrl+C manually
       const textarea = document.getElementById('review-json') as HTMLTextAreaElement | null;
       textarea?.focus();
       textarea?.select();
-      document.execCommand('copy');
     }
-    setCopyState('copied');
   }
 
   if (error) {
