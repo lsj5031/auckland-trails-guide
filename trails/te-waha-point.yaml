@@ -11,14 +11,5 @@ parking:
   description: "Small carpark on Anawhata Road, north of the Piha turn-off."
   coordinate: { lng: 174.458, lat: -36.932 }
 source:
-  manual:
-    - [174.456526, -36.933266]
-    - [174.456228, -36.933554]
-    - [174.455980, -36.933882]
-    - [174.455530, -36.934172]
-    - [174.454977, -36.934423]
-    - [174.454672, -36.934426]
-    - [174.455380, -36.934296]
-    - [174.455982, -36.933963]
-    - [174.456486, -36.933835]
+  osmWays: [52496180, 52496182, 52496183, 689278469, 689278470, 689278471, 689278472, 689278473, 689278474]
   sourceUrl: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/auckland-west-coast-beaches-and-bush-area/things-to-do/rose-track/"

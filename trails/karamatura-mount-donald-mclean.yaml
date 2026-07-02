@@ -9,7 +9,7 @@ familyBiking: false
 parking:
   name: "Karamatura Valley carpark"
   description: "Carpark at the end of Huia Road in the Karamatura Valley."
-  coordinate: { lng: 174.5425, lat: -37.0035 }
+  coordinate: { lng: 174.5453, lat: -37.0054 }
 source:
   manual:
     - [174.537773, -37.014533]
