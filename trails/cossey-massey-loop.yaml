@@ -7,9 +7,9 @@ difficulty: Moderate
 distanceKm: 8.3
 familyBiking: false
 parking:
-  name: "Cossey Gorge Track entrance, Falls Road"
-  description: "Parking area near the Cossey Gorge Track entrance off Falls Road, Hunua. The full Cossey Massey Loop also passes near Hunua Falls carpark."
-  coordinate: { lng: 175.0915, lat: -37.0654 }
+  name: "Hunua Falls carpark, 233 Falls Road"
+  description: "Large carpark at the end of Falls Road, Hunua. Cross the footbridge over the Wairoa River and pick up the Cossey Gorge Track on the far side to start the loop."
+  coordinate: { lng: 175.089163, lat: -37.066913 }
 source:
   osmWays: [146090872, 399136983, 399139471, 399139472, 675109007, 675109008, 893764532, 893764533, 203276024, 399139477, 425418548, 1122798934, 1122798936]
   sourceUrl: "https://www.openstreetmap.org/"
