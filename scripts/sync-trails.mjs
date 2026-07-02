@@ -217,7 +217,28 @@ async function resolveFromOsmWays(wayIds, parking, pathKm) {
     return d > (best?.d ?? 0) ? { p, d } : best;
   }, null)?.p;
 
-  const { path: chained, usedIds } = chainWays(ways, parking, farthest, 300);
+  // Shared options: direction-continuity scoring to avoid zigzag
+  // between small parallel OSM fragments (common in NZ bush tracks).
+  const baseOpts = { directionWeight: 0.2 };
+
+  // Two complementary chain attempts:
+  //
+  // 1. **targeted** (out-and-back / one-way): target = farthest point,
+  //    closeLoop = false. Safely extends outward without being pulled
+  //    back to parking mid-chain. Suits trails like Omanawanui Track
+  //    which walk out to an endpoint and retrace.
+  //
+  // 2. **targetless + closeLoop** (true loops): no geometric target,
+  //    closeLoop = true. After ~30% of ways consumed, a fade-in
+  //    progress weight pulls the chain back toward parking. Suits
+  //    branching loops like Slip/Pipeline/Beveridge where the farthest
+  //    point lies along only one branch.
+  const targeted = chainWays(ways, parking, farthest, 500, { ...baseOpts, closeLoop: false });
+  const targetless = chainWays(ways, parking, null, 500, { ...baseOpts, closeLoop: true });
+
+  // Pick whichever chains more ways.
+  const best = targeted.usedIds.length >= targetless.usedIds.length ? targeted : targetless;
+  const { path: chained, usedIds } = best;
   if (chained.length < 2) throw new Error('Failed to chain OSM ways');
   return {
     path: simplifyPath(dedupePath(chained)),
