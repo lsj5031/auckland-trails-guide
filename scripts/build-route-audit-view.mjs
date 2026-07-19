@@ -29,9 +29,8 @@ function loadTrails() {
   // Strip import lines and TypeScript comments
   source = source
     .replace(/import[^\n]+\n/g, '')
-    .replace(/\/\/.*$/gm, '')
+    .replace(/^\s*\/\/.*$/gm, '')
     .replace('export const GENERATED_TRAILS: Trail[] =', 'globalThis.TRAILS =');
-
   const sandbox = {};
   vm.createContext(sandbox);
   vm.runInContext(source, sandbox);

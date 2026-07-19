@@ -1,0 +1,39 @@
+# Tāwhitokino Beach Walk
+# Synced from council data for item 232 / object 433
+id: tawhitokino-beach-path
+name: "Tāwhitokino Beach Walk"
+description: "An adventurous walk over a rocky headland to a beautiful, remote white-sand beach near Kawakawa Bay. Only accessible at low tide, this track takes you through native forest and over a scenic ridge to a secluded coastal paradise."
+difficulty: Moderate
+distanceKm: 2.5
+familyBiking: false
+parking:
+  name: "Waiti Bay Car Park"
+  description: "Gravel parking at the end of Kawakawa Bay Coast Road, with public toilet facilities."
+  coordinate: { lng: 175.211874, lat: -36.944101 }
+source:
+  manual:
+    - [175.211874, -36.944101]
+    - [175.211681, -36.943535]
+    - [175.205459, -36.941100]
+    - [175.204085, -36.940277]
+    - [175.203935, -36.939968]
+    - [175.204000, -36.939505]
+    - [175.204536, -36.939231]
+    - [175.204107, -36.938785]
+    - [175.203141, -36.938545]
+    - [175.202583, -36.938185]
+    - [175.202519, -36.937721]
+    - [175.202369, -36.937601]
+    - [175.202111, -36.937944]
+    - [175.201661, -36.938270]
+    - [175.200888, -36.937670]
+    - [175.199193, -36.937018]
+    - [175.198699, -36.936469]
+    - [175.197755, -36.936178]
+    - [175.196790, -36.936195]
+sourceUrl: "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D433"
+geometrySource: "council"
+quality: "verified"
+reviewedOn: "2026-07-19"
+sourceIds: ["council-arcgis:itemid/232:objectid/433", "review-decision:approved-council-candidate"]
+reviewNotes: "Tāwhitokino Beach Walk synced directly from Auckland Council GIS data (OBJECTID 433)."

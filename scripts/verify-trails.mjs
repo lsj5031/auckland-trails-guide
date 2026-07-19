@@ -23,6 +23,7 @@ const STRICT = process.argv.includes('--strict');
 const AKL_BOUNDS = { minLat: -37.7, maxLat: -36.0, minLng: 173.8, maxLng: 175.8 };
 
 function loadTrails() {
+  if (!fs.existsSync(DATA_FILE)) return [];
   let src = fs.readFileSync(DATA_FILE, 'utf8')
     .replace(/import[^\n]+\n/g, '')
     .replace(/export\s+const\s+TRAILS\s*:\s*Trail\[\]\s*=/, 'globalThis.__T =');
@@ -218,7 +219,7 @@ function loadGenerated() {
   if (!fs.existsSync(GENERATED_FILE)) return [];
   let src = fs.readFileSync(GENERATED_FILE, 'utf8')
     .replace(/import[^\n]+/g, '')
-    .replace(/\/\/.*$/gm, '')
+    .replace(/^\s*\/\/.*$/gm, '')
     .replace(/export\s+const\s+GENERATED_TRAILS\s*:\s*Trail\[\]\s*=\s*/, 'globalThis.__G =');
   const ctx = { globalThis: {} };
   vm.createContext(ctx);

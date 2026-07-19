@@ -1,0 +1,72 @@
+# Tāpapakanga Coastal Walk
+# Synced from council data for item 229 / object 304
+id: tapapakanga-coastal-loop
+name: "Tāpapakanga Coastal Walk"
+description: "A scenic loop that showcases the coastline of Tāpapakanga Regional Park near Ōrere Point. It traverses rolling pastures, native bush, and a gravel beach, offering superb views of the Firth of Thames and Coromandel Peninsula."
+difficulty: Moderate
+distanceKm: 2
+familyBiking: false
+parking:
+  name: "Tāpapakanga Regional Park Main Car Park"
+  description: "Gravel parking near the historic Ashby Homestead and beachfront."
+  coordinate: { lng: 175.255311, lat: -36.973726 }
+source:
+  manual:
+    - [175.255311, -36.973726]
+    - [175.255646, -36.973904]
+    - [175.256041, -36.973976]
+    - [175.256352, -36.974129]
+    - [175.256698, -36.974249]
+    - [175.257088, -36.974489]
+    - [175.257832, -36.974826]
+    - [175.259034, -36.975283]
+    - [175.259420, -36.975471]
+    - [175.259756, -36.975563]
+    - [175.259849, -36.975946]
+    - [175.259979, -36.976017]
+    - [175.260049, -36.976146]
+    - [175.259867, -36.976300]
+    - [175.259840, -36.976578]
+    - [175.259947, -36.976835]
+    - [175.259134, -36.976768]
+    - [175.258955, -36.976786]
+    - [175.258784, -36.976706]
+    - [175.258381, -36.976797]
+    - [175.258269, -36.976848]
+    - [175.258269, -36.977037]
+    - [175.258390, -36.977386]
+    - [175.258369, -36.977660]
+    - [175.258190, -36.977785]
+    - [175.258075, -36.977778]
+    - [175.257817, -36.977663]
+    - [175.257689, -36.977770]
+    - [175.257533, -36.977980]
+    - [175.257351, -36.978074]
+    - [175.257088, -36.978078]
+    - [175.256782, -36.977993]
+    - [175.256675, -36.977860]
+    - [175.256777, -36.977800]
+    - [175.256830, -36.977598]
+    - [175.257093, -36.977418]
+    - [175.257125, -36.977311]
+    - [175.257045, -36.977200]
+    - [175.256702, -36.976951]
+    - [175.256600, -36.976844]
+    - [175.256525, -36.976574]
+    - [175.256530, -36.976420]
+    - [175.256605, -36.976184]
+    - [175.256777, -36.976030]
+    - [175.256857, -36.975880]
+    - [175.256997, -36.975764]
+    - [175.257206, -36.975708]
+    - [175.257479, -36.975691]
+    - [175.257951, -36.975306]
+    - [175.257674, -36.975014]
+    - [175.257512, -36.974916]
+    - [175.257082, -36.974470]
+sourceUrl: "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D304"
+geometrySource: "council"
+quality: "verified"
+reviewedOn: "2026-07-19"
+sourceIds: ["council-arcgis:itemid/229:objectid/304", "review-decision:approved-council-candidate"]
+reviewNotes: "Tāpapakanga Coastal Walk synced directly from Auckland Council GIS data (OBJECTID 304)."

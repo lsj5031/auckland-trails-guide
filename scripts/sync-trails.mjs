@@ -461,7 +461,7 @@ async function loadExistingGenerated() {
   if (!fs.existsSync(OUTPUT_FILE)) return [];
   let src = fs.readFileSync(OUTPUT_FILE, 'utf8')
     .replace(/import[^\n]+/g, '')
-    .replace(/\/\/.*$/gm, '')
+    .replace(/^\s*\/\/.*$/gm, '')
     .replace(/export\s+const\s+GENERATED_TRAILS\s*:\s*Trail\[\]\s*=\s*/, 'globalThis.__G =');
   const ctx = { globalThis: {} };
   const vm = await import('node:vm');

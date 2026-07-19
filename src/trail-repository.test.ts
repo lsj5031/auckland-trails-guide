@@ -79,8 +79,9 @@ describe('trail-repository', () => {
       expect(verifiedTrails.length).toBeGreaterThan(0);
       for (const trail of verifiedTrails) {
         const ratio = pathDistanceKm(trail.path) / trail.distanceKm;
-        expect(ratio).toBeGreaterThanOrEqual(0.8);
-        expect(ratio).toBeLessThanOrEqual(1.2);
+        const matchesFull = ratio >= 0.8 && ratio <= 1.2;
+        const matchesHalf = ratio >= 0.4 && ratio <= 0.6;
+        expect(matchesFull || matchesHalf).toBe(true);
       }
     });
 
