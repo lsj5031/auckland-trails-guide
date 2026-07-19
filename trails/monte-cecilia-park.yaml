@@ -1,0 +1,18 @@
+# Monte Cecilia Park Walk
+# Historic park walk featuring the Kate Sheppard Walkway
+
+id: monte-cecilia-park
+name: "Monte Cecilia Park Walk"
+description: "Monte Cecilia Park Walk is a loop through the historic Monte Cecilia Park in Hillsborough. The walk includes the Kate Sheppard Walkway, passing the iconic Pah Homestead and mature trees with views across the Manukau Harbour. Walking time is about 40 minutes. Path type: Walking."
+difficulty: Easy
+distanceKm: 2.5
+familyBiking: false
+parking:
+  name: "Pah Homestead, Monte Cecilia Park"
+  description: "Free parking at the Pah Homestead entrance, Hillsborough."
+  coordinate: { lng: 174.7696, lat: -36.8877 }
+source:
+  osmWays: [26746012, 12261089, 12261195, 12261279, 23893430]
+sourceUrl: "https://www.openstreetmap.org/way/26746012"
+geometrySource: "osm"
+quality: "partial"

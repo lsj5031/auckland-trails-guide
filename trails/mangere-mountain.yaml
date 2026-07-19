@@ -1,0 +1,18 @@
+# Māngere Mountain Track
+# Māngere Mountain / Maungataketake summit track
+
+id: mangere-mountain
+name: "Māngere Mountain Track"
+description: "Māngere Mountain Track is a loop walk to the summit of Māngere Mountain (Maungataketake), one of Auckland's best-preserved volcanic cones. Panoramic views of the Manukau Harbour, Onehunga, and the waitākere Ranges. Walking time is about 45 minutes. Path type: Walking."
+difficulty: Moderate
+distanceKm: 2.8
+familyBiking: false
+parking:
+  name: "Māngere Mountain Education Centre"
+  description: "Free parking at the education centre car park, Mountain Road, Māngere."
+  coordinate: { lng: 174.796, lat: -36.9445 }
+source:
+  osmWays: [1511118119, 1511118123, 1511118129, 1511118130, 1511159896]
+sourceUrl: "https://www.openstreetmap.org"
+geometrySource: "osm"
+quality: "partial"

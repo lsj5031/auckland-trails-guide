@@ -1,0 +1,18 @@
+# Ōwairaka / Mt Albert Summit Track
+# Summit track on one of Auckland's volcanic cones
+
+id: owairaka-summit
+name: "Ōwairaka / Mt Albert Summit Track"
+description: "Ōwairaka / Mt Albert Summit Track is a loop walk to the summit of Ōwairaka (Mt Albert), one of Auckland's volcanic cones. Features panoramic views of the city, harbour, and surrounding suburbs. The track passes through native bush and across open grass areas. Walking time is about 30 minutes. Path type: Walking."
+difficulty: Easy
+distanceKm: 1.8
+familyBiking: false
+parking:
+  name: "Summit Drive, Mt Albert"
+  description: "Free parking on Summit Drive near the summit entrance."
+  coordinate: { lng: 174.7633, lat: -36.8803 }
+source:
+  osmWays: [28352778, 443238794, 1366749511, 1064298974, 306336925, 1442059265, 401530760]
+sourceUrl: "https://www.openstreetmap.org"
+geometrySource: "osm"
+quality: "partial"

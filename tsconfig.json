@@ -16,5 +16,6 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "strict": true,
-  }
+  },
+  "exclude": ["dist"]
 }
