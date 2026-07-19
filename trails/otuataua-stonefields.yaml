@@ -1,0 +1,20 @@
+# Ōtuataua Stonefields Historic Reserve Walk
+# Ancient Māori gardening sites and volcanic landscape
+
+id: otuataua-stonefields
+name: "Ōtuataua Stonefields Walk"
+description: "Ōtuataua Stonefields Walk is a loop through the Ōtuataua Stonefields Historic Reserve in Māngere. Explore ancient Māori stone garden mounds, volcanic craters, and panoramic views of the Manukau Harbour and Onehunga. Walking time is about 10 minutes. Path type: Walking."
+difficulty: Easy
+distanceKm: 0.6
+familyBiking: false
+parking:
+  name: "Ihumātao Quarry Road, Māngere"
+  description: "Free parking at the end of Ihumātao Quarry Road, near the reserve entrance."
+  coordinate: { lng: 174.814, lat: -36.947 }
+source:
+  osmWays: [737768156, 737768174, 737768175, 737768176, 737768177, 776125787, 1108916545, 1108916546, 1108916547]
+sourceUrl: "https://www.openstreetmap.org/way/737768156"
+geometrySource: "osm"
+quality: "partial"
+reviewedOn: "2026-07-19"
+sourceIds: ["way/737768156", "way/737768174", "way/737768175", "way/737768176", "way/737768177", "way/776125787", "way/1108916545", "way/1108916546", "way/1108916547"]
