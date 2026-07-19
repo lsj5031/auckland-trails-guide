@@ -13,7 +13,7 @@ parking:
   coordinate: { lng: 174.796, lat: -36.9445 }
 source:
   osmWays: [1511118119, 1511118123, 1511118129, 1511118130, 1511159896]
-sourceUrl: "https://www.openstreetmap.org"
+sourceUrl: "https://www.openstreetmap.org/way/1511159896"
 geometrySource: "osm"
 quality: "partial"
 reviewedOn: "2026-07-19"
