@@ -3,7 +3,7 @@
 
 id: mangere-mountain
 name: "Māngere Mountain Track"
-description: "Māngere Mountain Track is a loop walk to the summit of Māngere Mountain (Maungataketake), one of Auckland's best-preserved volcanic cones. Panoramic views of the Manukau Harbour, Onehunga, and the waitākere Ranges. Walking time is about 45 minutes. Path type: Walking."
+description: "Māngere Mountain Track is a loop walk to the summit of Māngere Mountain (Maungataketake), one of Auckland's best-preserved volcanic cones. Panoramic views of the Manukau Harbour, Onehunga, and the waitākere Ranges. Walking time is about 35 minutes. Path type: Walking."
 difficulty: Moderate
 distanceKm: 2.6
 familyBiking: false
@@ -17,4 +17,4 @@ sourceUrl: "https://www.openstreetmap.org"
 geometrySource: "osm"
 quality: "partial"
 reviewedOn: "2026-07-19"
-sourceIds: ["osm-way/1511118119", "osm-way/1511118123", "osm-way/1511118129", "osm-way/1511118130", "osm-way/1511159896"]
+sourceIds: ["way/1511118119", "way/1511118123", "way/1511118129", "way/1511118130", "way/1511159896"]
