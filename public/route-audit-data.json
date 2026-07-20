@@ -1,5 +1,5 @@
 {
-  "generatedOn": "2026-07-20T00:02:41.583Z",
+  "generatedOn": "2026-07-20T00:07:06.413Z",
   "source": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9",
   "trails": [
     {
@@ -79893,13 +79893,13 @@
       "status": "partial",
       "source": "osm",
       "sourceIds": [
-        "osm-way/28352778",
-        "osm-way/443238794",
-        "osm-way/1366749511",
-        "osm-way/1064298974",
-        "osm-way/306336925",
-        "osm-way/1442059265",
-        "osm-way/401530760"
+        "way/28352778",
+        "way/443238794",
+        "way/1366749511",
+        "way/1064298974",
+        "way/306336925",
+        "way/1442059265",
+        "way/401530760"
       ],
       "notes": "Synced via OSM ways: way/28352778, way/1366749511, way/1442059265, way/443238794, way/401530760, way/1064298974, way/306336925 | 36 pts, 2.07 km loop",
       "appDistanceKm": 2.07,
