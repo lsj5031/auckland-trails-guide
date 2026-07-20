@@ -40,7 +40,14 @@ This runs lint, verify-trails, and tests (currently 58 tests). All must pass.
 
 ## Step 2: Regenerate All Generated Files
 
-Make sure all derived data is fresh:
+Make sure all derived data is fresh. Trail metadata should be verified against
+the official Auckland Council AKL Paths page:
+
+```
+https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/aklpaths.html
+```
+
+Then regenerate generated files:
 
 ```bash
 # Regenerate trail geometry from YAMLs
@@ -152,7 +159,14 @@ to propagate. Use the hash URL (not `master`) for immediate verification.
 
 ### Route audit data is stale
 
-If verify-trails warns about `route-audit-data.json` being older than trails:
+If verify-trails warns about `route-audit-data.json` being older than trails,
+first verify trail metadata against AKL Paths (parking coordinates, distances):
+
+```
+https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/aklpaths.html
+```
+
+Then regenerate the audit data:
 
 ```bash
 node scripts/build-route-audit-view.mjs

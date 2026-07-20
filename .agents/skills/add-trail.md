@@ -32,16 +32,44 @@ Research → Create YAML → Fast Sync → Update distance → Final Sync → Ve
 
 ## Step 1: Research the Trail
 
-### 1a. Web research
+### 1a. Primary source: Auckland Council AKL Paths
 
-Search the web for:
-- Trail name (official and common variants)
-- Distance in km (rough estimate)
-- Starting point / parking location with approximate coordinates
+**Always start here.** Auckland Council's AKL Paths page is the official,
+most accurate source for trail metadata:
+
+```
+https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/aklpaths.html
+```
+
+And the "Find a Walk" index lists every trail with individual pages:
+
+```
+https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/find-a-walk.html
+```
+
+For each trail, the council provides:
+- Official name and description
+- Distance in km (authoritative)
 - Difficulty level
+- Parking/starting location (often with coordinates on PDF maps)
 - Whether it's a loop, return, or one-way
+- Surface type and accessibility info
 
-### 1b. Query Overpass API for OSM ways
+**Cross-reference against existing trails.** Before creating a YAML, check
+that the trail isn't already in the project:
+
+```bash
+ls trails/ | grep -i trail-name
+```
+
+### 1b. Web research (supplementary)
+
+If the council page lacks coordinates or specific details, supplement with:
+- Google Maps satellite view (for parking coordinates)
+- AllTrails / Wild Things / Freewalks.nz (for user reviews and photos)
+- OpenStreetMap.org (for path visibility and way density)
+
+### 1c. Query Overpass API for OSM ways
 
 Use the primary Overpass endpoint: `https://overpass-api.de/api/interpreter`
 
@@ -74,7 +102,7 @@ Then manually identify which ways form the trail by:
 - Checking which ways share nodes (are actually connected on the ground)
 - Looking for clusters of connected ways in the expected trail shape
 
-### 1c. Check connectivity (CRITICAL)
+### 1d. Check connectivity (CRITICAL)
 
 **This step is essential.** The stitcher chains ways by greedy nearest-neighbor
 with a max gap of 0.5km. Named ways alone may not connect.
@@ -100,7 +128,7 @@ for w in ways:
 Query Overpass for ALL highway ways in the area and add the connectors
 to your YAML's `osmWays` list.
 
-### 1d. Verify parking coordinates
+### 1e. Verify parking coordinates
 
 Cross-reference the parking location against:
 - Google Maps satellite view
@@ -200,7 +228,7 @@ This means the stitcher couldn't connect your ways. Reasons:
 2. **Ways are disconnected** — no shared nodes and not within maxGapKm.
 3. **Wrong area** — ways might not be the right trail.
 
-Go back to Step 1c and find more connecting ways. If no connectors exist
+Go back to Step 1d and find more connecting ways. If no connectors exist
 in OSM, the trail **cannot be added** with this method. Remove the YAML
 and try a different trail.
 
@@ -373,6 +401,31 @@ may differ from the simplified `out geom` path.
 
 **Solution:** If all way endpoints are >500m from any viable parking spot,
 the trail **cannot be added** with this method. Remove the YAML.
+
+### 🔴 Trail Viability Checklist
+
+Before creating a YAML, run this quick go/no-go check. Most failures come
+from skipping this step.
+
+| ✅ | Check | Why it matters |
+|----|-------|---------------|
+| | Trail is listed on AKL Paths with distance < 5km | Long/one-way trails rarely work |
+| | OSM has named ways in the area (≥3 ways found) | No ways = no geometry |
+| | Ways share nodes (are connected) | Isolated ways can't chain |
+| | Parking within 500m of at least one way endpoint in `out geom` | Stitcher starts from parking |
+| | Trail is coastal/suburban, not deep bush | Bush trails tend to be way-to-parking > 500m |
+
+**High-viability trail types** (almost always work):
+- Coastal walkways with sealed surfaces and road-side parking
+- Urban shared paths along roads (e.g., Te Atatū Shared Path)
+- Summit tracks where the path starts right at the car park
+
+**Low-viability trail types** (almost never work):
+- Deep bush/reserve tracks far from any road
+- Long one-way trails (≥6km) with fragmented OSM coverage
+- Trail networks described as "varies" or "multiple loops" on AKL Paths
+
+If ≥2 checks fail, skip the trail and pick a different candidate.
 
 ### 🟡 familyBiking
 
