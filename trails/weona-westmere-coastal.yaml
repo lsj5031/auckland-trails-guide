@@ -1,0 +1,20 @@
+# Weona Westmere Coastal Walkway
+# Scenic coastal boardwalk connecting Point Chevalier beaches
+
+id: weona-westmere-coastal
+name: "Weona Westmere Coastal Walkway"
+description: "A scenic coastal walkway and boardwalk linking Point Chevalier Beach with Westmere. The trail winds through Coyle Park, Eric Armishaw Park, and along the Waitematā Harbour foreshore with views of the Auckland city skyline and Harbour Bridge. Walking time is about 25 minutes. Path type: Walking."
+difficulty: Easy
+distanceKm: 2.0
+familyBiking: false
+parking:
+  name: "Coyle Park, Point Chevalier"
+  description: "Free parking at Coyle Park, end of Point Chevalier Road."
+  coordinate: { lng: 174.718, lat: -36.8535 }
+source:
+  osmWays: [465984281, 465984282, 499407126, 499407127, 653470977, 653470978, 722820388, 722820389]
+sourceUrl: "https://www.openstreetmap.org/way/465984281"
+geometrySource: "osm"
+quality: "partial"
+reviewedOn: "2026-07-20"
+sourceIds: ["way/465984281", "way/465984282", "way/499407126", "way/499407127", "way/653470977", "way/653470978", "way/722820388", "way/722820389"]
