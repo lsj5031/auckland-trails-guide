@@ -6,7 +6,7 @@ name: "Tamaki Drive Coastal Path"
 description: "Tamaki Drive Coastal Path is an Auckland Council AKL Paths loop. Suggested start: 15 Hapimana Street, Orakei. Walking time is about 45 minutes. Path type: Walking. Council start marker: Tamaki Drive Coastal Path."
 difficulty: Easy
 distanceKm: 3.3
-familyBiking: false
+familyBiking: true
 parking:
   name: "15 Hapimana Street, Orakei"
   description: "Auckland Council suggested start for Tamaki Drive Coastal Path."

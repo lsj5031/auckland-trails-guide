@@ -6,7 +6,7 @@ name: "Long Bay Path"
 description: "Long Bay Path is an Auckland Council AKL Paths loop. Suggested start: Long Bay Regional Park, Beach Road, Long Bay. Walking time is about 50 minutes. Path type: Shared. Council start marker: Long Bay Path."
 difficulty: Moderate
 distanceKm: 3.4
-familyBiking: false
+familyBiking: true
 parking:
   name: "Long Bay Regional Park, Beach Road, Long Bay"
   description: "Auckland Council suggested start for Long Bay Path."
