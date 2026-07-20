@@ -338,6 +338,42 @@ Always estimate walking time from the **synced** distance, not
 the guessed distance. A trail synced to 2.0km at Easy pace =
 ~20 minutes, not the 30 minutes you might have guessed for 2.5km.
 
+### 🔴 Parking Too Far From Ways
+
+The stitcher's `maxGapKm = 0.5` (500m) applies from the **parking coordinate
+to the first way endpoint**. If no way's start or end is within 500m of
+parking, the stitcher finds zero candidates and fails silently.
+
+This commonly happens with bush walks where OSM ways are deep inside a
+reserve, far from any road access.
+
+**How to diagnose:** Clear the OSM cache and run the debug script:
+
+```bash
+rm -rf scripts/.osm-cache/
+node scripts/sync-trails.mjs --only trail-id --no-elevation
+```
+
+Then inspect the cached OSM geometry:
+
+```python
+import json
+cache = json.load(open('scripts/.osm-cache/ways-HASH.json'))
+ways = [e for e in cache['elements'] if e['type'] == 'way']
+for w in ways:
+    geom = w.get('geometry', [])
+    start = geom[0] if geom else None
+    end = geom[-1] if geom else None
+    # Calculate distance from parking...
+```
+
+**CRITICAL:** Use `out geom` coordinates (actual path geometry), NOT `out skel`
+node positions. The Overpass `out skel` query returns reference nodes which
+may differ from the simplified `out geom` path.
+
+**Solution:** If all way endpoints are >500m from any viable parking spot,
+the trail **cannot be added** with this method. Remove the YAML.
+
 ### 🟡 familyBiking
 
 Almost all walking trails should be `familyBiking: false`.
