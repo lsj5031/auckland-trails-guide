@@ -1,0 +1,20 @@
+# Te Whau Pathway
+# Shared path along the Whau River between Te Atatū and Avondale
+
+id: te-whau-pathway
+name: "Te Whau Pathway"
+description: "A shared walking and cycling path along the Whau River in West Auckland, connecting Te Atatū South through Kelston to New Lynn. The pathway follows the river corridor with boardwalks, bridges, and paved sections through parks and reserves. This traced section covers 5.8km of the longer planned 12km route. Walking time is about 1 hour. Path type: Walking / Cycling."
+difficulty: Easy
+distanceKm: 5.8
+familyBiking: true
+parking:
+  name: "Te Whau Pathway Northern Trailhead, Te Atatū South"
+  description: "Street parking near the Te Whau Pathway northern trailhead, accessible from Te Atatū South Road near the Northwestern Cycleway connection."
+  coordinate: { lng: 174.6514, lat: -36.8580 }
+source:
+  osmWays: [61848251, 61848259, 366046542, 651027248, 653457786, 669428409, 745182698, 745187723, 745189030, 745189034, 840742343, 840742344, 842306097, 842306098, 842306438, 842306439, 842306586, 842306587, 1219663831, 1299669804, 1362767019, 1428455879, 1428455880, 1491116584, 1491116585, 1492041832, 1492041834, 1492041835, 1524305236, 1524305237, 1527508948, 1527512659, 1527512660]
+sourceUrl: "https://www.openstreetmap.org/way/61848251"
+geometrySource: "osm"
+quality: "partial"
+reviewedOn: "2026-07-20"
+sourceIds: ["way/61848251", "way/61848259", "way/366046542", "way/651027248", "way/653457786", "way/669428409", "way/745182698", "way/745187723", "way/745189030", "way/745189034", "way/840742343", "way/840742344", "way/842306097", "way/842306098", "way/842306438", "way/842306439", "way/842306586", "way/842306587", "way/1219663831", "way/1299669804", "way/1362767019", "way/1428455879", "way/1428455880", "way/1491116584", "way/1491116585", "way/1492041832", "way/1492041834", "way/1492041835", "way/1524305236", "way/1524305237", "way/1527508948", "way/1527512659", "way/1527512660"]
