@@ -3,18 +3,44 @@
 
 id: te-atatu-peninsula
 name: "Te Atatū Peninsula Walkway"
-description: "A scenic coastal shared path along the Te Atatū Peninsula foreshore, starting from Harbourview-Orangihina Park. The walkway follows the waterfront with boardwalks, concrete paths, and views across the Waitematā Harbour to the Auckland city skyline and Harbour Bridge. Walking time is about 40 minutes. Path type: Walking / Cycling."
+description: "A scenic coastal shared path along the Te Atatū Peninsula foreshore, starting from Harbourview-Orangihina Park. The walkway follows the waterfront with boardwalks, concrete paths, and views across the Waitematā Harbour to the Auckland city skyline and Harbour Bridge. Walking time is about 40 minutes return. Path type: Walking / Cycling."
 difficulty: Easy
-distanceKm: 4.1
+distanceKm: 3.7
 familyBiking: true
 parking:
   name: "Harbourview-Orangihina Park, Te Atatū Road"
   description: "Free parking at Harbourview-Orangihina Park, 465 Te Atatū Road, Te Atatū Peninsula."
   coordinate: { lng: 174.6529, lat: -36.8493 }
 source:
-  osmWays: [466036852, 1515136775, 473663973, 1188251852, 1515135200, 1188251853, 1515135201, 40422891, 1470009352, 649842804, 1320077916, 1188251839, 1188251840, 44125566, 44125562, 44125559, 1188251832, 1188251831, 1188251829, 1188251830, 1188251827, 1316660949, 44125576, 847484835, 1524310197, 1219918799, 970233160, 1303434035, 1303434036, 1262106770]
-sourceUrl: "https://www.openstreetmap.org/way/466036852"
-geometrySource: "osm"
+  manual:
+    - [174.651335, -36.849559]
+    - [174.651228, -36.852564]
+    - [174.651093, -36.853577]
+    - [174.651187, -36.853998]
+    - [174.651437, -36.854635]
+    - [174.651759, -36.855099]
+    - [174.652106, -36.855690]
+    - [174.651969, -36.856100]
+    - [174.652329, -36.857860]
+    - [174.651323, -36.859532]
+    - [174.649979, -36.860937]
+    - [174.647754, -36.864085]
+    - [174.647506, -36.864403]
+    - [174.647146, -36.864755]
+    - [174.647506, -36.864403]
+    - [174.647754, -36.864085]
+    - [174.649979, -36.860937]
+    - [174.651323, -36.859532]
+    - [174.652329, -36.857860]
+    - [174.651969, -36.856100]
+    - [174.652106, -36.855690]
+    - [174.651759, -36.855099]
+    - [174.651437, -36.854635]
+    - [174.651187, -36.853998]
+    - [174.651093, -36.853577]
+    - [174.651228, -36.852564]
+    - [174.651335, -36.849559]
+sourceUrl: "https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/find-a-walk/teatatu-peninsula-walkway.html"
+geometrySource: "manual"
 quality: "partial"
 reviewedOn: "2026-07-20"
-sourceIds: ["way/466036852", "way/1515136775", "way/473663973", "way/1188251852", "way/1515135200", "way/1188251853", "way/1515135201", "way/40422891", "way/1470009352", "way/649842804", "way/1320077916", "way/1188251839", "way/1188251840", "way/44125566", "way/44125562", "way/44125559", "way/1188251832", "way/1188251831", "way/1188251829", "way/1188251830", "way/1188251827", "way/1316660949", "way/44125576", "way/847484835", "way/1524310197", "way/1219918799", "way/970233160", "way/1303434035", "way/1303434036", "way/1262106770"]
