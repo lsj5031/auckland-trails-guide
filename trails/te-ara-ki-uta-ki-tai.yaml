@@ -1,0 +1,20 @@
+# Te Ara ki Uta ki Tai
+# Glen Innes to Tamaki Drive shared cycleway
+
+id: te-ara-ki-uta-ki-tai
+name: "Te Ara ki Uta ki Tai"
+description: "A purpose-built shared cycleway and walkway connecting Glen Innes to Tāmaki Drive via the Tāmaki River valley. The path follows a gentle, mostly flat route through Meadowbank and Ōrākei with dedicated bridges and separated from traffic. Part of Auckland's major cycling network. Walking time is about 1 hour one-way. Path type: Walking / Cycling."
+difficulty: Easy
+distanceKm: 6.3
+familyBiking: true
+parking:
+  name: "St Johns Road, Meadowbank"
+  description: "Street parking near the Te Ara ki Uta ki Tai pathway entrance off St Johns Road, Meadowbank."
+  coordinate: { lng: 174.8350, lat: -36.8650 }
+source:
+  osmWays: [352909753, 353748759, 426065331, 683474946, 894586389, 894586390, 1004587592, 1004587593, 1004587642, 1004587643, 1063203043, 1063203044, 1063406332, 1063406334, 1082472751, 1082472752, 1107916933, 1213750548]
+sourceUrl: "https://www.openstreetmap.org/way/352909753"
+geometrySource: "osm"
+quality: "partial"
+reviewedOn: "2026-07-20"
+sourceIds: ["way/352909753", "way/353748759", "way/426065331", "way/683474946", "way/894586389", "way/894586390", "way/1004587592", "way/1004587593", "way/1004587642", "way/1004587643", "way/1063203043", "way/1063203044", "way/1063406332", "way/1063406334", "way/1082472751", "way/1082472752", "way/1107916933", "way/1213750548"]

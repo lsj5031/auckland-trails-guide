@@ -1,0 +1,20 @@
+# Waterview Shared Path & Oakley Creek Walkway
+# Urban shared path and walkway connecting Waterview to the Northwestern Cycleway via Oakley Creek
+
+id: waterview-shared-path
+name: "Waterview Shared Path"
+description: "A flat, paved shared path and walkway through Waterview incorporating the Oakley Creek Walkway. The route winds through Alan Wood Reserve along Oakley Creek with bridges, boardwalks, and native bush, connecting to the Northwestern Cycleway. Popular with families for walking and cycling. Walking time is about 1 hour 15 minutes. Path type: Walking / Cycling."
+difficulty: Easy
+distanceKm: 7.3
+familyBiking: true
+parking:
+  name: "Alan Wood Reserve, Waterview"
+  description: "Free parking at Alan Wood Reserve, accessible from Great North Road, Waterview."
+  coordinate: { lng: 174.7070, lat: -36.8720 }
+source:
+  osmWays: [26562823, 37273681, 37588313, 76189175, 76189369, 76189370, 372778730, 372792220, 389790345, 389791085, 389791088, 389791626, 389791781, 389791782, 439442397, 439442398, 439442399, 465799895, 517875926, 517875927, 518251779, 518251783, 520383667, 520383670, 523842887, 523842888, 523842889, 524490738, 524490739, 525276245, 536562464, 543802504, 778154609, 1008794071, 1041309202, 1041309203, 1123950264, 1123950265, 1128284719, 1128284720, 1181250458, 1185192569, 1197852817, 1367621250, 1418011041, 1418011042, 1418011043, 1528046468]
+sourceUrl: "https://www.openstreetmap.org/way/26562823"
+geometrySource: "osm"
+quality: "partial"
+reviewedOn: "2026-07-20"
+sourceIds: ["way/26562823", "way/37273681", "way/37588313", "way/76189175", "way/76189369", "way/76189370", "way/372778730", "way/372792220", "way/389790345", "way/389791085", "way/389791088", "way/389791626", "way/389791781", "way/389791782", "way/439442397", "way/439442398", "way/439442399", "way/465799895", "way/517875926", "way/517875927", "way/518251779", "way/518251783", "way/520383667", "way/520383670", "way/523842887", "way/523842888", "way/523842889", "way/524490738", "way/524490739", "way/525276245", "way/536562464", "way/543802504", "way/778154609", "way/1008794071", "way/1041309202", "way/1041309203", "way/1123950264", "way/1123950265", "way/1128284719", "way/1128284720", "way/1181250458", "way/1185192569", "way/1197852817", "way/1367621250", "way/1418011041", "way/1418011042", "way/1418011043", "way/1528046468"]
