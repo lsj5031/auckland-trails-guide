@@ -5,8 +5,7 @@ import { createMockTrails } from '../__tests__/trail-helpers';
 
 function defaultProps(overrides: Record<string, unknown> = {}) {
   return {
-    trails: createMockTrails(3),
-    activeTrailId: null,
+    summaries: createMockTrails(3),
     onTrailSelect: vi.fn(),
     filterFamilyBiking: false,
     onFilterChange: vi.fn(),
@@ -47,7 +46,7 @@ describe('TrailListView', () => {
       familyBiking: false,
       name: 'Non Biking Trail',
     }));
-    render(<TrailListView {...defaultProps({ trails: nonBikingTrails, filterFamilyBiking: true })} />);
+    render(<TrailListView {...defaultProps({ summaries: nonBikingTrails, filterFamilyBiking: true })} />);
     expect(screen.getByText(/No trails match/)).toBeInTheDocument();
     expect(screen.getByText('Clear filters')).toBeInTheDocument();
   });
@@ -124,6 +123,20 @@ describe('TrailListView', () => {
     const onSearchChange = vi.fn();
     render(<TrailListView {...defaultProps({ searchQuery: 'Coastal', onSearchChange })} />);
     fireEvent.click(screen.getByLabelText('Clear search'));
+    expect(onSearchChange).toHaveBeenCalledWith('');
+  });
+
+  it('clears both search and filter from the empty state', () => {
+    const onFilterChange = vi.fn();
+    const onSearchChange = vi.fn();
+    render(<TrailListView {...defaultProps({
+      filterFamilyBiking: true,
+      searchQuery: 'nonexistent',
+      onFilterChange,
+      onSearchChange,
+    })} />);
+    fireEvent.click(screen.getByText('Clear filters'));
+    expect(onFilterChange).toHaveBeenCalledWith(false);
     expect(onSearchChange).toHaveBeenCalledWith('');
   });
 

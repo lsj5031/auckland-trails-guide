@@ -1,11 +1,11 @@
 import React, { useId } from 'react';
-import type { Trail } from '../types';
+import type { TrailSummary } from '../types';
 import { Clock, Map as MapIcon, Bike, ArrowRight, Search, X } from 'lucide-react';
 import { cn } from '../utils';
+import { trailMatchesFilters } from '../trail-filters';
 
 interface TrailListViewProps {
-  trails: Trail[];
-  activeTrailId: string | null;
+  summaries: TrailSummary[];
   onTrailSelect: (id: string) => void;
   filterFamilyBiking: boolean;
   onFilterChange: (v: boolean) => void;
@@ -16,8 +16,7 @@ interface TrailListViewProps {
 }
 
 export default function TrailListView({
-  trails,
-  activeTrailId: _activeTrailId,
+  summaries,
   onTrailSelect,
   filterFamilyBiking,
   onFilterChange,
@@ -28,16 +27,9 @@ export default function TrailListView({
 }: TrailListViewProps) {
   const searchId = useId();
 
-  const query = searchQuery.toLowerCase().trim();
-
-  const filteredTrails = trails.filter((trail) => {
-    if (filterFamilyBiking && !trail.familyBiking) return false;
-    if (query) {
-      const haystack = (trail.name + ' ' + trail.description).toLowerCase();
-      if (!haystack.includes(query)) return false;
-    }
-    return true;
-  });
+  const filteredTrails = summaries.filter((trail) =>
+    trailMatchesFilters(trail, filterFamilyBiking, searchQuery),
+  );
 
   return (
     <div className="w-full h-full bg-parchment-base border-r border-subtle-ash flex flex-col transition-all">
@@ -55,7 +47,7 @@ export default function TrailListView({
           <input
             id={searchId}
             type="text"
-            placeholder="Search trails by name or region…"
+            placeholder="Search trails by name or description…"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className={cn(
@@ -81,6 +73,7 @@ export default function TrailListView({
         <div className="mt-4 flex items-center">
           <button
             onClick={() => onFilterChange(!filterFamilyBiking)}
+            aria-pressed={filterFamilyBiking}
             className={cn(
               'flex justify-center items-center px-[14px] py-[4px] text-[16px] leading-[1.5] transition-all border',
               filterFamilyBiking
@@ -102,7 +95,10 @@ export default function TrailListView({
               No trails match your current filters.
             </p>
             <button
-              onClick={() => onFilterChange(false)}
+              onClick={() => {
+                onFilterChange(false);
+                onSearchChange('');
+              }}
               className="text-midnight-ink font-bold text-[14px] mt-2 hover:underline opacity-80"
             >
               Clear filters

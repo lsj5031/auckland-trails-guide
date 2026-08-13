@@ -3,8 +3,9 @@ import { MapContainer, TileLayer, Polyline, Marker, useMap } from 'react-leaflet
 import 'leaflet/dist/leaflet.css';
 import type { Trail } from '../types';
 import L from 'leaflet';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { getTileProvider } from '../tile-provider';
+import { trailMatchesFilters } from '../trail-filters';
+import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
 
 interface TrailMapProps {
   trails: Trail[];
@@ -12,12 +13,6 @@ interface TrailMapProps {
   onTrailSelect: (id: string | null) => void;
   filterFamilyBiking: boolean;
   searchQuery: string;
-}
-
-function trailMatchesFilters(trail: Trail, filterFamilyBiking: boolean, searchQuery: string) {
-  const query = searchQuery.toLowerCase().trim();
-  const matchesSearch = !query || (trail.name + ' ' + trail.description).toLowerCase().includes(query);
-  return matchesSearch && (!filterFamilyBiking || trail.familyBiking);
 }
 
 function getTrailBounds(trails: Trail[]) {
@@ -56,43 +51,6 @@ function BoundsController({
   return null;
 }
 
-// Marker icon using Lucide rendering
-function createCustomIconHtml(isActive: boolean, trailName: string): string {
-  const label = `Parking: ${trailName}`;
-  return renderToStaticMarkup(
-    <div
-      role="img"
-      aria-label={label}
-      style={{
-        width: '32px',
-        height: '32px',
-        borderRadius: '50%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        cursor: 'pointer',
-        boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-        backgroundColor: isActive ? '#f9a916' : '#27262b',
-      }}
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={isActive ? '#000000' : '#ffffff'}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <polygon points="3 11 22 2 13 21 11 13 3 11" />
-      </svg>
-    </div>,
-  );
-}
-
 function createCustomIcon(isActive: boolean, trailName: string): L.DivIcon {
   return L.divIcon({
     html: createCustomIconHtml(isActive, trailName),
@@ -128,7 +86,7 @@ export default function TrailMap({
       <MapContainer
         center={[-36.85, 174.77]}
         zoom={11}
-        zoomControl={false}
+        zoomControl
         className="w-full h-full"
         style={{ zIndex: 0 }}
       >
@@ -144,7 +102,7 @@ export default function TrailMap({
         {trails.map((trail) => {
           const isActive = trail.id === activeTrailId;
           const matchesFilters = trailMatchesFilters(trail, filterFamilyBiking, searchQuery);
-          const shouldRenderRoute = activeTrailId ? isActive : hasActiveFilter && matchesFilters;
+          const shouldRenderRoute = activeTrailId ? isActive : !hasActiveFilter || matchesFilters;
           if (!shouldRenderRoute) return null;
 
           const positions: L.LatLngTuple[] = trail.path.map((p) => [p.lat, p.lng]);
@@ -191,8 +149,10 @@ export default function TrailMap({
               key={`parking-${trail.id}`}
               position={[trail.parking.coordinate.lat, trail.parking.coordinate.lng]}
               icon={getOrCreateIcon(iconCache, isActive, trail.name)}
+              keyboard={false}
               eventHandlers={{
                 click: () => onTrailSelect(trail.id),
+                keydown: (e) => handleMarkerKeydown(e, () => onTrailSelect(trail.id)),
               }}
             />
           );

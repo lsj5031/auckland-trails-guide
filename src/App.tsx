@@ -1,42 +1,112 @@
-import React, { useState, Suspense } from 'react';
-import { getAllTrails } from './trail-repository';
+import React, { useState, Suspense, useEffect } from 'react';
+import { loadAllTrails, loadTrailSummaries } from './trail-repository';
+import type { Trail, TrailSummary } from './types';
 import Sidebar from './components/Sidebar';
 import ErrorBoundary from './components/ErrorBoundary';
-import RouteAuditView from './components/RouteAuditView';
+import { hashFor, parseHash } from './route';
+import type { RouteState } from './route';
+import { scheduleWhenIdle } from './utils';
 
 const loadMap = () => import('./components/Map');
 const TrailMap = React.lazy(loadMap);
 const loadDetailView = () => import('./components/TrailDetailView');
+const loadRouteAuditView = () => import('./components/RouteAuditView');
+const RouteAuditView = React.lazy(loadRouteAuditView);
 
 export default function App() {
   const preloadMap = React.useCallback(() => { loadMap(); }, []);
   const preloadDetailView = React.useCallback(() => { loadDetailView(); }, []);
-  const [activeTrailId, setActiveTrailId] = useState<string | null>(null);
-  const [filterFamilyBiking, setFilterFamilyBiking] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [route, setRoute] = useState<RouteState>(() => parseHash(window.location.hash));
+  const activeTrailId = route.trailId;
+  const filterFamilyBiking = route.familyBiking;
+  const searchQuery = route.query;
+  const [summaries, setSummaries] = useState<TrailSummary[] | null>(null);
+  const [trails, setTrails] = useState<Trail[] | null>(null);
+
+  // Load trail data once, deferring the chunk fetches until the browser is
+  // idle after first paint. Summaries (list metadata) arrive first so the list
+  // renders quickly; the full data (path geometry + elevation) follows for the
+  // map and detail view.
+  useEffect(() => {
+    let cancelled = false;
+    const cancelIdle = scheduleWhenIdle(() => {
+      loadTrailSummaries().then((loaded) => {
+        if (!cancelled) setSummaries(loaded);
+      });
+      loadAllTrails().then((loaded) => {
+        if (!cancelled) setTrails(loaded);
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelIdle();
+    };
+  }, []);
+
+  // Keep the selected trail, filter, and search in sync with the URL hash
+  // (deep links, back/forward).
+  useEffect(() => {
+    const onHashChange = () => setRoute(parseHash(window.location.hash));
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const updateRoute = React.useCallback((next: RouteState) => {
+    setRoute(next);
+    const nextHash = hashFor(next);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+  }, []);
+
+  const handleTrailSelect = React.useCallback((id: string | null) => {
+    updateRoute({ ...route, trailId: id });
+  }, [route, updateRoute]);
+
+  const handleFilterChange = React.useCallback((familyBiking: boolean) => {
+    updateRoute({ ...route, familyBiking });
+  }, [route, updateRoute]);
+
+  const handleSearchChange = React.useCallback((query: string) => {
+    updateRoute({ ...route, query });
+  }, [route, updateRoute]);
 
   if (window.location.pathname === '/route-audit') {
     return (
       <ErrorBoundary>
-        <RouteAuditView />
+        <Suspense fallback={<RouteAuditFallback />}>
+          <RouteAuditView />
+        </Suspense>
       </ErrorBoundary>
     );
   }
 
-  const trails = getAllTrails();
+  if (!summaries) {
+    return (
+      <div className="flex h-[100dvh] w-full items-center justify-center bg-parchment-base text-midnight-ink font-sans">
+        <div className="flex items-center gap-2 text-sm text-stone-400">
+          <div className="h-1.5 w-1.5 rounded-full bg-stone-300 animate-pulse" />
+          <span>Loading trails…</span>
+        </div>
+      </div>
+    );
+  }
+
+  const activeTrail = trails?.find((trail) => trail.id === activeTrailId);
 
   return (
     <ErrorBoundary>
       <div className="flex h-[100dvh] w-full bg-parchment-base text-midnight-ink font-sans flex-col md:flex-row">
         <div className="w-full h-1/2 md:h-full md:w-[400px] flex-shrink-0 z-10 shadow-xl overflow-hidden">
           <Sidebar
-            trails={trails}
+            summaries={summaries}
             activeTrailId={activeTrailId}
-            onTrailSelect={setActiveTrailId}
+            activeTrail={activeTrail}
+            onTrailSelect={handleTrailSelect}
             filterFamilyBiking={filterFamilyBiking}
-            onFilterChange={setFilterFamilyBiking}
+            onFilterChange={handleFilterChange}
             searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
+            onSearchChange={handleSearchChange}
             onPreloadMap={preloadMap}
             onPreloadDetailView={preloadDetailView}
           />
@@ -44,13 +114,17 @@ export default function App() {
 
         <div className="flex-1 relative h-1/2 md:h-full w-full">
           <Suspense fallback={<MapFallback />}>
-            <TrailMap
-              trails={trails}
-              activeTrailId={activeTrailId}
-              onTrailSelect={setActiveTrailId}
-              filterFamilyBiking={filterFamilyBiking}
-              searchQuery={searchQuery}
-            />
+            {trails ? (
+              <TrailMap
+                trails={trails}
+                activeTrailId={activeTrailId}
+                onTrailSelect={handleTrailSelect}
+                filterFamilyBiking={filterFamilyBiking}
+                searchQuery={searchQuery}
+              />
+            ) : (
+              <MapFallback />
+            )}
           </Suspense>
         </div>
       </div>
@@ -115,6 +189,14 @@ function MapFallback() {
   100% { background-position: -250% 0; }
 }
 `}</style>
+    </div>
+  );
+}
+
+function RouteAuditFallback() {
+  return (
+    <div className="h-[100dvh] grid place-items-center bg-parchment-base text-midnight-ink">
+      <span className="text-sm font-bold uppercase tracking-wider">Loading route audit…</span>
     </div>
   );
 }

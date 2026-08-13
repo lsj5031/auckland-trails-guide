@@ -45,7 +45,8 @@ export interface TrailInput {
   source: TrailSource;
 }
 
-export interface Trail {
+/** Lightweight per-trail metadata used by the list view (no path/elevation). */
+export interface TrailSummary {
   id: string;
   name: string;
   description: string;
@@ -58,6 +59,9 @@ export interface Trail {
     description: string;
     coordinate: Coordinate;
   };
+}
+
+export interface Trail extends TrailSummary {
   path: Coordinate[];
   geometry?: TrailGeometrySource;
   elevationProfile: ElevationPoint[];

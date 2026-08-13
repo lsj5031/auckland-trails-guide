@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getAllTrails, getTrailById } from './trail-repository';
+import { loadAllTrails, getTrailById, loadTrailSummaries } from './trail-repository';
 import type { Coordinate, Trail } from './types';
 
 function haversineKm(a: Coordinate, b: Coordinate) {
@@ -22,19 +22,19 @@ function parkingDistanceKm(trail: Trail) {
 }
 
 describe('trail-repository', () => {
-  describe('getAllTrails', () => {
-    it('returns an array of trails', () => {
-      const trails = getAllTrails();
+  describe('loadAllTrails', () => {
+    it('returns an array of trails', async () => {
+      const trails = await loadAllTrails();
       expect(Array.isArray(trails)).toBe(true);
     });
 
-    it('returns at least 10 trails', () => {
-      const trails = getAllTrails();
+    it('returns at least 10 trails', async () => {
+      const trails = await loadAllTrails();
       expect(trails.length).toBeGreaterThanOrEqual(10);
     });
 
-    it('each trail has required fields', () => {
-      const trails = getAllTrails();
+    it('each trail has required fields', async () => {
+      const trails = await loadAllTrails();
       for (const trail of trails) {
         expect(trail.id).toBeTruthy();
         expect(trail.name).toBeTruthy();
@@ -51,15 +51,21 @@ describe('trail-repository', () => {
       }
     });
 
-    it('keeps route coordinates in the repository unchanged', () => {
-      const trails = getAllTrails();
+    it('memoizes the underlying promise', async () => {
+      expect(loadAllTrails()).toBe(loadAllTrails());
+      const trails = await loadAllTrails();
+      expect(await loadAllTrails()).toBe(trails);
+    });
+
+    it('keeps route coordinates in the repository unchanged', async () => {
+      const trails = await loadAllTrails();
       for (const trail of trails) {
-        expect(getTrailById(trail.id)?.path).toBe(trail.path);
+        expect((await getTrailById(trail.id))?.path).toBe(trail.path);
       }
     });
 
-    it('has geometry review metadata for every trail', () => {
-      const trails = getAllTrails();
+    it('has geometry review metadata for every trail', async () => {
+      const trails = await loadAllTrails();
       for (const trail of trails) {
         expect(trail.geometry).toBeTruthy();
         expect(['council', 'official-map-trace', 'osm', 'manual']).toContain(trail.geometry!.source);
@@ -72,8 +78,8 @@ describe('trail-repository', () => {
       }
     });
 
-    it('keeps verified council route lengths close to displayed distances', () => {
-      const verifiedTrails = getAllTrails().filter((trail) => (
+    it('keeps verified council route lengths close to displayed distances', async () => {
+      const verifiedTrails = (await loadAllTrails()).filter((trail) => (
         trail.geometry?.source === 'council' && trail.geometry.quality === 'verified'
       ));
       expect(verifiedTrails.length).toBeGreaterThan(0);
@@ -85,8 +91,8 @@ describe('trail-repository', () => {
       }
     });
 
-    it('has enough point density for accepted route geometry', () => {
-      const trails = getAllTrails();
+    it('has enough point density for accepted route geometry', async () => {
+      const trails = await loadAllTrails();
       for (const trail of trails) {
         if (trail.geometry?.quality !== 'verified') continue;
         // Verified trails should have reasonable point density (≥10 pts/km after simplification)
@@ -95,8 +101,8 @@ describe('trail-repository', () => {
       }
     });
 
-    it('starts or passes near the listed parking location', () => {
-      const trails = getAllTrails();
+    it('starts or passes near the listed parking location', async () => {
+      const trails = await loadAllTrails();
       for (const trail of trails) {
         if (trail.geometry?.quality !== 'verified') continue;
         if (/ferry|terminal/i.test(trail.parking.name + ' ' + trail.parking.description)) continue;
@@ -105,27 +111,53 @@ describe('trail-repository', () => {
     });
   });
 
+  describe('loadTrailSummaries', () => {
+    it('returns lightweight summaries matching the full trails', async () => {
+      const [summaries, trails] = await Promise.all([loadTrailSummaries(), loadAllTrails()]);
+      expect(summaries.length).toBe(trails.length);
+
+      const byId = new Map(trails.map((trail) => [trail.id, trail]));
+      for (const summary of summaries) {
+        const trail = byId.get(summary.id);
+        expect(trail).toBeTruthy();
+        expect(summary.name).toBe(trail!.name);
+        expect(summary.description).toBe(trail!.description);
+        expect(summary.durationMinutes).toBe(trail!.durationMinutes);
+        expect(summary.distanceKm).toBe(trail!.distanceKm);
+        expect(summary.familyBiking).toBe(trail!.familyBiking);
+        expect(summary.difficulty).toBe(trail!.difficulty);
+        expect(summary.parking).toEqual(trail!.parking);
+      }
+    });
+
+    it('memoizes the underlying promise', async () => {
+      expect(loadTrailSummaries()).toBe(loadTrailSummaries());
+      const summaries = await loadTrailSummaries();
+      expect(await loadTrailSummaries()).toBe(summaries);
+    });
+  });
+
   describe('getTrailById', () => {
-    it('returns a trail by its id', () => {
-      const trail = getTrailById('cornwall-park-loop');
+    it('returns a trail by its id', async () => {
+      const trail = await getTrailById('cornwall-park-loop');
       expect(trail).toBeTruthy();
       expect(trail!.name).toContain('Cornwall Park');
     });
 
-    it('returns undefined for an unknown id', () => {
-      const trail = getTrailById('non-existent-trail');
+    it('returns undefined for an unknown id', async () => {
+      const trail = await getTrailById('non-existent-trail');
       expect(trail).toBeUndefined();
     });
 
-    it('is case-sensitive', () => {
-      const trail = getTrailById('Cornwall-Park-Loop');
+    it('is case-sensitive', async () => {
+      const trail = await getTrailById('Cornwall-Park-Loop');
       expect(trail).toBeUndefined();
     });
 
-    it('returns a trail for every id from getAllTrails', () => {
-      const all = getAllTrails();
+    it('returns a trail for every id from loadAllTrails', async () => {
+      const all = await loadAllTrails();
       for (const t of all) {
-        const found = getTrailById(t.id);
+        const found = await getTrailById(t.id);
         expect(found).toBeTruthy();
         expect(found!.name).toBe(t.name);
       }

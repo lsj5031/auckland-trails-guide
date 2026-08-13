@@ -119,4 +119,9 @@ describe('TrailDetailView', () => {
     fireEvent.click(screen.getByText('Back to trails'));
     expect(onBack).toHaveBeenCalledOnce();
   });
+
+  it('moves focus to the trail heading on mount', () => {
+    render(<TrailDetailView trail={createMockTrail({ name: 'Coastal Path' })} onBack={vi.fn()} />);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
+  });
 });

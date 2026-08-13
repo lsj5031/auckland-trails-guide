@@ -72,17 +72,20 @@ Both are passed to both `Sidebar` and `Map` — the filter is applied consistent
 
 ## Trails Index
 
-The app includes **43 trails** spanning these Auckland regions:
+The app includes **54 trails** spanning these Auckland regions:
 
-- **Central isthmus**: Mt Eden, Auckland Domain, Cornwall Park, Dove-Myer Robinson Park / Judges Bay
+- **Central isthmus**: Mt Eden, Auckland Domain, Cornwall Park, Dove-Myer Robinson Park / Judges Bay, Ōwairaka / Mt Albert Summit, Monte Cecilia Park
 - **Eastern waterfront**: Tamaki Drive, Ōrākei Basin, Bastion Point, Tahuna Tōrea, Achilles Point to St Heliers
 - **North Shore**: North Head, Onepoto Domain, Tuff Crater, Milford to Takapuna, Te Atatū Peninsula
-- **West Coast**: Kitekite Falls (Waitākere), Muriwai Gannet Colony, Mercer Bay Loop, Bethells Beach, Omanawanui Track, Comans Track and Mercer Bay Loop, Te Waha Point, Slip/Pipeline/Beveridge Loop, Te Henga Walkway, Karamatura to Mount Donald McLean
-- **South**: Ambury Regional Park, Māngere Lagoon
+- **West Coast**: Kitekite Falls (Waitākere), Muriwai Gannet Colony, Mercer Bay Loop, Bethells Beach, Omanawanui Track, Comans Track and Mercer Bay Loop, Te Waha Point, Slip/Pipeline/Beveridge Loop, Te Henga Walkway, Karamatura to Mount Donald McLean, Weona Westmere Coastal
+- **South**: Ambury Regional Park, Māngere Lagoon, Māngere Mountain, Ōtuataua Stonefields
 - **North of Auckland**: Long Bay, Shakespear Regional Park, Wenderholm, Tāwharanui, Tāwharanui Point Loop, Ōrewa Estuary
-- **South-East**: Howick Foreshore, Maraetai Beach, Waitawa Regional Park, Duder Farm, Ōmana Regional Park, Blockhouse Bay, Cossey Massey Loop (Hunua), Wairoa Loop and Suspension Bridge (Hunua)
+- **South-East**: Howick Foreshore, Maraetai Beach, Waitawa Regional Park, Duder Farm, Ōmana Regional Park, Blockhouse Bay, Cossey Massey Loop (Hunua), Wairoa Loop and Suspension Bridge (Hunua), Tawhitokino Beach Path, Pakuranga Rotary Walkway, Tapapakanga Coastal Loop, Tapapakanga Historic Loop
 - **North-West**: Western Springs / Meola Reef, Hobsonville Point
-- **Central**: Waiatarua Wetland
+- **Central**: Waiatarua Wetland, Waiatarua Reserve
+- **Islands**: Rangitoto Island Summit Track
+
+13 trails are marked `familyBiking: true` (shared paths with council cycling times, flat paved surfaces). The filter shows only these trails when toggled.
 
 ## Adding Trails
 

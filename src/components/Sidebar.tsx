@@ -1,13 +1,13 @@
 import React, { Suspense } from 'react';
-import type { Trail } from '../types';
-import { getTrailById } from '../trail-repository';
+import type { Trail, TrailSummary } from '../types';
 import TrailListView from './TrailListView';
 
 const TrailDetailView = React.lazy(() => import('./TrailDetailView'));
 
 interface SidebarProps {
-  trails: Trail[];
+  summaries: TrailSummary[];
   activeTrailId: string | null;
+  activeTrail: Trail | undefined;
   onTrailSelect: (id: string | null) => void;
   filterFamilyBiking: boolean;
   onFilterChange: (v: boolean) => void;
@@ -18,8 +18,9 @@ interface SidebarProps {
 }
 
 export default function Sidebar({
-  trails,
+  summaries,
   activeTrailId,
+  activeTrail,
   onTrailSelect,
   filterFamilyBiking,
   onFilterChange,
@@ -28,9 +29,15 @@ export default function Sidebar({
   onPreloadMap,
   onPreloadDetailView,
 }: SidebarProps) {
-  const activeTrail = activeTrailId ? getTrailById(activeTrailId) : undefined;
+  const summary = activeTrailId
+    ? summaries.find((trail) => trail.id === activeTrailId)
+    : undefined;
 
-  if (activeTrail) {
+  if (summary) {
+    if (!activeTrail) {
+      // The list metadata has loaded but the selected trail's geometry hasn't.
+      return <DetailViewFallback />;
+    }
     return (
       <Suspense fallback={<DetailViewFallback />}>
         <TrailDetailView trail={activeTrail} onBack={() => onTrailSelect(null)} />
@@ -40,8 +47,7 @@ export default function Sidebar({
 
   return (
     <TrailListView
-      trails={trails}
-      activeTrailId={activeTrailId}
+      summaries={summaries}
       onTrailSelect={onTrailSelect}
       filterFamilyBiking={filterFamilyBiking}
       onFilterChange={onFilterChange}

@@ -90,10 +90,19 @@ function BoundsController({ trail, candidate }: { trail: AuditTrail; candidate: 
   return null;
 }
 
-function createParkingIcon() {
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function createParkingIcon(parkingName: string) {
+  const label = `Suggested start: ${parkingName}`;
   return L.divIcon({
     className: '',
-    html: '<div style="width:28px;height:28px;border-radius:50%;background:#ffffff;border:3px solid #000000;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);font:700 12px Inter, sans-serif;">P</div>',
+    html: `<div role="img" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" style="width:28px;height:28px;border-radius:50%;background:#ffffff;border:3px solid #000000;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);font:700 12px Inter, sans-serif;">P</div>`,
     iconSize: [28, 28],
     iconAnchor: [14, 28],
   });
@@ -470,10 +479,10 @@ export default function RouteAuditView() {
                 pathOptions={{ color: '#f9a916', weight: 4, opacity: 0.8, dashArray: '8 6', lineCap: 'round', lineJoin: 'round' }}
               />
             )}
-            <Marker position={[trail.parking.coordinate.lat, trail.parking.coordinate.lng]} icon={createParkingIcon()} />
+            <Marker position={[trail.parking.coordinate.lat, trail.parking.coordinate.lng]} icon={createParkingIcon(trail.parking.name)} />
           </MapContainer>
 
-          <div className="absolute left-4 top-4 z-[500] bg-white border border-subtle-ash rounded-[4px] shadow-sm p-3 text-sm">
+          <div className="absolute left-4 top-4 z-[500] max-w-[280px] bg-white border border-subtle-ash rounded-[4px] shadow-sm p-3 text-sm">
             <label className="flex items-center gap-2 font-bold">
               <input
                 checked={showAppRoute}
@@ -485,7 +494,7 @@ export default function RouteAuditView() {
             <div className="mt-2 grid gap-1 text-xs">
               <LegendSwatch color="#0f7a3a" label="Council candidate" />
               <LegendSwatch color="#f9a916" label="Current app route" dashed />
-              <div className="flex items-center gap-2"><MapPin className="w-3 h-3" /> Suggested start</div>
+              <div className="flex items-start gap-2"><MapPin className="w-3 h-3 shrink-0 mt-0.5" /> <span className="min-w-0">Suggested start: {trail.parking.name}</span></div>
             </div>
           </div>
         </section>

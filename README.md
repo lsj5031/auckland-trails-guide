@@ -5,7 +5,7 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 ## Features
 
 - **Interactive Map** — Leaflet map with CartoDB tiles (no API key required)
-- **43 Auckland Trails** — curated walks from central city to west coast
+- **54 Auckland Trails** — curated walks from central city to west coast
 - **Family Biking Filter** — shows only trails suitable for kids on bikes
 - **Elevation Profiles** — per-trail elevation charts (hand-rolled SVG)
 - **Parking Locations** — pinpoints with Google Maps directions link

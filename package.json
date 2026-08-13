@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && npm run check-bundle",
+    "check-bundle": "node scripts/check-bundle.mjs",
     "preview": "vite preview",
     "clean": "node -e \"const fs=require('fs');['dist'].forEach(d=>fs.rmSync(d,{recursive:true,force:true}))\"",
     "lint": "tsc --noEmit",
@@ -21,8 +22,7 @@
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "react-leaflet": "^5.0.0",
-    "tailwind-merge": "^3.6.0"
+    "react-leaflet": "^5.0.0"
   },
   "lint-staged": {
     "*.{ts,tsx}": [

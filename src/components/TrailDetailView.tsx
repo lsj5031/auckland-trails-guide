@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { Trail } from '../types';
 import ElevationProfile from './ElevationProfile';
 import { Clock, Map as MapIcon, Bike, Navigation, ChevronLeft, ShieldCheck, AlertTriangle } from 'lucide-react';
@@ -9,6 +9,15 @@ interface TrailDetailViewProps {
 }
 
 export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // Move focus into the detail view when it mounts (e.g. after selecting a
+  // trail from the map via keyboard) so screen-reader and keyboard users land
+  // on the newly-opened content instead of losing focus to <body>.
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
   return (
     <div className="w-full h-full bg-parchment-base text-midnight-ink border-r border-subtle-ash flex flex-col transition-all">
       <div className="p-6 border-b border-subtle-ash bg-clean-canvas text-midnight-ink">
@@ -20,7 +29,11 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
           Back to trails
         </button>
 
-        <h2 className="text-[30px] leading-[1.15] tracking-[-0.017em] font-bold text-midnight-ink mb-2">
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-[30px] leading-[1.15] tracking-[-0.017em] font-bold text-midnight-ink mb-2 outline-none"
+        >
           {trail.name}
         </h2>
 
