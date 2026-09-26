@@ -6,6 +6,10 @@ export interface Coordinate {
 export interface ElevationPoint {
   distance: number; // in km
   elevation: number; // in meters
+  /** Position the height was sampled at (written by the sync pipeline; older
+   *  profiles may omit it). Consumers must treat absence as unassessed. */
+  lat?: number;
+  lng?: number;
 }
 
 export type TrailGeometryQuality = "verified" | "partial" | "manual-review-needed";
@@ -61,6 +65,11 @@ export interface TrailInput {
     code: string;
     reason?: string;
     acknowledgedOn?: string;
+    /** Evidence hash the acknowledgement was reviewed against; a changed
+     *  underlying input requires re-review before the acknowledgement counts. */
+    evidenceHash?: string;
+    /** Review-by date (YYYY-MM-DD) for time-sensitive acknowledgements. */
+    expiresOn?: string;
   }[];
 }
 
@@ -86,4 +95,15 @@ export interface Trail extends TrailSummary {
   path: Coordinate[];
   geometry?: TrailGeometrySource;
   elevationProfile: ElevationPoint[];
+}
+
+/** Optional per-trail elevation provenance written by the sync pipeline.
+ *  An absent field means unassessed — never implicitly approved. */
+export interface ElevationProvenance {
+  /** Dataset id (e.g. "nzdem8m"). */
+  dataset: string;
+  /** Human-readable source description, including processing caveats. */
+  description: string;
+  /** Retrieval date (YYYY-MM-DD). */
+  retrievedOn: string;
 }

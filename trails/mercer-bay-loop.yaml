@@ -135,5 +135,5 @@ sourceIds: ["council-arcgis:itemid/380:objectid/586", "review-decision:approved-
 reviewNotes: "Mercer Bay Path approved in route audit; 2.08 km traced line vs 2.2 km council distance"
 knownIssues:
   - code: elevation-crosscheck
-    reason: "nzdem8m LiDAR profile disagrees with SRTM by up to 123m (mean 48m) over steep coastal cliffs."
+    reason: "nzdem8m contour-interpolated profile disagrees with SRTM by up to 123m (mean 48m) over steep coastal cliffs."
     acknowledgedOn: "2026-08-19"

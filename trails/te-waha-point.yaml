@@ -15,5 +15,5 @@ source:
   sourceUrl: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/auckland-west-coast-beaches-and-bush-area/things-to-do/rose-track/"
 knownIssues:
   - code: elevation-crosscheck
-    reason: "nzdem8m LiDAR profile disagrees with SRTM by up to 66m."
+    reason: "nzdem8m contour-interpolated profile disagrees with SRTM by up to 66m."
     acknowledgedOn: "2026-08-19"

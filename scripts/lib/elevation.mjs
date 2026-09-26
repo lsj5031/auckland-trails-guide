@@ -1,68 +1,117 @@
 /**
- * Elevation API client with on-disk caching.
+ * Elevation API client with validated, versioned on-disk caching.
  *
  * Uses the free OpenTopoData public API with the LINZ national 8m DEM
- * (`nzdem8m`), the LiDAR-derived New Zealand elevation model — the primary
- * elevation source for trail profiles. Results are cached per-coordinate in
- * .elevation-cache/ so each lat/lng pair is fetched only once.
+ * (`nzdem8m`) as the primary elevation source for trail profiles. Results are
+ * cached per-coordinate in .elevation-cache/<dataset-namespace>/ so each
+ * lat/lng pair is fetched only once.
  *
- * A failed lookup is a hard error rather than a silent 0m fallback: writing a
- * flat elevation profile for a trail that was never sampled is worse than
- * failing loudly, because it looks correct and is indistinguishable from real
- * data.
+ * Provenance note (corrected — do not "fix" this back): OpenTopoData describes
+ * `nzdem8m` as an interpolation of LINZ 1:50,000 20 m contours (downloaded May
+ * 2020) — a cartographic product, NOT the modern LiDAR-derived DEM. Treat it
+ * as suitable for visualisation, not terrain analysis. The comments elsewhere
+ * in this repo that call it LiDAR-derived overstate the source quality; see
+ * docs/improvement-plan.md A2.
+ *
+ * Missing data is represented explicitly as `null` and never coerced to a
+ * numeric zero: a missing sample must not be able to masquerade as sea level.
+ * A failed lookup is a hard error rather than a silent fallback.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { haversineKm } from './utils.mjs';
 
-// LINZ national 8m DEM (LiDAR-derived where available), served by OpenTopoData.
-const DATASET = 'nzdem8m';
+export const PRIMARY_DATASET = 'nzdem8m';
+/** Contour-interpolated product; see the provenance note above. */
+export const PRIMARY_DATASET_DESCRIPTION =
+  'LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)';
 const MAX_BATCH = 100; // OpenTopoData accepts up to 100 locations per request
-const CACHE_DIR = path.join(import.meta.dirname, '..', '..', '.elevation-cache');
+const CACHE_ROOT = path.join(import.meta.dirname, '..', '..', '.elevation-cache');
 
-fs.mkdirSync(CACHE_DIR, { recursive: true });
-
-/** Simple hash for cache keys */
-function key(lat, lng) {
-  return `${lat.toFixed(4)},${lng.toFixed(4)}`;
+/**
+ * Cache namespace: coordinates are quantised to 1e-5 deg (~1.1 m lat) and the
+ * key is namespaced by dataset id + processing version, so a different
+ * dataset, interpolation, or processing change can never reuse stale values
+ * and nearby samples cannot collide. Legacy unversioned batch files at the
+ * cache root are intentionally left in place, isolated from this namespace.
+ */
+const CACHE_VERSION = 2;
+export function cacheKey(lat, lng, dataset = PRIMARY_DATASET, version = CACHE_VERSION) {
+  const q = (v) => (Math.round(v * 1e5) / 1e5).toFixed(5);
+  return `${dataset}-v${version}/${q(lat)},${q(lng)}`;
 }
+
+/** Hash function for cache-entry validation and retrieval-time records. */
+export function stableStringify(value) {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  const keys = Object.keys(value).sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`).join(',')}}`;
+}
+
+fs.mkdirSync(path.join(CACHE_ROOT, `${PRIMARY_DATASET}-v${CACHE_VERSION}`), { recursive: true });
 
 const _cache = new Map();
 
-function loadCache() {
-  if (_cache.size > 0) return;
-  const dir = CACHE_DIR;
+/**
+ * Load the versioned cache. Returns entries as { elevation, retrievedAt,
+ * sourceHash } | null (explicit no-data). Invalid entries (null elevation
+ * that predates explicit null handling, non-finite numbers) are rejected and
+ * treated as absent, never as 0.
+ */
+export function loadVersionedCache(dataset = PRIMARY_DATASET, version = CACHE_VERSION) {
+  const dir = path.join(CACHE_ROOT, `${dataset}-v${version}`);
+  if (!fs.existsSync(dir)) return;
   for (const file of fs.readdirSync(dir)) {
     if (!file.endsWith('.json')) continue;
+    let data;
     try {
-      const data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-      for (const r of data.results ?? []) {
-        _cache.set(key(r.latitude, r.longitude), r.elevation);
+      data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+    } catch {
+      continue; // corrupt cache file: skip, never trust
+    }
+    for (const [k, entry] of Object.entries(data.entries ?? {})) {
+      if (!entry || typeof entry !== 'object') continue;
+      if (entry.elevation === null) {
+        _cache.set(k, { elevation: null, retrievedAt: entry.retrievedAt ?? null });
+        continue;
       }
-    } catch { /* skip corrupt cache files */ }
+      if (typeof entry.elevation !== 'number' || !Number.isFinite(entry.elevation)) {
+        continue; // reject invalid entry: non-finite cached value must not bypass validation
+      }
+      _cache.set(k, { elevation: entry.elevation, retrievedAt: entry.retrievedAt ?? null });
+    }
   }
 }
 
-function writeBatch(results) {
-  const ts = Date.now();
-  fs.writeFileSync(
-    path.join(CACHE_DIR, `batch-${ts}.json`),
-    JSON.stringify({ results, queriedAt: new Date().toISOString() }, null, 2)
-  );
+function writeBatch(dataset, version, results, retrievedAt) {
+  const dir = path.join(CACHE_ROOT, `${dataset}-v${version}`);
+  fs.mkdirSync(dir, { recursive: true });
+  const payload = { entries: {}, retrievedAt, dataset, version };
   for (const r of results) {
-    _cache.set(key(r.latitude, r.longitude), r.elevation);
+    const k = cacheKey(r.lat, r.lng, dataset, version);
+    payload.entries[k.split('/')[1]] = {
+      elevation: r.elevation === null ? null : Number(r.elevation),
+      retrievedAt,
+    };
   }
+  fs.writeFileSync(
+    path.join(dir, `batch-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`),
+    JSON.stringify(payload, null, 2),
+  );
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * Query a single OpenTopoData dataset with retry/backoff for its ~1 req/s rate
- * limit. Returns the parsed JSON body or throws a readable error after
- * exhausting the retries. Exported so the elevation cross-check can query the
- * LINZ `nzdem8m` dataset through the same retry policy.
+ * limit. Validates status, payload shape, expected sample count and finite
+ * numeric heights before returning. Throws a readable error after exhausting
+ * retries. Exported so the elevation cross-check can query the reference
+ * dataset through the same retry + validation policy.
  */
 export async function queryOpenTopoData(dataset, locations) {
+  const expectedCount = locations.split('|').length;
   const url = `https://api.opentopodata.org/v1/${dataset}?locations=${encodeURIComponent(locations)}`;
   let lastError;
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -73,14 +122,27 @@ export async function queryOpenTopoData(dataset, locations) {
           'User-Agent': 'auckland-trails-guide',
         },
       });
-      if (res.status === 429 || res.status >= 500) {
-        lastError = new Error(`HTTP ${res.status}`);
-      } else if (!res.ok) {
+      if (!res.ok) {
         lastError = new Error(`HTTP ${res.status}`);
       } else {
         const data = await res.json();
         if (data.status !== 'OK' || !Array.isArray(data.results)) {
           throw new Error(`unexpected response: ${JSON.stringify(data).slice(0, 120)}`);
+        }
+        if (data.results.length !== expectedCount) {
+          throw new Error(
+            `expected ${expectedCount} results, got ${data.results.length} ` +
+            `(${JSON.stringify(data).slice(0, 120)})`,
+          );
+        }
+        for (const r of data.results) {
+          if (
+            !r?.location || typeof r.location.lat !== 'number' || typeof r.location.lng !== 'number' ||
+            (r.elevation !== null && typeof r.elevation !== 'number') ||
+            (r.elevation !== null && !Number.isFinite(r.elevation))
+          ) {
+            throw new Error(`malformed result entry: ${JSON.stringify(r).slice(0, 120)}`);
+          }
         }
         return data;
       }
@@ -96,28 +158,30 @@ export async function queryOpenTopoData(dataset, locations) {
   );
 }
 
-async function lookupElevations(locations) {
-  return queryOpenTopoData(DATASET, locations);
-}
-
 /**
- * Fetch elevations for a path, returning an array of elevations (meters).
+ * Fetch elevations for a path of {lat, lng} points.
  *
- * Batches uncached points in chunks of MAX_BATCH. Points outside the nzdem8m
- * dataset (e.g. offshore) return 0. Throws if the API cannot provide
- * elevations — callers that want to proceed without elevation data must opt in
- * explicitly (sync-trails uses --no-elevation for that).
+ * Returns an array aligned to the input where each element is a finite number
+ * (metres) or `null` for an explicit no-data result (e.g. offshore). Missing
+ * API results are NOT coerced to 0.
+ *
+ * Throws when the API cannot provide a response at all — callers that want to
+ * proceed without elevation data must opt in explicitly (sync-trails uses
+ * --no-elevation for that). Callers decide whether nulls are acceptable for
+ * their use (a required profile generation must treat nulls as fatal; the
+ * cross-check treats them as unassessed).
  */
-export async function fetchElevations(path) {
-  loadCache();
+export async function fetchElevations(path, { dataset = PRIMARY_DATASET, onNulls } = {}) {
+  loadVersionedCache(dataset);
 
   const results = new Map();
   const uncached = [];
 
   for (let i = 0; i < path.length; i++) {
-    const k = key(path[i].lat, path[i].lng);
-    if (_cache.has(k)) {
-      results.set(i, _cache.get(k));
+    const k = cacheKey(path[i].lat, path[i].lng, dataset);
+    const cached = _cache.get(k);
+    if (cached) {
+      results.set(i, cached.elevation);
     } else {
       uncached.push({ index: i, point: path[i] });
     }
@@ -125,42 +189,50 @@ export async function fetchElevations(path) {
 
   for (let batch = 0; batch < uncached.length; batch += MAX_BATCH) {
     const chunk = uncached.slice(batch, batch + MAX_BATCH);
-    const locations = chunk.map((c) => `${c.point.lat},${c.point.lng}`).join('|');
+    const locations = chunk.map((c) => `${c.point.lat.toFixed(6)},${c.point.lng.toFixed(6)}`).join('|');
 
-    const data = await lookupElevations(locations);
+    const data = await queryOpenTopoData(dataset, locations);
 
-    // Normalize to the cache's legacy shape so old and new cache files coexist.
-    const normalized = data.results.map((r) => ({
-      latitude: r.location?.lat,
-      longitude: r.location?.lng,
-      elevation: r.elevation,
-    }));
-    writeBatch(normalized);
-
-    for (const ch of chunk) {
-      const match = data.results.find(
-        (r) =>
-          Math.abs(ch.point.lat - r.location.lat) < 1e-6 &&
-          Math.abs(ch.point.lng - r.location.lng) < 1e-6
-      );
-      if (match && Number.isFinite(match.elevation)) {
-        results.set(ch.index, match.elevation);
-      }
+    // Align results to the request by position: OpenTopoData returns one
+    // result per requested location in order, and queryOpenTopoData validates
+    // the count. The cache key is the canonical quantised request coordinate.
+    const retrievedAt = new Date().toISOString();
+    const toStore = [];
+    for (let ci = 0; ci < chunk.length; ci++) {
+      const r = data.results[ci];
+      if (!r) continue; // validated count match guarantees alignment
+      const elevation = r.elevation === null ? null : r.elevation;
+      toStore.push({ lat: chunk[ci].point.lat, lng: chunk[ci].point.lng, elevation });
+      results.set(chunk[ci].index, elevation);
     }
+    writeBatch(dataset, CACHE_VERSION, toStore, retrievedAt);
 
     // Respect the public API's ~1 request/s limit between batches.
     if (batch + MAX_BATCH < uncached.length) await sleep(1100);
   }
 
-  return path.map((_, i) => results.get(i) ?? 0);
+  const out = path.map((_, i) => (results.has(i) ? results.get(i) : null));
+  const nullCount = out.filter((e) => e === null).length;
+  if (nullCount > 0 && onNulls) onNulls(nullCount, out);
+  return out;
 }
 
 /**
- * Build an ElevationProfile array (~30 evenly-spaced samples)
- * from a full path + its per-point elevations.
+ * Build an ElevationProfile array (~30 evenly-spaced samples) from a full path
+ * + its per-point elevations. Positions are tracked alongside each sample so
+ * the chart's distance axis describes the place the height actually came from.
+ *
+ * `elevations` may contain null (no-data); those samples are skipped by taking
+ * the nearest valid sample, so a chart never shows a fabricated 0. Throws if
+ * no valid samples exist at all (callers treat that as a failed profile).
  */
 export function buildElevationProfile(path, elevations, totalKm) {
-  if (path.length < 2) return [{ distance: 0, elevation: elevations[0] ?? 0 }];
+  if (path.length < 2) {
+    if (elevations[0] == null || !Number.isFinite(elevations[0])) {
+      throw new Error('elevation profile: no valid elevation samples for path');
+    }
+    return [{ distance: 0, elevation: Math.round(elevations[0]), lat: path[0]?.lat, lng: path[0]?.lng }];
+  }
 
   const sampleCount = Math.min(30, path.length);
   const profile = [];
@@ -173,10 +245,34 @@ export function buildElevationProfile(path, elevations, totalKm) {
     if (i > 0) cumKm += haversineKm(path[i - 1], path[i]);
     const targetDist = (sampleIdx / (sampleCount - 1)) * totalKm;
     if (cumKm >= targetDist || i === path.length - 1) {
-      profile.push({ distance: Number(targetDist.toFixed(3)), elevation: Math.round(elevations[i] ?? 0) });
+      const elevation = nearestValid(elevations, i);
+      if (elevation == null) {
+        throw new Error(
+          `elevation profile: no valid elevation sample near path[${i}] ` +
+          `(${path[i].lat}, ${path[i].lng})`
+        );
+      }
+      profile.push({
+        distance: Number(targetDist.toFixed(3)),
+        elevation: Math.round(elevation),
+        lat: path[i].lat,
+        lng: path[i].lng,
+      });
       sampleIdx++;
       if (sampleIdx > sampleCount - 1) break;
     }
   }
   return profile;
+}
+
+/** Nearest finite elevation at or before index i, searching outward. */
+function nearestValid(elevations, i) {
+  if (elevations[i] != null && Number.isFinite(elevations[i])) return elevations[i];
+  for (let radius = 1; radius < elevations.length; radius++) {
+    const before = elevations[i - radius];
+    if (before != null && Number.isFinite(before)) return before;
+    const after = elevations[i + radius];
+    if (after != null && Number.isFinite(after)) return after;
+  }
+  return null;
 }

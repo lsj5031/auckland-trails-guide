@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import { parse as parseYaml } from 'yaml';
 import { parseTrailYaml } from './lib/schema.mjs';
 import { fidelityMetrics } from './lib/fidelity.mjs';
+import { elevationInputHash, AUDIT_SCHEMA_VERSION } from './lib/audit-meta.mjs';
 
 const GENERATED_DIR = 'public/trails';
 const AUDIT_FILE = 'public/route-audit-data.json';
@@ -222,7 +223,12 @@ function checkCouncilFidelity(trails, audit) {
     if (!candidate || !Array.isArray(candidate.path) || candidate.path.length < 2) continue;
 
     const metrics = fidelityMetrics(trail.path, candidate.path);
-    if (metrics.meanNearestMeters === null) continue;
+    if (!metrics.valid) {
+      scored++;
+      report('WARN', trail.id, 'council-fidelity',
+        `could not compare against council route (OBJECTID ${objectId}): ${metrics.reason}`);
+      continue;
+    }
     scored++;
 
     if (metrics.meanNearestMeters > FIDELITY_MEAN_LIMIT_M ||
@@ -230,11 +236,12 @@ function checkCouncilFidelity(trails, audit) {
       flagged++;
       report('WARN', trail.id, 'council-fidelity',
         `committed geometry deviates from council route (OBJECTID ${objectId}): ` +
-        `mean ${metrics.meanNearestMeters.toFixed(0)}m, ` +
+        `mean ${metrics.meanNearestMeters.toFixed(0)}m, p95 ${metrics.p95NearestMeters.toFixed(0)}m, ` +
         `max ${metrics.maxNearestMeters.toFixed(0)}m, ` +
         `coverage ${metrics.coverageMeters.toFixed(0)}m, ` +
         `Hausdorff ${metrics.hausdorffMeters.toFixed(0)}m ` +
-        `(limits: mean>${FIDELITY_MEAN_LIMIT_M}m or Hausdorff>${FIDELITY_HAUSDORFF_LIMIT_M}m)`);
+        `(sampled at ${metrics.sampleSpacingM}m; ` +
+        `limits: mean>${FIDELITY_MEAN_LIMIT_M}m or Hausdorff>${FIDELITY_HAUSDORFF_LIMIT_M}m)`);
     }
   }
 
@@ -263,8 +270,10 @@ function loadCrosscheckData() {
 /**
  * Flag committed elevation profiles that disagree with the independent SRTM
  * 30m reference DEM, using the report written by crosscheck-elevation.mjs.
- * Deterministic and offline: the report is a committed snapshot, like
- * route-audit-data.json.
+ * Deterministic and offline. The report is hash-bound: if the report's schema
+ * version is unknown or a trail's recorded input hash no longer matches the
+ * committed trail JSON, the trail's result is stale evidence — treated as
+ * missing (a warning to regenerate), never as a pass.
  */
 function checkElevationCrosscheck(trails, crosscheck) {
   if (!crosscheck || !Array.isArray(crosscheck.trails)) {
@@ -272,8 +281,15 @@ function checkElevationCrosscheck(trails, crosscheck) {
       `${CROSSCHECK_FILE} not found — run \`node scripts/crosscheck-elevation.mjs\``);
     return;
   }
+  if (crosscheck.schemaVersion !== AUDIT_SCHEMA_VERSION) {
+    report('WARN', '_crosscheck', 'elevation-crosscheck-stale-schema',
+      `${CROSSCHECK_FILE} has schemaVersion ${crosscheck.schemaVersion ?? 'none'} ` +
+      `(expected ${AUDIT_SCHEMA_VERSION}) — re-run \`node scripts/crosscheck-elevation.mjs\``);
+    return;
+  }
   const byId = new Map(crosscheck.trails.map((r) => [r.id, r]));
   let flagged = 0;
+  let passed = 0;
 
   for (const trail of trails) {
     const result = byId.get(trail.id);
@@ -282,28 +298,48 @@ function checkElevationCrosscheck(trails, crosscheck) {
         `trail missing from ${CROSSCHECK_FILE} — re-run \`node scripts/crosscheck-elevation.mjs\``);
       continue;
     }
-    // Sparse coverage (e.g. a coastal path mostly outside the DEM) can't be judged.
-    if ((result.comparedSamples ?? 0) < ELEV_XCHECK_MIN_SAMPLES) continue;
-
-    const mean = result.meanAbsDiffM ?? 0;
-    const max = result.maxAbsDiffM ?? 0;
-    const worst = result.worst;
-    if (max > 150 || mean > 100) {
-      report('ERROR', trail.id, 'elevation-crosscheck',
-        `elevation profile disagrees badly with SRTM 30m reference DEM: mean ${mean}m, max ${max}m`);
-    } else if (max > ELEV_XCHECK_MAX_LIMIT_M || mean > ELEV_XCHECK_MEAN_LIMIT_M) {
-      flagged++;
-      const at = worst ? ` (worst ${worst.absDiffM}m at ${worst.lat}, ${worst.lng})` : '';
-      report('WARN', trail.id, 'elevation-crosscheck',
-        `elevation profile disagrees with SRTM 30m reference DEM: mean ${mean}m, max ${max}m${at}`);
+    // Hash binding: the report judged a specific geometry+profile; if the
+    // committed inputs changed since, this result is evidence of nothing.
+    if (result.inputHash !== elevationInputHash(trail)) {
+      report('WARN', trail.id, 'elevation-crosscheck-stale',
+        `crosscheck evidence predates the current geometry/profile (inputHash mismatch) — re-run \`node scripts/crosscheck-elevation.mjs\``);
+      continue;
     }
+    if (result.classification === 'unassessed' || (result.comparedSamples ?? 0) < ELEV_XCHECK_MIN_SAMPLES) {
+      // Sparse coverage (e.g. a coastal path mostly outside the DEM) can't be
+      // judged. Visible as unassessed, never an implicit pass.
+      report('WARN', trail.id, 'elevation-crosscheck-unassessed',
+        `only ${result.comparedSamples ?? 0} comparable sample(s) against the reference DEM — coverage insufficient to assess`);
+      continue;
+    }
+    if (result.classification === 'flagged') {
+      const mean = result.meanAbsDiffM ?? 0;
+      const max = result.maxAbsDiffM ?? 0;
+      const worst = result.worst;
+      if (max > 150 || mean > 100) {
+        report('ERROR', trail.id, 'elevation-crosscheck',
+          `elevation profile disagrees badly with SRTM 30m reference DEM: mean ${mean}m, max ${max}m`);
+      } else {
+        flagged++;
+        const at = worst ? ` (worst ${worst.absDiffM}m at ${worst.lat}, ${worst.lng})` : '';
+        report('WARN', trail.id, 'elevation-crosscheck',
+          `elevation profile disagrees with SRTM 30m reference DEM: mean ${mean}m, max ${max}m${at}`);
+      }
+      continue;
+    }
+    passed++;
   }
 
-  console.log(`Elevation cross-check: ${crosscheck.trails.length} trail(s) compared; ${flagged} flagged.`);
+  const unassessedCount = crosscheck.trails.filter((r) => r.classification === 'unassessed').length;
+  console.log(
+    `Elevation cross-check: ${crosscheck.trails.length} trail(s) compared; ` +
+    `${passed} passed, ${flagged} flagged, ${unassessedCount} unassessed.`
+  );
 }
 
-/** Map trailId → Set(acknowledged warning codes), read from trails/*.yaml. */
-function loadKnownIssueCodes(trails) {
+/** Map trailId → knownIssues entries (full objects, for hash/expiry scoping),
+ *  read from trails/*.yaml. */
+function loadKnownIssues(trails) {
   const map = new Map();
   if (!fs.existsSync(TRAILS_DIR)) return map;
   for (const t of trails) {
@@ -311,11 +347,22 @@ function loadKnownIssueCodes(trails) {
     if (!fs.existsSync(yamlPath)) continue;
     try {
       const doc = parseYaml(fs.readFileSync(yamlPath, 'utf8'));
-      const codes = (doc?.knownIssues ?? []).map((issue) => issue?.code).filter(Boolean);
-      if (codes.length) map.set(t.id, new Set(codes));
+      const entries = (doc?.knownIssues ?? []).filter((issue) => issue?.code);
+      if (entries.length) map.set(t.id, entries);
     } catch { /* invalid YAML surfaces via other checks */ }
   }
   return map;
+}
+
+/** An acknowledgement only counts when its evidence is current: matching
+ *  evidenceHash (when declared) and not past its expiresOn review date. */
+function acknowledgementIsCurrent(entry, currentHash) {
+  if (entry.evidenceHash && entry.evidenceHash !== currentHash) return false;
+  if (entry.expiresOn) {
+    const today = new Date().toISOString().slice(0, 10);
+    if (today > entry.expiresOn) return false;
+  }
+  return true;
 }
 
 async function main() {
@@ -329,12 +376,28 @@ async function main() {
   const audit = loadAuditData();
   checkAuditFreshness(allTrails, audit);
   checkCouncilFidelity(allTrails, audit);
-  checkElevationCrosscheck(allTrails, loadCrosscheckData());
+  const crosscheck = loadCrosscheckData();
+  checkElevationCrosscheck(allTrails, crosscheck);
 
-  const knownCodes = loadKnownIssueCodes(allTrails);
-  const suppressed = new Set(
-    issues.filter((i) => i.level === 'WARN' && knownCodes.get(i.trailId)?.has(i.code))
-  );
+  const knownIssues = loadKnownIssues(allTrails);
+
+  // Match warnings to acknowledgements. An acknowledged issue can only
+  // suppress its own warning code when the evidence hash matches the current
+  // trail inputs (and, when declared, the review date has not passed).
+  const suppressed = new Set();
+  const staleAcknowledgements = [];
+  for (const issue of issues) {
+    if (issue.level !== 'WARN') continue;
+    const entries = knownIssues.get(issue.trailId) ?? [];
+    const entry = entries.find((e) => e.code === issue.code);
+    if (!entry) continue;
+    const trail = allTrails.find((t) => t.id === issue.trailId);
+    if (acknowledgementIsCurrent(entry, trail ? elevationInputHash(trail) : null)) {
+      suppressed.add(issue);
+    } else {
+      staleAcknowledgements.push({ issue, entry });
+    }
+  }
 
   const errors = issues.filter(i => i.level === 'ERROR');
   const warns = issues.filter(i => i.level === 'WARN' && !suppressed.has(i));
@@ -353,9 +416,16 @@ async function main() {
       console.log(`${tag} [${it.code}] ${it.message}${ack}`);
     }
   }
+  for (const { issue, entry } of staleAcknowledgements) {
+    console.log(`▸ ${issue.trailId}`);
+    console.log(`  ⚠ WARN [${issue.code}] acknowledgement is stale (evidence changed or review date passed) — re-review required`);
+  }
 
   const ackCount = suppressed.size;
   console.log(`\nSummary: ${errors.length} error(s), ${warns.length} warning(s), ${ackCount} acknowledged across ${allTrails.length} trails.`);
+  if (staleAcknowledgements.length) {
+    console.log(`${staleAcknowledgements.length} acknowledgement(s) are stale and no longer suppress their warning.`);
+  }
   if (errors.length) {
     console.log('\nResult: FAIL (errors present).');
     process.exit(1);

@@ -20,7 +20,7 @@ import { fetchRelation, fetchWaysById, fetchWaysForTrail } from './lib/overpass.
 import { haversineKm, pathDistanceKm, simplifyPath } from './lib/utils.mjs';
 import { chainWays, dedupePath } from './lib/stitch-ways.mjs';
 import { parseGpx } from './lib/gpx.mjs';
-import { fetchElevations, buildElevationProfile } from './lib/elevation.mjs';
+import { fetchElevations, buildElevationProfile, PRIMARY_DATASET, PRIMARY_DATASET_DESCRIPTION } from './lib/elevation.mjs';
 import { fetchCouncilFeature, councilSourceId } from './lib/council.mjs';
 import { parseTrailYaml } from './lib/schema.mjs';
 
@@ -60,14 +60,17 @@ function contentHash(text) {
   return createHash('sha256').update(text).digest('hex').slice(0, 12);
 }
 
-/** Write one public/trails/<id>.json per trail */
+/** Write one public/trails/<id>.json per trail, staging to a temp dir first so
+ *  an interrupted write can never destroy the previously published files. */
 function writeGenerated(trails) {
-  fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const stagingDir = `${OUTPUT_DIR}.staging`;
+  fs.rmSync(stagingDir, { recursive: true, force: true });
+  fs.mkdirSync(stagingDir, { recursive: true });
   for (const trail of trails) {
-    const file = path.join(OUTPUT_DIR, `${trail.id}.json`);
-    fs.writeFileSync(file, serializeTrail(trail));
+    fs.writeFileSync(path.join(stagingDir, `${trail.id}.json`), serializeTrail(trail));
   }
+  fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  fs.renameSync(stagingDir, OUTPUT_DIR);
 }
 
 /** Write public/trail-summaries.json (lightweight list metadata, no geometry).
@@ -85,7 +88,8 @@ function writeSummaries(trails) {
     parking: t.parking,
     version: contentHash(serializeTrail(t)),
   }));
-  fs.writeFileSync(SUMMARIES_FILE, JSON.stringify(summaries, null, 2) + '\n');
+  fs.writeFileSync(`${SUMMARIES_FILE}.tmp`, JSON.stringify(summaries, null, 2) + '\n');
+  fs.renameSync(`${SUMMARIES_FILE}.tmp`, SUMMARIES_FILE);
 }
 
 // ── Resolve geometry from a TrailInput source ──
@@ -279,7 +283,9 @@ async function syncTrail(input, existingTrail) {
   const path = resolved.path;
   const { distanceKm, durationMinutes, looksLoop, isOutAndBack } = deriveDistanceDuration(input, path);
 
-  // Elevation
+  // Elevation. fetchElevations returns null for explicit no-data samples
+  // (e.g. offshore); a required profile must never be generated from missing
+  // data, so any null fails generation with the trail id and coordinates.
   let elevations;
   if (NO_ELEVATION) {
     elevations = path.map(() => 0);
@@ -287,6 +293,18 @@ async function syncTrail(input, existingTrail) {
     elevations = resolved.embeddedElevation;
   } else {
     elevations = await fetchElevations(path);
+    const missing = elevations
+      .map((e, i) => (e === null ? i : -1))
+      .filter((i) => i >= 0);
+    if (missing.length > 0) {
+      const locations = missing.slice(0, 3)
+        .map((i) => `path[${i}] (${path[i].lat}, ${path[i].lng})`)
+        .join(', ');
+      throw new Error(
+        `${input.id}: ${missing.length} elevation sample(s) have no data ` +
+        `(first: ${locations}). Refusing to generate a profile from missing data.`
+      );
+    }
   }
   const elevationProfile = buildElevationProfile(path, elevations, distanceKm);
 
@@ -349,6 +367,13 @@ async function syncTrail(input, existingTrail) {
     path,
     geometry,
     elevationProfile,
+    // Provenance for the profile heights. Absent under --no-elevation (no
+    // meaningful heights were written); every other path declares its source.
+    elevationSource: NO_ELEVATION
+      ? undefined
+      : resolved.embeddedElevation
+        ? { dataset: 'gpx-embedded', description: 'Elevations embedded in the source GPX trace', retrievedOn: reviewedOn }
+        : { dataset: PRIMARY_DATASET, description: PRIMARY_DATASET_DESCRIPTION, retrievedOn: reviewedOn },
   };
 }
 

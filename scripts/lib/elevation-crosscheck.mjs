@@ -2,49 +2,80 @@
  * Second-DEM elevation client for cross-validation.
  *
  * Queries the SRTM GL1 30m DEM served by the OpenTopoData public API — the
- * independent second source used to check the LINZ nzdem8m (LiDAR-derived)
- * profiles the app ships. Large per-point disagreements between the two flag
- * likely errors in one of them.
+ * independent second source used to check the committed profiles (a contour
+ * interpolation via `nzdem8m`, not LiDAR). Large per-point disagreements between
+ * the two flag likely errors in one of them.
  *
- * Results are cached per-coordinate in .srtm-cache/ (separate from the primary
- * nzdem8m cache in .elevation-cache/ so the two datasets never collide).
+ * Results are cached per-coordinate in .srtm-cache/ under a versioned,
+ * dataset-namespaced key (shared cacheKey implementation), so nearby samples
+ * cannot collide and a dataset/processing change never reuses stale values.
+ * Legacy unversioned batch files at the cache root are left in place, isolated.
+ *
+ * No-data is represented explicitly as null, never coerced to 0, so callers
+ * can tell "unassessed" apart from "sea level".
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { queryOpenTopoData } from './elevation.mjs';
+import { queryOpenTopoData, cacheKey } from './elevation.mjs';
 
-const DATASET = 'srtm30m';
+export const REFERENCE_DATASET = 'srtm30m';
 const MAX_BATCH = 100;
-const CACHE_DIR = path.join(import.meta.dirname, '..', '..', '.srtm-cache');
+const CACHE_VERSION = 2;
+const CACHE_ROOT = path.join(import.meta.dirname, '..', '..', '.srtm-cache');
 
-fs.mkdirSync(CACHE_DIR, { recursive: true });
-
-function key(lat, lng) {
-  return `${lat.toFixed(4)},${lng.toFixed(4)}`;
-}
+fs.mkdirSync(path.join(CACHE_ROOT, `${REFERENCE_DATASET}-v${CACHE_VERSION}`), { recursive: true });
 
 const _cache = new Map();
 
 function loadCache() {
   if (_cache.size > 0) return;
-  for (const file of fs.readdirSync(CACHE_DIR)) {
+  loadVersionedCacheInto(_cache, CACHE_ROOT, REFERENCE_DATASET, CACHE_VERSION);
+}
+
+/**
+ * Local variant of the shared loader writing into our own map. The shared
+ * loader serves the primary cache; here we mirror its validation rules
+ * (explicit null kept as null, non-finite entries rejected) for the reference
+ * dataset.
+ */
+function loadVersionedCacheInto(map, root, dataset, version) {
+  const dir = path.join(root, `${dataset}-v${version}`);
+  if (!fs.existsSync(dir)) return;
+  for (const file of fs.readdirSync(dir)) {
     if (!file.endsWith('.json')) continue;
+    let data;
     try {
-      const data = JSON.parse(fs.readFileSync(path.join(CACHE_DIR, file), 'utf8'));
-      for (const r of data.results ?? []) {
-        _cache.set(key(r.latitude, r.longitude), r.elevation);
+      data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+    } catch {
+      continue;
+    }
+    for (const [k, entry] of Object.entries(data.entries ?? {})) {
+      if (!entry || typeof entry !== 'object') continue;
+      if (entry.elevation === null) {
+        map.set(k, { elevation: null, retrievedAt: entry.retrievedAt ?? null });
+        continue;
       }
-    } catch { /* skip corrupt cache entries */ }
+      if (typeof entry.elevation !== 'number' || !Number.isFinite(entry.elevation)) continue;
+      map.set(k, { elevation: entry.elevation, retrievedAt: entry.retrievedAt ?? null });
+    }
   }
 }
 
-function writeBatch(results) {
-  const ts = Date.now();
+function writeBatch(results, retrievedAt) {
+  const dir = path.join(CACHE_ROOT, `${REFERENCE_DATASET}-v${CACHE_VERSION}`);
+  fs.mkdirSync(dir, { recursive: true });
+  const payload = { entries: {}, retrievedAt, dataset: REFERENCE_DATASET, version: CACHE_VERSION };
+  for (const r of results) {
+    const k = cacheKey(r.lat, r.lng, REFERENCE_DATASET, CACHE_VERSION);
+    payload.entries[k.split('/')[1]] = {
+      elevation: r.elevation === null ? null : Number(r.elevation),
+      retrievedAt,
+    };
+  }
   fs.writeFileSync(
-    path.join(CACHE_DIR, `batch-${ts}.json`),
-    JSON.stringify({ results, queriedAt: new Date().toISOString() }, null, 2),
+    path.join(dir, `batch-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`),
+    JSON.stringify(payload, null, 2),
   );
-  for (const r of results) _cache.set(key(r.latitude, r.longitude), r.elevation);
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -60,9 +91,10 @@ export async function fetchReferenceElevations(points) {
   const results = new Map();
   const uncached = [];
   for (let i = 0; i < points.length; i++) {
-    const k = key(points[i].lat, points[i].lng);
-    if (_cache.has(k)) {
-      results.set(i, _cache.get(k));
+    const k = cacheKey(points[i].lat, points[i].lng, REFERENCE_DATASET, CACHE_VERSION);
+    const cached = _cache.get(k);
+    if (cached) {
+      results.set(i, cached.elevation);
     } else {
       uncached.push({ index: i, point: points[i] });
     }
@@ -70,26 +102,19 @@ export async function fetchReferenceElevations(points) {
 
   for (let batch = 0; batch < uncached.length; batch += MAX_BATCH) {
     const chunk = uncached.slice(batch, batch + MAX_BATCH);
-    const locations = chunk.map((c) => `${c.point.lat},${c.point.lng}`).join('|');
-    const data = await queryOpenTopoData(DATASET, locations);
+    const locations = chunk.map((c) => `${c.point.lat.toFixed(6)},${c.point.lng.toFixed(6)}`).join('|');
+    const data = await queryOpenTopoData(REFERENCE_DATASET, locations);
 
-    const normalized = data.results.map((r) => ({
-      latitude: r.location?.lat,
-      longitude: r.location?.lng,
-      elevation: Number.isFinite(r.elevation) ? r.elevation : null,
-    }));
-    writeBatch(normalized);
-
-    for (const ch of chunk) {
-      const match = data.results.find(
-        (r) =>
-          Math.abs(ch.point.lat - r.location.lat) < 1e-6 &&
-          Math.abs(ch.point.lng - r.location.lng) < 1e-6,
-      );
-      if (match) {
-        results.set(ch.index, Number.isFinite(match.elevation) ? match.elevation : null);
-      }
+    const retrievedAt = new Date().toISOString();
+    const toStore = [];
+    for (let ci = 0; ci < chunk.length; ci++) {
+      const r = data.results[ci];
+      if (!r) continue;
+      const elevation = r.elevation === null ? null : r.elevation;
+      toStore.push({ lat: chunk[ci].point.lat, lng: chunk[ci].point.lng, elevation });
+      results.set(chunk[ci].index, elevation);
     }
+    writeBatch(toStore, retrievedAt);
 
     // Respect the public API's ~1 request/s limit between batches.
     if (batch + MAX_BATCH < uncached.length) await sleep(1100);

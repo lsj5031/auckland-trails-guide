@@ -42,6 +42,12 @@ const knownIssueSchema = z.object({
   code: z.string().min(1),
   reason: z.string().optional(),
   acknowledgedOn: z.string().optional(),
+  /** Evidence hash the acknowledgement was reviewed against (see audit-meta.mjs).
+   *  When the underlying evidence changes, verify-trails stops honouring the
+   *  acknowledgement until it is re-reviewed with the new hash. */
+  evidenceHash: z.string().optional(),
+  /** Review-by date (YYYY-MM-DD) for time-sensitive acknowledgements. */
+  expiresOn: z.string().optional(),
 }).strict();
 
 export const trailInputSchema = z.object({

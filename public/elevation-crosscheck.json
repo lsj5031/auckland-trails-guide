@@ -1,57 +1,72 @@
 {
-  "generatedOn": "2026-08-19T00:34:56.017Z",
+  "schemaVersion": 2,
+  "generator": "scripts/crosscheck-elevation.mjs",
+  "generatedOn": "2026-09-26T10:34:50.035Z",
   "source": "https://api.opentopodata.org/v1/srtm30m (SRTM GL1 30m DEM)",
-  "reference": "committed LINZ nzdem8m elevation profiles",
+  "reference": "committed elevation profiles (LINZ 20m contour interpolation via nzdem8m)",
+  "classificationThresholds": {
+    "maxAbsDiffM": 50,
+    "meanAbsDiffM": 25,
+    "minSamples": 8
+  },
   "trails": [
     {
       "id": "ambury-park",
-      "meanAbsDiffM": 4.8,
+      "inputHash": "ac5440fa7742",
+      "classification": "passed",
+      "meanAbsDiffM": 5.4,
       "maxAbsDiffM": 12,
       "comparedSamples": 28,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.141,
-        "lat": -36.943268,
-        "lng": 174.761419,
-        "profileElevation": 2,
-        "referenceElevation": 14,
+        "distanceKm": 0,
+        "lat": -36.94499,
+        "lng": 174.761108,
+        "profileElevation": 1,
+        "referenceElevation": 13,
         "absDiffM": 12
       }
     },
     {
       "id": "auckland-domain",
-      "meanAbsDiffM": 15.2,
-      "maxAbsDiffM": 28,
+      "inputHash": "982b08537b40",
+      "classification": "passed",
+      "meanAbsDiffM": 17.3,
+      "maxAbsDiffM": 29,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.888,
-        "lat": -36.856775,
-        "lng": 174.778343,
-        "profileElevation": 27,
-        "referenceElevation": 55,
-        "absDiffM": 28
+        "distanceKm": 0,
+        "lat": -36.860118,
+        "lng": 174.777788,
+        "profileElevation": 60,
+        "referenceElevation": 89,
+        "absDiffM": 29
       }
     },
     {
       "id": "comans-mercer-bay-loop",
-      "meanAbsDiffM": 17.1,
-      "maxAbsDiffM": 41,
+      "inputHash": "f4c35d006e1c",
+      "classification": "passed",
+      "meanAbsDiffM": 3.9,
+      "maxAbsDiffM": 9,
       "comparedSamples": 15,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 2.934,
-        "lat": -36.976867,
-        "lng": 174.473152,
-        "profileElevation": 225,
-        "referenceElevation": 184,
-        "absDiffM": 41
+        "distanceKm": 0.733,
+        "lat": -36.973962,
+        "lng": 174.471169,
+        "profileElevation": 170,
+        "referenceElevation": 179,
+        "absDiffM": 9
       }
     },
     {
       "id": "cornwall-park-loop",
-      "meanAbsDiffM": 9.9,
-      "maxAbsDiffM": 32,
+      "inputHash": "37f92fe8dcff",
+      "classification": "passed",
+      "meanAbsDiffM": 8.5,
+      "maxAbsDiffM": 21,
       "comparedSamples": 29,
       "nullSamples": 0,
       "worst": {
@@ -59,147 +74,167 @@
         "lat": -36.898206,
         "lng": 174.784861,
         "profileElevation": 107,
-        "referenceElevation": 139,
-        "absDiffM": 32
+        "referenceElevation": 128,
+        "absDiffM": 21
       }
     },
     {
       "id": "cossey-massey-loop",
-      "meanAbsDiffM": 16.2,
-      "maxAbsDiffM": 58,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.521,
-        "lat": -37.064636,
-        "lng": 175.091923,
-        "profileElevation": 61,
-        "referenceElevation": 119,
-        "absDiffM": 58
-      }
-    },
-    {
-      "id": "devonport-waterfront",
-      "meanAbsDiffM": 5.6,
-      "maxAbsDiffM": 11,
-      "comparedSamples": 24,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.064,
-        "lat": -36.832662,
-        "lng": 174.797802,
-        "profileElevation": 0,
-        "referenceElevation": 11,
-        "absDiffM": 11
-      }
-    },
-    {
-      "id": "duder-farm-loop",
-      "meanAbsDiffM": 10.7,
-      "maxAbsDiffM": 34,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.395,
-        "lat": -36.912285,
-        "lng": 175.078456,
-        "profileElevation": 16,
-        "referenceElevation": 50,
-        "absDiffM": 34
-      }
-    },
-    {
-      "id": "henderson-creek",
-      "meanAbsDiffM": 6.9,
-      "maxAbsDiffM": 11,
-      "comparedSamples": 16,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.297,
-        "lat": -36.856139,
-        "lng": 174.6408,
-        "profileElevation": 2,
-        "referenceElevation": 13,
-        "absDiffM": 11
-      }
-    },
-    {
-      "id": "hobsonville-point-coastal",
-      "meanAbsDiffM": 8.4,
-      "maxAbsDiffM": 14,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 1.325,
-        "lat": -36.788626,
-        "lng": 174.660954,
-        "profileElevation": 2,
-        "referenceElevation": 16,
-        "absDiffM": 14
-      }
-    },
-    {
-      "id": "karamatura-mount-donald-mclean",
-      "meanAbsDiffM": 16.6,
-      "maxAbsDiffM": 65,
-      "comparedSamples": 16,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 3.447,
-        "lat": -37.000151,
-        "lng": 174.545478,
-        "profileElevation": 165,
-        "referenceElevation": 230,
-        "absDiffM": 65
-      }
-    },
-    {
-      "id": "kitekite-falls",
-      "meanAbsDiffM": 15.9,
-      "maxAbsDiffM": 45,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 1.493,
-        "lat": -36.960489,
-        "lng": 174.488758,
-        "profileElevation": 81,
-        "referenceElevation": 126,
-        "absDiffM": 45
-      }
-    },
-    {
-      "id": "long-bay-coastal",
-      "meanAbsDiffM": 5.5,
-      "maxAbsDiffM": 13,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 2.599,
-        "lat": -36.679074,
-        "lng": 174.744944,
-        "profileElevation": 35,
-        "referenceElevation": 48,
-        "absDiffM": 13
-      }
-    },
-    {
-      "id": "mangere-lagoon",
-      "meanAbsDiffM": 6.4,
+      "inputHash": "9fa33bf16f5e",
+      "classification": "passed",
+      "meanAbsDiffM": 8.2,
       "maxAbsDiffM": 19,
-      "comparedSamples": 29,
+      "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.301,
-        "lat": -36.953955,
-        "lng": 174.77942,
-        "profileElevation": 12,
-        "referenceElevation": 31,
+        "distanceKm": 5.728,
+        "lat": -37.072906,
+        "lng": 175.102283,
+        "profileElevation": 243,
+        "referenceElevation": 262,
         "absDiffM": 19
       }
     },
     {
+      "id": "devonport-waterfront",
+      "inputHash": "292b90d096c1",
+      "classification": "passed",
+      "meanAbsDiffM": 6,
+      "maxAbsDiffM": 13,
+      "comparedSamples": 24,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0.193,
+        "lat": -36.831933,
+        "lng": 174.798158,
+        "profileElevation": 2,
+        "referenceElevation": 15,
+        "absDiffM": 13
+      }
+    },
+    {
+      "id": "duder-farm-loop",
+      "inputHash": "fe8053cb7bcb",
+      "classification": "passed",
+      "meanAbsDiffM": 3.8,
+      "maxAbsDiffM": 10,
+      "comparedSamples": 30,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 3.161,
+        "lat": -36.908593,
+        "lng": 175.077415,
+        "profileElevation": 72,
+        "referenceElevation": 62,
+        "absDiffM": 10
+      }
+    },
+    {
+      "id": "henderson-creek",
+      "inputHash": "19e365c1f595",
+      "classification": "passed",
+      "meanAbsDiffM": 6.9,
+      "maxAbsDiffM": 13,
+      "comparedSamples": 16,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 1.483,
+        "lat": -36.864116,
+        "lng": 174.636751,
+        "profileElevation": 20,
+        "referenceElevation": 7,
+        "absDiffM": 13
+      }
+    },
+    {
+      "id": "hobsonville-point-coastal",
+      "inputHash": "1136fe4773d2",
+      "classification": "passed",
+      "meanAbsDiffM": 8.9,
+      "maxAbsDiffM": 16,
+      "comparedSamples": 30,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0.947,
+        "lat": -36.786892,
+        "lng": 174.663959,
+        "profileElevation": 4,
+        "referenceElevation": 20,
+        "absDiffM": 16
+      }
+    },
+    {
+      "id": "karamatura-mount-donald-mclean",
+      "inputHash": "732c7a01c860",
+      "classification": "passed",
+      "meanAbsDiffM": 4.1,
+      "maxAbsDiffM": 11,
+      "comparedSamples": 16,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 1.061,
+        "lat": -37.006706,
+        "lng": 174.536023,
+        "profileElevation": 361,
+        "referenceElevation": 372,
+        "absDiffM": 11
+      }
+    },
+    {
+      "id": "kitekite-falls",
+      "inputHash": "699256a5b83c",
+      "classification": "passed",
+      "meanAbsDiffM": 5.6,
+      "maxAbsDiffM": 16,
+      "comparedSamples": 30,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0.919,
+        "lat": -36.959568,
+        "lng": 174.48673,
+        "profileElevation": 44,
+        "referenceElevation": 60,
+        "absDiffM": 16
+      }
+    },
+    {
+      "id": "long-bay-coastal",
+      "inputHash": "1ead923426b2",
+      "classification": "passed",
+      "meanAbsDiffM": 5.6,
+      "maxAbsDiffM": 15,
+      "comparedSamples": 30,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0.866,
+        "lat": -36.675502,
+        "lng": 174.747975,
+        "profileElevation": 0,
+        "referenceElevation": 15,
+        "absDiffM": 15
+      }
+    },
+    {
+      "id": "mangere-lagoon",
+      "inputHash": "c02ce90a2e43",
+      "classification": "passed",
+      "meanAbsDiffM": 4.1,
+      "maxAbsDiffM": 9,
+      "comparedSamples": 29,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 1.99,
+        "lat": -36.95916,
+        "lng": 174.780298,
+        "profileElevation": 2,
+        "referenceElevation": 11,
+        "absDiffM": 9
+      }
+    },
+    {
       "id": "mangere-mountain",
+      "inputHash": "2debdbde6cce",
+      "classification": "unassessed",
       "meanAbsDiffM": 4.1,
       "maxAbsDiffM": 7,
       "comparedSamples": 7,
@@ -215,38 +250,44 @@
     },
     {
       "id": "maraetai-beach",
-      "meanAbsDiffM": 12.4,
-      "maxAbsDiffM": 32,
+      "inputHash": "af00eb57a9ae",
+      "classification": "passed",
+      "meanAbsDiffM": 3.5,
+      "maxAbsDiffM": 8,
       "comparedSamples": 13,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.652,
-        "lat": -36.881511,
-        "lng": 175.049328,
-        "profileElevation": 4,
-        "referenceElevation": 36,
-        "absDiffM": 32
+        "distanceKm": 1.565,
+        "lat": -36.884049,
+        "lng": 175.05654,
+        "profileElevation": 5,
+        "referenceElevation": 13,
+        "absDiffM": 8
       }
     },
     {
       "id": "mercer-bay-loop",
-      "meanAbsDiffM": 48.1,
-      "maxAbsDiffM": 123,
+      "inputHash": "40a7b3b4debf",
+      "classification": "flagged",
+      "meanAbsDiffM": 18.5,
+      "maxAbsDiffM": 63,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.642,
-        "lat": -36.971693,
-        "lng": 174.466607,
-        "profileElevation": 199,
-        "referenceElevation": 76,
-        "absDiffM": 123
+        "distanceKm": 1.071,
+        "lat": -36.975351,
+        "lng": 174.468047,
+        "profileElevation": 161,
+        "referenceElevation": 98,
+        "absDiffM": 63
       }
     },
     {
       "id": "milford-takapuna-coastal",
-      "meanAbsDiffM": 7.1,
-      "maxAbsDiffM": 21,
+      "inputHash": "baaecd422b8e",
+      "classification": "passed",
+      "meanAbsDiffM": 6.3,
+      "maxAbsDiffM": 15,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
@@ -254,12 +295,14 @@
         "lat": -36.77795,
         "lng": 174.776409,
         "profileElevation": 0,
-        "referenceElevation": 21,
-        "absDiffM": 21
+        "referenceElevation": 15,
+        "absDiffM": 15
       }
     },
     {
       "id": "monte-cecilia-park",
+      "inputHash": "7eb1712a7da0",
+      "classification": "passed",
       "meanAbsDiffM": 6.8,
       "maxAbsDiffM": 14,
       "comparedSamples": 18,
@@ -275,157 +318,179 @@
     },
     {
       "id": "mt-eden-summit",
-      "meanAbsDiffM": 14.6,
-      "maxAbsDiffM": 30,
+      "inputHash": "a35547cb9c28",
+      "classification": "passed",
+      "meanAbsDiffM": 6.9,
+      "maxAbsDiffM": 19,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.8,
-        "lat": -36.878768,
-        "lng": 174.764485,
-        "profileElevation": 152,
-        "referenceElevation": 182,
-        "absDiffM": 30
+        "distanceKm": 0.364,
+        "lat": -36.876083,
+        "lng": 174.765775,
+        "profileElevation": 135,
+        "referenceElevation": 154,
+        "absDiffM": 19
       }
     },
     {
       "id": "mt-victoria",
-      "meanAbsDiffM": 9.6,
-      "maxAbsDiffM": 25,
+      "inputHash": "93d7307963ab",
+      "classification": "passed",
+      "meanAbsDiffM": 5.7,
+      "maxAbsDiffM": 12,
       "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.655,
-        "lat": -36.827106,
-        "lng": 174.798671,
-        "profileElevation": 68,
-        "referenceElevation": 43,
-        "absDiffM": 25
+        "distanceKm": 1.545,
+        "lat": -36.826931,
+        "lng": 174.798254,
+        "profileElevation": 70,
+        "referenceElevation": 58,
+        "absDiffM": 12
       }
     },
     {
       "id": "muriwai-gannet",
-      "meanAbsDiffM": 7.1,
-      "maxAbsDiffM": 19,
+      "inputHash": "edc808779348",
+      "classification": "passed",
+      "meanAbsDiffM": 5.7,
+      "maxAbsDiffM": 18,
       "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.063,
-        "lat": -36.832608,
-        "lng": 174.424572,
-        "profileElevation": 22,
-        "referenceElevation": 3,
-        "absDiffM": 19
+        "distanceKm": 0.254,
+        "lat": -36.83317,
+        "lng": 174.425546,
+        "profileElevation": 38,
+        "referenceElevation": 20,
+        "absDiffM": 18
       }
     },
     {
       "id": "north-head",
-      "meanAbsDiffM": 6.5,
-      "maxAbsDiffM": 15,
+      "inputHash": "8353f44f95e3",
+      "classification": "passed",
+      "meanAbsDiffM": 4.4,
+      "maxAbsDiffM": 9,
       "comparedSamples": 15,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.297,
-        "lat": -36.827072,
-        "lng": 174.810082,
-        "profileElevation": 28,
-        "referenceElevation": 13,
-        "absDiffM": 15
+        "distanceKm": 0.074,
+        "lat": -36.826707,
+        "lng": 174.808237,
+        "profileElevation": 5,
+        "referenceElevation": 14,
+        "absDiffM": 9
       }
     },
     {
       "id": "omana-perimeter",
-      "meanAbsDiffM": 8.4,
-      "maxAbsDiffM": 19,
+      "inputHash": "ecc6dd70ff13",
+      "classification": "passed",
+      "meanAbsDiffM": 8,
+      "maxAbsDiffM": 13,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.911,
-        "lat": -36.877312,
-        "lng": 175.02096,
-        "profileElevation": 2,
-        "referenceElevation": 21,
-        "absDiffM": 19
+        "distanceKm": 1.745,
+        "lat": -36.878834,
+        "lng": 175.019516,
+        "profileElevation": 4,
+        "referenceElevation": 17,
+        "absDiffM": 13
       }
     },
     {
       "id": "omanawanui-track",
-      "meanAbsDiffM": 13,
-      "maxAbsDiffM": 41,
+      "inputHash": "c62de7368c27",
+      "classification": "passed",
+      "meanAbsDiffM": 2.4,
+      "maxAbsDiffM": 9,
       "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.409,
-        "lat": -37.040863,
-        "lng": 174.512262,
-        "profileElevation": 148,
-        "referenceElevation": 107,
-        "absDiffM": 41
+        "distanceKm": 0,
+        "lat": -37.039709,
+        "lng": 174.507636,
+        "profileElevation": 19,
+        "referenceElevation": 10,
+        "absDiffM": 9
       }
     },
     {
       "id": "onepoto-domain",
-      "meanAbsDiffM": 6.1,
-      "maxAbsDiffM": 16,
+      "inputHash": "90bfd1438e63",
+      "classification": "passed",
+      "meanAbsDiffM": 4.6,
+      "maxAbsDiffM": 12,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.11,
-        "lat": -36.806128,
-        "lng": 174.752163,
-        "profileElevation": 18,
-        "referenceElevation": 34,
-        "absDiffM": 16
+        "distanceKm": 1.277,
+        "lat": -36.8064,
+        "lng": 174.751108,
+        "profileElevation": 15,
+        "referenceElevation": 3,
+        "absDiffM": 12
       }
     },
     {
       "id": "opanuku-stream",
-      "meanAbsDiffM": 2.9,
-      "maxAbsDiffM": 8,
+      "inputHash": "b477aaee368e",
+      "classification": "passed",
+      "meanAbsDiffM": 2.1,
+      "maxAbsDiffM": 7,
       "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.216,
-        "lat": -36.878348,
-        "lng": 174.624879,
+        "distanceKm": 0,
+        "lat": -36.876874,
+        "lng": 174.626738,
         "profileElevation": 20,
-        "referenceElevation": 28,
-        "absDiffM": 8
+        "referenceElevation": 13,
+        "absDiffM": 7
       }
     },
     {
       "id": "orakei-basin",
-      "meanAbsDiffM": 10.3,
-      "maxAbsDiffM": 46,
+      "inputHash": "ff024114773c",
+      "classification": "passed",
+      "meanAbsDiffM": 7.3,
+      "maxAbsDiffM": 18,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.926,
-        "lat": -36.87085,
-        "lng": 174.812947,
-        "profileElevation": 11,
-        "referenceElevation": 57,
-        "absDiffM": 46
+        "distanceKm": 1.115,
+        "lat": -36.865782,
+        "lng": 174.809205,
+        "profileElevation": 0,
+        "referenceElevation": 18,
+        "absDiffM": 18
       }
     },
     {
       "id": "orewa-estuary",
-      "meanAbsDiffM": 7.3,
-      "maxAbsDiffM": 19,
+      "inputHash": "cd1208668747",
+      "classification": "passed",
+      "meanAbsDiffM": 5.9,
+      "maxAbsDiffM": 16,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 6.927,
-        "lat": -36.600102,
-        "lng": 174.692923,
-        "profileElevation": 2,
-        "referenceElevation": 21,
-        "absDiffM": 19
+        "distanceKm": 5.901,
+        "lat": -36.603045,
+        "lng": 174.686418,
+        "profileElevation": 0,
+        "referenceElevation": 16,
+        "absDiffM": 16
       }
     },
     {
       "id": "otuataua-stonefields",
-      "meanAbsDiffM": 8.8,
+      "inputHash": "0298aa460904",
+      "classification": "passed",
+      "meanAbsDiffM": 8.9,
       "maxAbsDiffM": 11,
       "comparedSamples": 17,
       "nullSamples": 0,
@@ -440,6 +505,8 @@
     },
     {
       "id": "owairaka-summit",
+      "inputHash": "c0aa2890fcc7",
+      "classification": "passed",
       "meanAbsDiffM": 11.3,
       "maxAbsDiffM": 40,
       "comparedSamples": 27,
@@ -455,36 +522,42 @@
     },
     {
       "id": "pakuranga-rotary-walkway",
-      "meanAbsDiffM": 6.5,
-      "maxAbsDiffM": 17,
+      "inputHash": "e7e5a0dc867d",
+      "classification": "passed",
+      "meanAbsDiffM": 6.9,
+      "maxAbsDiffM": 11,
       "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 4.277,
-        "lat": -36.892122,
-        "lng": 174.879456,
-        "profileElevation": 0,
-        "referenceElevation": 17,
-        "absDiffM": 17
+        "distanceKm": 2.851,
+        "lat": -36.901488,
+        "lng": 174.877725,
+        "profileElevation": 3,
+        "referenceElevation": 14,
+        "absDiffM": 11
       }
     },
     {
       "id": "parnell-judges-bay",
-      "meanAbsDiffM": 14.6,
-      "maxAbsDiffM": 26,
+      "inputHash": "99c5db1bc5f3",
+      "classification": "passed",
+      "meanAbsDiffM": 13.9,
+      "maxAbsDiffM": 35,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.823,
-        "lat": -36.849974,
-        "lng": 174.78845,
-        "profileElevation": 3,
-        "referenceElevation": 29,
-        "absDiffM": 26
+        "distanceKm": 0.898,
+        "lat": -36.84978,
+        "lng": 174.789151,
+        "profileElevation": 5,
+        "referenceElevation": 40,
+        "absDiffM": 35
       }
     },
     {
       "id": "rangitoto-summit",
+      "inputHash": "f0f211aa8719",
+      "classification": "passed",
       "meanAbsDiffM": 7.8,
       "maxAbsDiffM": 17,
       "comparedSamples": 16,
@@ -500,173 +573,197 @@
     },
     {
       "id": "shakespear-heritage",
-      "meanAbsDiffM": 4.7,
+      "inputHash": "314ffdc000bb",
+      "classification": "passed",
+      "meanAbsDiffM": 3.7,
       "maxAbsDiffM": 11,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.81,
-        "lat": -36.605932,
-        "lng": 174.825317,
-        "profileElevation": 73,
-        "referenceElevation": 62,
+        "distanceKm": 0.129,
+        "lat": -36.605251,
+        "lng": 174.813229,
+        "profileElevation": 16,
+        "referenceElevation": 5,
         "absDiffM": 11
       }
     },
     {
       "id": "slip-pipeline-beveridge-loop",
-      "meanAbsDiffM": 11.3,
-      "maxAbsDiffM": 34,
-      "comparedSamples": 16,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 1.581,
-        "lat": -36.950254,
-        "lng": 174.619408,
-        "profileElevation": 158,
-        "referenceElevation": 124,
-        "absDiffM": 34
-      }
-    },
-    {
-      "id": "st-heliers-achilles-point",
-      "meanAbsDiffM": 9.3,
-      "maxAbsDiffM": 18,
-      "comparedSamples": 8,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.351,
-        "lat": -36.84563,
-        "lng": 174.862417,
-        "profileElevation": 18,
-        "referenceElevation": 0,
-        "absDiffM": 18
-      }
-    },
-    {
-      "id": "tahuna-torea",
-      "meanAbsDiffM": 5.5,
-      "maxAbsDiffM": 13,
-      "comparedSamples": 16,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.278,
-        "lat": -36.86468,
-        "lng": 174.879814,
-        "profileElevation": 4,
-        "referenceElevation": 17,
-        "absDiffM": 13
-      }
-    },
-    {
-      "id": "tamaki-drive",
-      "meanAbsDiffM": 6.3,
-      "maxAbsDiffM": 23,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.47,
-        "lat": -36.845843,
-        "lng": 174.8224,
-        "profileElevation": 7,
-        "referenceElevation": 30,
-        "absDiffM": 23
-      }
-    },
-    {
-      "id": "tapapakanga-coastal-loop",
-      "meanAbsDiffM": 5.7,
-      "maxAbsDiffM": 20,
-      "comparedSamples": 29,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.802,
-        "lat": -36.977386,
-        "lng": 175.25839,
-        "profileElevation": 21,
-        "referenceElevation": 41,
-        "absDiffM": 20
-      }
-    },
-    {
-      "id": "tapapakanga-historic-loop",
-      "meanAbsDiffM": 6.5,
-      "maxAbsDiffM": 20,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.534,
-        "lat": -36.974933,
-        "lng": 175.257524,
-        "profileElevation": 23,
-        "referenceElevation": 3,
-        "absDiffM": 20
-      }
-    },
-    {
-      "id": "tawharanui-ecology",
-      "meanAbsDiffM": 8.5,
-      "maxAbsDiffM": 24,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 1.376,
-        "lat": -36.372948,
-        "lng": 174.848163,
-        "profileElevation": 60,
-        "referenceElevation": 36,
-        "absDiffM": 24
-      }
-    },
-    {
-      "id": "tawharanui-point-loop",
-      "meanAbsDiffM": 11.1,
-      "maxAbsDiffM": 68,
-      "comparedSamples": 30,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 2.23,
-        "lat": -36.370972,
-        "lng": 174.858421,
-        "profileElevation": 80,
-        "referenceElevation": 12,
-        "absDiffM": 68
-      }
-    },
-    {
-      "id": "tawhitokino-beach-path",
-      "meanAbsDiffM": 9.4,
-      "maxAbsDiffM": 38,
-      "comparedSamples": 18,
-      "nullSamples": 0,
-      "worst": {
-        "distanceKm": 0.94,
-        "lat": -36.939231,
-        "lng": 175.204536,
-        "profileElevation": 38,
-        "referenceElevation": 0,
-        "absDiffM": 38
-      }
-    },
-    {
-      "id": "te-ara-ki-uta-ki-tai",
-      "meanAbsDiffM": 4.9,
+      "inputHash": "71530a6bd4e7",
+      "classification": "passed",
+      "meanAbsDiffM": 6.4,
       "maxAbsDiffM": 14,
-      "comparedSamples": 14,
+      "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0,
-        "lat": -36.866156,
-        "lng": 174.837901,
-        "profileElevation": 21,
-        "referenceElevation": 35,
+        "distanceKm": 2.569,
+        "lat": -36.958893,
+        "lng": 174.621532,
+        "profileElevation": 81,
+        "referenceElevation": 95,
         "absDiffM": 14
       }
     },
     {
+      "id": "st-heliers-achilles-point",
+      "inputHash": "30e05ed8987f",
+      "classification": "passed",
+      "meanAbsDiffM": 10.9,
+      "maxAbsDiffM": 17,
+      "comparedSamples": 8,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0.468,
+        "lat": -36.84563,
+        "lng": 174.862417,
+        "profileElevation": 17,
+        "referenceElevation": 34,
+        "absDiffM": 17
+      }
+    },
+    {
+      "id": "tahuna-torea",
+      "inputHash": "ffb9abfee878",
+      "classification": "passed",
+      "meanAbsDiffM": 4.2,
+      "maxAbsDiffM": 12,
+      "comparedSamples": 16,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0.464,
+        "lat": -36.865821,
+        "lng": 174.880732,
+        "profileElevation": 5,
+        "referenceElevation": 17,
+        "absDiffM": 12
+      }
+    },
+    {
+      "id": "tamaki-drive",
+      "inputHash": "11e9042a9d30",
+      "classification": "passed",
+      "meanAbsDiffM": 4.9,
+      "maxAbsDiffM": 11,
+      "comparedSamples": 30,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0,
+        "lat": -36.846678,
+        "lng": 174.826523,
+        "profileElevation": 26,
+        "referenceElevation": 37,
+        "absDiffM": 11
+      }
+    },
+    {
+      "id": "tapapakanga-coastal-loop",
+      "inputHash": "e8389ee27a47",
+      "classification": "passed",
+      "meanAbsDiffM": 4,
+      "maxAbsDiffM": 10,
+      "comparedSamples": 29,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0.855,
+        "lat": -36.977785,
+        "lng": 175.25819,
+        "profileElevation": 19,
+        "referenceElevation": 29,
+        "absDiffM": 10
+      }
+    },
+    {
+      "id": "tapapakanga-historic-loop",
+      "inputHash": "07229c25eac8",
+      "classification": "passed",
+      "meanAbsDiffM": 3.8,
+      "maxAbsDiffM": 10,
+      "comparedSamples": 30,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 0.059,
+        "lat": -36.974323,
+        "lng": 175.255319,
+        "profileElevation": 14,
+        "referenceElevation": 24,
+        "absDiffM": 10
+      }
+    },
+    {
+      "id": "tawharanui-ecology",
+      "inputHash": "9aa24dd61d5d",
+      "classification": "passed",
+      "meanAbsDiffM": 4.4,
+      "maxAbsDiffM": 14,
+      "comparedSamples": 30,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 1.101,
+        "lat": -36.371052,
+        "lng": 174.847035,
+        "profileElevation": 62,
+        "referenceElevation": 76,
+        "absDiffM": 14
+      }
+    },
+    {
+      "id": "tawharanui-point-loop",
+      "inputHash": "63077414d96a",
+      "classification": "passed",
+      "meanAbsDiffM": 4.7,
+      "maxAbsDiffM": 14,
+      "comparedSamples": 30,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 5.417,
+        "lat": -36.376114,
+        "lng": 174.832478,
+        "profileElevation": 61,
+        "referenceElevation": 47,
+        "absDiffM": 14
+      }
+    },
+    {
+      "id": "tawhitokino-beach-path",
+      "inputHash": "d5fd7e0a2bac",
+      "classification": "passed",
+      "meanAbsDiffM": 11.8,
+      "maxAbsDiffM": 47,
+      "comparedSamples": 18,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 1.358,
+        "lat": -36.93827,
+        "lng": 175.201661,
+        "profileElevation": 0,
+        "referenceElevation": 47,
+        "absDiffM": 47
+      }
+    },
+    {
+      "id": "te-ara-ki-uta-ki-tai",
+      "inputHash": "881dc7536832",
+      "classification": "passed",
+      "meanAbsDiffM": 3.9,
+      "maxAbsDiffM": 8,
+      "comparedSamples": 14,
+      "nullSamples": 0,
+      "worst": {
+        "distanceKm": 1.949,
+        "lat": -36.877226,
+        "lng": 174.852778,
+        "profileElevation": 25,
+        "referenceElevation": 33,
+        "absDiffM": 8
+      }
+    },
+    {
       "id": "te-atatu-peninsula",
-      "meanAbsDiffM": 6.4,
-      "maxAbsDiffM": 20,
+      "inputHash": "f182e1a13f13",
+      "classification": "passed",
+      "meanAbsDiffM": 5.4,
+      "maxAbsDiffM": 18,
       "comparedSamples": 25,
       "nullSamples": 0,
       "worst": {
@@ -674,14 +771,16 @@
         "lat": -36.860937,
         "lng": 174.649979,
         "profileElevation": 20,
-        "referenceElevation": 40,
-        "absDiffM": 20
+        "referenceElevation": 38,
+        "absDiffM": 18
       }
     },
     {
       "id": "te-henga-walkway",
-      "meanAbsDiffM": 20,
-      "maxAbsDiffM": 55,
+      "inputHash": "73fc17e8d91f",
+      "classification": "passed",
+      "meanAbsDiffM": 4.2,
+      "maxAbsDiffM": 13,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
@@ -689,35 +788,39 @@
         "lat": -36.853767,
         "lng": 174.428586,
         "profileElevation": 59,
-        "referenceElevation": 4,
-        "absDiffM": 55
+        "referenceElevation": 46,
+        "absDiffM": 13
       }
     },
     {
       "id": "te-waha-point",
-      "meanAbsDiffM": 27.4,
-      "maxAbsDiffM": 66,
+      "inputHash": "b2b3763863f6",
+      "classification": "flagged",
+      "meanAbsDiffM": 7.9,
+      "maxAbsDiffM": 54,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.014,
-        "lat": -36.933456,
-        "lng": 174.456925,
-        "profileElevation": 99,
-        "referenceElevation": 33,
-        "absDiffM": 66
+        "distanceKm": 0.338,
+        "lat": -36.934456,
+        "lng": 174.454547,
+        "profileElevation": 80,
+        "referenceElevation": 26,
+        "absDiffM": 54
       }
     },
     {
       "id": "te-whau-pathway",
-      "meanAbsDiffM": 4.4,
+      "inputHash": "8ad1a55187a0",
+      "classification": "passed",
+      "meanAbsDiffM": 6.6,
       "maxAbsDiffM": 15,
       "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.397,
-        "lat": -36.863135,
-        "lng": 174.656155,
+        "distanceKm": 0.794,
+        "lat": -36.866137,
+        "lng": 174.655269,
         "profileElevation": 0,
         "referenceElevation": 15,
         "absDiffM": 15
@@ -725,82 +828,94 @@
     },
     {
       "id": "totara-bridle",
-      "meanAbsDiffM": 4.7,
+      "inputHash": "dc84f1575446",
+      "classification": "passed",
+      "meanAbsDiffM": 3.9,
       "maxAbsDiffM": 11,
       "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.102,
-        "lat": -37.001437,
-        "lng": 174.922669,
-        "profileElevation": 66,
-        "referenceElevation": 77,
+        "distanceKm": 1.434,
+        "lat": -37.001067,
+        "lng": 174.912599,
+        "profileElevation": 60,
+        "referenceElevation": 71,
         "absDiffM": 11
       }
     },
     {
       "id": "tuff-crater",
-      "meanAbsDiffM": 6.2,
-      "maxAbsDiffM": 28,
+      "inputHash": "ede50f708471",
+      "classification": "passed",
+      "meanAbsDiffM": 4.2,
+      "maxAbsDiffM": 12,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.8,
-        "lat": -36.804388,
-        "lng": 174.753933,
-        "profileElevation": 6,
-        "referenceElevation": 34,
-        "absDiffM": 28
+        "distanceKm": 2,
+        "lat": -36.803607,
+        "lng": 174.755712,
+        "profileElevation": 0,
+        "referenceElevation": 12,
+        "absDiffM": 12
       }
     },
     {
       "id": "waiatarua-reserve",
-      "meanAbsDiffM": 3.1,
-      "maxAbsDiffM": 6,
+      "inputHash": "2db483da1c94",
+      "classification": "passed",
+      "meanAbsDiffM": 2.8,
+      "maxAbsDiffM": 7,
       "comparedSamples": 29,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.424,
-        "lat": -36.881073,
-        "lng": 174.8267,
-        "profileElevation": 28,
-        "referenceElevation": 34,
-        "absDiffM": 6
+        "distanceKm": 0,
+        "lat": -36.883002,
+        "lng": 174.823286,
+        "profileElevation": 33,
+        "referenceElevation": 26,
+        "absDiffM": 7
       }
     },
     {
       "id": "wairoa-loop-suspension-bridge",
-      "meanAbsDiffM": 12.8,
-      "maxAbsDiffM": 33,
+      "inputHash": "37a7338c911b",
+      "classification": "passed",
+      "meanAbsDiffM": 8,
+      "maxAbsDiffM": 22,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.451,
-        "lat": -37.112549,
-        "lng": 175.118432,
-        "profileElevation": 200,
-        "referenceElevation": 167,
-        "absDiffM": 33
+        "distanceKm": 0.075,
+        "lat": -37.112163,
+        "lng": 175.121338,
+        "profileElevation": 160,
+        "referenceElevation": 182,
+        "absDiffM": 22
       }
     },
     {
       "id": "waitawa-kereru",
-      "meanAbsDiffM": 9.7,
-      "maxAbsDiffM": 26,
+      "inputHash": "dc15e08e2e4a",
+      "classification": "passed",
+      "meanAbsDiffM": 5.9,
+      "maxAbsDiffM": 20,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.31,
-        "lat": -36.932798,
-        "lng": 175.141713,
-        "profileElevation": 41,
-        "referenceElevation": 15,
-        "absDiffM": 26
+        "distanceKm": 0.466,
+        "lat": -36.933138,
+        "lng": 175.141302,
+        "profileElevation": 56,
+        "referenceElevation": 76,
+        "absDiffM": 20
       }
     },
     {
       "id": "waterview-shared-path",
-      "meanAbsDiffM": 6.1,
+      "inputHash": "697f211bb364",
+      "classification": "passed",
+      "meanAbsDiffM": 5.2,
       "maxAbsDiffM": 15,
       "comparedSamples": 30,
       "nullSamples": 0,
@@ -815,21 +930,25 @@
     },
     {
       "id": "wenderholm-perimeter",
-      "meanAbsDiffM": 16.8,
-      "maxAbsDiffM": 41,
+      "inputHash": "0f360da96bc6",
+      "classification": "passed",
+      "meanAbsDiffM": 6.9,
+      "maxAbsDiffM": 25,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.95,
-        "lat": -36.538451,
-        "lng": 174.714864,
-        "profileElevation": 129,
-        "referenceElevation": 88,
-        "absDiffM": 41
+        "distanceKm": 0.844,
+        "lat": -36.537632,
+        "lng": 174.714977,
+        "profileElevation": 108,
+        "referenceElevation": 133,
+        "absDiffM": 25
       }
     },
     {
       "id": "weona-westmere-coastal",
+      "inputHash": "108984d73b86",
+      "classification": "passed",
       "meanAbsDiffM": 8.1,
       "maxAbsDiffM": 13,
       "comparedSamples": 16,
@@ -845,16 +964,18 @@
     },
     {
       "id": "westhaven-promenade",
-      "meanAbsDiffM": 4.4,
+      "inputHash": "713aeb3a795b",
+      "classification": "passed",
+      "meanAbsDiffM": 4.9,
       "maxAbsDiffM": 14,
       "comparedSamples": 16,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0,
-        "lat": -36.840243,
-        "lng": 174.739418,
-        "profileElevation": 6,
-        "referenceElevation": 20,
+        "distanceKm": 4.112,
+        "lat": -36.842684,
+        "lng": 174.765001,
+        "profileElevation": 4,
+        "referenceElevation": 18,
         "absDiffM": 14
       }
     }

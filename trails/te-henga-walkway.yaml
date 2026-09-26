@@ -441,5 +441,5 @@ sourceIds: ["relation/17056983"]
 reviewNotes: "Geometry traced from OSM relation 17056983; provenance corrected from manual to OSM."
 knownIssues:
   - code: elevation-crosscheck
-    reason: "nzdem8m LiDAR profile disagrees with SRTM by up to 55m."
+    reason: "nzdem8m contour-interpolated profile disagrees with SRTM by up to 55m."
     acknowledgedOn: "2026-08-19"

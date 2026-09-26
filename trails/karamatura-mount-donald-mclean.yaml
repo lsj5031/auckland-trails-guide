@@ -370,5 +370,5 @@ knownIssues:
     reason: "Path covers the track proper but not the connector from the Huia Road carpark; the nearest traced point is ~0.5 km away."
     acknowledgedOn: "2026-08-19"
   - code: elevation-crosscheck
-    reason: "nzdem8m LiDAR profile disagrees with SRTM by up to 65m on the steep descent off Donald McLean ridge (SRTM 30m cells average the adjacent ridge, reading ~230m where LiDAR puts the track at ~165m)."
+    reason: "nzdem8m contour-interpolated profile disagrees with SRTM by up to 65m on the steep descent off Donald McLean ridge (SRTM 30m cells average the adjacent ridge, reading ~230m where the nzdem8m sample puts the track at ~165m); source quality is contour interpolation, not LiDAR — re-review with LiDAR reference before treating the profile as terrain-analysis grade."
     acknowledgedOn: "2026-08-19"

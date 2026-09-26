@@ -68,8 +68,10 @@ If the audit JSON is stale, regenerate it with:
 node scripts/build-route-audit-view.mjs   # fetches latest Auckland Council paths
 ```
 
-Profiles use the LINZ national 8m DEM (`nzdem8m`, LiDAR-derived, via
-OpenTopoData) as the primary elevation source. The elevation cross-check
+Profiles use the LINZ national 8m DEM (`nzdem8m`, via OpenTopoData) as the
+primary elevation source. OpenTopoData describes `nzdem8m` as an interpolation
+of LINZ 1:50,000 20 m contours — a cartographic product suitable for
+visualisation, **not** the modern LiDAR-derived DEM. The elevation cross-check
 compares every committed profile against the independent SRTM 30m DEM —
 regenerate its report after changing trail geometry:
 
