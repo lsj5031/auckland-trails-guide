@@ -27,6 +27,7 @@ import { parseTrailYaml } from './lib/schema.mjs';
 const TRAILS_DIR = path.join(import.meta.dirname, '..', 'trails');
 const OUTPUT_DIR = path.join(import.meta.dirname, '..', 'public', 'trails');
 const SUMMARIES_FILE = path.join(import.meta.dirname, '..', 'public', 'trail-summaries.json');
+const CROSSCHECK_FILE = path.join(import.meta.dirname, '..', 'public', 'elevation-crosscheck.json');
 const ONLY = (process.argv.indexOf('--only') >= 0) ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const NO_ELEVATION = process.argv.includes('--no-elevation');
 const OFFLINE = process.argv.includes('--offline');
@@ -34,6 +35,27 @@ const REFRESH_ELEVATION = process.argv.includes('--refresh-elevation');
 
 // Pace map (min/km) by difficulty
 const PACE = { Easy: 10, Moderate: 12, Hard: 15 };
+
+/** Classification result from the most recent cross-check run, keyed by trail id. */
+function loadCrosscheckClassifications() {
+  try {
+    const report = JSON.parse(fs.readFileSync(CROSSCHECK_FILE, 'utf8'));
+    return new Map(report.trails.map((t) => [t.id, t.classification]));
+  } catch {
+    return new Map(); // report absent/ unreadable → no stamps (eligible stays false)
+  }
+}
+const CROSSCHECK = loadCrosscheckClassifications();
+
+/**
+ * Terrain-3D eligibility (plan B5/D2): 3D is data-driven from the elevation
+ * cross-check — a route whose profile evidence passed the independent reference
+ * DEM comparison is eligible; everything else is not (false, not absent, so a
+ * missing report can never look like approval).
+ */
+function deriveTerrain3d(classification) {
+  return { eligible: classification === 'passed' };
+}
 
 /**
  * Extract the walking time that council-sourced descriptions embed
@@ -398,6 +420,7 @@ async function syncTrail(input, existingTrail) {
             retrievedOn: reviewedOn,
             ...(gapSamples > 0 ? { gapSamples, gapNote: 'no-data cells (water/coverage) filled from nearest valid sample' } : {}),
           },
+    terrain3d: deriveTerrain3d(CROSSCHECK.get(input.id)),
   };
 }
 
@@ -592,6 +615,7 @@ async function syncTrailOffline(input, existingTrail) {
     },
     // Preserve committed provenance verbatim (offline never re-queries sources).
     elevationSource: existingTrail.elevationSource,
+    terrain3d: deriveTerrain3d(CROSSCHECK.get(input.id)),
   };
 }
 

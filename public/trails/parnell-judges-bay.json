@@ -644,5 +644,8 @@
     "retrievedOn": "2026-05-22",
     "gapSamples": 2,
     "gapNote": "no-data cells (water/coverage) filled from nearest valid sample"
+  },
+  "terrain3d": {
+    "eligible": true
   }
 }

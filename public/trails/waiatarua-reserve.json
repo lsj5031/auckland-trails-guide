@@ -498,5 +498,8 @@
     "dataset": "nzdem8m",
     "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
     "retrievedOn": "2026-05-22"
+  },
+  "terrain3d": {
+    "eligible": true
   }
 }
