@@ -1,5 +1,5 @@
 import React, { useState, Suspense, useEffect } from 'react';
-import { loadAllTrails, loadTrailSummaries } from './trail-repository';
+import { getTrailById, loadTrailSummaries } from './trail-repository';
 import type { Trail, TrailSummary } from './types';
 import Sidebar from './components/Sidebar';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -21,20 +21,16 @@ export default function App() {
   const filterFamilyBiking = route.familyBiking;
   const searchQuery = route.query;
   const [summaries, setSummaries] = useState<TrailSummary[] | null>(null);
-  const [trails, setTrails] = useState<Trail[] | null>(null);
+  const [trailsById, setTrailsById] = useState<Record<string, Trail | undefined>>({});
 
-  // Load trail data once, deferring the chunk fetches until the browser is
-  // idle after first paint. Summaries (list metadata) arrive first so the list
-  // renders quickly; the full data (path geometry + elevation) follows for the
-  // map and detail view.
+  // Load the lightweight list metadata once, deferring the fetch until the
+  // browser is idle after first paint so the list renders without waiting on
+  // any trail geometry.
   useEffect(() => {
     let cancelled = false;
     const cancelIdle = scheduleWhenIdle(() => {
       loadTrailSummaries().then((loaded) => {
         if (!cancelled) setSummaries(loaded);
-      });
-      loadAllTrails().then((loaded) => {
-        if (!cancelled) setTrails(loaded);
       });
     });
     return () => {
@@ -42,6 +38,17 @@ export default function App() {
       cancelIdle();
     };
   }, []);
+
+  // Fetch the selected trail's geometry on demand, caching each result by id
+  // so returning to a previously viewed trail needs no extra request.
+  useEffect(() => {
+    if (!activeTrailId) return;
+    let cancelled = false;
+    getTrailById(activeTrailId).then((trail) => {
+      if (!cancelled) setTrailsById((previous) => ({ ...previous, [activeTrailId]: trail }));
+    });
+    return () => { cancelled = true; };
+  }, [activeTrailId]);
 
   // Keep the selected trail, filter, and search in sync with the URL hash
   // (deep links, back/forward).
@@ -92,7 +99,7 @@ export default function App() {
     );
   }
 
-  const activeTrail = trails?.find((trail) => trail.id === activeTrailId);
+  const activeTrail = activeTrailId ? trailsById[activeTrailId] : undefined;
 
   return (
     <ErrorBoundary>
@@ -114,17 +121,14 @@ export default function App() {
 
         <div className="flex-1 relative h-1/2 md:h-full w-full">
           <Suspense fallback={<MapFallback />}>
-            {trails ? (
-              <TrailMap
-                trails={trails}
-                activeTrailId={activeTrailId}
-                onTrailSelect={handleTrailSelect}
-                filterFamilyBiking={filterFamilyBiking}
-                searchQuery={searchQuery}
-              />
-            ) : (
-              <MapFallback />
-            )}
+            <TrailMap
+              summaries={summaries}
+              activeTrail={activeTrail ?? null}
+              activeTrailId={activeTrailId}
+              onTrailSelect={handleTrailSelect}
+              filterFamilyBiking={filterFamilyBiking}
+              searchQuery={searchQuery}
+            />
           </Suspense>
         </div>
       </div>

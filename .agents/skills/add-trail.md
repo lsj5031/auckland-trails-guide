@@ -13,6 +13,8 @@ YAML authoring, syncing, verification, gotchas, and deployment.
 - The trail's geometry should come from OSM (most common case).
 
 **Do NOT use this skill for:**
+- Auckland Council AKL Paths trails — scaffold from the council layer instead:
+  `node scripts/scaffold-council-trail.mjs --objectid <n>` (see README).
 - Trails sourced from GPX files. See README.md "Syncing trail geometry" instead.
 - Trails sourced from OSM relations. The workflow is different (`osmRelation` key).
 - Fixing bugs in the sync pipeline itself. That's in `scripts/lib/`.
@@ -158,7 +160,7 @@ parking:
   coordinate: { lng: XXX.XXXX, lat: -XX.XXXX }
 source:
   osmWays: [id1, id2, id3, ...]   # Numeric OSM way IDs
-sourceUrl: "https://www.openstreetmap.org/way/firstWayId"  # First way's URL
+  sourceUrl: "https://www.openstreetmap.org/way/firstWayId"  # First way's URL
 geometrySource: "osm"
 quality: "partial"       # "partial" for OSM-sourced unless verified in person
 reviewedOn: "YYYY-MM-DD" # Today's date
@@ -177,7 +179,7 @@ sourceIds: ["way/id1", "way/id2", "way/id3", ...]  # String format: "way/NNN"
 | `familyBiking` | Yes | Almost always `false` |
 | `parking.*` | Yes | At minimum: name, coordinate |
 | `source.osmWays` | Yes | Array of numeric OSM way IDs |
-| `sourceUrl` | Yes | URL to the first OSM way |
+| `source.sourceUrl` | Yes | URL to the first OSM way |
 | `geometrySource` | Yes | Always `"osm"` for this workflow |
 | `quality` | Yes | Use `"partial"` for OSM; `"verified"` only if ground-truthed |
 | `reviewedOn` | Yes | ISO date string |
@@ -256,7 +258,7 @@ node scripts/sync-trails.mjs --only trail-id
 ```
 
 This fetches elevation data (caches locally) and produces the final
-`src/generated-trails.ts` entry.
+`public/trails/<id>.json` entry.
 
 ---
 
@@ -301,7 +303,7 @@ After deploying (Step 7), navigate to the deployed URL and:
 ## Step 7: Commit and Deploy
 
 ```bash
-git add trails/trail-id.yaml src/generated-trails.ts public/route-audit-data.json
+git add trails/trail-id.yaml public/trails/trail-id.json public/trail-summaries.json public/route-audit-data.json
 git commit -m "feat(trails): add Trail Name (X.Xkm)"
 npm run build
 npx wrangler pages deploy dist --project-name=auckland-trails-guide
@@ -441,6 +443,9 @@ Only set `true` if:
 ## Quick Reference: Commands
 
 ```bash
+# Scaffold a council trail from its ArcGIS OBJECTID
+node scripts/scaffold-council-trail.mjs --objectid <n> --dry-run
+
 # Sync one trail (fast, skip elevation)
 node scripts/sync-trails.mjs --only <id> --no-elevation
 

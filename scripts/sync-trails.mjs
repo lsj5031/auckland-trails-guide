@@ -1,232 +1,91 @@
 #!/usr/bin/env node
 /**
  * sync-trails.mjs — reads authored YAML files from trails/ and produces
- * src/generated-trails.ts with fully-resolved geometry (path, distance,
+ * public/trails/<id>.json (one file per trail, plus a lightweight
+ * public/trail-summaries.json) with fully-resolved geometry (path, distance,
  * elevation profile) sourced from OSM, GPX files, or manual coordinates.
  *
  * Usage:
  *   node scripts/sync-trails.mjs                # sync all trails
  *   node scripts/sync-trails.mjs --only <id>    # sync one trail
  *   node scripts/sync-trails.mjs --no-elevation  # skip elevation API
- *   node scripts/sync-trails.mjs --offline       # cache only, no network
+ *   node scripts/sync-trails.mjs --offline       # deterministic regen, no network (uses committed JSON)
+ *   node scripts/sync-trails.mjs --refresh-elevation  # reuse existing geometry,
+ *                                                     # refresh elevation + duration only
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fetchRelation, fetchWaysById, fetchWaysForTrail } from './lib/overpass.mjs';
-import { haversineKm, pathDistanceKm, simplifyPath, formatPathArray } from './lib/utils.mjs';
+import { haversineKm, pathDistanceKm, simplifyPath } from './lib/utils.mjs';
 import { chainWays, dedupePath } from './lib/stitch-ways.mjs';
 import { parseGpx } from './lib/gpx.mjs';
 import { fetchElevations, buildElevationProfile } from './lib/elevation.mjs';
+import { fetchCouncilFeature, councilSourceId } from './lib/council.mjs';
+import { parseTrailYaml } from './lib/schema.mjs';
 
 const TRAILS_DIR = path.join(import.meta.dirname, '..', 'trails');
-const OUTPUT_FILE = path.join(import.meta.dirname, '..', 'src', 'generated-trails.ts');
-const SUMMARIES_FILE = path.join(import.meta.dirname, '..', 'src', 'generated-trail-summaries.ts');
+const OUTPUT_DIR = path.join(import.meta.dirname, '..', 'public', 'trails');
+const SUMMARIES_FILE = path.join(import.meta.dirname, '..', 'public', 'trail-summaries.json');
 const ONLY = (process.argv.indexOf('--only') >= 0) ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const NO_ELEVATION = process.argv.includes('--no-elevation');
 const OFFLINE = process.argv.includes('--offline');
+const REFRESH_ELEVATION = process.argv.includes('--refresh-elevation');
 
 // Pace map (min/km) by difficulty
 const PACE = { Easy: 10, Moderate: 12, Hard: 15 };
 
+/**
+ * Extract the walking time that council-sourced descriptions embed
+ * ("Walking time is about N minutes"). Returns null when absent.
+ */
+function councilWalkingMinutes(description) {
+  const match = (description ?? '').match(/[Ww]alking time is about (\d+)\s*minutes?/);
+  return match ? parseInt(match[1], 10) : null;
+}
+
 function loadYaml(filePath) {
   const text = fs.readFileSync(filePath, 'utf8');
-  return parseSimpleYaml(text);
+  return parseTrailYaml(text, filePath);
 }
 
-/**
- * Minimal YAML parser for flat key: value lines and nested objects.
- * Handles the subset we need — no dependency on a YAML library.
- */
-function parseSimpleYaml(text) {
-  const result = {};
-  const lines = text.split('\n');
-  let i = 0;
-
-  function parseValue(v) {
-    v = v.trim();
-    if (v === 'true') return true;
-    if (v === 'false') return false;
-    // Handle nested arrays and objects
-    if (v.startsWith('[') && v.endsWith(']')) {
-      const inner = v.slice(1, -1).trim();
-      if (inner === '') return [];
-      return inner.split(',').map((s) => parseValue(s.trim()));
-    }
-    if (v.startsWith('{') && v.endsWith('}')) {
-      const inner = v.slice(1, -1).trim();
-      if (inner === '') return {};
-      const obj = {};
-      for (const pair of inner.split(',')) {
-        const c = pair.indexOf(':');
-        if (c >= 0) obj[pair.slice(0, c).trim()] = parseValue(pair.slice(c + 1).trim());
-      }
-      return obj;
-    }
-    if (/^-?\d+\.?\d*$/.test(v)) return parseFloat(v);
-    if (/^'.*'$/.test(v)) return v.slice(1, -1);
-    if (/^".*"$/.test(v)) return v.slice(1, -1);
-    return v;
-  }
-
-  function advance() {
-    while (i < lines.length && (lines[i].trim() === '' || lines[i].trim().startsWith('#'))) i++;
-    return i < lines.length;
-  }
-
-  function parseObject(indent = 0) {
-    const obj = {};
-    while (i < lines.length) {
-      const line = lines[i];
-      const trimmed = line.trimStart();
-      if (trimmed === '' || trimmed.startsWith('#')) { i++; continue; }
-      const lineIndent = line.length - trimmed.length;
-      if (lineIndent < indent) break;
-      if (lineIndent > indent) { i++; continue; }
-
-      const colonIdx = trimmed.indexOf(':');
-      if (colonIdx === -1) { i++; continue; }
-      const key = trimmed.slice(0, colonIdx).trim();
-      let value = trimmed.slice(colonIdx + 1).trim();
-
-      if (value === '') {
-        // Nested object or list
-        i++;
-        if (i < lines.length && (lines[i].trim().startsWith('-') || lines[i].includes(':'))) {
-          if (lines[i].trim().startsWith('-')) {
-            // Array
-            const arr = [];
-            while (i < lines.length && lines[i].trimStart().startsWith('-')) {
-              const itemVal = lines[i].trimStart().slice(1).trim();
-              arr.push(parseValue(itemVal));
-              i++;
-            }
-            obj[key] = arr;
-          } else {
-            obj[key] = parseObject(lineIndent + 2);
-          }
-          continue;
-        }
-        obj[key] = null;
-        continue;
-      }
-
-      // Handle inline arrays: [a, b, c]
-      if (value.startsWith('[') && value.endsWith(']')) {
-        obj[key] = value.slice(1, -1).split(',').map((s) => parseValue(s.trim()));
-      } else if (value.startsWith('{') && value.endsWith('}')) {
-        obj[key] = parseInlineObject(value);
-      } else {
-        obj[key] = parseValue(value);
-      }
-      i++;
-    }
-    return obj;
-  }
-
-  function parseInlineObject(str) {
-    const inner = str.slice(1, -1).trim();
-    const pairs = inner.split(',').map((s) => s.trim());
-    const obj = {};
-    for (const pair of pairs) {
-      const c = pair.indexOf(':');
-      if (c >= 0) obj[pair.slice(0, c).trim()] = parseValue(pair.slice(c + 1).trim());
-    }
-    return obj;
-  }
-
-  if (!advance()) return result;
-  return parseObject(0);
+/** Canonical serialization of a trail, shared by the per-trail files and the
+ *  version hash so the two can never disagree. */
+function serializeTrail(trail) {
+  return JSON.stringify(trail, null, 2) + '\n';
 }
 
-/** Write generated-trails.ts */
+/** 12-char hex content hash, matching what vite.config.ts injects. */
+function contentHash(text) {
+  return createHash('sha256').update(text).digest('hex').slice(0, 12);
+}
+
+/** Write one public/trails/<id>.json per trail */
 function writeGenerated(trails) {
-  // Import trails from data.ts for legacy compatibility
-  const lines = [
-    '// AUTO-GENERATED by scripts/sync-trails.mjs — do not edit.',
-    '// To regenerate: node scripts/sync-trails.mjs',
-    `// Generated: ${new Date().toISOString()}`,
-    '',
-    "import type { Trail } from './types';",
-    '',
-    '/** Trails whose geometry is derived from OSM, GPX, or manual coordinates via sync-trails. */',
-    'export const GENERATED_TRAILS: Trail[] = [',
-  ];
-
-  for (const t of trails) {
-    const indent = '  ';
-    lines.push(`${indent}{`);
-    lines.push(`${indent}  id: "${t.id}",`);
-    lines.push(`${indent}  name: "${esc(t.name)}",`);
-    lines.push(`${indent}  description: "${esc(t.description)}",`);
-    lines.push(`${indent}  durationMinutes: ${t.durationMinutes},`);
-    lines.push(`${indent}  distanceKm: ${t.distanceKm},`);
-    lines.push(`${indent}  familyBiking: ${t.familyBiking},`);
-    lines.push(`${indent}  difficulty: "${t.difficulty}",`);
-    lines.push(`${indent}  parking: {`);
-    lines.push(`${indent}    name: "${esc(t.parking.name)}",`);
-    lines.push(`${indent}    description: "${esc(t.parking.description)}",`);
-    lines.push(`${indent}    coordinate: { lng: ${t.parking.coordinate.lng}, lat: ${t.parking.coordinate.lat} },`);
-    lines.push(`${indent}  },`);
-    lines.push(`${indent}  path: [`);
-    lines.push(formatPathArray(t.path));
-    lines.push(`${indent}  ],`);
-    lines.push(`${indent}  geometry: {`);
-    lines.push(`${indent}    source: "${t.geometry.source}",`);
-    lines.push(`${indent}    quality: "${t.geometry.quality}",`);
-    lines.push(`${indent}    reviewedOn: "${t.geometry.reviewedOn}",`);
-    lines.push(`${indent}    sourceIds: [${t.geometry.sourceIds.map((id) => `"${id}"`).join(', ')}],`);
-    if (t.geometry.sourceUrl) lines.push(`${indent}    sourceUrl: "${esc(t.geometry.sourceUrl)}",`);
-    if (t.geometry.notes) lines.push(`${indent}    notes: "${esc(t.geometry.notes)}",`);
-    lines.push(`${indent}  },`);
-    lines.push(`${indent}  elevationProfile: [`);
-    for (const ep of t.elevationProfile) {
-      lines.push(`${indent}    { distance: ${ep.distance}, elevation: ${ep.elevation} },`);
-    }
-    lines.push(`${indent}  ],`);
-    lines.push(`${indent}},`);
+  fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  for (const trail of trails) {
+    const file = path.join(OUTPUT_DIR, `${trail.id}.json`);
+    fs.writeFileSync(file, serializeTrail(trail));
   }
-
-  lines.push('];');
-  fs.writeFileSync(OUTPUT_FILE, lines.join('\n') + '\n');
 }
 
-/** Write generated-trail-summaries.ts (lightweight list metadata, no geometry). */
+/** Write public/trail-summaries.json (lightweight list metadata, no geometry).
+ *  Each entry carries its trail's content hash so editing one trail only
+ *  invalidates that trail's fetch. */
 function writeSummaries(trails) {
-  const lines = [
-    '// AUTO-GENERATED by scripts/sync-trails.mjs — do not edit.',
-    '// To regenerate: node scripts/sync-trails.mjs',
-    `// Generated: ${new Date().toISOString()}`,
-    '',
-    "import type { TrailSummary } from './types';",
-    '',
-    '/** Lightweight per-trail metadata for the list view (no path/elevation). */',
-    'export const TRAIL_SUMMARIES: TrailSummary[] = [',
-  ];
-
-  for (const t of trails) {
-    const indent = '  ';
-    lines.push(`${indent}{`);
-    lines.push(`${indent}  id: "${t.id}",`);
-    lines.push(`${indent}  name: "${esc(t.name)}",`);
-    lines.push(`${indent}  description: "${esc(t.description)}",`);
-    lines.push(`${indent}  durationMinutes: ${t.durationMinutes},`);
-    lines.push(`${indent}  distanceKm: ${t.distanceKm},`);
-    lines.push(`${indent}  familyBiking: ${t.familyBiking},`);
-    lines.push(`${indent}  difficulty: "${t.difficulty}",`);
-    lines.push(`${indent}  parking: {`);
-    lines.push(`${indent}    name: "${esc(t.parking.name)}",`);
-    lines.push(`${indent}    description: "${esc(t.parking.description)}",`);
-    lines.push(`${indent}    coordinate: { lng: ${t.parking.coordinate.lng}, lat: ${t.parking.coordinate.lat} },`);
-    lines.push(`${indent}  },`);
-    lines.push(`${indent}},`);
-  }
-
-  lines.push('];');
-  fs.writeFileSync(SUMMARIES_FILE, lines.join('\n') + '\n');
-}
-
-function esc(s) {
-  return s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
+  const summaries = trails.map((t) => ({
+    id: t.id,
+    name: t.name,
+    description: t.description,
+    durationMinutes: t.durationMinutes,
+    distanceKm: t.distanceKm,
+    familyBiking: t.familyBiking,
+    difficulty: t.difficulty,
+    parking: t.parking,
+    version: contentHash(serializeTrail(t)),
+  }));
+  fs.writeFileSync(SUMMARIES_FILE, JSON.stringify(summaries, null, 2) + '\n');
 }
 
 // ── Resolve geometry from a TrailInput source ──
@@ -331,6 +190,16 @@ async function resolveFromGpx(gpxFile, parking) {
   };
 }
 
+async function resolveFromCouncil(council) {
+  const feature = await fetchCouncilFeature(council.objectId);
+  return {
+    path: simplifyPath(dedupePath(feature.path)),
+    sourceKind: 'council',
+    sourceRef: `Auckland Council OBJECTID ${feature.objectId}`,
+    sourceIds: [councilSourceId(feature.objectId, feature.itemId)],
+  };
+}
+
 function resolveFromManual(coords) {
   if (!Array.isArray(coords) || coords.length < 2) throw new Error('Manual coords must have ≥2 points');
   // Convert [lng, lat] arrays to { lng, lat } objects if needed
@@ -346,33 +215,19 @@ function resolveFromManual(coords) {
   };
 }
 
-// ── Main ──
-
-async function syncTrail(input) {
-  const src = input.source;
-  let resolved;
-
-  if (src.osmRelation) {
-    resolved = await resolveFromOsmRelation(src.osmRelation);
-  } else if (src.osmWays) {
-    resolved = await resolveFromOsmWays(src.osmWays, input.parking.coordinate, input.distanceKm);
-  } else if (src.gpxFile) {
-    resolved = await resolveFromGpx(src.gpxFile, input.parking.coordinate);
-  } else if (src.manual) {
-    resolved = resolveFromManual(src.manual);
-  } else {
-    throw new Error('No source defined — set one of osmRelation, osmWays, gpxFile, or manual');
-  }
-
-  const path = resolved.path;
+/**
+ * Derive the distance and walking time from a resolved path + authored input.
+ * Shared by the online sync and the offline drift-check paths so they can
+ * never disagree on these calculations.
+ */
+function deriveDistanceDuration(input, path) {
   const oneWayKm = pathDistanceKm(path);
   const start = path[0], end = path[path.length - 1];
   const startEndKm = haversineKm(start, end);
   const looksLoop = startEndKm < 0.1;
 
-  // Detect out-and-back vs loop vs one-way.
-  // Only treat as a loop if the path actually returns near its start
-  // AND the path has enough points to represent a full circuit.
+  // Only treat as a loop if the path actually returns near its start AND has
+  // enough points to represent a full circuit.
   const authDistance = input.distanceKm;
   const effectiveLoop = looksLoop && path.length >= 15;
   // Out-and-back: one-way is roughly half the authored distance (tolerance 45%)
@@ -382,7 +237,47 @@ async function syncTrail(input) {
   const distanceKm = Math.round((isOutAndBack ? oneWayKm * 2 : oneWayKm) * 100) / 100;
 
   const pace = input.paceMinPerKm ?? PACE[input.difficulty] ?? 12;
-  const durationMinutes = Math.round(distanceKm * pace / 5) * 5; // round to 5 min
+  // Prefer an explicitly-authored duration, then the walking time stated in the
+  // description (council trails embed "Walking time is about N minutes"), then
+  // a pace × distance estimate.
+  const durationMinutes = input.durationMinutes
+    ?? councilWalkingMinutes(input.description)
+    ?? Math.round(distanceKm * pace / 5) * 5; // round to 5 min
+
+  return { distanceKm, durationMinutes, looksLoop, isOutAndBack };
+}
+
+// ── Main ──
+
+async function syncTrail(input, existingTrail) {
+  const src = input.source;
+  let resolved;
+
+  if (existingTrail) {
+    // Reuse the previously-generated geometry so refreshing derived fields
+    // (elevation, duration) never requires re-downloading OSM/GPX data.
+    resolved = {
+      path: existingTrail.path,
+      sourceKind: 'existing',
+      sourceRef: 'existing generated geometry',
+      sourceIds: existingTrail.geometry?.sourceIds ?? [],
+    };
+  } else if (src.osmRelation) {
+    resolved = await resolveFromOsmRelation(src.osmRelation);
+  } else if (src.osmWays) {
+    resolved = await resolveFromOsmWays(src.osmWays, input.parking.coordinate, input.distanceKm);
+  } else if (src.gpxFile) {
+    resolved = await resolveFromGpx(src.gpxFile, input.parking.coordinate);
+  } else if (src.manual) {
+    resolved = resolveFromManual(src.manual);
+  } else if (src.council) {
+    resolved = await resolveFromCouncil(src.council);
+  } else {
+    throw new Error('No source defined — set one of osmRelation, osmWays, gpxFile, manual, or council');
+  }
+
+  const path = resolved.path;
+  const { distanceKm, durationMinutes, looksLoop, isOutAndBack } = deriveDistanceDuration(input, path);
 
   // Elevation
   let elevations;
@@ -395,6 +290,16 @@ async function syncTrail(input) {
   }
   const elevationProfile = buildElevationProfile(path, elevations, distanceKm);
 
+  // Belt-and-braces: never ship a silently-degraded flat profile. The elevation
+  // client already throws on API failure, but this catches any other path that
+  // would produce all-zero data while pretending the trail has elevation.
+  if (!NO_ELEVATION && distanceKm > 0.1 && elevations.every((e) => e === 0)) {
+    throw new Error(
+      `Resolved elevation is all zeros for ${input.id} — refusing to write a flat elevation profile. ` +
+      `Re-run with a working elevation API, or explicitly pass --no-elevation.`
+    );
+  }
+
   // Geometry metadata: prefer YAML-declared values, fall back to computed
   const declaredSource = input.geometrySource;
   const computedSource = resolved.sourceKind === 'gpx'
@@ -403,7 +308,9 @@ async function syncTrail(input) {
       ? 'osm'
       : resolved.sourceKind === 'osm-ways'
         ? 'osm'
-        : 'manual';
+        : resolved.sourceKind === 'council'
+          ? 'council'
+          : 'manual';
 
   let quality = input.quality;
   if (!quality) {
@@ -421,6 +328,15 @@ async function syncTrail(input) {
   const notes = input.reviewNotes
     ?? `Synced via ${resolved.sourceRef} | ${path.length} pts, ${distanceKm.toFixed(2)} km${looksLoop ? ' loop' : isOutAndBack ? ' out-and-back' : ' one-way'}`;
 
+  const geometry = existingTrail?.geometry ?? {
+    source: declaredSource ?? computedSource,
+    quality,
+    reviewedOn,
+    sourceIds,
+    sourceUrl: input.source?.sourceUrl ?? undefined,
+    notes,
+  };
+
   return {
     id: input.id,
     name: input.name,
@@ -431,14 +347,7 @@ async function syncTrail(input) {
     difficulty: input.difficulty,
     parking: input.parking,
     path,
-    geometry: {
-      source: declaredSource ?? computedSource,
-      quality,
-      reviewedOn,
-      sourceIds,
-      sourceUrl: input.sourceUrl ?? undefined,
-      notes,
-    },
+    geometry,
     elevationProfile,
   };
 }
@@ -457,6 +366,8 @@ async function main() {
     if (!input.id) { console.warn(`Skipping ${file}: no id field`); continue; }
     inputs.push(input);
   }
+  // Deterministic output order regardless of how the filesystem returns names.
+  inputs.sort((a, b) => a.id.localeCompare(b.id));
 
   const toSync = ONLY ? inputs.filter((i) => i.id === ONLY) : inputs;
   if (ONLY && toSync.length === 0) {
@@ -464,19 +375,41 @@ async function main() {
     process.exit(1);
   }
 
+  if (REFRESH_ELEVATION) {
+    await refreshElevations(inputs, toSync);
+    return;
+  }
+
+  // Offline mode regenerates from the committed JSON, so load it once up front.
+  const existingById = new Map();
+  if (OFFLINE) {
+    for (const trail of await loadExistingGenerated()) {
+      existingById.set(trail.id, trail);
+    }
+  }
+
   const trails = [];
+  const failures = [];
   for (const [idx, input] of toSync.entries()) {
     const label = `[${idx + 1}/${toSync.length}] ${input.id}`;
     try {
       process.stdout.write(`${label} … `);
       const trail = OFFLINE
-        ? await syncTrailOffline(input)
+        ? await syncTrailOffline(input, existingById.get(input.id))
         : await syncTrail(input);
       trails.push(trail);
       console.log(`${trail.distanceKm.toFixed(1)}km ${trail.path.length}pts ${trail.geometry.quality}`);
     } catch (err) {
       console.log(`ERROR: ${err.message}`);
+      failures.push({ id: input.id, error: err });
     }
+  }
+
+  // Never write a generated file that silently dropped trails.
+  if (failures.length > 0) {
+    console.error(`\n${failures.length} trail(s) failed to sync — refusing to write output.`);
+    console.error(`Fix the errors above and re-run. (Affected: ${failures.map((f) => f.id).join(', ')})`);
+    process.exit(1);
   }
 
   // Merge with existing generated trails if we're doing --only
@@ -491,31 +424,119 @@ async function main() {
 
   writeGenerated(trails);
   writeSummaries(trails);
-  console.log(`\nWrote ${trails.length} trails to ${OUTPUT_FILE} and ${SUMMARIES_FILE}`);
+  console.log(`\nWrote ${trails.length} trails to ${OUTPUT_DIR} and ${SUMMARIES_FILE}`);
 }
 
-async function loadExistingGenerated() {
-  if (!fs.existsSync(OUTPUT_FILE)) return [];
-  let src = fs.readFileSync(OUTPUT_FILE, 'utf8')
-    .replace(/import[^\n]+/g, '')
-    .replace(/^\s*\/\/.*$/gm, '')
-    .replace(/export\s+const\s+GENERATED_TRAILS\s*:\s*Trail\[\]\s*=\s*/, 'globalThis.__G =');
-  const ctx = { globalThis: {} };
-  const vm = await import('node:vm');
-  vm.createContext(ctx);
-  vm.runInContext(src, ctx);
-  return ctx.globalThis.__G ?? [];
-}
+async function refreshElevations(inputs, toSync) {
+  const existing = await loadExistingGenerated();
+  const existingById = new Map(existing.map((t) => [t.id, t]));
 
-async function syncTrailOffline(input) {
-  // Offline fallback: fall back to manual coords if available, preserving other source fields
-  if (input.source?.manual) {
-    return syncTrail({
-      ...input,
-      source: { ...input.source, osmRelation: undefined, osmWays: undefined, gpxFile: undefined },
-    });
+  const trails = [];
+  const failures = [];
+  for (const input of toSync) {
+    const existingTrail = existingById.get(input.id);
+    if (!existingTrail) {
+      console.log(`${input.id} … ERROR: no existing generated trail — run a full sync first`);
+      failures.push({ id: input.id, error: new Error('no existing generated trail') });
+      continue;
+    }
+    try {
+      process.stdout.write(`${input.id} … `);
+      const trail = await syncTrail(input, existingTrail);
+      trails.push(trail);
+      console.log(`${trail.distanceKm.toFixed(1)}km elevation refreshed (${trail.elevationProfile.length} pts)`);
+    } catch (err) {
+      console.log(`ERROR: ${err.message}`);
+      failures.push({ id: input.id, error: err });
+    }
   }
-  return syncTrail(input);
+
+  if (failures.length > 0) {
+    console.error(`\n${failures.length} trail(s) failed — refusing to write output.`);
+    console.error(`(Affected: ${failures.map((f) => f.id).join(', ')})`);
+    process.exit(1);
+  }
+
+  if (ONLY) {
+    const refreshedIds = new Set(trails.map((t) => t.id));
+    trails.push(...existing.filter((t) => !refreshedIds.has(t.id)));
+  }
+
+  const order = inputs.map((i) => i.id);
+  trails.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+
+  writeGenerated(trails);
+  writeSummaries(trails);
+  console.log(`\nRefreshed elevations for ${trails.length} trails.`);
+}
+
+function loadExistingGenerated() {
+  if (!fs.existsSync(OUTPUT_DIR)) return [];
+  return fs.readdirSync(OUTPUT_DIR)
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, file), 'utf8')));
+}
+
+/**
+ * Regenerate a trail deterministically with no network. Manual/GPX geometry is
+ * re-derived from the committed files; OSM geometry and every elevation profile
+ * are reused from the committed JSON. All YAML-authored fields are recomputed,
+ * so the output differs from the committed JSON exactly when the YAML drifted.
+ */
+async function syncTrailOffline(input, existingTrail) {
+  if (!existingTrail) {
+    throw new Error(`offline: no committed geometry for ${input.id} — run a full sync first`);
+  }
+
+  const src = input.source;
+  let resolved;
+  if (src.manual) {
+    resolved = resolveFromManual(src.manual);
+  } else if (src.gpxFile) {
+    resolved = await resolveFromGpx(src.gpxFile, input.parking.coordinate);
+  } else if (src.osmRelation || src.osmWays || src.council) {
+    const sourceIds = existingTrail.geometry?.sourceIds ?? [];
+    resolved = {
+      path: existingTrail.path,
+      sourceKind: src.osmRelation ? 'osm-relation' : src.osmWays ? 'osm-ways' : 'council',
+      sourceRef: src.osmRelation
+        ? `OSM relation/${src.osmRelation}`
+        : src.osmWays
+          ? `OSM ways: ${sourceIds.join(', ')}`
+          : `Auckland Council OBJECTID ${src.council.objectId}`,
+      sourceIds,
+    };
+  } else {
+    throw new Error('No source defined — set one of osmRelation, osmWays, gpxFile, manual, or council');
+  }
+
+  const { distanceKm, durationMinutes } = deriveDistanceDuration(input, resolved.path);
+
+  // Geometry metadata: YAML-declared values win; otherwise preserve what the
+  // committed JSON already has (auto-derived values are not recomputed here).
+  const committed = existingTrail.geometry ?? {};
+  const geometry = {
+    source: input.geometrySource ?? committed.source,
+    quality: input.quality ?? committed.quality,
+    reviewedOn: input.reviewedOn ?? committed.reviewedOn,
+    sourceIds: input.sourceIds?.length ? input.sourceIds : committed.sourceIds ?? [],
+    sourceUrl: input.source?.sourceUrl ?? committed.sourceUrl,
+    notes: input.reviewNotes ?? committed.notes,
+  };
+
+  return {
+    id: input.id,
+    name: input.name,
+    description: input.description,
+    durationMinutes,
+    distanceKm,
+    familyBiking: input.familyBiking,
+    difficulty: input.difficulty,
+    parking: input.parking,
+    path: resolved.path,
+    geometry,
+    elevationProfile: existingTrail.elevationProfile,
+  };
 }
 
 main().catch((err) => {

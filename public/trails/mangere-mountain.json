@@ -1,0 +1,115 @@
+{
+  "id": "mangere-mountain",
+  "name": "Māngere Mountain Track",
+  "description": "Māngere Mountain Track is a loop walk to the summit of Māngere Mountain (Maungataketake), one of Auckland's best-preserved volcanic cones. Panoramic views of the Manukau Harbour, Onehunga, and the Waitākere Ranges. Walking time is about 35 minutes. Path type: Walking.",
+  "durationMinutes": 35,
+  "distanceKm": 2.65,
+  "familyBiking": false,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "Māngere Mountain Education Centre",
+    "description": "Free parking at the education centre car park, Mountain Road, Māngere.",
+    "coordinate": {
+      "lng": 174.796,
+      "lat": -36.9445
+    }
+  },
+  "path": [
+    {
+      "lng": 174.795912,
+      "lat": -36.94495
+    },
+    {
+      "lng": 174.795236,
+      "lat": -36.945076
+    },
+    {
+      "lng": 174.795192,
+      "lat": -36.945105
+    },
+    {
+      "lng": 174.79503,
+      "lat": -36.944966
+    },
+    {
+      "lng": 174.794931,
+      "lat": -36.94499
+    },
+    {
+      "lng": 174.795105,
+      "lat": -36.944911
+    },
+    {
+      "lng": 174.795002,
+      "lat": -36.944569
+    },
+    {
+      "lng": 174.794102,
+      "lat": -36.942483
+    },
+    {
+      "lng": 174.793938,
+      "lat": -36.9419
+    },
+    {
+      "lng": 174.797494,
+      "lat": -36.944499
+    },
+    {
+      "lng": 174.795521,
+      "lat": -36.944884
+    },
+    {
+      "lng": 174.79514,
+      "lat": -36.944935
+    },
+    {
+      "lng": 174.797512,
+      "lat": -36.944506
+    }
+  ],
+  "geometry": {
+    "source": "osm",
+    "quality": "partial",
+    "reviewedOn": "2026-07-19",
+    "sourceIds": [
+      "way/1511118119",
+      "way/1511118123",
+      "way/1511118129",
+      "way/1511118130",
+      "way/1511159896"
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/way/1511159896",
+    "notes": "Synced via OSM ways: way/1511118119, way/1511118129, way/1511159896, way/1511118130, way/1511118123 | 13 pts, 2.65 km out-and-back"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 7
+    },
+    {
+      "distance": 0.221,
+      "elevation": 5
+    },
+    {
+      "distance": 0.442,
+      "elevation": 4
+    },
+    {
+      "distance": 0.662,
+      "elevation": 3
+    },
+    {
+      "distance": 0.883,
+      "elevation": 8
+    },
+    {
+      "distance": 1.104,
+      "elevation": 9
+    },
+    {
+      "distance": 1.325,
+      "elevation": 3
+    }
+  ]
+}

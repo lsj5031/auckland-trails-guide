@@ -1,0 +1,121 @@
+{
+  "id": "st-heliers-achilles-point",
+  "name": "St Heliers to Achilles Point Path",
+  "description": "An easy coastal stroll along Cliff Road from St Heliers Beach to Achilles Point with spectacular views over St Heliers Bay, Rangitoto Island and Browns Island. The paved path is popular for walking, running, and family outings.",
+  "durationMinutes": 15,
+  "distanceKm": 1.52,
+  "familyBiking": true,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "425-405 Tamaki Drive, St Heliers",
+    "description": "Street parking near St Heliers Beach at the intersection of Cliff Road and Tamaki Drive.",
+    "coordinate": {
+      "lng": 174.8569,
+      "lat": -36.8502
+    }
+  },
+  "path": [
+    {
+      "lng": 174.859945,
+      "lat": -36.849432
+    },
+    {
+      "lng": 174.860568,
+      "lat": -36.849241
+    },
+    {
+      "lng": 174.860688,
+      "lat": -36.849188
+    },
+    {
+      "lng": 174.860817,
+      "lat": -36.849072
+    },
+    {
+      "lng": 174.861117,
+      "lat": -36.848212
+    },
+    {
+      "lng": 174.861519,
+      "lat": -36.847228
+    },
+    {
+      "lng": 174.862417,
+      "lat": -36.84563
+    },
+    {
+      "lng": 174.862697,
+      "lat": -36.84517
+    },
+    {
+      "lng": 174.862963,
+      "lat": -36.844846
+    },
+    {
+      "lng": 174.863254,
+      "lat": -36.844654
+    },
+    {
+      "lng": 174.8641,
+      "lat": -36.844257
+    },
+    {
+      "lng": 174.86418,
+      "lat": -36.844249
+    },
+    {
+      "lng": 174.864227,
+      "lat": -36.844273
+    },
+    {
+      "lng": 174.864374,
+      "lat": -36.844491
+    }
+  ],
+  "geometry": {
+    "source": "osm",
+    "quality": "partial",
+    "reviewedOn": "2026-07-20",
+    "sourceIds": [
+      "way/150995949",
+      "way/50945678",
+      "way/671272515"
+    ],
+    "sourceUrl": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/aklpaths/path-detail/233.html",
+    "notes": "Synced via OSM ways: way/150995949, way/50945678, way/671272515 | 14 pts, 1.52 km out-and-back"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 5
+    },
+    {
+      "distance": 0.117,
+      "elevation": 12
+    },
+    {
+      "distance": 0.234,
+      "elevation": 16
+    },
+    {
+      "distance": 0.351,
+      "elevation": 18
+    },
+    {
+      "distance": 0.468,
+      "elevation": 17
+    },
+    {
+      "distance": 0.585,
+      "elevation": 17
+    },
+    {
+      "distance": 0.702,
+      "elevation": 22
+    },
+    {
+      "distance": 0.818,
+      "elevation": 30
+    }
+  ]
+}

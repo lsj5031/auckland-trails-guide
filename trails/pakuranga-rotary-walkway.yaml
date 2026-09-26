@@ -242,7 +242,7 @@ source:
     - [174.894123, -36.889472]
     - [174.894101, -36.889211]
     - [174.893908, -36.888338]
-sourceUrl: "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D109"
+  sourceUrl: "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D109"
 geometrySource: "council"
 quality: "verified"
 reviewedOn: "2026-07-19"

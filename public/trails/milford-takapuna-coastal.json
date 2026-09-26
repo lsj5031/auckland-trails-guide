@@ -1,0 +1,396 @@
+{
+  "id": "milford-takapuna-coastal",
+  "name": "Milford to Takapuna Path",
+  "description": "Milford to Takapuna Path is an Auckland Council AKL Paths there and back. Path type: Walking.",
+  "durationMinutes": 30,
+  "distanceKm": 2.83,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "Milford Reserve Carpark",
+    "description": "Free carpark at Milford Reserve, off Milford Beach. Public toilets, playground, and cafés nearby. Alternatively park at the Takapuna Boat Ramp on The Promenade for the return leg.",
+    "coordinate": {
+      "lng": 174.767,
+      "lat": -36.764
+    }
+  },
+  "path": [
+    {
+      "lng": 174.765298,
+      "lat": -36.765085
+    },
+    {
+      "lng": 174.765781,
+      "lat": -36.76521
+    },
+    {
+      "lng": 174.766027,
+      "lat": -36.765094
+    },
+    {
+      "lng": 174.76628,
+      "lat": -36.765042
+    },
+    {
+      "lng": 174.766446,
+      "lat": -36.765021
+    },
+    {
+      "lng": 174.766671,
+      "lat": -36.76509
+    },
+    {
+      "lng": 174.766923,
+      "lat": -36.764943
+    },
+    {
+      "lng": 174.767031,
+      "lat": -36.764931
+    },
+    {
+      "lng": 174.767342,
+      "lat": -36.765524
+    },
+    {
+      "lng": 174.768398,
+      "lat": -36.766959
+    },
+    {
+      "lng": 174.768747,
+      "lat": -36.767406
+    },
+    {
+      "lng": 174.769225,
+      "lat": -36.767858
+    },
+    {
+      "lng": 174.769391,
+      "lat": -36.768065
+    },
+    {
+      "lng": 174.769541,
+      "lat": -36.768139
+    },
+    {
+      "lng": 174.770586,
+      "lat": -36.769187
+    },
+    {
+      "lng": 174.771416,
+      "lat": -36.769691
+    },
+    {
+      "lng": 174.771995,
+      "lat": -36.770083
+    },
+    {
+      "lng": 174.772467,
+      "lat": -36.770487
+    },
+    {
+      "lng": 174.772506,
+      "lat": -36.770628
+    },
+    {
+      "lng": 174.772439,
+      "lat": -36.770795
+    },
+    {
+      "lng": 174.772481,
+      "lat": -36.770803
+    },
+    {
+      "lng": 174.772557,
+      "lat": -36.770667
+    },
+    {
+      "lng": 174.774004,
+      "lat": -36.772392
+    },
+    {
+      "lng": 174.774366,
+      "lat": -36.7726
+    },
+    {
+      "lng": 174.775005,
+      "lat": -36.772838
+    },
+    {
+      "lng": 174.775239,
+      "lat": -36.772956
+    },
+    {
+      "lng": 174.775889,
+      "lat": -36.773513
+    },
+    {
+      "lng": 174.775946,
+      "lat": -36.773627
+    },
+    {
+      "lng": 174.775962,
+      "lat": -36.773764
+    },
+    {
+      "lng": 174.775846,
+      "lat": -36.774625
+    },
+    {
+      "lng": 174.776184,
+      "lat": -36.775543
+    },
+    {
+      "lng": 174.776099,
+      "lat": -36.775877
+    },
+    {
+      "lng": 174.77597,
+      "lat": -36.776079
+    },
+    {
+      "lng": 174.776229,
+      "lat": -36.776856
+    },
+    {
+      "lng": 174.776323,
+      "lat": -36.777331
+    },
+    {
+      "lng": 174.776312,
+      "lat": -36.777591
+    },
+    {
+      "lng": 174.776409,
+      "lat": -36.77795
+    },
+    {
+      "lng": 174.776531,
+      "lat": -36.778214
+    },
+    {
+      "lng": 174.776633,
+      "lat": -36.778256
+    },
+    {
+      "lng": 174.776894,
+      "lat": -36.778534
+    },
+    {
+      "lng": 174.777432,
+      "lat": -36.778679
+    },
+    {
+      "lng": 174.777678,
+      "lat": -36.778888
+    },
+    {
+      "lng": 174.777967,
+      "lat": -36.779541
+    },
+    {
+      "lng": 174.777971,
+      "lat": -36.779711
+    },
+    {
+      "lng": 174.777895,
+      "lat": -36.779824
+    },
+    {
+      "lng": 174.777509,
+      "lat": -36.779977
+    },
+    {
+      "lng": 174.777325,
+      "lat": -36.780135
+    },
+    {
+      "lng": 174.777222,
+      "lat": -36.780437
+    },
+    {
+      "lng": 174.777029,
+      "lat": -36.780661
+    },
+    {
+      "lng": 174.776792,
+      "lat": -36.781091
+    },
+    {
+      "lng": 174.776924,
+      "lat": -36.781713
+    },
+    {
+      "lng": 174.776898,
+      "lat": -36.781866
+    },
+    {
+      "lng": 174.776967,
+      "lat": -36.782423
+    },
+    {
+      "lng": 174.777145,
+      "lat": -36.782696
+    },
+    {
+      "lng": 174.777093,
+      "lat": -36.782857
+    },
+    {
+      "lng": 174.776843,
+      "lat": -36.783089
+    },
+    {
+      "lng": 174.776205,
+      "lat": -36.783925
+    },
+    {
+      "lng": 174.776063,
+      "lat": -36.78394
+    },
+    {
+      "lng": 174.77595,
+      "lat": -36.783998
+    },
+    {
+      "lng": 174.775889,
+      "lat": -36.784084
+    },
+    {
+      "lng": 174.77561,
+      "lat": -36.784189
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:objectid/982",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D982",
+    "notes": "Milford to Takapuna Path approved in route audit; 2.84 km traced line vs 2.8 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 12
+    },
+    {
+      "distance": 0.098,
+      "elevation": 6
+    },
+    {
+      "distance": 0.195,
+      "elevation": 3
+    },
+    {
+      "distance": 0.293,
+      "elevation": 3
+    },
+    {
+      "distance": 0.39,
+      "elevation": 2
+    },
+    {
+      "distance": 0.488,
+      "elevation": 2
+    },
+    {
+      "distance": 0.586,
+      "elevation": 2
+    },
+    {
+      "distance": 0.683,
+      "elevation": 2
+    },
+    {
+      "distance": 0.781,
+      "elevation": 2
+    },
+    {
+      "distance": 0.878,
+      "elevation": 2
+    },
+    {
+      "distance": 0.976,
+      "elevation": 2
+    },
+    {
+      "distance": 1.073,
+      "elevation": 3
+    },
+    {
+      "distance": 1.171,
+      "elevation": 2
+    },
+    {
+      "distance": 1.269,
+      "elevation": 2
+    },
+    {
+      "distance": 1.366,
+      "elevation": 2
+    },
+    {
+      "distance": 1.464,
+      "elevation": 2
+    },
+    {
+      "distance": 1.561,
+      "elevation": 2
+    },
+    {
+      "distance": 1.659,
+      "elevation": 2
+    },
+    {
+      "distance": 1.757,
+      "elevation": 2
+    },
+    {
+      "distance": 1.854,
+      "elevation": 2
+    },
+    {
+      "distance": 1.952,
+      "elevation": 0
+    },
+    {
+      "distance": 2.049,
+      "elevation": 2
+    },
+    {
+      "distance": 2.147,
+      "elevation": 1
+    },
+    {
+      "distance": 2.244,
+      "elevation": 2
+    },
+    {
+      "distance": 2.342,
+      "elevation": 2
+    },
+    {
+      "distance": 2.44,
+      "elevation": 1
+    },
+    {
+      "distance": 2.537,
+      "elevation": 1
+    },
+    {
+      "distance": 2.635,
+      "elevation": 2
+    },
+    {
+      "distance": 2.732,
+      "elevation": 3
+    },
+    {
+      "distance": 2.83,
+      "elevation": 4
+    }
+  ]
+}

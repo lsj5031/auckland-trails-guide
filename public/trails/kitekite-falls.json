@@ -1,0 +1,508 @@
+{
+  "id": "kitekite-falls",
+  "name": "Kitekite Falls Path",
+  "description": "Kitekite Falls Path is an Auckland Council AKL Paths there and back. Suggested start: 105 Glen Esk Road, Piha. Walking time is about 60 minutes. Path type: Walking. Council start marker: Kitekite Falls Path.",
+  "durationMinutes": 60,
+  "distanceKm": 3.33,
+  "familyBiking": false,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "105 Glen Esk Road, Piha",
+    "description": "Auckland Council suggested start for Kitekite Falls Path.",
+    "coordinate": {
+      "lng": 174.484306,
+      "lat": -36.952304
+    }
+  },
+  "path": [
+    {
+      "lng": 174.484305,
+      "lat": -36.952306
+    },
+    {
+      "lng": 174.4846,
+      "lat": -36.952349
+    },
+    {
+      "lng": 174.484799,
+      "lat": -36.952435
+    },
+    {
+      "lng": 174.484911,
+      "lat": -36.95255
+    },
+    {
+      "lng": 174.484895,
+      "lat": -36.95294
+    },
+    {
+      "lng": 174.48497,
+      "lat": -36.953129
+    },
+    {
+      "lng": 174.485415,
+      "lat": -36.953678
+    },
+    {
+      "lng": 174.485528,
+      "lat": -36.953884
+    },
+    {
+      "lng": 174.485619,
+      "lat": -36.954548
+    },
+    {
+      "lng": 174.485694,
+      "lat": -36.954754
+    },
+    {
+      "lng": 174.485845,
+      "lat": -36.95499
+    },
+    {
+      "lng": 174.486118,
+      "lat": -36.955217
+    },
+    {
+      "lng": 174.485973,
+      "lat": -36.955804
+    },
+    {
+      "lng": 174.486054,
+      "lat": -36.956284
+    },
+    {
+      "lng": 174.486456,
+      "lat": -36.95694
+    },
+    {
+      "lng": 174.486885,
+      "lat": -36.957381
+    },
+    {
+      "lng": 174.487111,
+      "lat": -36.957712
+    },
+    {
+      "lng": 174.487357,
+      "lat": -36.958316
+    },
+    {
+      "lng": 174.487384,
+      "lat": -36.95856
+    },
+    {
+      "lng": 174.487325,
+      "lat": -36.958783
+    },
+    {
+      "lng": 174.487073,
+      "lat": -36.959058
+    },
+    {
+      "lng": 174.48673,
+      "lat": -36.959568
+    },
+    {
+      "lng": 174.486703,
+      "lat": -36.959765
+    },
+    {
+      "lng": 174.486639,
+      "lat": -36.959855
+    },
+    {
+      "lng": 174.486462,
+      "lat": -36.959902
+    },
+    {
+      "lng": 174.485866,
+      "lat": -36.960185
+    },
+    {
+      "lng": 174.48563,
+      "lat": -36.960382
+    },
+    {
+      "lng": 174.485576,
+      "lat": -36.960476
+    },
+    {
+      "lng": 174.485662,
+      "lat": -36.960575
+    },
+    {
+      "lng": 174.485909,
+      "lat": -36.960669
+    },
+    {
+      "lng": 174.486188,
+      "lat": -36.960742
+    },
+    {
+      "lng": 174.486429,
+      "lat": -36.960746
+    },
+    {
+      "lng": 174.486923,
+      "lat": -36.960982
+    },
+    {
+      "lng": 174.487148,
+      "lat": -36.960982
+    },
+    {
+      "lng": 174.487497,
+      "lat": -36.960824
+    },
+    {
+      "lng": 174.48777,
+      "lat": -36.960759
+    },
+    {
+      "lng": 174.488237,
+      "lat": -36.960755
+    },
+    {
+      "lng": 174.489079,
+      "lat": -36.961106
+    },
+    {
+      "lng": 174.48938,
+      "lat": -36.961076
+    },
+    {
+      "lng": 174.489364,
+      "lat": -36.960845
+    },
+    {
+      "lng": 174.488758,
+      "lat": -36.960489
+    },
+    {
+      "lng": 174.488354,
+      "lat": -36.960375
+    },
+    {
+      "lng": 174.488309,
+      "lat": -36.960145
+    },
+    {
+      "lng": 174.488505,
+      "lat": -36.960042
+    },
+    {
+      "lng": 174.48884,
+      "lat": -36.95993
+    },
+    {
+      "lng": 174.489396,
+      "lat": -36.959896
+    },
+    {
+      "lng": 174.489563,
+      "lat": -36.959949
+    },
+    {
+      "lng": 174.489592,
+      "lat": -36.960176
+    },
+    {
+      "lng": 174.489722,
+      "lat": -36.960238
+    },
+    {
+      "lng": 174.489988,
+      "lat": -36.960455
+    },
+    {
+      "lng": 174.490549,
+      "lat": -36.960716
+    },
+    {
+      "lng": 174.489986,
+      "lat": -36.960455
+    },
+    {
+      "lng": 174.489594,
+      "lat": -36.960176
+    },
+    {
+      "lng": 174.489562,
+      "lat": -36.959949
+    },
+    {
+      "lng": 174.489391,
+      "lat": -36.959893
+    },
+    {
+      "lng": 174.488843,
+      "lat": -36.959932
+    },
+    {
+      "lng": 174.488505,
+      "lat": -36.960043
+    },
+    {
+      "lng": 174.488307,
+      "lat": -36.960142
+    },
+    {
+      "lng": 174.488355,
+      "lat": -36.960378
+    },
+    {
+      "lng": 174.488066,
+      "lat": -36.960251
+    },
+    {
+      "lng": 174.487744,
+      "lat": -36.959928
+    },
+    {
+      "lng": 174.487363,
+      "lat": -36.959268
+    },
+    {
+      "lng": 174.487336,
+      "lat": -36.959096
+    },
+    {
+      "lng": 174.487454,
+      "lat": -36.958925
+    },
+    {
+      "lng": 174.487551,
+      "lat": -36.958509
+    },
+    {
+      "lng": 174.487352,
+      "lat": -36.958317
+    },
+    {
+      "lng": 174.487166,
+      "lat": -36.957821
+    },
+    {
+      "lng": 174.48693,
+      "lat": -36.957447
+    },
+    {
+      "lng": 174.48646,
+      "lat": -36.956942
+    },
+    {
+      "lng": 174.486068,
+      "lat": -36.956306
+    },
+    {
+      "lng": 174.486204,
+      "lat": -36.956267
+    },
+    {
+      "lng": 174.486156,
+      "lat": -36.95565
+    },
+    {
+      "lng": 174.486274,
+      "lat": -36.95547
+    },
+    {
+      "lng": 174.486311,
+      "lat": -36.955251
+    },
+    {
+      "lng": 174.486086,
+      "lat": -36.954869
+    },
+    {
+      "lng": 174.485936,
+      "lat": -36.954698
+    },
+    {
+      "lng": 174.485963,
+      "lat": -36.954282
+    },
+    {
+      "lng": 174.485807,
+      "lat": -36.953858
+    },
+    {
+      "lng": 174.485775,
+      "lat": -36.953412
+    },
+    {
+      "lng": 174.485603,
+      "lat": -36.953275
+    },
+    {
+      "lng": 174.48533,
+      "lat": -36.952855
+    },
+    {
+      "lng": 174.485605,
+      "lat": -36.95327
+    },
+    {
+      "lng": 174.485218,
+      "lat": -36.95344
+    },
+    {
+      "lng": 174.484965,
+      "lat": -36.953129
+    },
+    {
+      "lng": 174.484896,
+      "lat": -36.952939
+    },
+    {
+      "lng": 174.48491,
+      "lat": -36.952552
+    },
+    {
+      "lng": 174.484797,
+      "lat": -36.952432
+    },
+    {
+      "lng": 174.484602,
+      "lat": -36.952353
+    },
+    {
+      "lng": 174.484309,
+      "lat": -36.952306
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/379:objectid/585",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D585",
+    "notes": "Kitekite Falls Path approved in route audit; 3.33 km traced line vs 2.8 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 20
+    },
+    {
+      "distance": 0.115,
+      "elevation": 20
+    },
+    {
+      "distance": 0.23,
+      "elevation": 21
+    },
+    {
+      "distance": 0.344,
+      "elevation": 22
+    },
+    {
+      "distance": 0.459,
+      "elevation": 35
+    },
+    {
+      "distance": 0.574,
+      "elevation": 40
+    },
+    {
+      "distance": 0.689,
+      "elevation": 40
+    },
+    {
+      "distance": 0.804,
+      "elevation": 40
+    },
+    {
+      "distance": 0.919,
+      "elevation": 44
+    },
+    {
+      "distance": 1.033,
+      "elevation": 73
+    },
+    {
+      "distance": 1.148,
+      "elevation": 80
+    },
+    {
+      "distance": 1.263,
+      "elevation": 87
+    },
+    {
+      "distance": 1.378,
+      "elevation": 85
+    },
+    {
+      "distance": 1.493,
+      "elevation": 81
+    },
+    {
+      "distance": 1.608,
+      "elevation": 91
+    },
+    {
+      "distance": 1.722,
+      "elevation": 121
+    },
+    {
+      "distance": 1.837,
+      "elevation": 129
+    },
+    {
+      "distance": 1.952,
+      "elevation": 121
+    },
+    {
+      "distance": 2.067,
+      "elevation": 91
+    },
+    {
+      "distance": 2.182,
+      "elevation": 54
+    },
+    {
+      "distance": 2.297,
+      "elevation": 40
+    },
+    {
+      "distance": 2.411,
+      "elevation": 41
+    },
+    {
+      "distance": 2.526,
+      "elevation": 40
+    },
+    {
+      "distance": 2.641,
+      "elevation": 35
+    },
+    {
+      "distance": 2.756,
+      "elevation": 24
+    },
+    {
+      "distance": 2.871,
+      "elevation": 20
+    },
+    {
+      "distance": 2.986,
+      "elevation": 20
+    },
+    {
+      "distance": 3.1,
+      "elevation": 20
+    },
+    {
+      "distance": 3.215,
+      "elevation": 20
+    },
+    {
+      "distance": 3.33,
+      "elevation": 20
+    }
+  ]
+}

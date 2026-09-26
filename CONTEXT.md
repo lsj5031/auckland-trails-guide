@@ -23,7 +23,7 @@ Core entity is `Trail` (defined in `src/types.ts`):
 ```
 trail-repository.ts  ──→  App.tsx  ──→  Sidebar.tsx  (thin shell)
      ↑                                    ├── TrailListView.tsx   (list + filter)
-  generated-trails.ts                     └── TrailDetailView.tsx  (detail card + parking + elevation chart)
+  public/trails/<id>.json                 └── TrailDetailView.tsx  (detail card + parking + elevation chart)
      ↑                                           │
   sync-trails.mjs                                └── ElevationProfile.tsx  (SVG area chart — no Recharts)
      ↑
@@ -34,18 +34,18 @@ ErrorBoundary.tsx  (wraps entire App)
 
 ### Data flow
 
-- **App.tsx** calls `getAllTrails()` from the trail-repository seam, holds two pieces of `useState`: `activeTrailId` (string | null) and `filterFamilyBiking` (boolean).
+- **App.tsx** calls `loadTrailSummaries()` and, on selection, `getTrailById()` from the trail-repository seam, holding `activeTrailId` (string | null) plus the selected trail's geometry.
 - **Sidebar** is a thin shell that reads `activeTrailId` to decide which view to render:
   - `null` → `TrailListView` (shows filtered list, filter toggle button, trail count footer)
   - set → `TrailDetailView` (shows trail name, badges, description, parking with directions, elevation chart)
 - **Map.tsx** reads both state values. It dims inactive trails and also dims non-family-biking trails when the filter is active. Parking markers are hidden for dimmed/filtered trails.
-- **trail-repository.ts** wraps `GENERATED_TRAILS` from `generated-trails.ts` behind `getAllTrails()` and `getTrailById()` — a seam that isolates data source decisions. Today it returns static data from the generated file; a future API adapter would implement the same interface.
+- **trail-repository.ts** fetches `public/trail-summaries.json` (list metadata) and per-trail `public/trails/<id>.json` (geometry, on demand) behind `loadTrailSummaries()` and `getTrailById()` — a seam that isolates data source decisions. Today it loads static JSON; a future API adapter would implement the same interface.
 - **tile-provider.ts** wraps the CartoDB raster tile URL and attribution behind `getTileProvider()`. Configurable via the `VITE_TILE_PROVIDER` env var.
 - **ErrorBoundary.tsx** wraps the entire app with a styled fallback UI (refresh button, expandable error details).
 
 ### Architectural seams
 
-1. **TrailRepository** (`src/trail-repository.ts`) — Interface: `getAllTrails(): Trail[]` and `getTrailById(id: string): Trail | undefined`. Currently returns static data from `generated-trails.ts`. To swap in a remote API, replace the implementation behind these two functions — no callers need to change.
+1. **TrailRepository** (`src/trail-repository.ts`) — Interface: `loadTrailSummaries(): Promise<TrailSummary[]>` and `getTrailById(id: string): Promise<Trail | undefined>`. Currently fetches static JSON from `public/`; `getTrailById` downloads only the selected trail's geometry. To swap in a remote API, replace the implementation behind these functions — no callers need to change.
 
 2. **TileProvider** (`src/tile-provider.ts`) — Interface: `getTileProvider(): { url: string, attribution: string }`. Currently returns CartoDB Voyager. Additional providers can be added to the `providers` map. Switched via `VITE_TILE_PROVIDER` env var.
 
@@ -72,7 +72,7 @@ Both are passed to both `Sidebar` and `Map` — the filter is applied consistent
 
 ## Trails Index
 
-The app includes **54 trails** spanning these Auckland regions:
+The app includes **57 trails** spanning these Auckland regions:
 
 - **Central isthmus**: Mt Eden, Auckland Domain, Cornwall Park, Dove-Myer Robinson Park / Judges Bay, Ōwairaka / Mt Albert Summit, Monte Cecilia Park
 - **Eastern waterfront**: Tamaki Drive, Ōrākei Basin, Bastion Point, Tahuna Tōrea, Achilles Point to St Heliers
@@ -85,7 +85,7 @@ The app includes **54 trails** spanning these Auckland regions:
 - **Central**: Waiatarua Wetland, Waiatarua Reserve
 - **Islands**: Rangitoto Island Summit Track
 
-13 trails are marked `familyBiking: true` (shared paths with council cycling times, flat paved surfaces). The filter shows only these trails when toggled.
+16 trails are marked `familyBiking: true` (shared paths with council cycling times, flat paved surfaces). The filter shows only these trails when toggled.
 
 ## Adding Trails
 
@@ -104,7 +104,7 @@ See README.md "Syncing trail geometry" and "Adding a Trail" sections for the ful
 - **Command**: `npm test` (runs `vitest run`)
 - **Test files** are co-located next to their source files (e.g., `ElevationProfile.test.tsx` next to `ElevationProfile.tsx`)
 - **Test helpers**: `src/__tests__/trail-helpers.ts` provides `createMockTrail()` and `createMockTrails()` for reusable test data
-- **Setup**: `src/test-setup.ts` imports jest-dom matchers for Vitest
+- **Setup**: `src/test-setup.ts` imports jest-dom matchers and stubs `fetch` to serve the trail JSON files from disk
 - **Coverage**: trail-repository, tile-provider, ElevationProfile, TrailListView, TrailDetailView
 
 ## Deploy

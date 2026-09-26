@@ -1,25 +1,19 @@
 import fs from 'fs';
 
-// Verify generated-trails.ts since all trails now live there.
-const source = fs.readFileSync('src/generated-trails.ts', 'utf8');
+// Verify public/trails/ since all trails now live there as per-trail files.
+const trails = fs.readdirSync('public/trails')
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => JSON.parse(fs.readFileSync(`public/trails/${file}`, 'utf8')));
 
-const openBraces = (source.match(/\{/g)||[]).length;
-const closeBraces = (source.match(/\}/g)||[]).length;
-const openBrackets = (source.match(/\[/g)||[]).length;
-const closeBrackets = (source.match(/\]/g)||[]).length;
+console.log('Trail count: ' + trails.length);
 
-console.log('Braces: {=' + openBraces + ' }=' + closeBraces + ' (balance: ' + (openBraces - closeBraces) + ')');
-console.log('Brackets: [=' + openBrackets + ' ]=' + closeBrackets + ' (balance: ' + (openBrackets - closeBrackets) + ')');
-
-const idMatches = source.match(/id:\s*"/g);
-console.log('Trail count: ' + (idMatches ? idMatches.length : 0));
-
-const pathMatches = source.match(/path:\s*\[/g);
-const elevMatches = source.match(/elevationProfile:\s*\[/g);
-console.log('With path: ' + (pathMatches ? pathMatches.length : 0) + ', with elevationProfile: ' + (elevMatches ? elevMatches.length : 0));
+const withPath = trails.filter((t) => Array.isArray(t.path) && t.path.length > 0).length;
+const withElevation = trails.filter((t) => Array.isArray(t.elevationProfile) && t.elevationProfile.length > 0).length;
+console.log('With path: ' + withPath + ', with elevationProfile: ' + withElevation);
 
 // Show first trail elevation profile
-const epStart = source.indexOf('elevationProfile: [');
-const epContent = source.substring(epStart, epStart + 500);
-const endBracket = epContent.indexOf(']') + 1;
-console.log('\nFirst trail elevation profile:\n' + epContent.substring(0, Math.min(endBracket + 5, 500)));
+const first = trails[0];
+console.log('\nFirst trail (' + first.id + ') elevation profile:');
+for (const ep of first.elevationProfile) {
+  console.log('  ' + ep.distance + 'km → ' + ep.elevation + 'm');
+}

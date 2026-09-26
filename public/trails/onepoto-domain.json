@@ -1,0 +1,416 @@
+{
+  "id": "onepoto-domain",
+  "name": "Onepoto Path",
+  "description": "Onepoto Path is an Auckland Council AKL Paths loop. Suggested start: Onepoto Domain, Sylvan Ave, Northcote. Walking time is about 25 minutes. Cycling time is about 10 minutes. Path type: Shared. Council start marker: Onepoto Path.",
+  "durationMinutes": 25,
+  "distanceKm": 1.61,
+  "familyBiking": true,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "Onepoto Domain, Sylvan Ave, Northcote",
+    "description": "Auckland Council suggested start for Onepoto Path.",
+    "coordinate": {
+      "lng": 174.750746,
+      "lat": -36.808515
+    }
+  },
+  "path": [
+    {
+      "lng": 174.750734,
+      "lat": -36.80851
+    },
+    {
+      "lng": 174.750692,
+      "lat": -36.808389
+    },
+    {
+      "lng": 174.75025,
+      "lat": -36.80828
+    },
+    {
+      "lng": 174.749958,
+      "lat": -36.808234
+    },
+    {
+      "lng": 174.749375,
+      "lat": -36.808198
+    },
+    {
+      "lng": 174.748904,
+      "lat": -36.808216
+    },
+    {
+      "lng": 174.749309,
+      "lat": -36.809007
+    },
+    {
+      "lng": 174.749307,
+      "lat": -36.809203
+    },
+    {
+      "lng": 174.749378,
+      "lat": -36.809311
+    },
+    {
+      "lng": 174.749812,
+      "lat": -36.809733
+    },
+    {
+      "lng": 174.750024,
+      "lat": -36.809887
+    },
+    {
+      "lng": 174.750046,
+      "lat": -36.809865
+    },
+    {
+      "lng": 174.75029,
+      "lat": -36.809848
+    },
+    {
+      "lng": 174.750337,
+      "lat": -36.809873
+    },
+    {
+      "lng": 174.750645,
+      "lat": -36.809872
+    },
+    {
+      "lng": 174.75073,
+      "lat": -36.809826
+    },
+    {
+      "lng": 174.750822,
+      "lat": -36.809829
+    },
+    {
+      "lng": 174.751115,
+      "lat": -36.809965
+    },
+    {
+      "lng": 174.751226,
+      "lat": -36.809804
+    },
+    {
+      "lng": 174.751319,
+      "lat": -36.809532
+    },
+    {
+      "lng": 174.751329,
+      "lat": -36.809343
+    },
+    {
+      "lng": 174.751265,
+      "lat": -36.809083
+    },
+    {
+      "lng": 174.751287,
+      "lat": -36.80904
+    },
+    {
+      "lng": 174.751215,
+      "lat": -36.808877
+    },
+    {
+      "lng": 174.751669,
+      "lat": -36.808814
+    },
+    {
+      "lng": 174.751801,
+      "lat": -36.808768
+    },
+    {
+      "lng": 174.751912,
+      "lat": -36.80855
+    },
+    {
+      "lng": 174.751962,
+      "lat": -36.808513
+    },
+    {
+      "lng": 174.752063,
+      "lat": -36.80849
+    },
+    {
+      "lng": 174.752152,
+      "lat": -36.808396
+    },
+    {
+      "lng": 174.752592,
+      "lat": -36.808281
+    },
+    {
+      "lng": 174.752781,
+      "lat": -36.808115
+    },
+    {
+      "lng": 174.752842,
+      "lat": -36.808
+    },
+    {
+      "lng": 174.752971,
+      "lat": -36.80794
+    },
+    {
+      "lng": 174.753218,
+      "lat": -36.808041
+    },
+    {
+      "lng": 174.753318,
+      "lat": -36.808049
+    },
+    {
+      "lng": 174.753357,
+      "lat": -36.807975
+    },
+    {
+      "lng": 174.753307,
+      "lat": -36.807814
+    },
+    {
+      "lng": 174.753418,
+      "lat": -36.807548
+    },
+    {
+      "lng": 174.753257,
+      "lat": -36.807179
+    },
+    {
+      "lng": 174.753307,
+      "lat": -36.806958
+    },
+    {
+      "lng": 174.752853,
+      "lat": -36.80642
+    },
+    {
+      "lng": 174.752527,
+      "lat": -36.806225
+    },
+    {
+      "lng": 174.752163,
+      "lat": -36.806128
+    },
+    {
+      "lng": 174.751737,
+      "lat": -36.805922
+    },
+    {
+      "lng": 174.751501,
+      "lat": -36.805976
+    },
+    {
+      "lng": 174.751312,
+      "lat": -36.805896
+    },
+    {
+      "lng": 174.751104,
+      "lat": -36.805927
+    },
+    {
+      "lng": 174.751022,
+      "lat": -36.806016
+    },
+    {
+      "lng": 174.750972,
+      "lat": -36.806165
+    },
+    {
+      "lng": 174.750997,
+      "lat": -36.806285
+    },
+    {
+      "lng": 174.751108,
+      "lat": -36.8064
+    },
+    {
+      "lng": 174.75143,
+      "lat": -36.80662
+    },
+    {
+      "lng": 174.751498,
+      "lat": -36.806712
+    },
+    {
+      "lng": 174.751569,
+      "lat": -36.806861
+    },
+    {
+      "lng": 174.751594,
+      "lat": -36.80703
+    },
+    {
+      "lng": 174.751465,
+      "lat": -36.807943
+    },
+    {
+      "lng": 174.751347,
+      "lat": -36.808078
+    },
+    {
+      "lng": 174.751312,
+      "lat": -36.808184
+    },
+    {
+      "lng": 174.751333,
+      "lat": -36.808267
+    },
+    {
+      "lng": 174.751458,
+      "lat": -36.808427
+    },
+    {
+      "lng": 174.751508,
+      "lat": -36.808593
+    },
+    {
+      "lng": 174.751297,
+      "lat": -36.808628
+    },
+    {
+      "lng": 174.751269,
+      "lat": -36.808676
+    },
+    {
+      "lng": 174.751126,
+      "lat": -36.808685
+    },
+    {
+      "lng": 174.751165,
+      "lat": -36.808822
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/63:objectid/608",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D608",
+    "notes": "Onepoto Path approved in route audit; 1.62 km traced line vs 1.6 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 5
+    },
+    {
+      "distance": 0.056,
+      "elevation": 6
+    },
+    {
+      "distance": 0.111,
+      "elevation": 7
+    },
+    {
+      "distance": 0.167,
+      "elevation": 8
+    },
+    {
+      "distance": 0.222,
+      "elevation": 4
+    },
+    {
+      "distance": 0.278,
+      "elevation": 4
+    },
+    {
+      "distance": 0.333,
+      "elevation": 3
+    },
+    {
+      "distance": 0.389,
+      "elevation": 3
+    },
+    {
+      "distance": 0.444,
+      "elevation": 3
+    },
+    {
+      "distance": 0.5,
+      "elevation": 5
+    },
+    {
+      "distance": 0.555,
+      "elevation": 6
+    },
+    {
+      "distance": 0.611,
+      "elevation": 5
+    },
+    {
+      "distance": 0.666,
+      "elevation": 9
+    },
+    {
+      "distance": 0.722,
+      "elevation": 12
+    },
+    {
+      "distance": 0.777,
+      "elevation": 16
+    },
+    {
+      "distance": 0.833,
+      "elevation": 19
+    },
+    {
+      "distance": 0.888,
+      "elevation": 20
+    },
+    {
+      "distance": 0.944,
+      "elevation": 19
+    },
+    {
+      "distance": 0.999,
+      "elevation": 19
+    },
+    {
+      "distance": 1.055,
+      "elevation": 19
+    },
+    {
+      "distance": 1.11,
+      "elevation": 18
+    },
+    {
+      "distance": 1.166,
+      "elevation": 18
+    },
+    {
+      "distance": 1.221,
+      "elevation": 17
+    },
+    {
+      "distance": 1.277,
+      "elevation": 15
+    },
+    {
+      "distance": 1.332,
+      "elevation": 14
+    },
+    {
+      "distance": 1.388,
+      "elevation": 9
+    },
+    {
+      "distance": 1.443,
+      "elevation": 9
+    },
+    {
+      "distance": 1.499,
+      "elevation": 8
+    },
+    {
+      "distance": 1.554,
+      "elevation": 8
+    },
+    {
+      "distance": 1.61,
+      "elevation": 5
+    }
+  ]
+}

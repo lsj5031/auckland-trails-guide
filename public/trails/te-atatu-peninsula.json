@@ -1,0 +1,239 @@
+{
+  "id": "te-atatu-peninsula",
+  "name": "Te Atatū Peninsula Walkway",
+  "description": "A scenic coastal shared path along the Te Atatū Peninsula foreshore, starting from Harbourview-Orangihina Park. The walkway follows the waterfront with boardwalks, concrete paths, and views across the Waitematā Harbour to the Auckland city skyline and Harbour Bridge. Walking time is about 40 minutes return. Path type: Walking / Cycling.",
+  "durationMinutes": 40,
+  "distanceKm": 3.69,
+  "familyBiking": true,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "Harbourview-Orangihina Park, Te Atatū Road",
+    "description": "Free parking at Harbourview-Orangihina Park, 465 Te Atatū Road, Te Atatū Peninsula.",
+    "coordinate": {
+      "lng": 174.6529,
+      "lat": -36.8493
+    }
+  },
+  "path": [
+    {
+      "lng": 174.651335,
+      "lat": -36.849559
+    },
+    {
+      "lng": 174.651228,
+      "lat": -36.852564
+    },
+    {
+      "lng": 174.651093,
+      "lat": -36.853577
+    },
+    {
+      "lng": 174.651187,
+      "lat": -36.853998
+    },
+    {
+      "lng": 174.651437,
+      "lat": -36.854635
+    },
+    {
+      "lng": 174.651759,
+      "lat": -36.855099
+    },
+    {
+      "lng": 174.652106,
+      "lat": -36.85569
+    },
+    {
+      "lng": 174.651969,
+      "lat": -36.8561
+    },
+    {
+      "lng": 174.652329,
+      "lat": -36.85786
+    },
+    {
+      "lng": 174.651323,
+      "lat": -36.859532
+    },
+    {
+      "lng": 174.649979,
+      "lat": -36.860937
+    },
+    {
+      "lng": 174.647754,
+      "lat": -36.864085
+    },
+    {
+      "lng": 174.647506,
+      "lat": -36.864403
+    },
+    {
+      "lng": 174.647146,
+      "lat": -36.864755
+    },
+    {
+      "lng": 174.647506,
+      "lat": -36.864403
+    },
+    {
+      "lng": 174.647754,
+      "lat": -36.864085
+    },
+    {
+      "lng": 174.649979,
+      "lat": -36.860937
+    },
+    {
+      "lng": 174.651323,
+      "lat": -36.859532
+    },
+    {
+      "lng": 174.652329,
+      "lat": -36.85786
+    },
+    {
+      "lng": 174.651969,
+      "lat": -36.8561
+    },
+    {
+      "lng": 174.652106,
+      "lat": -36.85569
+    },
+    {
+      "lng": 174.651759,
+      "lat": -36.855099
+    },
+    {
+      "lng": 174.651437,
+      "lat": -36.854635
+    },
+    {
+      "lng": 174.651187,
+      "lat": -36.853998
+    },
+    {
+      "lng": 174.651093,
+      "lat": -36.853577
+    },
+    {
+      "lng": 174.651228,
+      "lat": -36.852564
+    },
+    {
+      "lng": 174.651335,
+      "lat": -36.849559
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-07-20",
+    "sourceIds": [
+      "council-app-path:te-atatu-peninsula"
+    ],
+    "sourceUrl": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/find-a-walk/teatatu-peninsula-walkway.html",
+    "notes": "Traced from the Auckland Council AKL Paths app path geometry; provenance corrected from manual to council."
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 18
+    },
+    {
+      "distance": 0.142,
+      "elevation": 20
+    },
+    {
+      "distance": 0.284,
+      "elevation": 20
+    },
+    {
+      "distance": 0.426,
+      "elevation": 20
+    },
+    {
+      "distance": 0.568,
+      "elevation": 20
+    },
+    {
+      "distance": 0.71,
+      "elevation": 20
+    },
+    {
+      "distance": 0.852,
+      "elevation": 20
+    },
+    {
+      "distance": 0.993,
+      "elevation": 25
+    },
+    {
+      "distance": 1.135,
+      "elevation": 29
+    },
+    {
+      "distance": 1.277,
+      "elevation": 40
+    },
+    {
+      "distance": 1.419,
+      "elevation": 41
+    },
+    {
+      "distance": 1.561,
+      "elevation": 42
+    },
+    {
+      "distance": 1.703,
+      "elevation": 41
+    },
+    {
+      "distance": 1.845,
+      "elevation": 40
+    },
+    {
+      "distance": 1.987,
+      "elevation": 29
+    },
+    {
+      "distance": 2.129,
+      "elevation": 25
+    },
+    {
+      "distance": 2.271,
+      "elevation": 20
+    },
+    {
+      "distance": 2.413,
+      "elevation": 20
+    },
+    {
+      "distance": 2.555,
+      "elevation": 20
+    },
+    {
+      "distance": 2.697,
+      "elevation": 20
+    },
+    {
+      "distance": 2.838,
+      "elevation": 20
+    },
+    {
+      "distance": 2.98,
+      "elevation": 20
+    },
+    {
+      "distance": 3.122,
+      "elevation": 20
+    },
+    {
+      "distance": 3.264,
+      "elevation": 20
+    },
+    {
+      "distance": 3.406,
+      "elevation": 18
+    }
+  ]
+}

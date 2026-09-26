@@ -1,0 +1,179 @@
+{
+  "id": "otuataua-stonefields",
+  "name": "Ōtuataua Stonefields Walk",
+  "description": "A short walk through part of the Ōtuataua Stonefields Historic Reserve in Māngere. This traced section passes ancient Māori stone garden mounds and volcanic craters with views of the Manukau Harbour. Longer loops (2.5-3 km) are available within the reserve. Walking time is about 10 minutes for this section. Path type: Walking.",
+  "durationMinutes": 10,
+  "distanceKm": 0.61,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "Ihumātao Quarry Road, Māngere",
+    "description": "Free parking at the end of Ihumātao Quarry Road, near the reserve entrance.",
+    "coordinate": {
+      "lng": 174.814,
+      "lat": -36.947
+    }
+  },
+  "path": [
+    {
+      "lng": 174.813518,
+      "lat": -36.94734
+    },
+    {
+      "lng": 174.813591,
+      "lat": -36.947295
+    },
+    {
+      "lng": 174.815254,
+      "lat": -36.946831
+    },
+    {
+      "lng": 174.813872,
+      "lat": -36.946513
+    },
+    {
+      "lng": 174.813672,
+      "lat": -36.946616
+    },
+    {
+      "lng": 174.813516,
+      "lat": -36.946634
+    },
+    {
+      "lng": 174.813062,
+      "lat": -36.947594
+    },
+    {
+      "lng": 174.813108,
+      "lat": -36.947662
+    },
+    {
+      "lng": 174.813264,
+      "lat": -36.947716
+    },
+    {
+      "lng": 174.813511,
+      "lat": -36.947688
+    },
+    {
+      "lng": 174.8136,
+      "lat": -36.947627
+    },
+    {
+      "lng": 174.813625,
+      "lat": -36.947514
+    },
+    {
+      "lng": 174.813586,
+      "lat": -36.94741
+    },
+    {
+      "lng": 174.813518,
+      "lat": -36.94734
+    },
+    {
+      "lng": 174.813418,
+      "lat": -36.947323
+    },
+    {
+      "lng": 174.81317,
+      "lat": -36.947392
+    },
+    {
+      "lng": 174.813055,
+      "lat": -36.947556
+    },
+    {
+      "lng": 174.812872,
+      "lat": -36.947648
+    }
+  ],
+  "geometry": {
+    "source": "osm",
+    "quality": "partial",
+    "reviewedOn": "2026-07-19",
+    "sourceIds": [
+      "way/737768156",
+      "way/737768174",
+      "way/737768175",
+      "way/737768176",
+      "way/737768177",
+      "way/776125787",
+      "way/1108916545",
+      "way/1108916546",
+      "way/1108916547"
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/way/737768156",
+    "notes": "Synced via OSM ways: way/1108916547, way/1108916545, way/1108916546 | 18 pts, 0.61 km loop"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 1
+    },
+    {
+      "distance": 0.036,
+      "elevation": 2
+    },
+    {
+      "distance": 0.072,
+      "elevation": 1
+    },
+    {
+      "distance": 0.108,
+      "elevation": 1
+    },
+    {
+      "distance": 0.144,
+      "elevation": 1
+    },
+    {
+      "distance": 0.179,
+      "elevation": 1
+    },
+    {
+      "distance": 0.215,
+      "elevation": 1
+    },
+    {
+      "distance": 0.251,
+      "elevation": 1
+    },
+    {
+      "distance": 0.287,
+      "elevation": 1
+    },
+    {
+      "distance": 0.323,
+      "elevation": 1
+    },
+    {
+      "distance": 0.359,
+      "elevation": 1
+    },
+    {
+      "distance": 0.395,
+      "elevation": 1
+    },
+    {
+      "distance": 0.431,
+      "elevation": 1
+    },
+    {
+      "distance": 0.466,
+      "elevation": 1
+    },
+    {
+      "distance": 0.502,
+      "elevation": 1
+    },
+    {
+      "distance": 0.538,
+      "elevation": 1
+    },
+    {
+      "distance": 0.574,
+      "elevation": 1
+    }
+  ]
+}

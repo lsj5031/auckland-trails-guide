@@ -1,0 +1,416 @@
+{
+  "id": "wenderholm-perimeter",
+  "name": "Wenderholm Perimeter Track",
+  "description": "Wenderholm Perimeter Track is an Auckland Council AKL Paths loop. Suggested start: Schischka Rd, Waiwera. Walking time is about 90 minutes. Path type: Walking. Council start marker: Wenderholm Perimeter Track.",
+  "durationMinutes": 90,
+  "distanceKm": 3.06,
+  "familyBiking": false,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "Schischka Rd, Waiwera",
+    "description": "Auckland Council suggested start for Wenderholm Perimeter Track.",
+    "coordinate": {
+      "lng": 174.709489,
+      "lat": -36.534493
+    }
+  },
+  "path": [
+    {
+      "lng": 174.709489,
+      "lat": -36.534494
+    },
+    {
+      "lng": 174.709709,
+      "lat": -36.534516
+    },
+    {
+      "lng": 174.709934,
+      "lat": -36.534623
+    },
+    {
+      "lng": 174.710267,
+      "lat": -36.53471
+    },
+    {
+      "lng": 174.710594,
+      "lat": -36.53471
+    },
+    {
+      "lng": 174.710674,
+      "lat": -36.534666
+    },
+    {
+      "lng": 174.710733,
+      "lat": -36.534766
+    },
+    {
+      "lng": 174.710733,
+      "lat": -36.534852
+    },
+    {
+      "lng": 174.711104,
+      "lat": -36.535115
+    },
+    {
+      "lng": 174.71134,
+      "lat": -36.53536
+    },
+    {
+      "lng": 174.712112,
+      "lat": -36.535296
+    },
+    {
+      "lng": 174.711479,
+      "lat": -36.535705
+    },
+    {
+      "lng": 174.711734,
+      "lat": -36.535867
+    },
+    {
+      "lng": 174.712351,
+      "lat": -36.535787
+    },
+    {
+      "lng": 174.712673,
+      "lat": -36.535988
+    },
+    {
+      "lng": 174.712917,
+      "lat": -36.536046
+    },
+    {
+      "lng": 174.713142,
+      "lat": -36.536046
+    },
+    {
+      "lng": 174.713265,
+      "lat": -36.53602
+    },
+    {
+      "lng": 174.713609,
+      "lat": -36.535731
+    },
+    {
+      "lng": 174.713853,
+      "lat": -36.535714
+    },
+    {
+      "lng": 174.713813,
+      "lat": -36.535916
+    },
+    {
+      "lng": 174.713829,
+      "lat": -36.536186
+    },
+    {
+      "lng": 174.714145,
+      "lat": -36.536518
+    },
+    {
+      "lng": 174.714081,
+      "lat": -36.53661
+    },
+    {
+      "lng": 174.714108,
+      "lat": -36.536692
+    },
+    {
+      "lng": 174.714462,
+      "lat": -36.537037
+    },
+    {
+      "lng": 174.714864,
+      "lat": -36.537304
+    },
+    {
+      "lng": 174.714977,
+      "lat": -36.537498
+    },
+    {
+      "lng": 174.714977,
+      "lat": -36.537632
+    },
+    {
+      "lng": 174.714778,
+      "lat": -36.537675
+    },
+    {
+      "lng": 174.71473,
+      "lat": -36.537714
+    },
+    {
+      "lng": 174.714751,
+      "lat": -36.537912
+    },
+    {
+      "lng": 174.714896,
+      "lat": -36.538093
+    },
+    {
+      "lng": 174.714762,
+      "lat": -36.53827
+    },
+    {
+      "lng": 174.714864,
+      "lat": -36.538451
+    },
+    {
+      "lng": 174.714749,
+      "lat": -36.538837
+    },
+    {
+      "lng": 174.714384,
+      "lat": -36.539362
+    },
+    {
+      "lng": 174.714161,
+      "lat": -36.540388
+    },
+    {
+      "lng": 174.714143,
+      "lat": -36.540808
+    },
+    {
+      "lng": 174.713888,
+      "lat": -36.541011
+    },
+    {
+      "lng": 174.713341,
+      "lat": -36.541149
+    },
+    {
+      "lng": 174.712421,
+      "lat": -36.541177
+    },
+    {
+      "lng": 174.711425,
+      "lat": -36.541132
+    },
+    {
+      "lng": 174.710562,
+      "lat": -36.540744
+    },
+    {
+      "lng": 174.710165,
+      "lat": -36.540726
+    },
+    {
+      "lng": 174.708057,
+      "lat": -36.541054
+    },
+    {
+      "lng": 174.707552,
+      "lat": -36.540942
+    },
+    {
+      "lng": 174.70723,
+      "lat": -36.540765
+    },
+    {
+      "lng": 174.706855,
+      "lat": -36.540666
+    },
+    {
+      "lng": 174.706383,
+      "lat": -36.540399
+    },
+    {
+      "lng": 174.706158,
+      "lat": -36.539873
+    },
+    {
+      "lng": 174.705562,
+      "lat": -36.539722
+    },
+    {
+      "lng": 174.705074,
+      "lat": -36.539321
+    },
+    {
+      "lng": 174.705213,
+      "lat": -36.539071
+    },
+    {
+      "lng": 174.705203,
+      "lat": -36.538873
+    },
+    {
+      "lng": 174.704816,
+      "lat": -36.538649
+    },
+    {
+      "lng": 174.704656,
+      "lat": -36.538028
+    },
+    {
+      "lng": 174.70443,
+      "lat": -36.537477
+    },
+    {
+      "lng": 174.704205,
+      "lat": -36.537296
+    },
+    {
+      "lng": 174.70487,
+      "lat": -36.53708
+    },
+    {
+      "lng": 174.704934,
+      "lat": -36.536192
+    },
+    {
+      "lng": 174.706394,
+      "lat": -36.535597
+    },
+    {
+      "lng": 174.707981,
+      "lat": -36.534865
+    },
+    {
+      "lng": 174.708486,
+      "lat": -36.534451
+    },
+    {
+      "lng": 174.70869,
+      "lat": -36.534666
+    },
+    {
+      "lng": 174.709505,
+      "lat": -36.534503
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/288:objectid/361",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D361",
+    "notes": "Wenderholm Perimeter Track approved in route audit; 3.06 km traced line vs 4.6 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 23
+    },
+    {
+      "distance": 0.106,
+      "elevation": 27
+    },
+    {
+      "distance": 0.211,
+      "elevation": 55
+    },
+    {
+      "distance": 0.317,
+      "elevation": 70
+    },
+    {
+      "distance": 0.422,
+      "elevation": 81
+    },
+    {
+      "distance": 0.528,
+      "elevation": 95
+    },
+    {
+      "distance": 0.633,
+      "elevation": 100
+    },
+    {
+      "distance": 0.739,
+      "elevation": 115
+    },
+    {
+      "distance": 0.844,
+      "elevation": 108
+    },
+    {
+      "distance": 0.95,
+      "elevation": 129
+    },
+    {
+      "distance": 1.055,
+      "elevation": 137
+    },
+    {
+      "distance": 1.161,
+      "elevation": 126
+    },
+    {
+      "distance": 1.266,
+      "elevation": 113
+    },
+    {
+      "distance": 1.372,
+      "elevation": 58
+    },
+    {
+      "distance": 1.477,
+      "elevation": 17
+    },
+    {
+      "distance": 1.583,
+      "elevation": 7
+    },
+    {
+      "distance": 1.688,
+      "elevation": 14
+    },
+    {
+      "distance": 1.794,
+      "elevation": 18
+    },
+    {
+      "distance": 1.899,
+      "elevation": 19
+    },
+    {
+      "distance": 2.005,
+      "elevation": 22
+    },
+    {
+      "distance": 2.11,
+      "elevation": 26
+    },
+    {
+      "distance": 2.216,
+      "elevation": 32
+    },
+    {
+      "distance": 2.321,
+      "elevation": 41
+    },
+    {
+      "distance": 2.427,
+      "elevation": 36
+    },
+    {
+      "distance": 2.532,
+      "elevation": 20
+    },
+    {
+      "distance": 2.638,
+      "elevation": 14
+    },
+    {
+      "distance": 2.743,
+      "elevation": 9
+    },
+    {
+      "distance": 2.849,
+      "elevation": 10
+    },
+    {
+      "distance": 2.954,
+      "elevation": 19
+    },
+    {
+      "distance": 3.06,
+      "elevation": 23
+    }
+  ]
+}

@@ -1,32 +1,37 @@
 import React, { useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer, Polyline, Marker, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import type { Trail } from '../types';
+import type { Trail, TrailSummary } from '../types';
 import L from 'leaflet';
 import { getTileProvider } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
 import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
 
 interface TrailMapProps {
-  trails: Trail[];
+  summaries: TrailSummary[];
+  activeTrail: Trail | null;
   activeTrailId: string | null;
   onTrailSelect: (id: string | null) => void;
   filterFamilyBiking: boolean;
   searchQuery: string;
 }
 
-function getTrailBounds(trails: Trail[]) {
-  const points = trails.flatMap((trail) => trail.path.map((p) => [p.lat, p.lng] as L.LatLngTuple));
+function parkingBounds(summaries: TrailSummary[]) {
+  const points = summaries.map((summary) => (
+    [summary.parking.coordinate.lat, summary.parking.coordinate.lng] as L.LatLngTuple
+  ));
   return points.length > 0 ? L.latLngBounds(points) : null;
 }
 
 function BoundsController({
-  trails,
+  summaries,
+  activeTrail,
   activeTrailId,
   filterFamilyBiking,
   searchQuery,
 }: {
-  trails: Trail[];
+  summaries: TrailSummary[];
+  activeTrail: Trail | null;
   activeTrailId: string | null;
   filterFamilyBiking: boolean;
   searchQuery: string;
@@ -34,20 +39,21 @@ function BoundsController({
   const map = useMap();
   useEffect(() => {
     if (activeTrailId) {
-      const trail = trails.find((t) => t.id === activeTrailId);
-      if (trail && trail.path.length > 0) {
-        const leafletBounds = L.latLngBounds(trail.path.map((p) => [p.lat, p.lng]));
-        map.fitBounds(leafletBounds, { padding: [80, 80] });
+      // Wait for the selected trail's geometry before recentering on it.
+      if (activeTrail && activeTrail.path.length > 0) {
+        const bounds = L.latLngBounds(activeTrail.path.map((p) => [p.lat, p.lng] as L.LatLngTuple));
+        map.fitBounds(bounds, { padding: [80, 80] });
       }
       return;
     }
 
-    const visibleTrails = trails.filter((trail) => trailMatchesFilters(trail, filterFamilyBiking, searchQuery));
-    const leafletBounds = getTrailBounds(visibleTrails);
-    if (leafletBounds?.isValid()) {
-      map.fitBounds(leafletBounds, { padding: [80, 80], maxZoom: searchQuery || filterFamilyBiking ? 13 : 11 });
+    // No selection: frame the trailheads (parking) of the visible trails.
+    const visible = summaries.filter((summary) => trailMatchesFilters(summary, filterFamilyBiking, searchQuery));
+    const bounds = parkingBounds(visible);
+    if (bounds?.isValid()) {
+      map.fitBounds(bounds, { padding: [80, 80], maxZoom: searchQuery || filterFamilyBiking ? 13 : 11 });
     }
-  }, [activeTrailId, filterFamilyBiking, searchQuery, trails, map]);
+  }, [activeTrailId, activeTrail, filterFamilyBiking, searchQuery, summaries, map]);
   return null;
 }
 
@@ -71,14 +77,14 @@ function getOrCreateIcon(cache: Map<string, L.DivIcon>, isActive: boolean, trail
 }
 
 export default function TrailMap({
-  trails,
+  summaries,
+  activeTrail,
   activeTrailId,
   onTrailSelect,
   filterFamilyBiking,
   searchQuery,
 }: TrailMapProps) {
   const tileProvider = getTileProvider();
-  const hasActiveFilter = filterFamilyBiking || searchQuery.trim().length > 0;
   const iconCache = useMemo(() => new Map<string, L.DivIcon>(), []);
 
   return (
@@ -93,66 +99,58 @@ export default function TrailMap({
         <TileLayer attribution={tileProvider.attribution} url={tileProvider.url} />
 
         <BoundsController
-          trails={trails}
+          summaries={summaries}
+          activeTrail={activeTrail}
           activeTrailId={activeTrailId}
           filterFamilyBiking={filterFamilyBiking}
           searchQuery={searchQuery}
         />
 
-        {trails.map((trail) => {
-          const isActive = trail.id === activeTrailId;
-          const matchesFilters = trailMatchesFilters(trail, filterFamilyBiking, searchQuery);
-          const shouldRenderRoute = activeTrailId ? isActive : !hasActiveFilter || matchesFilters;
-          if (!shouldRenderRoute) return null;
-
-          const positions: L.LatLngTuple[] = trail.path.map((p) => [p.lat, p.lng]);
-
-          return (
-            <React.Fragment key={`route-${trail.id}`}>
-              {/* Outer stroke (background) */}
-              <Polyline
-                positions={positions}
-                pathOptions={{
-                  color: isActive ? '#000000' : '#27262b',
-                  weight: isActive ? 10 : 3,
-                  opacity: isActive ? 0.8 : 0.35,
-                  lineCap: 'round',
-                  lineJoin: 'round',
-                }}
-              />
-              {/* Inner stroke */}
-              <Polyline
-                positions={positions}
-                pathOptions={{
-                  color: isActive ? '#f9a916' : '#ffffff',
-                  weight: isActive ? 4 : 2,
-                  opacity: isActive ? 0.9 : 0.55,
-                  lineCap: 'round',
-                  lineJoin: 'round',
-                }}
-                eventHandlers={{
-                  click: () => onTrailSelect(trail.id),
-                }}
-              />
-            </React.Fragment>
-          );
-        })}
+        {activeTrail && activeTrail.path.length > 0 && (
+          <React.Fragment key={`route-${activeTrail.id}`}>
+            {/* Outer stroke (background) */}
+            <Polyline
+              positions={activeTrail.path.map((p) => [p.lat, p.lng] as L.LatLngTuple)}
+              pathOptions={{
+                color: '#000000',
+                weight: 10,
+                opacity: 0.8,
+                lineCap: 'round',
+                lineJoin: 'round',
+              }}
+            />
+            {/* Inner stroke */}
+            <Polyline
+              positions={activeTrail.path.map((p) => [p.lat, p.lng] as L.LatLngTuple)}
+              pathOptions={{
+                color: '#f9a916',
+                weight: 4,
+                opacity: 0.9,
+                lineCap: 'round',
+                lineJoin: 'round',
+              }}
+              eventHandlers={{
+                click: () => onTrailSelect(activeTrail.id),
+              }}
+            />
+          </React.Fragment>
+        )}
 
         {/* Parking Markers */}
-        {trails.map((trail) => {
-          const isActive = trail.id === activeTrailId;
+        {summaries.map((summary) => {
+          const isActive = summary.id === activeTrailId;
           if (activeTrailId && !isActive) return null;
-          if (!trailMatchesFilters(trail, filterFamilyBiking, searchQuery)) return null;
+          if (!trailMatchesFilters(summary, filterFamilyBiking, searchQuery)) return null;
 
           return (
             <Marker
-              key={`parking-${trail.id}`}
-              position={[trail.parking.coordinate.lat, trail.parking.coordinate.lng]}
-              icon={getOrCreateIcon(iconCache, isActive, trail.name)}
+              key={`parking-${summary.id}`}
+              position={[summary.parking.coordinate.lat, summary.parking.coordinate.lng]}
+              icon={getOrCreateIcon(iconCache, isActive, summary.name)}
               keyboard={false}
               eventHandlers={{
-                click: () => onTrailSelect(trail.id),
-                keydown: (e) => handleMarkerKeydown(e, () => onTrailSelect(trail.id)),
+                click: () => onTrailSelect(summary.id),
+                keydown: (e) => handleMarkerKeydown(e, () => onTrailSelect(summary.id)),
               }}
             />
           );

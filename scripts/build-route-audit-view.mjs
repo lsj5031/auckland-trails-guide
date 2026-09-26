@@ -1,8 +1,7 @@
 import fs from 'node:fs';
 import https from 'node:https';
-import vm from 'node:vm';
 
-const DATA_FILE = 'src/generated-trails.ts';
+const DATA_DIR = 'public/trails';
 const OUTPUT_FILE = 'public/route-audit-data.json';
 const PATH_LAYER_URL = 'https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9';
 const MAX_CANDIDATES = 5;
@@ -25,16 +24,10 @@ const STOP_WORDS = new Set([
 ]);
 
 function loadTrails() {
-  let source = fs.readFileSync(DATA_FILE, 'utf8');
-  // Strip import lines and TypeScript comments
-  source = source
-    .replace(/import[^\n]+\n/g, '')
-    .replace(/^\s*\/\/.*$/gm, '')
-    .replace('export const GENERATED_TRAILS: Trail[] =', 'globalThis.TRAILS =');
-  const sandbox = {};
-  vm.createContext(sandbox);
-  vm.runInContext(source, sandbox);
-  return sandbox.TRAILS ?? [];
+  if (!fs.existsSync(DATA_DIR)) return [];
+  return fs.readdirSync(DATA_DIR)
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => JSON.parse(fs.readFileSync(`${DATA_DIR}/${file}`, 'utf8')));
 }
 
 function requestJson(url) {

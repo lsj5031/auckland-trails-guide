@@ -1,0 +1,284 @@
+{
+  "id": "te-ara-ki-uta-ki-tai",
+  "name": "Te Ara ki Uta ki Tai",
+  "description": "A purpose-built shared cycleway and walkway connecting Glen Innes to Tāmaki Drive via the Tāmaki River valley. The path follows a gentle, mostly flat route through Meadowbank and Ōrākei with dedicated bridges and separated from traffic. Part of Auckland's major cycling network. Walking time is about 1 hour one-way. Path type: Walking / Cycling.",
+  "durationMinutes": 65,
+  "distanceKm": 6.28,
+  "familyBiking": true,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "St Johns Road, Meadowbank",
+    "description": "Street parking near the Te Ara ki Uta ki Tai pathway entrance off St Johns Road, Meadowbank.",
+    "coordinate": {
+      "lng": 174.835,
+      "lat": -36.865
+    }
+  },
+  "path": [
+    {
+      "lng": 174.837901,
+      "lat": -36.866156
+    },
+    {
+      "lng": 174.838562,
+      "lat": -36.866374
+    },
+    {
+      "lng": 174.838711,
+      "lat": -36.866396
+    },
+    {
+      "lng": 174.839013,
+      "lat": -36.866393
+    },
+    {
+      "lng": 174.839359,
+      "lat": -36.866336
+    },
+    {
+      "lng": 174.839545,
+      "lat": -36.866359
+    },
+    {
+      "lng": 174.842112,
+      "lat": -36.867591
+    },
+    {
+      "lng": 174.842809,
+      "lat": -36.867826
+    },
+    {
+      "lng": 174.844675,
+      "lat": -36.868064
+    },
+    {
+      "lng": 174.845205,
+      "lat": -36.867915
+    },
+    {
+      "lng": 174.845316,
+      "lat": -36.868315
+    },
+    {
+      "lng": 174.845997,
+      "lat": -36.869694
+    },
+    {
+      "lng": 174.846074,
+      "lat": -36.869746
+    },
+    {
+      "lng": 174.846934,
+      "lat": -36.869957
+    },
+    {
+      "lng": 174.847004,
+      "lat": -36.870042
+    },
+    {
+      "lng": 174.847027,
+      "lat": -36.870412
+    },
+    {
+      "lng": 174.847094,
+      "lat": -36.870562
+    },
+    {
+      "lng": 174.847181,
+      "lat": -36.870628
+    },
+    {
+      "lng": 174.847395,
+      "lat": -36.870709
+    },
+    {
+      "lng": 174.847583,
+      "lat": -36.870889
+    },
+    {
+      "lng": 174.847597,
+      "lat": -36.871157
+    },
+    {
+      "lng": 174.847446,
+      "lat": -36.871423
+    },
+    {
+      "lng": 174.847443,
+      "lat": -36.871489
+    },
+    {
+      "lng": 174.847484,
+      "lat": -36.871613
+    },
+    {
+      "lng": 174.847611,
+      "lat": -36.87175
+    },
+    {
+      "lng": 174.848134,
+      "lat": -36.872045
+    },
+    {
+      "lng": 174.849083,
+      "lat": -36.87245
+    },
+    {
+      "lng": 174.849271,
+      "lat": -36.872558
+    },
+    {
+      "lng": 174.849538,
+      "lat": -36.872822
+    },
+    {
+      "lng": 174.850252,
+      "lat": -36.87326
+    },
+    {
+      "lng": 174.851182,
+      "lat": -36.874038
+    },
+    {
+      "lng": 174.852187,
+      "lat": -36.875248
+    },
+    {
+      "lng": 174.852506,
+      "lat": -36.875819
+    },
+    {
+      "lng": 174.852565,
+      "lat": -36.876
+    },
+    {
+      "lng": 174.852569,
+      "lat": -36.876436
+    },
+    {
+      "lng": 174.852778,
+      "lat": -36.877226
+    },
+    {
+      "lng": 174.852918,
+      "lat": -36.877507
+    },
+    {
+      "lng": 174.852833,
+      "lat": -36.877897
+    },
+    {
+      "lng": 174.852899,
+      "lat": -36.87884
+    },
+    {
+      "lng": 174.852834,
+      "lat": -36.879222
+    },
+    {
+      "lng": 174.852744,
+      "lat": -36.880333
+    },
+    {
+      "lng": 174.852711,
+      "lat": -36.880427
+    },
+    {
+      "lng": 174.852632,
+      "lat": -36.880452
+    },
+    {
+      "lng": 174.852844,
+      "lat": -36.878151
+    },
+    {
+      "lng": 174.851182,
+      "lat": -36.874038
+    }
+  ],
+  "geometry": {
+    "source": "osm",
+    "quality": "partial",
+    "reviewedOn": "2026-07-20",
+    "sourceIds": [
+      "way/352909753",
+      "way/353748759",
+      "way/426065331",
+      "way/683474946",
+      "way/894586389",
+      "way/894586390",
+      "way/1004587592",
+      "way/1004587593",
+      "way/1004587642",
+      "way/1004587643",
+      "way/1063203043",
+      "way/1063203044",
+      "way/1063406332",
+      "way/1063406334",
+      "way/1082472751",
+      "way/1082472752",
+      "way/1107916933",
+      "way/1213750548"
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/way/352909753",
+    "notes": "Synced via OSM ways: way/894586390, way/1004587592, way/426065331, way/1004587642, way/1004587643, way/1004587593 | 45 pts, 6.28 km out-and-back"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 21
+    },
+    {
+      "distance": 0.217,
+      "elevation": 49
+    },
+    {
+      "distance": 0.433,
+      "elevation": 52
+    },
+    {
+      "distance": 0.65,
+      "elevation": 60
+    },
+    {
+      "distance": 0.866,
+      "elevation": 60
+    },
+    {
+      "distance": 1.083,
+      "elevation": 58
+    },
+    {
+      "distance": 1.299,
+      "elevation": 40
+    },
+    {
+      "distance": 1.516,
+      "elevation": 32
+    },
+    {
+      "distance": 1.732,
+      "elevation": 24
+    },
+    {
+      "distance": 1.949,
+      "elevation": 25
+    },
+    {
+      "distance": 2.166,
+      "elevation": 29
+    },
+    {
+      "distance": 2.382,
+      "elevation": 29
+    },
+    {
+      "distance": 2.599,
+      "elevation": 28
+    },
+    {
+      "distance": 2.815,
+      "elevation": 27
+    }
+  ]
+}

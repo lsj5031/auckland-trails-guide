@@ -408,3 +408,7 @@ quality: "verified"
 reviewedOn: "2026-05-22"
 sourceIds: ["council-arcgis:itemid/27:objectid/67", "review-decision:approved-council-candidate"]
 reviewNotes: "Ōrewa Estuary Path approved in route audit; 7.49 km traced line vs 7.6 km council distance"
+knownIssues:
+  - code: council-fidelity
+    reason: "Hand-traced geometry deviates from council OBJECTID 67 (~678m Hausdorff)."
+    acknowledgedOn: "2026-08-19"

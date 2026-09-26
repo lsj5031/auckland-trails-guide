@@ -13,3 +13,7 @@ parking:
 source:
   osmWays: [146090872, 399136983, 399139471, 399139472, 675109007, 675109008, 893764532, 893764533, 203276024, 399139477, 425418548, 1122798934, 1122798936]
   sourceUrl: "https://www.openstreetmap.org/"
+knownIssues:
+  - code: elevation-crosscheck
+    reason: "nzdem8m LiDAR profile disagrees with SRTM by up to 58m (likely forest canopy bias)."
+    acknowledgedOn: "2026-08-19"

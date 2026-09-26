@@ -1,0 +1,387 @@
+{
+  "id": "te-waha-point",
+  "name": "Te Waha Point Lookout",
+  "description": "A short but rewarding walk to one of the Waitākere Ranges' best-kept coastal viewpoints. Starting at the Rose Track carpark on Anawhata Road, the route drops through mature native forest to a rocky point with dramatic views down the wild west coast to Piha.",
+  "durationMinutes": 25,
+  "distanceKm": 1.96,
+  "familyBiking": false,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "Rose Track carpark, Anawhata Road",
+    "description": "Small carpark on Anawhata Road, north of the Piha turn-off.",
+    "coordinate": {
+      "lng": 174.458,
+      "lat": -36.932
+    }
+  },
+  "path": [
+    {
+      "lng": 174.458081,
+      "lat": -36.933035
+    },
+    {
+      "lng": 174.457939,
+      "lat": -36.933107
+    },
+    {
+      "lng": 174.457765,
+      "lat": -36.933135
+    },
+    {
+      "lng": 174.457507,
+      "lat": -36.933281
+    },
+    {
+      "lng": 174.457276,
+      "lat": -36.933321
+    },
+    {
+      "lng": 174.457114,
+      "lat": -36.933406
+    },
+    {
+      "lng": 174.456264,
+      "lat": -36.933667
+    },
+    {
+      "lng": 174.455966,
+      "lat": -36.93381
+    },
+    {
+      "lng": 174.455341,
+      "lat": -36.934267
+    },
+    {
+      "lng": 174.455203,
+      "lat": -36.934313
+    },
+    {
+      "lng": 174.45507,
+      "lat": -36.934288
+    },
+    {
+      "lng": 174.454547,
+      "lat": -36.934456
+    },
+    {
+      "lng": 174.455855,
+      "lat": -36.933848
+    },
+    {
+      "lng": 174.455797,
+      "lat": -36.933947
+    },
+    {
+      "lng": 174.455852,
+      "lat": -36.933911
+    },
+    {
+      "lng": 174.456077,
+      "lat": -36.933868
+    },
+    {
+      "lng": 174.456271,
+      "lat": -36.933901
+    },
+    {
+      "lng": 174.456487,
+      "lat": -36.933812
+    },
+    {
+      "lng": 174.45662,
+      "lat": -36.933866
+    },
+    {
+      "lng": 174.457217,
+      "lat": -36.933897
+    },
+    {
+      "lng": 174.45744,
+      "lat": -36.934011
+    },
+    {
+      "lng": 174.457638,
+      "lat": -36.934213
+    },
+    {
+      "lng": 174.457944,
+      "lat": -36.934446
+    },
+    {
+      "lng": 174.458394,
+      "lat": -36.934571
+    },
+    {
+      "lng": 174.458446,
+      "lat": -36.934626
+    },
+    {
+      "lng": 174.458625,
+      "lat": -36.934534
+    },
+    {
+      "lng": 174.458777,
+      "lat": -36.934505
+    },
+    {
+      "lng": 174.458969,
+      "lat": -36.934573
+    },
+    {
+      "lng": 174.45914,
+      "lat": -36.934697
+    },
+    {
+      "lng": 174.459891,
+      "lat": -36.934879
+    },
+    {
+      "lng": 174.459928,
+      "lat": -36.934974
+    },
+    {
+      "lng": 174.459727,
+      "lat": -36.935065
+    },
+    {
+      "lng": 174.459657,
+      "lat": -36.935138
+    },
+    {
+      "lng": 174.456925,
+      "lat": -36.933456
+    },
+    {
+      "lng": 174.456759,
+      "lat": -36.933504
+    },
+    {
+      "lng": 174.457181,
+      "lat": -36.932396
+    },
+    {
+      "lng": 174.457151,
+      "lat": -36.932359
+    },
+    {
+      "lng": 174.457377,
+      "lat": -36.932103
+    },
+    {
+      "lng": 174.457597,
+      "lat": -36.931985
+    },
+    {
+      "lng": 174.457824,
+      "lat": -36.93151
+    },
+    {
+      "lng": 174.457751,
+      "lat": -36.931022
+    },
+    {
+      "lng": 174.457696,
+      "lat": -36.930939
+    },
+    {
+      "lng": 174.457549,
+      "lat": -36.930376
+    },
+    {
+      "lng": 174.457448,
+      "lat": -36.930292
+    },
+    {
+      "lng": 174.457292,
+      "lat": -36.930082
+    },
+    {
+      "lng": 174.457208,
+      "lat": -36.929905
+    },
+    {
+      "lng": 174.456844,
+      "lat": -36.929605
+    },
+    {
+      "lng": 174.456725,
+      "lat": -36.929426
+    },
+    {
+      "lng": 174.456546,
+      "lat": -36.929317
+    },
+    {
+      "lng": 174.456509,
+      "lat": -36.92924
+    },
+    {
+      "lng": 174.456472,
+      "lat": -36.929227
+    },
+    {
+      "lng": 174.456419,
+      "lat": -36.929322
+    },
+    {
+      "lng": 174.456609,
+      "lat": -36.929587
+    },
+    {
+      "lng": 174.456581,
+      "lat": -36.929611
+    },
+    {
+      "lng": 174.456234,
+      "lat": -36.929769
+    },
+    {
+      "lng": 174.456052,
+      "lat": -36.929741
+    },
+    {
+      "lng": 174.455678,
+      "lat": -36.929792
+    }
+  ],
+  "geometry": {
+    "source": "osm",
+    "quality": "partial",
+    "reviewedOn": "2026-07-20",
+    "sourceIds": [
+      "way/689278472",
+      "way/689278469",
+      "way/52496183",
+      "way/689278471",
+      "way/52496182",
+      "way/689278474",
+      "way/689278473",
+      "way/689278470",
+      "way/52496180"
+    ],
+    "sourceUrl": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/auckland-west-coast-beaches-and-bush-area/things-to-do/rose-track/",
+    "notes": "Synced via OSM ways: way/689278472, way/689278469, way/52496183, way/689278471, way/52496182, way/689278474, way/689278473, way/689278470, way/52496180 | 57 pts, 1.96 km one-way"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 99
+    },
+    {
+      "distance": 0.068,
+      "elevation": 103
+    },
+    {
+      "distance": 0.135,
+      "elevation": 84
+    },
+    {
+      "distance": 0.203,
+      "elevation": 77
+    },
+    {
+      "distance": 0.27,
+      "elevation": 74
+    },
+    {
+      "distance": 0.338,
+      "elevation": 80
+    },
+    {
+      "distance": 0.406,
+      "elevation": 77
+    },
+    {
+      "distance": 0.473,
+      "elevation": 75
+    },
+    {
+      "distance": 0.541,
+      "elevation": 71
+    },
+    {
+      "distance": 0.608,
+      "elevation": 71
+    },
+    {
+      "distance": 0.676,
+      "elevation": 62
+    },
+    {
+      "distance": 0.743,
+      "elevation": 33
+    },
+    {
+      "distance": 0.811,
+      "elevation": 46
+    },
+    {
+      "distance": 0.879,
+      "elevation": 33
+    },
+    {
+      "distance": 0.946,
+      "elevation": 12
+    },
+    {
+      "distance": 1.014,
+      "elevation": 99
+    },
+    {
+      "distance": 1.081,
+      "elevation": 97
+    },
+    {
+      "distance": 1.149,
+      "elevation": 86
+    },
+    {
+      "distance": 1.217,
+      "elevation": 86
+    },
+    {
+      "distance": 1.284,
+      "elevation": 87
+    },
+    {
+      "distance": 1.352,
+      "elevation": 91
+    },
+    {
+      "distance": 1.419,
+      "elevation": 80
+    },
+    {
+      "distance": 1.487,
+      "elevation": 69
+    },
+    {
+      "distance": 1.554,
+      "elevation": 66
+    },
+    {
+      "distance": 1.622,
+      "elevation": 49
+    },
+    {
+      "distance": 1.69,
+      "elevation": 30
+    },
+    {
+      "distance": 1.757,
+      "elevation": 23
+    },
+    {
+      "distance": 1.825,
+      "elevation": 15
+    },
+    {
+      "distance": 1.892,
+      "elevation": 8
+    },
+    {
+      "distance": 1.96,
+      "elevation": 0
+    }
+  ]
+}

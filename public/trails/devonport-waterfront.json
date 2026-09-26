@@ -1,0 +1,232 @@
+{
+  "id": "devonport-waterfront",
+  "name": "Devonport Waterfront Path",
+  "description": "Devonport Waterfront Path is an Auckland Council AKL Paths there and back. Suggested start: 2 Marine Square, Devonport. Walking time is about 40 minutes. Path type: Walking. Council start marker: Devonport Waterfront Path.",
+  "durationMinutes": 40,
+  "distanceKm": 1.61,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "2 Marine Square, Devonport",
+    "description": "Auckland Council suggested start for Devonport Waterfront Path.",
+    "coordinate": {
+      "lng": 174.796315,
+      "lat": -36.832444
+    }
+  },
+  "path": [
+    {
+      "lng": 174.796292,
+      "lat": -36.832444
+    },
+    {
+      "lng": 174.797802,
+      "lat": -36.832662
+    },
+    {
+      "lng": 174.797971,
+      "lat": -36.832191
+    },
+    {
+      "lng": 174.798158,
+      "lat": -36.831933
+    },
+    {
+      "lng": 174.798443,
+      "lat": -36.83174
+    },
+    {
+      "lng": 174.798716,
+      "lat": -36.831633
+    },
+    {
+      "lng": 174.800159,
+      "lat": -36.831822
+    },
+    {
+      "lng": 174.800977,
+      "lat": -36.831682
+    },
+    {
+      "lng": 174.801694,
+      "lat": -36.831495
+    },
+    {
+      "lng": 174.802643,
+      "lat": -36.831027
+    },
+    {
+      "lng": 174.802649,
+      "lat": -36.830911
+    },
+    {
+      "lng": 174.803137,
+      "lat": -36.830667
+    },
+    {
+      "lng": 174.804065,
+      "lat": -36.829928
+    },
+    {
+      "lng": 174.806286,
+      "lat": -36.828614
+    },
+    {
+      "lng": 174.806645,
+      "lat": -36.828297
+    },
+    {
+      "lng": 174.806838,
+      "lat": -36.828172
+    },
+    {
+      "lng": 174.80716,
+      "lat": -36.828073
+    },
+    {
+      "lng": 174.8078,
+      "lat": -36.828031
+    },
+    {
+      "lng": 174.807915,
+      "lat": -36.828074
+    },
+    {
+      "lng": 174.80791,
+      "lat": -36.828119
+    },
+    {
+      "lng": 174.808601,
+      "lat": -36.828295
+    },
+    {
+      "lng": 174.808725,
+      "lat": -36.828352
+    },
+    {
+      "lng": 174.808979,
+      "lat": -36.828591
+    },
+    {
+      "lng": 174.808822,
+      "lat": -36.828716
+    },
+    {
+      "lng": 174.809449,
+      "lat": -36.829274
+    },
+    {
+      "lng": 174.809977,
+      "lat": -36.830441
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/203:objectid/114",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D114",
+    "notes": "Devonport Waterfront Path approved in route audit; 1.61 km traced line vs 2.0 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 1
+    },
+    {
+      "distance": 0.064,
+      "elevation": 0
+    },
+    {
+      "distance": 0.129,
+      "elevation": 2
+    },
+    {
+      "distance": 0.193,
+      "elevation": 2
+    },
+    {
+      "distance": 0.258,
+      "elevation": 3
+    },
+    {
+      "distance": 0.322,
+      "elevation": 2
+    },
+    {
+      "distance": 0.386,
+      "elevation": 2
+    },
+    {
+      "distance": 0.451,
+      "elevation": 2
+    },
+    {
+      "distance": 0.515,
+      "elevation": 3
+    },
+    {
+      "distance": 0.58,
+      "elevation": 4
+    },
+    {
+      "distance": 0.644,
+      "elevation": 4
+    },
+    {
+      "distance": 0.708,
+      "elevation": 3
+    },
+    {
+      "distance": 0.773,
+      "elevation": 1
+    },
+    {
+      "distance": 0.837,
+      "elevation": 2
+    },
+    {
+      "distance": 0.902,
+      "elevation": 2
+    },
+    {
+      "distance": 0.966,
+      "elevation": 2
+    },
+    {
+      "distance": 1.03,
+      "elevation": 2
+    },
+    {
+      "distance": 1.095,
+      "elevation": 2
+    },
+    {
+      "distance": 1.159,
+      "elevation": 2
+    },
+    {
+      "distance": 1.224,
+      "elevation": 3
+    },
+    {
+      "distance": 1.288,
+      "elevation": 3
+    },
+    {
+      "distance": 1.352,
+      "elevation": 5
+    },
+    {
+      "distance": 1.417,
+      "elevation": 4
+    },
+    {
+      "distance": 1.481,
+      "elevation": 0
+    }
+  ]
+}

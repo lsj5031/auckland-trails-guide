@@ -360,3 +360,15 @@ source:
     - [174.549382, -37.000121]
     - [174.549392, -37.000124]
   sourceUrl: "https://www.openstreetmap.org/relation/12002619"
+geometrySource: "osm"
+quality: "partial"
+reviewedOn: "2026-08-19"
+sourceIds: ["relation/12002619"]
+reviewNotes: "Geometry traced from OSM relation 12002619 (since deleted on OSM); provenance corrected from manual to OSM."
+knownIssues:
+  - code: parking-far-from-start
+    reason: "Path covers the track proper but not the connector from the Huia Road carpark; the nearest traced point is ~0.5 km away."
+    acknowledgedOn: "2026-08-19"
+  - code: elevation-crosscheck
+    reason: "nzdem8m LiDAR profile disagrees with SRTM by up to 65m on the steep descent off Donald McLean ridge (SRTM 30m cells average the adjacent ridge, reading ~230m where LiDAR puts the track at ~165m)."
+    acknowledgedOn: "2026-08-19"

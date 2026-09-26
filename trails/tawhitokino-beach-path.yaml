@@ -14,6 +14,7 @@ source:
   manual:
     - [175.211874, -36.944101]
     - [175.211681, -36.943535]
+    - [175.209149, -36.942541]
     - [175.205459, -36.941100]
     - [175.204085, -36.940277]
     - [175.203935, -36.939968]
@@ -26,14 +27,19 @@ source:
     - [175.202369, -36.937601]
     - [175.202111, -36.937944]
     - [175.201661, -36.938270]
+    - [175.201210, -36.937927]
     - [175.200888, -36.937670]
     - [175.199193, -36.937018]
     - [175.198699, -36.936469]
     - [175.197755, -36.936178]
     - [175.196790, -36.936195]
-sourceUrl: "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D433"
+  sourceUrl: "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D433"
 geometrySource: "council"
 quality: "verified"
 reviewedOn: "2026-07-19"
 sourceIds: ["council-arcgis:itemid/232:objectid/433", "review-decision:approved-council-candidate"]
 reviewNotes: "Tāwhitokino Beach Walk synced directly from Auckland Council GIS data (OBJECTID 433)."
+knownIssues:
+  - code: long-segment
+    reason: "Council source geometry has a ~600m straight segment across the headland; no denser source available."
+    acknowledgedOn: "2026-08-19"

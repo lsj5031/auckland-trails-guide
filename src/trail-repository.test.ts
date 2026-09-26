@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { loadAllTrails, getTrailById, loadTrailSummaries } from './trail-repository';
+import { loadTrailSummaries, getTrailById } from './trail-repository';
 import type { Coordinate, Trail } from './types';
 
 function haversineKm(a: Coordinate, b: Coordinate) {
@@ -21,19 +21,63 @@ function parkingDistanceKm(trail: Trail) {
   return Math.min(...trail.path.map((point) => haversineKm(point, trail.parking.coordinate)));
 }
 
+/** Fetch every trail's geometry so data-quality assertions can run over the whole set. */
+async function loadAllTrails(): Promise<Trail[]> {
+  const summaries = await loadTrailSummaries();
+  const trails = await Promise.all(summaries.map((summary) => getTrailById(summary.id)));
+  return trails.filter((trail): trail is Trail => trail !== undefined);
+}
+
 describe('trail-repository', () => {
-  describe('loadAllTrails', () => {
-    it('returns an array of trails', async () => {
-      const trails = await loadAllTrails();
-      expect(Array.isArray(trails)).toBe(true);
+  describe('loadTrailSummaries', () => {
+    it('returns an array of lightweight summaries', async () => {
+      const summaries = await loadTrailSummaries();
+      expect(Array.isArray(summaries)).toBe(true);
+      expect(summaries.length).toBeGreaterThanOrEqual(10);
     });
 
-    it('returns at least 10 trails', async () => {
-      const trails = await loadAllTrails();
-      expect(trails.length).toBeGreaterThanOrEqual(10);
+    it('memoizes the underlying promise', async () => {
+      expect(loadTrailSummaries()).toBe(loadTrailSummaries());
+      const summaries = await loadTrailSummaries();
+      expect(await loadTrailSummaries()).toBe(summaries);
+    });
+  });
+
+  describe('getTrailById', () => {
+    it('returns a trail by its id', async () => {
+      const trail = await getTrailById('cornwall-park-loop');
+      expect(trail).toBeTruthy();
+      expect(trail!.name).toContain('Cornwall Park');
     });
 
-    it('each trail has required fields', async () => {
+    it('returns undefined for an unknown id', async () => {
+      const trail = await getTrailById('non-existent-trail');
+      expect(trail).toBeUndefined();
+    });
+
+    it('is case-sensitive', async () => {
+      const trail = await getTrailById('Cornwall-Park-Loop');
+      expect(trail).toBeUndefined();
+    });
+
+    it('memoizes the per-trail promise', async () => {
+      expect(getTrailById('cornwall-park-loop')).toBe(getTrailById('cornwall-park-loop'));
+      const trail = await getTrailById('cornwall-park-loop');
+      expect(await getTrailById('cornwall-park-loop')).toBe(trail);
+    });
+
+    it('returns a trail for every summary id', async () => {
+      const summaries = await loadTrailSummaries();
+      for (const summary of summaries) {
+        const found = await getTrailById(summary.id);
+        expect(found).toBeTruthy();
+        expect(found!.name).toBe(summary.name);
+      }
+    });
+  });
+
+  describe('full trail data', () => {
+    it('every trail has required fields', async () => {
       const trails = await loadAllTrails();
       for (const trail of trails) {
         expect(trail.id).toBeTruthy();
@@ -51,16 +95,22 @@ describe('trail-repository', () => {
       }
     });
 
-    it('memoizes the underlying promise', async () => {
-      expect(loadAllTrails()).toBe(loadAllTrails());
+    it('matches the lightweight summaries', async () => {
+      const summaries = await loadTrailSummaries();
       const trails = await loadAllTrails();
-      expect(await loadAllTrails()).toBe(trails);
-    });
+      expect(summaries.length).toBe(trails.length);
 
-    it('keeps route coordinates in the repository unchanged', async () => {
-      const trails = await loadAllTrails();
-      for (const trail of trails) {
-        expect((await getTrailById(trail.id))?.path).toBe(trail.path);
+      const byId = new Map(trails.map((trail) => [trail.id, trail]));
+      for (const summary of summaries) {
+        const trail = byId.get(summary.id);
+        expect(trail).toBeTruthy();
+        expect(summary.name).toBe(trail!.name);
+        expect(summary.description).toBe(trail!.description);
+        expect(summary.durationMinutes).toBe(trail!.durationMinutes);
+        expect(summary.distanceKm).toBe(trail!.distanceKm);
+        expect(summary.familyBiking).toBe(trail!.familyBiking);
+        expect(summary.difficulty).toBe(trail!.difficulty);
+        expect(summary.parking).toEqual(trail!.parking);
       }
     });
 
@@ -107,59 +157,6 @@ describe('trail-repository', () => {
         if (trail.geometry?.quality !== 'verified') continue;
         if (/ferry|terminal/i.test(trail.parking.name + ' ' + trail.parking.description)) continue;
         expect(parkingDistanceKm(trail)).toBeLessThanOrEqual(1.25);
-      }
-    });
-  });
-
-  describe('loadTrailSummaries', () => {
-    it('returns lightweight summaries matching the full trails', async () => {
-      const [summaries, trails] = await Promise.all([loadTrailSummaries(), loadAllTrails()]);
-      expect(summaries.length).toBe(trails.length);
-
-      const byId = new Map(trails.map((trail) => [trail.id, trail]));
-      for (const summary of summaries) {
-        const trail = byId.get(summary.id);
-        expect(trail).toBeTruthy();
-        expect(summary.name).toBe(trail!.name);
-        expect(summary.description).toBe(trail!.description);
-        expect(summary.durationMinutes).toBe(trail!.durationMinutes);
-        expect(summary.distanceKm).toBe(trail!.distanceKm);
-        expect(summary.familyBiking).toBe(trail!.familyBiking);
-        expect(summary.difficulty).toBe(trail!.difficulty);
-        expect(summary.parking).toEqual(trail!.parking);
-      }
-    });
-
-    it('memoizes the underlying promise', async () => {
-      expect(loadTrailSummaries()).toBe(loadTrailSummaries());
-      const summaries = await loadTrailSummaries();
-      expect(await loadTrailSummaries()).toBe(summaries);
-    });
-  });
-
-  describe('getTrailById', () => {
-    it('returns a trail by its id', async () => {
-      const trail = await getTrailById('cornwall-park-loop');
-      expect(trail).toBeTruthy();
-      expect(trail!.name).toContain('Cornwall Park');
-    });
-
-    it('returns undefined for an unknown id', async () => {
-      const trail = await getTrailById('non-existent-trail');
-      expect(trail).toBeUndefined();
-    });
-
-    it('is case-sensitive', async () => {
-      const trail = await getTrailById('Cornwall-Park-Loop');
-      expect(trail).toBeUndefined();
-    });
-
-    it('returns a trail for every id from loadAllTrails', async () => {
-      const all = await loadAllTrails();
-      for (const t of all) {
-        const found = await getTrailById(t.id);
-        expect(found).toBeTruthy();
-        expect(found!.name).toBe(t.name);
       }
     });
   });

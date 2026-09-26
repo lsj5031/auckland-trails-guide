@@ -1,0 +1,283 @@
+{
+  "id": "totara-bridle",
+  "name": "Tōtara Bridle Path",
+  "description": "Tōtara Bridle Path is an Auckland Council AKL Paths there and back. Suggested start: 12 Dawood Place, The Gardens, Auckland. Walking time is about 60 minutes. Cycling time is about 30 minutes. Path type: Shared. Council start marker: Totara Bridle Path.",
+  "durationMinutes": 60,
+  "distanceKm": 2.97,
+  "familyBiking": true,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "12 Dawood Place, The Gardens",
+    "description": "Auckland Council suggested start for Totara Bridle Path.",
+    "coordinate": {
+      "lng": 174.922979,
+      "lat": -37.001852
+    }
+  },
+  "path": [
+    {
+      "lng": 174.922973,
+      "lat": -37.001933
+    },
+    {
+      "lng": 174.922968,
+      "lat": -37.001859
+    },
+    {
+      "lng": 174.923117,
+      "lat": -37.001761
+    },
+    {
+      "lng": 174.923173,
+      "lat": -37.001617
+    },
+    {
+      "lng": 174.923103,
+      "lat": -37.001533
+    },
+    {
+      "lng": 174.923102,
+      "lat": -37.001392
+    },
+    {
+      "lng": 174.922994,
+      "lat": -37.001344
+    },
+    {
+      "lng": 174.922872,
+      "lat": -37.001338
+    },
+    {
+      "lng": 174.922669,
+      "lat": -37.001437
+    },
+    {
+      "lng": 174.922118,
+      "lat": -37.001923
+    },
+    {
+      "lng": 174.922015,
+      "lat": -37.002068
+    },
+    {
+      "lng": 174.921505,
+      "lat": -37.002379
+    },
+    {
+      "lng": 174.920771,
+      "lat": -37.002374
+    },
+    {
+      "lng": 174.92015,
+      "lat": -37.002175
+    },
+    {
+      "lng": 174.919859,
+      "lat": -37.002189
+    },
+    {
+      "lng": 174.919542,
+      "lat": -37.002232
+    },
+    {
+      "lng": 174.919181,
+      "lat": -37.002524
+    },
+    {
+      "lng": 174.918939,
+      "lat": -37.002607
+    },
+    {
+      "lng": 174.918479,
+      "lat": -37.002629
+    },
+    {
+      "lng": 174.917205,
+      "lat": -37.00257
+    },
+    {
+      "lng": 174.916442,
+      "lat": -37.002747
+    },
+    {
+      "lng": 174.916285,
+      "lat": -37.002755
+    },
+    {
+      "lng": 174.915978,
+      "lat": -37.002741
+    },
+    {
+      "lng": 174.915739,
+      "lat": -37.002692
+    },
+    {
+      "lng": 174.915378,
+      "lat": -37.002519
+    },
+    {
+      "lng": 174.915097,
+      "lat": -37.002442
+    },
+    {
+      "lng": 174.914713,
+      "lat": -37.002666
+    },
+    {
+      "lng": 174.914508,
+      "lat": -37.002814
+    },
+    {
+      "lng": 174.914419,
+      "lat": -37.002925
+    },
+    {
+      "lng": 174.91441,
+      "lat": -37.003405
+    },
+    {
+      "lng": 174.914353,
+      "lat": -37.003606
+    },
+    {
+      "lng": 174.914202,
+      "lat": -37.003885
+    },
+    {
+      "lng": 174.914076,
+      "lat": -37.003966
+    },
+    {
+      "lng": 174.913987,
+      "lat": -37.003972
+    },
+    {
+      "lng": 174.913901,
+      "lat": -37.003935
+    },
+    {
+      "lng": 174.91392,
+      "lat": -37.003806
+    },
+    {
+      "lng": 174.913883,
+      "lat": -37.003643
+    },
+    {
+      "lng": 174.913705,
+      "lat": -37.0034
+    },
+    {
+      "lng": 174.913793,
+      "lat": -37.003149
+    },
+    {
+      "lng": 174.913715,
+      "lat": -37.002814
+    },
+    {
+      "lng": 174.913384,
+      "lat": -37.002094
+    },
+    {
+      "lng": 174.913228,
+      "lat": -37.001938
+    },
+    {
+      "lng": 174.913202,
+      "lat": -37.001811
+    },
+    {
+      "lng": 174.9129,
+      "lat": -37.00143
+    },
+    {
+      "lng": 174.912775,
+      "lat": -37.001208
+    },
+    {
+      "lng": 174.912599,
+      "lat": -37.001067
+    },
+    {
+      "lng": 174.912048,
+      "lat": -37.001185
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/34:objectid/455",
+      "review-decision:approved-council-candidate"
+    ],
+    "notes": "Tōtara Bridle Path approved in route audit; 1.49 km traced line vs 3.5 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 74
+    },
+    {
+      "distance": 0.102,
+      "elevation": 66
+    },
+    {
+      "distance": 0.205,
+      "elevation": 66
+    },
+    {
+      "distance": 0.307,
+      "elevation": 63
+    },
+    {
+      "distance": 0.41,
+      "elevation": 61
+    },
+    {
+      "distance": 0.512,
+      "elevation": 60
+    },
+    {
+      "distance": 0.614,
+      "elevation": 59
+    },
+    {
+      "distance": 0.717,
+      "elevation": 58
+    },
+    {
+      "distance": 0.819,
+      "elevation": 53
+    },
+    {
+      "distance": 0.922,
+      "elevation": 55
+    },
+    {
+      "distance": 1.024,
+      "elevation": 60
+    },
+    {
+      "distance": 1.127,
+      "elevation": 58
+    },
+    {
+      "distance": 1.229,
+      "elevation": 57
+    },
+    {
+      "distance": 1.331,
+      "elevation": 58
+    },
+    {
+      "distance": 1.434,
+      "elevation": 60
+    },
+    {
+      "distance": 1.536,
+      "elevation": 59
+    }
+  ]
+}

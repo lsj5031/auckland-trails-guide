@@ -1,0 +1,440 @@
+{
+  "id": "tawharanui-ecology",
+  "name": "Tāwharanui Ecology Path",
+  "description": "Tāwharanui Ecology Path is an Auckland Council AKL Paths loop. Suggested start: Tawharanui Regional Park. Walking time is about 90 minutes. Path type: Walking. Council start marker: Tawharanui Ecology Path.",
+  "durationMinutes": 90,
+  "distanceKm": 2.66,
+  "familyBiking": false,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "Tawharanui Regional Park",
+    "description": "Auckland Council suggested start for Tawharanui Ecology Path.",
+    "coordinate": {
+      "lng": 174.835698,
+      "lat": -36.369421
+    }
+  },
+  "path": [
+    {
+      "lng": 174.835709,
+      "lat": -36.369419
+    },
+    {
+      "lng": 174.837049,
+      "lat": -36.36984
+    },
+    {
+      "lng": 174.837508,
+      "lat": -36.370038
+    },
+    {
+      "lng": 174.837665,
+      "lat": -36.370195
+    },
+    {
+      "lng": 174.837752,
+      "lat": -36.370352
+    },
+    {
+      "lng": 174.837805,
+      "lat": -36.370473
+    },
+    {
+      "lng": 174.837835,
+      "lat": -36.370742
+    },
+    {
+      "lng": 174.837897,
+      "lat": -36.370736
+    },
+    {
+      "lng": 174.837972,
+      "lat": -36.370678
+    },
+    {
+      "lng": 174.838447,
+      "lat": -36.370659
+    },
+    {
+      "lng": 174.838942,
+      "lat": -36.370789
+    },
+    {
+      "lng": 174.839277,
+      "lat": -36.370956
+    },
+    {
+      "lng": 174.839567,
+      "lat": -36.371035
+    },
+    {
+      "lng": 174.839963,
+      "lat": -36.37128
+    },
+    {
+      "lng": 174.840807,
+      "lat": -36.371458
+    },
+    {
+      "lng": 174.841363,
+      "lat": -36.371447
+    },
+    {
+      "lng": 174.841848,
+      "lat": -36.371403
+    },
+    {
+      "lng": 174.842363,
+      "lat": -36.371324
+    },
+    {
+      "lng": 174.843257,
+      "lat": -36.371095
+    },
+    {
+      "lng": 174.84361,
+      "lat": -36.371054
+    },
+    {
+      "lng": 174.844803,
+      "lat": -36.371009
+    },
+    {
+      "lng": 174.845038,
+      "lat": -36.370975
+    },
+    {
+      "lng": 174.845775,
+      "lat": -36.37097
+    },
+    {
+      "lng": 174.846554,
+      "lat": -36.370776
+    },
+    {
+      "lng": 174.847035,
+      "lat": -36.371052
+    },
+    {
+      "lng": 174.847098,
+      "lat": -36.371206
+    },
+    {
+      "lng": 174.847019,
+      "lat": -36.371589
+    },
+    {
+      "lng": 174.847237,
+      "lat": -36.372075
+    },
+    {
+      "lng": 174.847538,
+      "lat": -36.372356
+    },
+    {
+      "lng": 174.84797,
+      "lat": -36.372528
+    },
+    {
+      "lng": 174.848126,
+      "lat": -36.372651
+    },
+    {
+      "lng": 174.848163,
+      "lat": -36.372948
+    },
+    {
+      "lng": 174.847948,
+      "lat": -36.373214
+    },
+    {
+      "lng": 174.847521,
+      "lat": -36.373221
+    },
+    {
+      "lng": 174.84662,
+      "lat": -36.373175
+    },
+    {
+      "lng": 174.845575,
+      "lat": -36.373251
+    },
+    {
+      "lng": 174.845458,
+      "lat": -36.373312
+    },
+    {
+      "lng": 174.845087,
+      "lat": -36.373315
+    },
+    {
+      "lng": 174.844912,
+      "lat": -36.373382
+    },
+    {
+      "lng": 174.845269,
+      "lat": -36.373501
+    },
+    {
+      "lng": 174.845438,
+      "lat": -36.373651
+    },
+    {
+      "lng": 174.845246,
+      "lat": -36.373894
+    },
+    {
+      "lng": 174.845044,
+      "lat": -36.37385
+    },
+    {
+      "lng": 174.844879,
+      "lat": -36.373738
+    },
+    {
+      "lng": 174.844674,
+      "lat": -36.373672
+    },
+    {
+      "lng": 174.843846,
+      "lat": -36.373457
+    },
+    {
+      "lng": 174.842902,
+      "lat": -36.373379
+    },
+    {
+      "lng": 174.842642,
+      "lat": -36.373493
+    },
+    {
+      "lng": 174.842294,
+      "lat": -36.373486
+    },
+    {
+      "lng": 174.842072,
+      "lat": -36.373567
+    },
+    {
+      "lng": 174.842002,
+      "lat": -36.373645
+    },
+    {
+      "lng": 174.841908,
+      "lat": -36.373687
+    },
+    {
+      "lng": 174.841814,
+      "lat": -36.373682
+    },
+    {
+      "lng": 174.841531,
+      "lat": -36.373583
+    },
+    {
+      "lng": 174.841365,
+      "lat": -36.373483
+    },
+    {
+      "lng": 174.841179,
+      "lat": -36.373289
+    },
+    {
+      "lng": 174.840681,
+      "lat": -36.373171
+    },
+    {
+      "lng": 174.840538,
+      "lat": -36.373106
+    },
+    {
+      "lng": 174.840445,
+      "lat": -36.372929
+    },
+    {
+      "lng": 174.840203,
+      "lat": -36.372775
+    },
+    {
+      "lng": 174.839672,
+      "lat": -36.372645
+    },
+    {
+      "lng": 174.839264,
+      "lat": -36.372601
+    },
+    {
+      "lng": 174.83909,
+      "lat": -36.37263
+    },
+    {
+      "lng": 174.838898,
+      "lat": -36.372595
+    },
+    {
+      "lng": 174.838559,
+      "lat": -36.372403
+    },
+    {
+      "lng": 174.838363,
+      "lat": -36.371914
+    },
+    {
+      "lng": 174.83831,
+      "lat": -36.371669
+    },
+    {
+      "lng": 174.838322,
+      "lat": -36.371557
+    },
+    {
+      "lng": 174.838255,
+      "lat": -36.371331
+    },
+    {
+      "lng": 174.837926,
+      "lat": -36.371033
+    },
+    {
+      "lng": 174.83784,
+      "lat": -36.370889
+    },
+    {
+      "lng": 174.837827,
+      "lat": -36.370684
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/297:objectid/538",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D538",
+    "notes": "Tāwharanui Ecology Path approved in route audit; 2.66 km traced line vs 3.3 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 14
+    },
+    {
+      "distance": 0.092,
+      "elevation": 12
+    },
+    {
+      "distance": 0.183,
+      "elevation": 13
+    },
+    {
+      "distance": 0.275,
+      "elevation": 13
+    },
+    {
+      "distance": 0.367,
+      "elevation": 27
+    },
+    {
+      "distance": 0.459,
+      "elevation": 37
+    },
+    {
+      "distance": 0.55,
+      "elevation": 44
+    },
+    {
+      "distance": 0.642,
+      "elevation": 52
+    },
+    {
+      "distance": 0.734,
+      "elevation": 58
+    },
+    {
+      "distance": 0.826,
+      "elevation": 61
+    },
+    {
+      "distance": 0.917,
+      "elevation": 61
+    },
+    {
+      "distance": 1.009,
+      "elevation": 62
+    },
+    {
+      "distance": 1.101,
+      "elevation": 62
+    },
+    {
+      "distance": 1.192,
+      "elevation": 61
+    },
+    {
+      "distance": 1.284,
+      "elevation": 61
+    },
+    {
+      "distance": 1.376,
+      "elevation": 60
+    },
+    {
+      "distance": 1.468,
+      "elevation": 59
+    },
+    {
+      "distance": 1.559,
+      "elevation": 43
+    },
+    {
+      "distance": 1.651,
+      "elevation": 31
+    },
+    {
+      "distance": 1.743,
+      "elevation": 40
+    },
+    {
+      "distance": 1.834,
+      "elevation": 26
+    },
+    {
+      "distance": 1.926,
+      "elevation": 23
+    },
+    {
+      "distance": 2.018,
+      "elevation": 26
+    },
+    {
+      "distance": 2.11,
+      "elevation": 18
+    },
+    {
+      "distance": 2.201,
+      "elevation": 19
+    },
+    {
+      "distance": 2.293,
+      "elevation": 17
+    },
+    {
+      "distance": 2.385,
+      "elevation": 15
+    },
+    {
+      "distance": 2.477,
+      "elevation": 16
+    },
+    {
+      "distance": 2.568,
+      "elevation": 16
+    },
+    {
+      "distance": 2.66,
+      "elevation": 16
+    }
+  ]
+}

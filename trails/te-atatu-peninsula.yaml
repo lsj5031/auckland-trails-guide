@@ -40,7 +40,9 @@ source:
     - [174.651093, -36.853577]
     - [174.651228, -36.852564]
     - [174.651335, -36.849559]
-sourceUrl: "https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/find-a-walk/teatatu-peninsula-walkway.html"
-geometrySource: "manual"
+  sourceUrl: "https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/find-a-walk/teatatu-peninsula-walkway.html"
+geometrySource: "council"
 quality: "partial"
 reviewedOn: "2026-07-20"
+sourceIds: ["council-app-path:te-atatu-peninsula"]
+reviewNotes: "Traced from the Auckland Council AKL Paths app path geometry; provenance corrected from manual to council."

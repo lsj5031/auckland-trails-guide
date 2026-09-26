@@ -1,0 +1,428 @@
+{
+  "id": "waiatarua-reserve",
+  "name": "Waiatarua Path",
+  "description": "Waiatarua Path is an Auckland Council AKL Paths loop. Suggested start: 6 Grand Drive, Remuera. Walking time is about 60 minutes. Path type: Walking. Council start marker: Waiatarua Path.",
+  "durationMinutes": 60,
+  "distanceKm": 2.46,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "6 Grand Drive, Remuera",
+    "description": "Auckland Council suggested start for Waiatarua Path.",
+    "coordinate": {
+      "lng": 174.821337,
+      "lat": -36.88605
+    }
+  },
+  "path": [
+    {
+      "lng": 174.823286,
+      "lat": -36.883002
+    },
+    {
+      "lng": 174.823686,
+      "lat": -36.882515
+    },
+    {
+      "lng": 174.823767,
+      "lat": -36.882474
+    },
+    {
+      "lng": 174.824299,
+      "lat": -36.882438
+    },
+    {
+      "lng": 174.824927,
+      "lat": -36.882449
+    },
+    {
+      "lng": 174.825059,
+      "lat": -36.88242
+    },
+    {
+      "lng": 174.825226,
+      "lat": -36.88233
+    },
+    {
+      "lng": 174.825629,
+      "lat": -36.882405
+    },
+    {
+      "lng": 174.825716,
+      "lat": -36.882396
+    },
+    {
+      "lng": 174.825915,
+      "lat": -36.8823
+    },
+    {
+      "lng": 174.825998,
+      "lat": -36.882213
+    },
+    {
+      "lng": 174.825964,
+      "lat": -36.881822
+    },
+    {
+      "lng": 174.826187,
+      "lat": -36.881684
+    },
+    {
+      "lng": 174.826505,
+      "lat": -36.881578
+    },
+    {
+      "lng": 174.82663,
+      "lat": -36.881437
+    },
+    {
+      "lng": 174.8267,
+      "lat": -36.881073
+    },
+    {
+      "lng": 174.826825,
+      "lat": -36.880779
+    },
+    {
+      "lng": 174.827138,
+      "lat": -36.880489
+    },
+    {
+      "lng": 174.827475,
+      "lat": -36.87994
+    },
+    {
+      "lng": 174.827792,
+      "lat": -36.879618
+    },
+    {
+      "lng": 174.828024,
+      "lat": -36.879439
+    },
+    {
+      "lng": 174.828293,
+      "lat": -36.879621
+    },
+    {
+      "lng": 174.828419,
+      "lat": -36.879673
+    },
+    {
+      "lng": 174.828625,
+      "lat": -36.879899
+    },
+    {
+      "lng": 174.828917,
+      "lat": -36.880096
+    },
+    {
+      "lng": 174.828975,
+      "lat": -36.880225
+    },
+    {
+      "lng": 174.829035,
+      "lat": -36.88071
+    },
+    {
+      "lng": 174.828949,
+      "lat": -36.881102
+    },
+    {
+      "lng": 174.828958,
+      "lat": -36.881456
+    },
+    {
+      "lng": 174.828848,
+      "lat": -36.881691
+    },
+    {
+      "lng": 174.828527,
+      "lat": -36.882001
+    },
+    {
+      "lng": 174.828324,
+      "lat": -36.882144
+    },
+    {
+      "lng": 174.828136,
+      "lat": -36.882508
+    },
+    {
+      "lng": 174.828136,
+      "lat": -36.882748
+    },
+    {
+      "lng": 174.828221,
+      "lat": -36.882934
+    },
+    {
+      "lng": 174.828218,
+      "lat": -36.883002
+    },
+    {
+      "lng": 174.82812,
+      "lat": -36.883143
+    },
+    {
+      "lng": 174.828076,
+      "lat": -36.883339
+    },
+    {
+      "lng": 174.827917,
+      "lat": -36.883569
+    },
+    {
+      "lng": 174.827889,
+      "lat": -36.883893
+    },
+    {
+      "lng": 174.827751,
+      "lat": -36.884045
+    },
+    {
+      "lng": 174.827498,
+      "lat": -36.884739
+    },
+    {
+      "lng": 174.827492,
+      "lat": -36.884835
+    },
+    {
+      "lng": 174.827583,
+      "lat": -36.885086
+    },
+    {
+      "lng": 174.827571,
+      "lat": -36.885255
+    },
+    {
+      "lng": 174.827492,
+      "lat": -36.885302
+    },
+    {
+      "lng": 174.827063,
+      "lat": -36.885385
+    },
+    {
+      "lng": 174.826917,
+      "lat": -36.885467
+    },
+    {
+      "lng": 174.826814,
+      "lat": -36.885577
+    },
+    {
+      "lng": 174.826378,
+      "lat": -36.885707
+    },
+    {
+      "lng": 174.825976,
+      "lat": -36.886064
+    },
+    {
+      "lng": 174.825767,
+      "lat": -36.886188
+    },
+    {
+      "lng": 174.825571,
+      "lat": -36.886473
+    },
+    {
+      "lng": 174.825449,
+      "lat": -36.886524
+    },
+    {
+      "lng": 174.825329,
+      "lat": -36.886533
+    },
+    {
+      "lng": 174.825143,
+      "lat": -36.886491
+    },
+    {
+      "lng": 174.823737,
+      "lat": -36.886634
+    },
+    {
+      "lng": 174.823433,
+      "lat": -36.886519
+    },
+    {
+      "lng": 174.822895,
+      "lat": -36.886513
+    },
+    {
+      "lng": 174.821734,
+      "lat": -36.886679
+    },
+    {
+      "lng": 174.821321,
+      "lat": -36.886277
+    },
+    {
+      "lng": 174.821251,
+      "lat": -36.886299
+    },
+    {
+      "lng": 174.821337,
+      "lat": -36.886245
+    },
+    {
+      "lng": 174.821346,
+      "lat": -36.886174
+    },
+    {
+      "lng": 174.821291,
+      "lat": -36.885697
+    },
+    {
+      "lng": 174.821538,
+      "lat": -36.885165
+    },
+    {
+      "lng": 174.821649,
+      "lat": -36.884999
+    },
+    {
+      "lng": 174.821638,
+      "lat": -36.88478
+    },
+    {
+      "lng": 174.82278,
+      "lat": -36.883689
+    },
+    {
+      "lng": 174.823286,
+      "lat": -36.883002
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/62:objectid/62",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D62",
+    "notes": "Waiatarua Path approved in route audit; 2.47 km traced line vs 2.4 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 33
+    },
+    {
+      "distance": 0.085,
+      "elevation": 32
+    },
+    {
+      "distance": 0.17,
+      "elevation": 30
+    },
+    {
+      "distance": 0.254,
+      "elevation": 28
+    },
+    {
+      "distance": 0.339,
+      "elevation": 28
+    },
+    {
+      "distance": 0.424,
+      "elevation": 28
+    },
+    {
+      "distance": 0.509,
+      "elevation": 30
+    },
+    {
+      "distance": 0.594,
+      "elevation": 32
+    },
+    {
+      "distance": 0.679,
+      "elevation": 32
+    },
+    {
+      "distance": 0.763,
+      "elevation": 31
+    },
+    {
+      "distance": 0.848,
+      "elevation": 30
+    },
+    {
+      "distance": 0.933,
+      "elevation": 30
+    },
+    {
+      "distance": 1.018,
+      "elevation": 29
+    },
+    {
+      "distance": 1.103,
+      "elevation": 31
+    },
+    {
+      "distance": 1.188,
+      "elevation": 31
+    },
+    {
+      "distance": 1.272,
+      "elevation": 29
+    },
+    {
+      "distance": 1.357,
+      "elevation": 29
+    },
+    {
+      "distance": 1.442,
+      "elevation": 29
+    },
+    {
+      "distance": 1.527,
+      "elevation": 31
+    },
+    {
+      "distance": 1.612,
+      "elevation": 32
+    },
+    {
+      "distance": 1.697,
+      "elevation": 28
+    },
+    {
+      "distance": 1.781,
+      "elevation": 27
+    },
+    {
+      "distance": 1.866,
+      "elevation": 31
+    },
+    {
+      "distance": 1.951,
+      "elevation": 33
+    },
+    {
+      "distance": 2.036,
+      "elevation": 33
+    },
+    {
+      "distance": 2.121,
+      "elevation": 34
+    },
+    {
+      "distance": 2.206,
+      "elevation": 34
+    },
+    {
+      "distance": 2.29,
+      "elevation": 32
+    },
+    {
+      "distance": 2.375,
+      "elevation": 33
+    }
+  ]
+}

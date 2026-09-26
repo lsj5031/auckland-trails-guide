@@ -29,9 +29,9 @@ The most common issue. The YAML `distanceKm` is an estimate but sync may
 calculate a different value (particularly for out-and-back trails where
 the distance is doubled).
 
-1. Check the current synced distance in `src/generated-trails.ts`:
+1. Check the current synced distance in `public/trails/trail-id.json`:
    ```bash
-   grep -A 2 "id: \"trail-id\"" src/generated-trails.ts
+   grep '"distanceKm"' public/trails/trail-id.json
    ```
 
 2. Update `distanceKm` in `trails/<id>.yaml` to match.
@@ -139,7 +139,7 @@ Simple text/metadata changes:
 2. Edit the `description`, `name`, `difficulty`, `familyBiking`, or
    `parking` fields in `trails/<id>.yaml`.
 
-3. Re-sync (to regenerate `generated-trails.ts` with new values):
+3. Re-sync (to regenerate `public/trails/trail-id.json` with new values):
    ```bash
    node scripts/sync-trails.mjs --only trail-id --no-elevation
    ```
@@ -197,9 +197,9 @@ curl -s -H 'User-Agent: AucklandTrailsGuide/1.0' \
   'https://overpass-api.de/api/interpreter' \
   --data-urlencode 'data=[out:json];way(id:ID1,ID2);out geom;'
 
-# Check generated-trails.ts for a specific trail
-grep -A 30 'id: "trail-id"' src/generated-trails.ts
+# Check a specific trail's generated JSON
+grep '"distanceKm"' public/trails/trail-id.json
 
 # Count total trails
-grep -c 'id: "' src/generated-trails.ts
+ls public/trails/*.json | wc -l
 ```

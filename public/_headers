@@ -1,0 +1,10 @@
+# The trail JSON is cache-busted with a content-hash query string
+# (see vite.config.ts), so a given URL is immutable and can be cached for a year.
+/trails/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/trail-summaries.json
+  Cache-Control: public, max-age=31536000, immutable
+
+/route-audit-data.json
+  Cache-Control: public, max-age=31536000, immutable

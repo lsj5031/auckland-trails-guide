@@ -1,0 +1,412 @@
+{
+  "id": "tamaki-drive",
+  "name": "Tamaki Drive Coastal Path",
+  "description": "Tamaki Drive Coastal Path is an Auckland Council AKL Paths loop. Suggested start: 15 Hapimana Street, Orakei. Walking time is about 45 minutes. Path type: Walking. Council start marker: Tamaki Drive Coastal Path.",
+  "durationMinutes": 45,
+  "distanceKm": 3.41,
+  "familyBiking": true,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "15 Hapimana Street, Orakei",
+    "description": "Auckland Council suggested start for Tamaki Drive Coastal Path.",
+    "coordinate": {
+      "lng": 174.82644,
+      "lat": -36.846744
+    }
+  },
+  "path": [
+    {
+      "lng": 174.826523,
+      "lat": -36.846678
+    },
+    {
+      "lng": 174.826384,
+      "lat": -36.846841
+    },
+    {
+      "lng": 174.826216,
+      "lat": -36.846951
+    },
+    {
+      "lng": 174.826007,
+      "lat": -36.846962
+    },
+    {
+      "lng": 174.826011,
+      "lat": -36.847011
+    },
+    {
+      "lng": 174.82594,
+      "lat": -36.847062
+    },
+    {
+      "lng": 174.825836,
+      "lat": -36.847082
+    },
+    {
+      "lng": 174.825684,
+      "lat": -36.847052
+    },
+    {
+      "lng": 174.825509,
+      "lat": -36.846861
+    },
+    {
+      "lng": 174.824885,
+      "lat": -36.846744
+    },
+    {
+      "lng": 174.82447,
+      "lat": -36.846631
+    },
+    {
+      "lng": 174.824328,
+      "lat": -36.84653
+    },
+    {
+      "lng": 174.824217,
+      "lat": -36.846387
+    },
+    {
+      "lng": 174.823989,
+      "lat": -36.845633
+    },
+    {
+      "lng": 174.823917,
+      "lat": -36.845554
+    },
+    {
+      "lng": 174.823756,
+      "lat": -36.84547
+    },
+    {
+      "lng": 174.823621,
+      "lat": -36.845481
+    },
+    {
+      "lng": 174.823105,
+      "lat": -36.845651
+    },
+    {
+      "lng": 174.822925,
+      "lat": -36.845651
+    },
+    {
+      "lng": 174.8224,
+      "lat": -36.845843
+    },
+    {
+      "lng": 174.82214,
+      "lat": -36.845893
+    },
+    {
+      "lng": 174.821886,
+      "lat": -36.845924
+    },
+    {
+      "lng": 174.821362,
+      "lat": -36.845922
+    },
+    {
+      "lng": 174.821057,
+      "lat": -36.845826
+    },
+    {
+      "lng": 174.821056,
+      "lat": -36.845649
+    },
+    {
+      "lng": 174.817155,
+      "lat": -36.845358
+    },
+    {
+      "lng": 174.817599,
+      "lat": -36.845253
+    },
+    {
+      "lng": 174.819243,
+      "lat": -36.845487
+    },
+    {
+      "lng": 174.820232,
+      "lat": -36.845585
+    },
+    {
+      "lng": 174.820759,
+      "lat": -36.845632
+    },
+    {
+      "lng": 174.821769,
+      "lat": -36.845651
+    },
+    {
+      "lng": 174.822196,
+      "lat": -36.845551
+    },
+    {
+      "lng": 174.823442,
+      "lat": -36.845164
+    },
+    {
+      "lng": 174.823612,
+      "lat": -36.845074
+    },
+    {
+      "lng": 174.823999,
+      "lat": -36.8446
+    },
+    {
+      "lng": 174.824402,
+      "lat": -36.844429
+    },
+    {
+      "lng": 174.82473,
+      "lat": -36.844442
+    },
+    {
+      "lng": 174.825612,
+      "lat": -36.844739
+    },
+    {
+      "lng": 174.82593,
+      "lat": -36.844793
+    },
+    {
+      "lng": 174.826243,
+      "lat": -36.844886
+    },
+    {
+      "lng": 174.82723,
+      "lat": -36.84525
+    },
+    {
+      "lng": 174.827584,
+      "lat": -36.845412
+    },
+    {
+      "lng": 174.828059,
+      "lat": -36.845655
+    },
+    {
+      "lng": 174.828235,
+      "lat": -36.845803
+    },
+    {
+      "lng": 174.828487,
+      "lat": -36.846309
+    },
+    {
+      "lng": 174.828752,
+      "lat": -36.84635
+    },
+    {
+      "lng": 174.829357,
+      "lat": -36.846631
+    },
+    {
+      "lng": 174.829979,
+      "lat": -36.846868
+    },
+    {
+      "lng": 174.830404,
+      "lat": -36.847076
+    },
+    {
+      "lng": 174.831854,
+      "lat": -36.847595
+    },
+    {
+      "lng": 174.832654,
+      "lat": -36.847805
+    },
+    {
+      "lng": 174.834102,
+      "lat": -36.848082
+    },
+    {
+      "lng": 174.834118,
+      "lat": -36.848159
+    },
+    {
+      "lng": 174.833457,
+      "lat": -36.848217
+    },
+    {
+      "lng": 174.832561,
+      "lat": -36.848236
+    },
+    {
+      "lng": 174.831813,
+      "lat": -36.848122
+    },
+    {
+      "lng": 174.831297,
+      "lat": -36.848109
+    },
+    {
+      "lng": 174.829319,
+      "lat": -36.84756
+    },
+    {
+      "lng": 174.82905,
+      "lat": -36.847437
+    },
+    {
+      "lng": 174.82889,
+      "lat": -36.847259
+    },
+    {
+      "lng": 174.828694,
+      "lat": -36.847298
+    },
+    {
+      "lng": 174.828118,
+      "lat": -36.847204
+    },
+    {
+      "lng": 174.827309,
+      "lat": -36.846966
+    },
+    {
+      "lng": 174.826523,
+      "lat": -36.84651
+    },
+    {
+      "lng": 174.826543,
+      "lat": -36.846594
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/209:objectid/92",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D92",
+    "notes": "Tamaki Drive Coastal Path approved in route audit; 3.41 km traced line vs 3.3 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 26
+    },
+    {
+      "distance": 0.118,
+      "elevation": 28
+    },
+    {
+      "distance": 0.235,
+      "elevation": 22
+    },
+    {
+      "distance": 0.353,
+      "elevation": 8
+    },
+    {
+      "distance": 0.47,
+      "elevation": 7
+    },
+    {
+      "distance": 0.588,
+      "elevation": 16
+    },
+    {
+      "distance": 0.706,
+      "elevation": 5
+    },
+    {
+      "distance": 0.823,
+      "elevation": 5
+    },
+    {
+      "distance": 0.941,
+      "elevation": 5
+    },
+    {
+      "distance": 1.058,
+      "elevation": 6
+    },
+    {
+      "distance": 1.176,
+      "elevation": 8
+    },
+    {
+      "distance": 1.293,
+      "elevation": 6
+    },
+    {
+      "distance": 1.411,
+      "elevation": 3
+    },
+    {
+      "distance": 1.529,
+      "elevation": 4
+    },
+    {
+      "distance": 1.646,
+      "elevation": 8
+    },
+    {
+      "distance": 1.764,
+      "elevation": 10
+    },
+    {
+      "distance": 1.881,
+      "elevation": 0
+    },
+    {
+      "distance": 1.999,
+      "elevation": 9
+    },
+    {
+      "distance": 2.117,
+      "elevation": 10
+    },
+    {
+      "distance": 2.234,
+      "elevation": 2
+    },
+    {
+      "distance": 2.352,
+      "elevation": 2
+    },
+    {
+      "distance": 2.469,
+      "elevation": 3
+    },
+    {
+      "distance": 2.587,
+      "elevation": 4
+    },
+    {
+      "distance": 2.704,
+      "elevation": 5
+    },
+    {
+      "distance": 2.822,
+      "elevation": 6
+    },
+    {
+      "distance": 2.94,
+      "elevation": 10
+    },
+    {
+      "distance": 3.057,
+      "elevation": 11
+    },
+    {
+      "distance": 3.175,
+      "elevation": 14
+    },
+    {
+      "distance": 3.292,
+      "elevation": 23
+    },
+    {
+      "distance": 3.41,
+      "elevation": 26
+    }
+  ]
+}

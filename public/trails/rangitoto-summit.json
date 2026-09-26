@@ -1,0 +1,316 @@
+{
+  "id": "rangitoto-summit",
+  "name": "Rangitoto Island Summit Track",
+  "description": "Rangitoto Island Summit Track is a return walk to the summit of Rangitoto, Auckland's youngest and largest volcanic cone. Pass through the world's largest pōhutukawa forest and across dramatic lava fields to the 260m summit crater. Walking time is about 2 hours return (includes lava caves detour). Path type: Walking.",
+  "durationMinutes": 75,
+  "distanceKm": 6.21,
+  "familyBiking": false,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "Rangitoto Wharf (Fullers360 Ferry Terminal)",
+    "description": "Ferry access from Downtown Auckland (Queens Wharf). No dedicated parking on island.",
+    "coordinate": {
+      "lng": 174.867,
+      "lat": -36.785
+    }
+  },
+  "path": [
+    {
+      "lng": 174.862221,
+      "lat": -36.785871
+    },
+    {
+      "lng": 174.861979,
+      "lat": -36.785851
+    },
+    {
+      "lng": 174.861859,
+      "lat": -36.785791
+    },
+    {
+      "lng": 174.861657,
+      "lat": -36.785566
+    },
+    {
+      "lng": 174.861251,
+      "lat": -36.785012
+    },
+    {
+      "lng": 174.86083,
+      "lat": -36.784751
+    },
+    {
+      "lng": 174.860332,
+      "lat": -36.78457
+    },
+    {
+      "lng": 174.860153,
+      "lat": -36.784556
+    },
+    {
+      "lng": 174.859513,
+      "lat": -36.784661
+    },
+    {
+      "lng": 174.858821,
+      "lat": -36.784689
+    },
+    {
+      "lng": 174.858555,
+      "lat": -36.784658
+    },
+    {
+      "lng": 174.857841,
+      "lat": -36.784652
+    },
+    {
+      "lng": 174.857122,
+      "lat": -36.784718
+    },
+    {
+      "lng": 174.85694,
+      "lat": -36.784661
+    },
+    {
+      "lng": 174.856729,
+      "lat": -36.784396
+    },
+    {
+      "lng": 174.85665,
+      "lat": -36.784032
+    },
+    {
+      "lng": 174.856461,
+      "lat": -36.783723
+    },
+    {
+      "lng": 174.856132,
+      "lat": -36.783498
+    },
+    {
+      "lng": 174.855872,
+      "lat": -36.783417
+    },
+    {
+      "lng": 174.855578,
+      "lat": -36.783407
+    },
+    {
+      "lng": 174.855054,
+      "lat": -36.783501
+    },
+    {
+      "lng": 174.854426,
+      "lat": -36.783527
+    },
+    {
+      "lng": 174.854158,
+      "lat": -36.783584
+    },
+    {
+      "lng": 174.853594,
+      "lat": -36.783898
+    },
+    {
+      "lng": 174.852818,
+      "lat": -36.784459
+    },
+    {
+      "lng": 174.852432,
+      "lat": -36.784594
+    },
+    {
+      "lng": 174.850183,
+      "lat": -36.784841
+    },
+    {
+      "lng": 174.849559,
+      "lat": -36.784521
+    },
+    {
+      "lng": 174.848801,
+      "lat": -36.784351
+    },
+    {
+      "lng": 174.848268,
+      "lat": -36.784305
+    },
+    {
+      "lng": 174.84747,
+      "lat": -36.784164
+    },
+    {
+      "lng": 174.846909,
+      "lat": -36.784002
+    },
+    {
+      "lng": 174.846068,
+      "lat": -36.783618
+    },
+    {
+      "lng": 174.84551,
+      "lat": -36.783245
+    },
+    {
+      "lng": 174.844958,
+      "lat": -36.782736
+    },
+    {
+      "lng": 174.843708,
+      "lat": -36.782223
+    },
+    {
+      "lng": 174.843361,
+      "lat": -36.7822
+    },
+    {
+      "lng": 174.843064,
+      "lat": -36.782344
+    },
+    {
+      "lng": 174.842752,
+      "lat": -36.782425
+    },
+    {
+      "lng": 174.841515,
+      "lat": -36.782427
+    },
+    {
+      "lng": 174.840776,
+      "lat": -36.782294
+    },
+    {
+      "lng": 174.839726,
+      "lat": -36.7824
+    },
+    {
+      "lng": 174.83931,
+      "lat": -36.7825
+    },
+    {
+      "lng": 174.839035,
+      "lat": -36.782505
+    },
+    {
+      "lng": 174.83788,
+      "lat": -36.782206
+    },
+    {
+      "lng": 174.837153,
+      "lat": -36.782081
+    },
+    {
+      "lng": 174.835862,
+      "lat": -36.781583
+    },
+    {
+      "lng": 174.833906,
+      "lat": -36.781241
+    },
+    {
+      "lng": 174.833518,
+      "lat": -36.781271
+    },
+    {
+      "lng": 174.832269,
+      "lat": -36.781512
+    },
+    {
+      "lng": 174.831278,
+      "lat": -36.781538
+    },
+    {
+      "lng": 174.831071,
+      "lat": -36.781649
+    },
+    {
+      "lng": 174.830981,
+      "lat": -36.78174
+    }
+  ],
+  "geometry": {
+    "source": "osm",
+    "quality": "partial",
+    "reviewedOn": "2026-07-19",
+    "sourceIds": [
+      "way/30832966",
+      "way/30906681",
+      "way/55678098",
+      "way/55678101",
+      "way/754136141",
+      "way/956449362",
+      "way/29278941",
+      "way/30907880",
+      "way/467032269",
+      "way/753807387"
+    ],
+    "sourceUrl": "https://www.openstreetmap.org/way/30832966",
+    "notes": "Synced via OSM ways: way/956449362, way/754136141 | 53 pts, 6.21 km out-and-back"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 152
+    },
+    {
+      "distance": 0.214,
+      "elevation": 170
+    },
+    {
+      "distance": 0.428,
+      "elevation": 180
+    },
+    {
+      "distance": 0.642,
+      "elevation": 151
+    },
+    {
+      "distance": 0.857,
+      "elevation": 141
+    },
+    {
+      "distance": 1.071,
+      "elevation": 110
+    },
+    {
+      "distance": 1.285,
+      "elevation": 103
+    },
+    {
+      "distance": 1.499,
+      "elevation": 89
+    },
+    {
+      "distance": 1.713,
+      "elevation": 76
+    },
+    {
+      "distance": 1.927,
+      "elevation": 64
+    },
+    {
+      "distance": 2.141,
+      "elevation": 49
+    },
+    {
+      "distance": 2.356,
+      "elevation": 41
+    },
+    {
+      "distance": 2.57,
+      "elevation": 33
+    },
+    {
+      "distance": 2.784,
+      "elevation": 24
+    },
+    {
+      "distance": 2.998,
+      "elevation": 8
+    },
+    {
+      "distance": 3.212,
+      "elevation": 7
+    }
+  ]
+}

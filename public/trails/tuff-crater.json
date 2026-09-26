@@ -1,0 +1,536 @@
+{
+  "id": "tuff-crater",
+  "name": "Tuff Crater Path",
+  "description": "Tuff Crater Path is an Auckland Council AKL Paths loop. Suggested start: 160 Exmouth Road, Northcote. Walking time is about 60 minutes. Path type: Walking. Council start marker: Tuff Crater Path.",
+  "durationMinutes": 60,
+  "distanceKm": 2.9,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "160 Exmouth Road, Northcote",
+    "description": "Auckland Council suggested start for Tuff Crater Path.",
+    "coordinate": {
+      "lng": 174.756732,
+      "lat": -36.806861
+    }
+  },
+  "path": [
+    {
+      "lng": 174.758814,
+      "lat": -36.803036
+    },
+    {
+      "lng": 174.758475,
+      "lat": -36.80335
+    },
+    {
+      "lng": 174.75849,
+      "lat": -36.803504
+    },
+    {
+      "lng": 174.758687,
+      "lat": -36.803633
+    },
+    {
+      "lng": 174.75868,
+      "lat": -36.803712
+    },
+    {
+      "lng": 174.758633,
+      "lat": -36.803737
+    },
+    {
+      "lng": 174.75854,
+      "lat": -36.803732
+    },
+    {
+      "lng": 174.758368,
+      "lat": -36.803688
+    },
+    {
+      "lng": 174.758265,
+      "lat": -36.803607
+    },
+    {
+      "lng": 174.758056,
+      "lat": -36.803285
+    },
+    {
+      "lng": 174.757925,
+      "lat": -36.803205
+    },
+    {
+      "lng": 174.757848,
+      "lat": -36.803036
+    },
+    {
+      "lng": 174.757832,
+      "lat": -36.802888
+    },
+    {
+      "lng": 174.757564,
+      "lat": -36.802626
+    },
+    {
+      "lng": 174.75718,
+      "lat": -36.802505
+    },
+    {
+      "lng": 174.756956,
+      "lat": -36.802338
+    },
+    {
+      "lng": 174.756888,
+      "lat": -36.802318
+    },
+    {
+      "lng": 174.756683,
+      "lat": -36.802417
+    },
+    {
+      "lng": 174.756632,
+      "lat": -36.802402
+    },
+    {
+      "lng": 174.756535,
+      "lat": -36.802275
+    },
+    {
+      "lng": 174.756339,
+      "lat": -36.801862
+    },
+    {
+      "lng": 174.756064,
+      "lat": -36.801764
+    },
+    {
+      "lng": 174.75601,
+      "lat": -36.801588
+    },
+    {
+      "lng": 174.756012,
+      "lat": -36.801462
+    },
+    {
+      "lng": 174.75579,
+      "lat": -36.801215
+    },
+    {
+      "lng": 174.755736,
+      "lat": -36.800999
+    },
+    {
+      "lng": 174.755357,
+      "lat": -36.800796
+    },
+    {
+      "lng": 174.755322,
+      "lat": -36.800712
+    },
+    {
+      "lng": 174.755359,
+      "lat": -36.800615
+    },
+    {
+      "lng": 174.75535,
+      "lat": -36.800523
+    },
+    {
+      "lng": 174.755127,
+      "lat": -36.80028
+    },
+    {
+      "lng": 174.755082,
+      "lat": -36.800179
+    },
+    {
+      "lng": 174.755112,
+      "lat": -36.800048
+    },
+    {
+      "lng": 174.754957,
+      "lat": -36.799904
+    },
+    {
+      "lng": 174.754875,
+      "lat": -36.799896
+    },
+    {
+      "lng": 174.754701,
+      "lat": -36.799568
+    },
+    {
+      "lng": 174.754449,
+      "lat": -36.799325
+    },
+    {
+      "lng": 174.754342,
+      "lat": -36.799178
+    },
+    {
+      "lng": 174.754238,
+      "lat": -36.799157
+    },
+    {
+      "lng": 174.753323,
+      "lat": -36.799244
+    },
+    {
+      "lng": 174.752952,
+      "lat": -36.799174
+    },
+    {
+      "lng": 174.752804,
+      "lat": -36.799214
+    },
+    {
+      "lng": 174.752209,
+      "lat": -36.799618
+    },
+    {
+      "lng": 174.751826,
+      "lat": -36.799743
+    },
+    {
+      "lng": 174.751302,
+      "lat": -36.800028
+    },
+    {
+      "lng": 174.751319,
+      "lat": -36.800296
+    },
+    {
+      "lng": 174.751288,
+      "lat": -36.800354
+    },
+    {
+      "lng": 174.751161,
+      "lat": -36.800415
+    },
+    {
+      "lng": 174.751115,
+      "lat": -36.800382
+    },
+    {
+      "lng": 174.751056,
+      "lat": -36.800411
+    },
+    {
+      "lng": 174.751039,
+      "lat": -36.800457
+    },
+    {
+      "lng": 174.750856,
+      "lat": -36.800567
+    },
+    {
+      "lng": 174.750798,
+      "lat": -36.800638
+    },
+    {
+      "lng": 174.750643,
+      "lat": -36.801028
+    },
+    {
+      "lng": 174.750788,
+      "lat": -36.801276
+    },
+    {
+      "lng": 174.750852,
+      "lat": -36.801752
+    },
+    {
+      "lng": 174.750974,
+      "lat": -36.801975
+    },
+    {
+      "lng": 174.750956,
+      "lat": -36.802329
+    },
+    {
+      "lng": 174.751035,
+      "lat": -36.802622
+    },
+    {
+      "lng": 174.751092,
+      "lat": -36.803093
+    },
+    {
+      "lng": 174.751253,
+      "lat": -36.803544
+    },
+    {
+      "lng": 174.751539,
+      "lat": -36.803866
+    },
+    {
+      "lng": 174.751753,
+      "lat": -36.804033
+    },
+    {
+      "lng": 174.752944,
+      "lat": -36.804461
+    },
+    {
+      "lng": 174.753087,
+      "lat": -36.804484
+    },
+    {
+      "lng": 174.753459,
+      "lat": -36.804405
+    },
+    {
+      "lng": 174.753588,
+      "lat": -36.804432
+    },
+    {
+      "lng": 174.753933,
+      "lat": -36.804388
+    },
+    {
+      "lng": 174.754268,
+      "lat": -36.804419
+    },
+    {
+      "lng": 174.754382,
+      "lat": -36.804403
+    },
+    {
+      "lng": 174.754477,
+      "lat": -36.804312
+    },
+    {
+      "lng": 174.755712,
+      "lat": -36.803607
+    },
+    {
+      "lng": 174.756043,
+      "lat": -36.803338
+    },
+    {
+      "lng": 174.756156,
+      "lat": -36.803312
+    },
+    {
+      "lng": 174.756304,
+      "lat": -36.803334
+    },
+    {
+      "lng": 174.756587,
+      "lat": -36.803511
+    },
+    {
+      "lng": 174.756673,
+      "lat": -36.803626
+    },
+    {
+      "lng": 174.756705,
+      "lat": -36.803918
+    },
+    {
+      "lng": 174.756585,
+      "lat": -36.804592
+    },
+    {
+      "lng": 174.756721,
+      "lat": -36.804799
+    },
+    {
+      "lng": 174.756776,
+      "lat": -36.804839
+    },
+    {
+      "lng": 174.7569,
+      "lat": -36.804857
+    },
+    {
+      "lng": 174.75698,
+      "lat": -36.804952
+    },
+    {
+      "lng": 174.757238,
+      "lat": -36.805393
+    },
+    {
+      "lng": 174.757239,
+      "lat": -36.805474
+    },
+    {
+      "lng": 174.757436,
+      "lat": -36.805863
+    },
+    {
+      "lng": 174.756974,
+      "lat": -36.806481
+    },
+    {
+      "lng": 174.756737,
+      "lat": -36.806864
+    },
+    {
+      "lng": 174.757488,
+      "lat": -36.807206
+    },
+    {
+      "lng": 174.757803,
+      "lat": -36.8073
+    },
+    {
+      "lng": 174.758038,
+      "lat": -36.806995
+    },
+    {
+      "lng": 174.757831,
+      "lat": -36.807305
+    },
+    {
+      "lng": 174.758214,
+      "lat": -36.807546
+    },
+    {
+      "lng": 174.757875,
+      "lat": -36.807334
+    },
+    {
+      "lng": 174.757475,
+      "lat": -36.807203
+    },
+    {
+      "lng": 174.756736,
+      "lat": -36.806866
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/44:objectid/101",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D101",
+    "notes": "Tuff Crater Path approved in route audit; 2.91 km traced line vs 2.3 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 14
+    },
+    {
+      "distance": 0.1,
+      "elevation": 3
+    },
+    {
+      "distance": 0.2,
+      "elevation": 6
+    },
+    {
+      "distance": 0.3,
+      "elevation": 8
+    },
+    {
+      "distance": 0.4,
+      "elevation": 8
+    },
+    {
+      "distance": 0.5,
+      "elevation": 6
+    },
+    {
+      "distance": 0.6,
+      "elevation": 9
+    },
+    {
+      "distance": 0.7,
+      "elevation": 9
+    },
+    {
+      "distance": 0.8,
+      "elevation": 11
+    },
+    {
+      "distance": 0.9,
+      "elevation": 10
+    },
+    {
+      "distance": 1,
+      "elevation": 3
+    },
+    {
+      "distance": 1.1,
+      "elevation": 6
+    },
+    {
+      "distance": 1.2,
+      "elevation": 9
+    },
+    {
+      "distance": 1.3,
+      "elevation": 3
+    },
+    {
+      "distance": 1.4,
+      "elevation": 3
+    },
+    {
+      "distance": 1.5,
+      "elevation": 0
+    },
+    {
+      "distance": 1.6,
+      "elevation": 3
+    },
+    {
+      "distance": 1.7,
+      "elevation": 7
+    },
+    {
+      "distance": 1.8,
+      "elevation": 6
+    },
+    {
+      "distance": 1.9,
+      "elevation": 7
+    },
+    {
+      "distance": 2,
+      "elevation": 0
+    },
+    {
+      "distance": 2.1,
+      "elevation": 0
+    },
+    {
+      "distance": 2.2,
+      "elevation": 9
+    },
+    {
+      "distance": 2.3,
+      "elevation": 3
+    },
+    {
+      "distance": 2.4,
+      "elevation": 6
+    },
+    {
+      "distance": 2.5,
+      "elevation": 9
+    },
+    {
+      "distance": 2.6,
+      "elevation": 6
+    },
+    {
+      "distance": 2.7,
+      "elevation": 6
+    },
+    {
+      "distance": 2.8,
+      "elevation": 6
+    },
+    {
+      "distance": 2.9,
+      "elevation": 9
+    }
+  ]
+}

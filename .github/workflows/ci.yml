@@ -28,5 +28,18 @@ jobs:
       - name: Tests
         run: npm test
 
+      - name: Verify trail data (strict)
+        run: npm run verify -- --strict
+
+      - name: Check generated data is in sync
+        run: |
+          node scripts/sync-trails.mjs --offline
+          if [ -n "$(git status --porcelain -- public/trails public/trail-summaries.json)" ]; then
+            echo "Generated trail data is out of sync with trails/*.yaml."
+            echo "Run 'npm run sync-trails' and commit the regenerated public/ data."
+            git status --porcelain -- public/trails public/trail-summaries.json
+            exit 1
+          fi
+
       - name: Build
         run: npm run build

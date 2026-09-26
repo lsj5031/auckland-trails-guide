@@ -1,0 +1,420 @@
+{
+  "id": "mt-eden-summit",
+  "name": "Maungawhau / Mt Eden Path",
+  "description": "Maungawhau / Mt Eden Path is an Auckland Council AKL Paths loop. Suggested start: Puhi Huia Road, Mt Eden. Walking time is about 40 minutes. Path type: Shared. Council start marker: Maungawhau / Mt Eden Path.",
+  "durationMinutes": 40,
+  "distanceKm": 2.11,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "Puhi Huia Road, Mt Eden",
+    "description": "Auckland Council suggested start for Maungawhau / Mt Eden Path.",
+    "coordinate": {
+      "lng": 174.764387,
+      "lat": -36.873295
+    }
+  },
+  "path": [
+    {
+      "lng": 174.764388,
+      "lat": -36.873295
+    },
+    {
+      "lng": 174.764898,
+      "lat": -36.873247
+    },
+    {
+      "lng": 174.765081,
+      "lat": -36.873281
+    },
+    {
+      "lng": 174.765392,
+      "lat": -36.873424
+    },
+    {
+      "lng": 174.765961,
+      "lat": -36.873559
+    },
+    {
+      "lng": 174.766148,
+      "lat": -36.87369
+    },
+    {
+      "lng": 174.76627,
+      "lat": -36.873992
+    },
+    {
+      "lng": 174.766296,
+      "lat": -36.874346
+    },
+    {
+      "lng": 174.76625,
+      "lat": -36.874532
+    },
+    {
+      "lng": 174.766096,
+      "lat": -36.874866
+    },
+    {
+      "lng": 174.766029,
+      "lat": -36.875396
+    },
+    {
+      "lng": 174.765775,
+      "lat": -36.876083
+    },
+    {
+      "lng": 174.765754,
+      "lat": -36.876306
+    },
+    {
+      "lng": 174.765849,
+      "lat": -36.876664
+    },
+    {
+      "lng": 174.765961,
+      "lat": -36.876908
+    },
+    {
+      "lng": 174.766113,
+      "lat": -36.877114
+    },
+    {
+      "lng": 174.76631,
+      "lat": -36.877283
+    },
+    {
+      "lng": 174.766336,
+      "lat": -36.877365
+    },
+    {
+      "lng": 174.76581,
+      "lat": -36.878207
+    },
+    {
+      "lng": 174.765563,
+      "lat": -36.878413
+    },
+    {
+      "lng": 174.765199,
+      "lat": -36.878559
+    },
+    {
+      "lng": 174.764485,
+      "lat": -36.878768
+    },
+    {
+      "lng": 174.764222,
+      "lat": -36.878791
+    },
+    {
+      "lng": 174.764069,
+      "lat": -36.878766
+    },
+    {
+      "lng": 174.763767,
+      "lat": -36.878632
+    },
+    {
+      "lng": 174.763376,
+      "lat": -36.87828
+    },
+    {
+      "lng": 174.762933,
+      "lat": -36.877735
+    },
+    {
+      "lng": 174.762881,
+      "lat": -36.8774
+    },
+    {
+      "lng": 174.762892,
+      "lat": -36.877276
+    },
+    {
+      "lng": 174.762974,
+      "lat": -36.877142
+    },
+    {
+      "lng": 174.763181,
+      "lat": -36.876965
+    },
+    {
+      "lng": 174.7633,
+      "lat": -36.876914
+    },
+    {
+      "lng": 174.76375,
+      "lat": -36.876838
+    },
+    {
+      "lng": 174.763938,
+      "lat": -36.876754
+    },
+    {
+      "lng": 174.763959,
+      "lat": -36.87678
+    },
+    {
+      "lng": 174.763577,
+      "lat": -36.876973
+    },
+    {
+      "lng": 174.763447,
+      "lat": -36.877106
+    },
+    {
+      "lng": 174.76348,
+      "lat": -36.877394
+    },
+    {
+      "lng": 174.763537,
+      "lat": -36.877552
+    },
+    {
+      "lng": 174.763615,
+      "lat": -36.877707
+    },
+    {
+      "lng": 174.763783,
+      "lat": -36.877856
+    },
+    {
+      "lng": 174.764114,
+      "lat": -36.877977
+    },
+    {
+      "lng": 174.764379,
+      "lat": -36.878
+    },
+    {
+      "lng": 174.764757,
+      "lat": -36.877961
+    },
+    {
+      "lng": 174.764864,
+      "lat": -36.877935
+    },
+    {
+      "lng": 174.765094,
+      "lat": -36.877806
+    },
+    {
+      "lng": 174.76526,
+      "lat": -36.877655
+    },
+    {
+      "lng": 174.765308,
+      "lat": -36.877565
+    },
+    {
+      "lng": 174.765311,
+      "lat": -36.877484
+    },
+    {
+      "lng": 174.764945,
+      "lat": -36.876864
+    },
+    {
+      "lng": 174.764702,
+      "lat": -36.87665
+    },
+    {
+      "lng": 174.764477,
+      "lat": -36.876613
+    },
+    {
+      "lng": 174.764231,
+      "lat": -36.876661
+    },
+    {
+      "lng": 174.763958,
+      "lat": -36.876781
+    },
+    {
+      "lng": 174.763937,
+      "lat": -36.876754
+    },
+    {
+      "lng": 174.764182,
+      "lat": -36.876189
+    },
+    {
+      "lng": 174.764377,
+      "lat": -36.875896
+    },
+    {
+      "lng": 174.764349,
+      "lat": -36.875738
+    },
+    {
+      "lng": 174.764158,
+      "lat": -36.875478
+    },
+    {
+      "lng": 174.764098,
+      "lat": -36.875284
+    },
+    {
+      "lng": 174.764159,
+      "lat": -36.874972
+    },
+    {
+      "lng": 174.764254,
+      "lat": -36.874791
+    },
+    {
+      "lng": 174.764352,
+      "lat": -36.874291
+    },
+    {
+      "lng": 174.764587,
+      "lat": -36.873791
+    },
+    {
+      "lng": 174.764566,
+      "lat": -36.873676
+    },
+    {
+      "lng": 174.764426,
+      "lat": -36.873461
+    },
+    {
+      "lng": 174.764388,
+      "lat": -36.873296
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/393:objectid/640",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D640",
+    "notes": "Maungawhau / Mt Eden Path approved in route audit; 2.12 km traced line vs 2.1 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 118
+    },
+    {
+      "distance": 0.073,
+      "elevation": 129
+    },
+    {
+      "distance": 0.146,
+      "elevation": 130
+    },
+    {
+      "distance": 0.218,
+      "elevation": 131
+    },
+    {
+      "distance": 0.291,
+      "elevation": 134
+    },
+    {
+      "distance": 0.364,
+      "elevation": 135
+    },
+    {
+      "distance": 0.437,
+      "elevation": 140
+    },
+    {
+      "distance": 0.509,
+      "elevation": 151
+    },
+    {
+      "distance": 0.582,
+      "elevation": 148
+    },
+    {
+      "distance": 0.655,
+      "elevation": 152
+    },
+    {
+      "distance": 0.728,
+      "elevation": 152
+    },
+    {
+      "distance": 0.8,
+      "elevation": 152
+    },
+    {
+      "distance": 0.873,
+      "elevation": 155
+    },
+    {
+      "distance": 0.946,
+      "elevation": 164
+    },
+    {
+      "distance": 1.019,
+      "elevation": 171
+    },
+    {
+      "distance": 1.091,
+      "elevation": 177
+    },
+    {
+      "distance": 1.164,
+      "elevation": 165
+    },
+    {
+      "distance": 1.237,
+      "elevation": 173
+    },
+    {
+      "distance": 1.31,
+      "elevation": 186
+    },
+    {
+      "distance": 1.382,
+      "elevation": 187
+    },
+    {
+      "distance": 1.455,
+      "elevation": 182
+    },
+    {
+      "distance": 1.528,
+      "elevation": 176
+    },
+    {
+      "distance": 1.601,
+      "elevation": 171
+    },
+    {
+      "distance": 1.673,
+      "elevation": 162
+    },
+    {
+      "distance": 1.746,
+      "elevation": 163
+    },
+    {
+      "distance": 1.819,
+      "elevation": 156
+    },
+    {
+      "distance": 1.892,
+      "elevation": 147
+    },
+    {
+      "distance": 1.964,
+      "elevation": 135
+    },
+    {
+      "distance": 2.037,
+      "elevation": 134
+    },
+    {
+      "distance": 2.11,
+      "elevation": 118
+    }
+  ]
+}

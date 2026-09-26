@@ -1,28 +1,11 @@
 import https from 'https';
 import fs from 'fs';
 
-// Read generated-trails.ts since all trails now live there.
-const dataTs = fs.readFileSync('src/generated-trails.ts', 'utf8');
-
-// Extract trail IDs and path coordinates
-const trailRegex = /id:\s*"([^"]+)",\s*\n\s*name:\s*"([^"]+)",[\s\S]*?path:\s*\[([\s\S]*?)\],/g;
-let match;
-const trails = [];
-
-while ((match = trailRegex.exec(dataTs)) !== null) {
-  const id = match[1];
-  const name = match[2];
-  const pathStr = match[3];
-  
-  const coordRegex = /{\s*lng:\s*([\d.-]+),\s*lat:\s*([\d.-]+)\s*}/g;
-  const coords = [];
-  let cm;
-  while ((cm = coordRegex.exec(pathStr)) !== null) {
-    coords.push({ lng: parseFloat(cm[1]), lat: parseFloat(cm[2]) });
-  }
-  
-  trails.push({ id, name, coords });
-}
+// Read public/trails/ since all trails now live there as per-trail files.
+const trails = fs.readdirSync('public/trails')
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => JSON.parse(fs.readFileSync(`public/trails/${file}`, 'utf8')))
+  .map((trail) => ({ id: trail.id, name: trail.name, coords: trail.path }));
 
 console.log(`Found ${trails.length} trails`);
 

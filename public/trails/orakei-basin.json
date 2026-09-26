@@ -1,0 +1,383 @@
+{
+  "id": "orakei-basin",
+  "name": "Ōrākei Basin Path",
+  "description": "Ōrākei Basin Path is an Auckland Council AKL Paths loop. Suggested start: 1 Purewa Road, Meadowbank, Auckland. Walking time is about 45 minutes. Path type: Walking. Council start marker: Orakei Basin Path.",
+  "durationMinutes": 45,
+  "distanceKm": 2.94,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "1 Purewa Road, Meadowbank, Auckland",
+    "description": "Auckland Council suggested start for Orakei Basin Path.",
+    "coordinate": {
+      "lng": 174.818932,
+      "lat": -36.866223
+    }
+  },
+  "path": [
+    {
+      "lng": 174.818887,
+      "lat": -36.866167
+    },
+    {
+      "lng": 174.818938,
+      "lat": -36.866016
+    },
+    {
+      "lng": 174.816346,
+      "lat": -36.865013
+    },
+    {
+      "lng": 174.814767,
+      "lat": -36.864464
+    },
+    {
+      "lng": 174.813068,
+      "lat": -36.863832
+    },
+    {
+      "lng": 174.811505,
+      "lat": -36.86331
+    },
+    {
+      "lng": 174.811179,
+      "lat": -36.86331
+    },
+    {
+      "lng": 174.81075,
+      "lat": -36.863434
+    },
+    {
+      "lng": 174.810304,
+      "lat": -36.863626
+    },
+    {
+      "lng": 174.80996,
+      "lat": -36.863832
+    },
+    {
+      "lng": 174.809823,
+      "lat": -36.864148
+    },
+    {
+      "lng": 174.809651,
+      "lat": -36.864299
+    },
+    {
+      "lng": 174.809497,
+      "lat": -36.865247
+    },
+    {
+      "lng": 174.809205,
+      "lat": -36.865782
+    },
+    {
+      "lng": 174.808948,
+      "lat": -36.866126
+    },
+    {
+      "lng": 174.808965,
+      "lat": -36.867046
+    },
+    {
+      "lng": 174.808673,
+      "lat": -36.86754
+    },
+    {
+      "lng": 174.808587,
+      "lat": -36.868007
+    },
+    {
+      "lng": 174.808724,
+      "lat": -36.868447
+    },
+    {
+      "lng": 174.809068,
+      "lat": -36.868914
+    },
+    {
+      "lng": 174.809634,
+      "lat": -36.869394
+    },
+    {
+      "lng": 174.80984,
+      "lat": -36.869614
+    },
+    {
+      "lng": 174.810166,
+      "lat": -36.869848
+    },
+    {
+      "lng": 174.81063,
+      "lat": -36.869944
+    },
+    {
+      "lng": 174.810887,
+      "lat": -36.870122
+    },
+    {
+      "lng": 174.811093,
+      "lat": -36.870108
+    },
+    {
+      "lng": 174.81154,
+      "lat": -36.870411
+    },
+    {
+      "lng": 174.811883,
+      "lat": -36.870699
+    },
+    {
+      "lng": 174.812329,
+      "lat": -36.87074
+    },
+    {
+      "lng": 174.812604,
+      "lat": -36.870809
+    },
+    {
+      "lng": 174.812844,
+      "lat": -36.870809
+    },
+    {
+      "lng": 174.812947,
+      "lat": -36.87085
+    },
+    {
+      "lng": 174.813308,
+      "lat": -36.870768
+    },
+    {
+      "lng": 174.813771,
+      "lat": -36.870507
+    },
+    {
+      "lng": 174.814492,
+      "lat": -36.870479
+    },
+    {
+      "lng": 174.814733,
+      "lat": -36.870369
+    },
+    {
+      "lng": 174.81499,
+      "lat": -36.870054
+    },
+    {
+      "lng": 174.815454,
+      "lat": -36.869902
+    },
+    {
+      "lng": 174.815522,
+      "lat": -36.869683
+    },
+    {
+      "lng": 174.815745,
+      "lat": -36.869436
+    },
+    {
+      "lng": 174.81626,
+      "lat": -36.869175
+    },
+    {
+      "lng": 174.816741,
+      "lat": -36.868831
+    },
+    {
+      "lng": 174.816981,
+      "lat": -36.868873
+    },
+    {
+      "lng": 174.816913,
+      "lat": -36.869037
+    },
+    {
+      "lng": 174.817428,
+      "lat": -36.86923
+    },
+    {
+      "lng": 174.817754,
+      "lat": -36.869037
+    },
+    {
+      "lng": 174.818183,
+      "lat": -36.869257
+    },
+    {
+      "lng": 174.818509,
+      "lat": -36.869257
+    },
+    {
+      "lng": 174.81887,
+      "lat": -36.869216
+    },
+    {
+      "lng": 174.818921,
+      "lat": -36.868927
+    },
+    {
+      "lng": 174.818904,
+      "lat": -36.868708
+    },
+    {
+      "lng": 174.818732,
+      "lat": -36.868392
+    },
+    {
+      "lng": 174.818732,
+      "lat": -36.868337
+    },
+    {
+      "lng": 174.818973,
+      "lat": -36.868131
+    },
+    {
+      "lng": 174.81923,
+      "lat": -36.868103
+    },
+    {
+      "lng": 174.819007,
+      "lat": -36.867678
+    },
+    {
+      "lng": 174.818973,
+      "lat": -36.867197
+    },
+    {
+      "lng": 174.818835,
+      "lat": -36.866428
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/161:objectid/1",
+      "review-decision:approved-council-candidate"
+    ],
+    "notes": "Ōrākei Basin Path approved in route audit; 2.96 km traced line vs 2.9 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 10
+    },
+    {
+      "distance": 0.101,
+      "elevation": 2
+    },
+    {
+      "distance": 0.203,
+      "elevation": 4
+    },
+    {
+      "distance": 0.304,
+      "elevation": 5
+    },
+    {
+      "distance": 0.406,
+      "elevation": 11
+    },
+    {
+      "distance": 0.507,
+      "elevation": 8
+    },
+    {
+      "distance": 0.608,
+      "elevation": 4
+    },
+    {
+      "distance": 0.71,
+      "elevation": 4
+    },
+    {
+      "distance": 0.811,
+      "elevation": 8
+    },
+    {
+      "distance": 0.912,
+      "elevation": 9
+    },
+    {
+      "distance": 1.014,
+      "elevation": 5
+    },
+    {
+      "distance": 1.115,
+      "elevation": 0
+    },
+    {
+      "distance": 1.217,
+      "elevation": 6
+    },
+    {
+      "distance": 1.318,
+      "elevation": 6
+    },
+    {
+      "distance": 1.419,
+      "elevation": 3
+    },
+    {
+      "distance": 1.521,
+      "elevation": 8
+    },
+    {
+      "distance": 1.622,
+      "elevation": 11
+    },
+    {
+      "distance": 1.723,
+      "elevation": 4
+    },
+    {
+      "distance": 1.825,
+      "elevation": 9
+    },
+    {
+      "distance": 1.926,
+      "elevation": 11
+    },
+    {
+      "distance": 2.028,
+      "elevation": 10
+    },
+    {
+      "distance": 2.129,
+      "elevation": 3
+    },
+    {
+      "distance": 2.23,
+      "elevation": 6
+    },
+    {
+      "distance": 2.332,
+      "elevation": 11
+    },
+    {
+      "distance": 2.433,
+      "elevation": 31
+    },
+    {
+      "distance": 2.534,
+      "elevation": 0
+    },
+    {
+      "distance": 2.636,
+      "elevation": 0
+    },
+    {
+      "distance": 2.737,
+      "elevation": 16
+    },
+    {
+      "distance": 2.839,
+      "elevation": 15
+    },
+    {
+      "distance": 2.94,
+      "elevation": 8
+    }
+  ]
+}

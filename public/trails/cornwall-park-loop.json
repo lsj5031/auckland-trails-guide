@@ -1,0 +1,328 @@
+{
+  "id": "cornwall-park-loop",
+  "name": "Cornwall Park Loop Path",
+  "description": "Cornwall Park Loop Path is an Auckland Council AKL Paths loop. Suggested start: Michael Horton Drive, Greenlane, Auckland. Walking time is about 40 minutes. Cycling time is about 20 minutes. Path type: Shared. Council start marker: Cornwall Park Loop Path.",
+  "durationMinutes": 40,
+  "distanceKm": 2.83,
+  "familyBiking": true,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "Michael Horton Drive, Greenlane",
+    "description": "Auckland Council suggested start for Cornwall Park Loop Path.",
+    "coordinate": {
+      "lng": 174.786734,
+      "lat": -36.896936
+    }
+  },
+  "path": [
+    {
+      "lng": 174.786991,
+      "lat": -36.901376
+    },
+    {
+      "lng": 174.787074,
+      "lat": -36.901738
+    },
+    {
+      "lng": 174.787009,
+      "lat": -36.902145
+    },
+    {
+      "lng": 174.786621,
+      "lat": -36.902359
+    },
+    {
+      "lng": 174.786251,
+      "lat": -36.902412
+    },
+    {
+      "lng": 174.78505,
+      "lat": -36.903122
+    },
+    {
+      "lng": 174.784138,
+      "lat": -36.904441
+    },
+    {
+      "lng": 174.783796,
+      "lat": -36.904745
+    },
+    {
+      "lng": 174.783369,
+      "lat": -36.904924
+    },
+    {
+      "lng": 174.782679,
+      "lat": -36.904928
+    },
+    {
+      "lng": 174.782139,
+      "lat": -36.904709
+    },
+    {
+      "lng": 174.781057,
+      "lat": -36.904154
+    },
+    {
+      "lng": 174.780229,
+      "lat": -36.904041
+    },
+    {
+      "lng": 174.780133,
+      "lat": -36.903649
+    },
+    {
+      "lng": 174.779894,
+      "lat": -36.903428
+    },
+    {
+      "lng": 174.779256,
+      "lat": -36.902977
+    },
+    {
+      "lng": 174.778557,
+      "lat": -36.901634
+    },
+    {
+      "lng": 174.778613,
+      "lat": -36.900752
+    },
+    {
+      "lng": 174.778688,
+      "lat": -36.90046
+    },
+    {
+      "lng": 174.778882,
+      "lat": -36.899999
+    },
+    {
+      "lng": 174.77919,
+      "lat": -36.899664
+    },
+    {
+      "lng": 174.779951,
+      "lat": -36.899035
+    },
+    {
+      "lng": 174.78066,
+      "lat": -36.898532
+    },
+    {
+      "lng": 174.781054,
+      "lat": -36.897993
+    },
+    {
+      "lng": 174.781551,
+      "lat": -36.897609
+    },
+    {
+      "lng": 174.782448,
+      "lat": -36.897235
+    },
+    {
+      "lng": 174.783001,
+      "lat": -36.897057
+    },
+    {
+      "lng": 174.783358,
+      "lat": -36.897102
+    },
+    {
+      "lng": 174.783605,
+      "lat": -36.89724
+    },
+    {
+      "lng": 174.783748,
+      "lat": -36.897382
+    },
+    {
+      "lng": 174.783982,
+      "lat": -36.897772
+    },
+    {
+      "lng": 174.784459,
+      "lat": -36.897986
+    },
+    {
+      "lng": 174.784861,
+      "lat": -36.898206
+    },
+    {
+      "lng": 174.785038,
+      "lat": -36.898161
+    },
+    {
+      "lng": 174.785449,
+      "lat": -36.897959
+    },
+    {
+      "lng": 174.786188,
+      "lat": -36.897477
+    },
+    {
+      "lng": 174.786552,
+      "lat": -36.897191
+    },
+    {
+      "lng": 174.786666,
+      "lat": -36.896999
+    },
+    {
+      "lng": 174.786976,
+      "lat": -36.896917
+    },
+    {
+      "lng": 174.787285,
+      "lat": -36.897121
+    },
+    {
+      "lng": 174.78741,
+      "lat": -36.897685
+    },
+    {
+      "lng": 174.787451,
+      "lat": -36.899139
+    },
+    {
+      "lng": 174.786957,
+      "lat": -36.90087
+    },
+    {
+      "lng": 174.786932,
+      "lat": -36.901055
+    },
+    {
+      "lng": 174.786991,
+      "lat": -36.901388
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/320:objectid/626",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D626",
+    "notes": "Cornwall Park Loop Path approved in route audit; 2.84 km traced line vs 3.0 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 100
+    },
+    {
+      "distance": 0.098,
+      "elevation": 104
+    },
+    {
+      "distance": 0.195,
+      "elevation": 109
+    },
+    {
+      "distance": 0.293,
+      "elevation": 104
+    },
+    {
+      "distance": 0.39,
+      "elevation": 102
+    },
+    {
+      "distance": 0.488,
+      "elevation": 100
+    },
+    {
+      "distance": 0.586,
+      "elevation": 101
+    },
+    {
+      "distance": 0.683,
+      "elevation": 110
+    },
+    {
+      "distance": 0.781,
+      "elevation": 107
+    },
+    {
+      "distance": 0.878,
+      "elevation": 110
+    },
+    {
+      "distance": 0.976,
+      "elevation": 107
+    },
+    {
+      "distance": 1.073,
+      "elevation": 118
+    },
+    {
+      "distance": 1.171,
+      "elevation": 126
+    },
+    {
+      "distance": 1.269,
+      "elevation": 126
+    },
+    {
+      "distance": 1.366,
+      "elevation": 128
+    },
+    {
+      "distance": 1.464,
+      "elevation": 127
+    },
+    {
+      "distance": 1.561,
+      "elevation": 127
+    },
+    {
+      "distance": 1.659,
+      "elevation": 124
+    },
+    {
+      "distance": 1.757,
+      "elevation": 121
+    },
+    {
+      "distance": 1.854,
+      "elevation": 117
+    },
+    {
+      "distance": 1.952,
+      "elevation": 113
+    },
+    {
+      "distance": 2.049,
+      "elevation": 107
+    },
+    {
+      "distance": 2.147,
+      "elevation": 99
+    },
+    {
+      "distance": 2.244,
+      "elevation": 97
+    },
+    {
+      "distance": 2.342,
+      "elevation": 95
+    },
+    {
+      "distance": 2.44,
+      "elevation": 95
+    },
+    {
+      "distance": 2.537,
+      "elevation": 100
+    },
+    {
+      "distance": 2.635,
+      "elevation": 100
+    },
+    {
+      "distance": 2.732,
+      "elevation": 100
+    }
+  ]
+}

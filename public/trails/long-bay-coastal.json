@@ -1,0 +1,520 @@
+{
+  "id": "long-bay-coastal",
+  "name": "Long Bay Path",
+  "description": "Long Bay Path is an Auckland Council AKL Paths loop. Suggested start: Long Bay Regional Park, Beach Road, Long Bay. Walking time is about 50 minutes. Path type: Shared. Council start marker: Long Bay Path.",
+  "durationMinutes": 50,
+  "distanceKm": 3.14,
+  "familyBiking": false,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "Long Bay Regional Park, Beach Road, Long Bay",
+    "description": "Auckland Council suggested start for Long Bay Path.",
+    "coordinate": {
+      "lng": 174.746959,
+      "lat": -36.682205
+    }
+  },
+  "path": [
+    {
+      "lng": 174.74686,
+      "lat": -36.682183
+    },
+    {
+      "lng": 174.746683,
+      "lat": -36.681939
+    },
+    {
+      "lng": 174.746253,
+      "lat": -36.681628
+    },
+    {
+      "lng": 174.745707,
+      "lat": -36.681169
+    },
+    {
+      "lng": 174.745613,
+      "lat": -36.681
+    },
+    {
+      "lng": 174.745669,
+      "lat": -36.680873
+    },
+    {
+      "lng": 174.746136,
+      "lat": -36.680452
+    },
+    {
+      "lng": 174.746291,
+      "lat": -36.680371
+    },
+    {
+      "lng": 174.746433,
+      "lat": -36.680413
+    },
+    {
+      "lng": 174.74654,
+      "lat": -36.680412
+    },
+    {
+      "lng": 174.746958,
+      "lat": -36.680156
+    },
+    {
+      "lng": 174.747098,
+      "lat": -36.680007
+    },
+    {
+      "lng": 174.747189,
+      "lat": -36.679826
+    },
+    {
+      "lng": 174.747419,
+      "lat": -36.679636
+    },
+    {
+      "lng": 174.748129,
+      "lat": -36.679159
+    },
+    {
+      "lng": 174.748557,
+      "lat": -36.678726
+    },
+    {
+      "lng": 174.748586,
+      "lat": -36.678154
+    },
+    {
+      "lng": 174.748507,
+      "lat": -36.677576
+    },
+    {
+      "lng": 174.748433,
+      "lat": -36.677315
+    },
+    {
+      "lng": 174.748466,
+      "lat": -36.677086
+    },
+    {
+      "lng": 174.748699,
+      "lat": -36.676741
+    },
+    {
+      "lng": 174.748664,
+      "lat": -36.676531
+    },
+    {
+      "lng": 174.748631,
+      "lat": -36.676487
+    },
+    {
+      "lng": 174.748479,
+      "lat": -36.676434
+    },
+    {
+      "lng": 174.748309,
+      "lat": -36.676262
+    },
+    {
+      "lng": 174.747975,
+      "lat": -36.675502
+    },
+    {
+      "lng": 174.747514,
+      "lat": -36.674668
+    },
+    {
+      "lng": 174.747408,
+      "lat": -36.674665
+    },
+    {
+      "lng": 174.747293,
+      "lat": -36.674703
+    },
+    {
+      "lng": 174.747212,
+      "lat": -36.674793
+    },
+    {
+      "lng": 174.747113,
+      "lat": -36.674715
+    },
+    {
+      "lng": 174.747052,
+      "lat": -36.674807
+    },
+    {
+      "lng": 174.746825,
+      "lat": -36.67493
+    },
+    {
+      "lng": 174.746782,
+      "lat": -36.674924
+    },
+    {
+      "lng": 174.746652,
+      "lat": -36.674806
+    },
+    {
+      "lng": 174.746501,
+      "lat": -36.674853
+    },
+    {
+      "lng": 174.746169,
+      "lat": -36.674888
+    },
+    {
+      "lng": 174.745727,
+      "lat": -36.675064
+    },
+    {
+      "lng": 174.745318,
+      "lat": -36.675092
+    },
+    {
+      "lng": 174.744559,
+      "lat": -36.675133
+    },
+    {
+      "lng": 174.743944,
+      "lat": -36.675064
+    },
+    {
+      "lng": 174.743369,
+      "lat": -36.674953
+    },
+    {
+      "lng": 174.743161,
+      "lat": -36.674935
+    },
+    {
+      "lng": 174.743107,
+      "lat": -36.674955
+    },
+    {
+      "lng": 174.742665,
+      "lat": -36.675265
+    },
+    {
+      "lng": 174.742492,
+      "lat": -36.675426
+    },
+    {
+      "lng": 174.742111,
+      "lat": -36.675605
+    },
+    {
+      "lng": 174.741993,
+      "lat": -36.675772
+    },
+    {
+      "lng": 174.74205,
+      "lat": -36.676019
+    },
+    {
+      "lng": 174.741925,
+      "lat": -36.676145
+    },
+    {
+      "lng": 174.741836,
+      "lat": -36.676416
+    },
+    {
+      "lng": 174.741735,
+      "lat": -36.676568
+    },
+    {
+      "lng": 174.741733,
+      "lat": -36.676716
+    },
+    {
+      "lng": 174.741774,
+      "lat": -36.676813
+    },
+    {
+      "lng": 174.741857,
+      "lat": -36.676864
+    },
+    {
+      "lng": 174.741882,
+      "lat": -36.677016
+    },
+    {
+      "lng": 174.742149,
+      "lat": -36.677226
+    },
+    {
+      "lng": 174.742511,
+      "lat": -36.67722
+    },
+    {
+      "lng": 174.742642,
+      "lat": -36.677278
+    },
+    {
+      "lng": 174.742968,
+      "lat": -36.677226
+    },
+    {
+      "lng": 174.743216,
+      "lat": -36.677275
+    },
+    {
+      "lng": 174.743641,
+      "lat": -36.677291
+    },
+    {
+      "lng": 174.743952,
+      "lat": -36.677209
+    },
+    {
+      "lng": 174.74435,
+      "lat": -36.677176
+    },
+    {
+      "lng": 174.744865,
+      "lat": -36.677201
+    },
+    {
+      "lng": 174.745342,
+      "lat": -36.677306
+    },
+    {
+      "lng": 174.747516,
+      "lat": -36.677329
+    },
+    {
+      "lng": 174.747541,
+      "lat": -36.67737
+    },
+    {
+      "lng": 174.747355,
+      "lat": -36.677533
+    },
+    {
+      "lng": 174.746838,
+      "lat": -36.677863
+    },
+    {
+      "lng": 174.746624,
+      "lat": -36.677895
+    },
+    {
+      "lng": 174.746341,
+      "lat": -36.677881
+    },
+    {
+      "lng": 174.745921,
+      "lat": -36.67781
+    },
+    {
+      "lng": 174.745259,
+      "lat": -36.678216
+    },
+    {
+      "lng": 174.744965,
+      "lat": -36.678565
+    },
+    {
+      "lng": 174.744917,
+      "lat": -36.678701
+    },
+    {
+      "lng": 174.744944,
+      "lat": -36.679074
+    },
+    {
+      "lng": 174.744858,
+      "lat": -36.67961
+    },
+    {
+      "lng": 174.744645,
+      "lat": -36.679812
+    },
+    {
+      "lng": 174.744469,
+      "lat": -36.679921
+    },
+    {
+      "lng": 174.743594,
+      "lat": -36.680201
+    },
+    {
+      "lng": 174.743474,
+      "lat": -36.680393
+    },
+    {
+      "lng": 174.743538,
+      "lat": -36.68047
+    },
+    {
+      "lng": 174.743915,
+      "lat": -36.68049
+    },
+    {
+      "lng": 174.744177,
+      "lat": -36.680432
+    },
+    {
+      "lng": 174.744391,
+      "lat": -36.680304
+    },
+    {
+      "lng": 174.745007,
+      "lat": -36.680018
+    },
+    {
+      "lng": 174.745271,
+      "lat": -36.679918
+    },
+    {
+      "lng": 174.745618,
+      "lat": -36.679884
+    },
+    {
+      "lng": 174.746018,
+      "lat": -36.67998
+    },
+    {
+      "lng": 174.746108,
+      "lat": -36.680198
+    },
+    {
+      "lng": 174.746292,
+      "lat": -36.680371
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/388:objectid/651",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D651",
+    "notes": "Long Bay Path approved in route audit; 3.15 km traced line vs 3.4 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 10
+    },
+    {
+      "distance": 0.108,
+      "elevation": 15
+    },
+    {
+      "distance": 0.217,
+      "elevation": 16
+    },
+    {
+      "distance": 0.325,
+      "elevation": 16
+    },
+    {
+      "distance": 0.433,
+      "elevation": 7
+    },
+    {
+      "distance": 0.541,
+      "elevation": 0
+    },
+    {
+      "distance": 0.65,
+      "elevation": 0
+    },
+    {
+      "distance": 0.758,
+      "elevation": 0
+    },
+    {
+      "distance": 0.866,
+      "elevation": 0
+    },
+    {
+      "distance": 0.974,
+      "elevation": 3
+    },
+    {
+      "distance": 1.083,
+      "elevation": 8
+    },
+    {
+      "distance": 1.191,
+      "elevation": 16
+    },
+    {
+      "distance": 1.299,
+      "elevation": 24
+    },
+    {
+      "distance": 1.408,
+      "elevation": 32
+    },
+    {
+      "distance": 1.516,
+      "elevation": 41
+    },
+    {
+      "distance": 1.624,
+      "elevation": 40
+    },
+    {
+      "distance": 1.732,
+      "elevation": 40
+    },
+    {
+      "distance": 1.841,
+      "elevation": 38
+    },
+    {
+      "distance": 1.949,
+      "elevation": 36
+    },
+    {
+      "distance": 2.057,
+      "elevation": 37
+    },
+    {
+      "distance": 2.166,
+      "elevation": 38
+    },
+    {
+      "distance": 2.274,
+      "elevation": 38
+    },
+    {
+      "distance": 2.382,
+      "elevation": 40
+    },
+    {
+      "distance": 2.49,
+      "elevation": 40
+    },
+    {
+      "distance": 2.599,
+      "elevation": 35
+    },
+    {
+      "distance": 2.707,
+      "elevation": 27
+    },
+    {
+      "distance": 2.815,
+      "elevation": 29
+    },
+    {
+      "distance": 2.923,
+      "elevation": 21
+    },
+    {
+      "distance": 3.032,
+      "elevation": 19
+    },
+    {
+      "distance": 3.14,
+      "elevation": 17
+    }
+  ]
+}

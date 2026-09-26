@@ -1,0 +1,276 @@
+{
+  "id": "muriwai-gannet",
+  "name": "Maukatia Gannet Path",
+  "description": "Maukatia Gannet Path is an Auckland Council AKL Paths loop. Suggested start: 1 Waitea Road, Waitakere, Muriwai. Walking time is about 25 minutes. Path type: Walking. Council start marker: Maukatia Gannet Path.",
+  "durationMinutes": 25,
+  "distanceKm": 1.84,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "1 Waitea Road, Waitakere, Muriwai",
+    "description": "Auckland Council suggested start for Maukatia Gannet Path.",
+    "coordinate": {
+      "lng": 174.427618,
+      "lat": -36.830371
+    }
+  },
+  "path": [
+    {
+      "lng": 174.425313,
+      "lat": -36.832563
+    },
+    {
+      "lng": 174.425208,
+      "lat": -36.832576
+    },
+    {
+      "lng": 174.425045,
+      "lat": -36.832479
+    },
+    {
+      "lng": 174.424982,
+      "lat": -36.832475
+    },
+    {
+      "lng": 174.424796,
+      "lat": -36.832487
+    },
+    {
+      "lng": 174.424572,
+      "lat": -36.832608
+    },
+    {
+      "lng": 174.424796,
+      "lat": -36.832487
+    },
+    {
+      "lng": 174.424981,
+      "lat": -36.832475
+    },
+    {
+      "lng": 174.425045,
+      "lat": -36.832479
+    },
+    {
+      "lng": 174.425207,
+      "lat": -36.832577
+    },
+    {
+      "lng": 174.425534,
+      "lat": -36.832513
+    },
+    {
+      "lng": 174.425759,
+      "lat": -36.83253
+    },
+    {
+      "lng": 174.425827,
+      "lat": -36.832592
+    },
+    {
+      "lng": 174.42585,
+      "lat": -36.832704
+    },
+    {
+      "lng": 174.425721,
+      "lat": -36.832715
+    },
+    {
+      "lng": 174.42568,
+      "lat": -36.832761
+    },
+    {
+      "lng": 174.425667,
+      "lat": -36.832926
+    },
+    {
+      "lng": 174.425546,
+      "lat": -36.83317
+    },
+    {
+      "lng": 174.425248,
+      "lat": -36.833287
+    },
+    {
+      "lng": 174.425546,
+      "lat": -36.83317
+    },
+    {
+      "lng": 174.42567,
+      "lat": -36.832926
+    },
+    {
+      "lng": 174.425676,
+      "lat": -36.832786
+    },
+    {
+      "lng": 174.42571,
+      "lat": -36.832729
+    },
+    {
+      "lng": 174.425786,
+      "lat": -36.83271
+    },
+    {
+      "lng": 174.425851,
+      "lat": -36.832704
+    },
+    {
+      "lng": 174.425947,
+      "lat": -36.832861
+    },
+    {
+      "lng": 174.426012,
+      "lat": -36.832882
+    },
+    {
+      "lng": 174.426618,
+      "lat": -36.832857
+    },
+    {
+      "lng": 174.427106,
+      "lat": -36.832938
+    },
+    {
+      "lng": 174.427224,
+      "lat": -36.833003
+    },
+    {
+      "lng": 174.427331,
+      "lat": -36.833016
+    },
+    {
+      "lng": 174.427583,
+      "lat": -36.832917
+    },
+    {
+      "lng": 174.427825,
+      "lat": -36.832479
+    },
+    {
+      "lng": 174.428352,
+      "lat": -36.831714
+    },
+    {
+      "lng": 174.427943,
+      "lat": -36.831646
+    },
+    {
+      "lng": 174.427794,
+      "lat": -36.831376
+    },
+    {
+      "lng": 174.427718,
+      "lat": -36.831284
+    },
+    {
+      "lng": 174.427599,
+      "lat": -36.831225
+    },
+    {
+      "lng": 174.427583,
+      "lat": -36.831161
+    },
+    {
+      "lng": 174.427675,
+      "lat": -36.831092
+    },
+    {
+      "lng": 174.427712,
+      "lat": -36.830972
+    },
+    {
+      "lng": 174.427675,
+      "lat": -36.83086
+    },
+    {
+      "lng": 174.42761,
+      "lat": -36.830787
+    },
+    {
+      "lng": 174.427664,
+      "lat": -36.830534
+    },
+    {
+      "lng": 174.427599,
+      "lat": -36.830379
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/4:objectid/1025",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D1025",
+    "notes": "Maukatia Gannet Path approved in route audit; 0.92 km traced line vs 1.3 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 36
+    },
+    {
+      "distance": 0.063,
+      "elevation": 22
+    },
+    {
+      "distance": 0.127,
+      "elevation": 33
+    },
+    {
+      "distance": 0.19,
+      "elevation": 44
+    },
+    {
+      "distance": 0.254,
+      "elevation": 38
+    },
+    {
+      "distance": 0.317,
+      "elevation": 38
+    },
+    {
+      "distance": 0.381,
+      "elevation": 45
+    },
+    {
+      "distance": 0.444,
+      "elevation": 39
+    },
+    {
+      "distance": 0.508,
+      "elevation": 35
+    },
+    {
+      "distance": 0.571,
+      "elevation": 42
+    },
+    {
+      "distance": 0.634,
+      "elevation": 39
+    },
+    {
+      "distance": 0.698,
+      "elevation": 39
+    },
+    {
+      "distance": 0.761,
+      "elevation": 36
+    },
+    {
+      "distance": 0.825,
+      "elevation": 35
+    },
+    {
+      "distance": 0.888,
+      "elevation": 23
+    },
+    {
+      "distance": 0.952,
+      "elevation": 21
+    }
+  ]
+}

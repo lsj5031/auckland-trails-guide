@@ -6,6 +6,10 @@ import 'leaflet/dist/leaflet.css';
 import type { Coordinate } from '../types';
 import { getTileProvider } from '../tile-provider';
 
+// Injected by vite.config.ts from a hash of public/route-audit-data.json so the
+// audit snapshot is cache-busted the same way as the trail JSON.
+declare const __AUDIT_DATA_VERSION__: string;
+
 interface AuditCandidate {
   objectId: number;
   itemId: number | null;
@@ -119,7 +123,7 @@ export default function RouteAuditView() {
   const [copyState, setCopyState] = useState<'idle' | 'copied'>('idle');
 
   useEffect(() => {
-    fetch('/route-audit-data.json')
+    fetch(`/route-audit-data.json?v=${__AUDIT_DATA_VERSION__}`)
       .then((response) => {
         if (!response.ok) throw new Error(`Route audit data failed to load (${response.status})`);
         return response.json() as Promise<AuditData>;

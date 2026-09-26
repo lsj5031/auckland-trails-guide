@@ -90,3 +90,7 @@ quality: "partial"
 reviewedOn: "2026-05-22"
 sourceIds: ["council-arcgis:itemid/34:objectid/455", "review-decision:approved-council-candidate"]
 reviewNotes: "Tōtara Bridle Path approved in route audit; 1.49 km traced line vs 3.5 km council distance"
+knownIssues:
+  - code: council-fidelity
+    reason: "Hand-traced partial route deviates from council OBJECTID 455 (~153m Hausdorff)."
+    acknowledgedOn: "2026-08-19"

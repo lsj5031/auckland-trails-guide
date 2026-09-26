@@ -1,0 +1,180 @@
+{
+  "id": "tawhitokino-beach-path",
+  "name": "Tāwhitokino Beach Walk",
+  "description": "An adventurous walk over a rocky headland to a beautiful, remote white-sand beach near Kawakawa Bay. Only accessible at low tide, this track takes you through native forest and over a scenic ridge to a secluded coastal paradise.",
+  "durationMinutes": 25,
+  "distanceKm": 1.88,
+  "familyBiking": false,
+  "difficulty": "Moderate",
+  "parking": {
+    "name": "Waiti Bay Car Park",
+    "description": "Gravel parking at the end of Kawakawa Bay Coast Road, with public toilet facilities.",
+    "coordinate": {
+      "lng": 175.211874,
+      "lat": -36.944101
+    }
+  },
+  "path": [
+    {
+      "lng": 175.211874,
+      "lat": -36.944101
+    },
+    {
+      "lng": 175.211681,
+      "lat": -36.943535
+    },
+    {
+      "lng": 175.205459,
+      "lat": -36.9411
+    },
+    {
+      "lng": 175.204085,
+      "lat": -36.940277
+    },
+    {
+      "lng": 175.203935,
+      "lat": -36.939968
+    },
+    {
+      "lng": 175.204,
+      "lat": -36.939505
+    },
+    {
+      "lng": 175.204536,
+      "lat": -36.939231
+    },
+    {
+      "lng": 175.204107,
+      "lat": -36.938785
+    },
+    {
+      "lng": 175.203141,
+      "lat": -36.938545
+    },
+    {
+      "lng": 175.202583,
+      "lat": -36.938185
+    },
+    {
+      "lng": 175.202519,
+      "lat": -36.937721
+    },
+    {
+      "lng": 175.202369,
+      "lat": -36.937601
+    },
+    {
+      "lng": 175.202111,
+      "lat": -36.937944
+    },
+    {
+      "lng": 175.201661,
+      "lat": -36.93827
+    },
+    {
+      "lng": 175.200888,
+      "lat": -36.93767
+    },
+    {
+      "lng": 175.199193,
+      "lat": -36.937018
+    },
+    {
+      "lng": 175.198699,
+      "lat": -36.936469
+    },
+    {
+      "lng": 175.197755,
+      "lat": -36.936178
+    },
+    {
+      "lng": 175.19679,
+      "lat": -36.936195
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-07-19",
+    "sourceIds": [
+      "council-arcgis:itemid/232:objectid/433",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D433",
+    "notes": "Tāwhitokino Beach Walk synced directly from Auckland Council GIS data (OBJECTID 433)."
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 5
+    },
+    {
+      "distance": 0.104,
+      "elevation": 0
+    },
+    {
+      "distance": 0.209,
+      "elevation": 0
+    },
+    {
+      "distance": 0.313,
+      "elevation": 0
+    },
+    {
+      "distance": 0.418,
+      "elevation": 0
+    },
+    {
+      "distance": 0.522,
+      "elevation": 0
+    },
+    {
+      "distance": 0.627,
+      "elevation": 0
+    },
+    {
+      "distance": 0.731,
+      "elevation": 23
+    },
+    {
+      "distance": 0.836,
+      "elevation": 40
+    },
+    {
+      "distance": 0.94,
+      "elevation": 38
+    },
+    {
+      "distance": 1.044,
+      "elevation": 37
+    },
+    {
+      "distance": 1.149,
+      "elevation": 40
+    },
+    {
+      "distance": 1.253,
+      "elevation": 37
+    },
+    {
+      "distance": 1.358,
+      "elevation": 0
+    },
+    {
+      "distance": 1.462,
+      "elevation": 0
+    },
+    {
+      "distance": 1.567,
+      "elevation": 0
+    },
+    {
+      "distance": 1.671,
+      "elevation": 0
+    },
+    {
+      "distance": 1.776,
+      "elevation": 5
+    }
+  ]
+}

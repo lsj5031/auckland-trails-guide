@@ -154,3 +154,7 @@ quality: "verified"
 reviewedOn: "2026-05-22"
 sourceIds: ["council-arcgis:itemid/209:objectid/92", "review-decision:approved-council-candidate"]
 reviewNotes: "Tamaki Drive Coastal Path approved in route audit; 3.41 km traced line vs 3.3 km council distance"
+knownIssues:
+  - code: council-fidelity
+    reason: "Hand-traced geometry deviates from council OBJECTID 92 (~269m Hausdorff)."
+    acknowledgedOn: "2026-08-19"

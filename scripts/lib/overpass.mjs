@@ -9,7 +9,14 @@ import https from 'node:https';
 import path from 'node:path';
 import { haversineKm } from './utils.mjs';
 
-const OVERPASS_HOST = 'overpass-api.de';
+// Try the canonical endpoint first, then fall back to public mirrors. The main
+// instance is frequently overloaded or unreachable from some networks, so a
+// single-host client turns a transient outage into a broken sync.
+const OVERPASS_HOSTS = [
+  'overpass-api.de',
+  'overpass.kumi.systems',
+  'overpass.osm.ch',
+];
 const WALKABLE_HIGHWAYS = 'footway|path|cycleway|track|pedestrian|steps|service|residential|living_street|unclassified';
 const MAX_QUERY_RADIUS_METERS = 900;
 const CACHE_DIR = path.join(import.meta.dirname, '..', '.osm-cache');
@@ -128,11 +135,11 @@ function parseOverpassRelation(result) {
   return { coords, memberRefs };
 }
 
-function queryOverpass(query) {
+function queryOverpass(query, host) {
   const postData = `data=${encodeURIComponent(query)}`;
   return new Promise((resolve, reject) => {
     const req = https.request({
-      hostname: OVERPASS_HOST,
+      hostname: host,
       path: '/api/interpreter',
       method: 'POST',
       headers: {
@@ -147,32 +154,43 @@ function queryOverpass(query) {
       res.on('data', (chunk) => { body += chunk; });
       res.on('end', () => {
         if (res.statusCode === 200) {
-          resolve(JSON.parse(body));
+          try {
+            resolve(JSON.parse(body));
+          } catch {
+            reject(new Error(`Overpass ${host} returned non-JSON (${body.slice(0, 120)})`));
+          }
         } else {
-          reject(new Error(`Overpass ${res.statusCode}: ${body.slice(0, 200)}`));
+          reject(new Error(`Overpass ${host} ${res.statusCode}: ${body.slice(0, 200)}`));
         }
       });
     });
-    req.on('timeout', () => { req.destroy(new Error('Overpass request timed out')); });
-    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(new Error(`Overpass ${host} request timed out`)); });
+    req.on('error', (err) => {
+      // Normalize network errors (e.g. AggregateError ETIMEDOUT has no message)
+      // so callers always get a readable failure.
+      reject(new Error(`Overpass ${host} request failed: ${err?.message || err?.code || 'network error'}`));
+    });
     req.write(postData);
     req.end();
   });
 }
 
 async function queryOverpassWithRetry(query) {
+  const attemptsPerHost = 2;
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      return await queryOverpass(query);
-    } catch (error) {
-      lastError = error;
-      const retryable = /Overpass (429|504|502|503)|timed out/i.test(error.message);
-      if (!retryable || attempt === 3) break;
-      await new Promise((resolve) => setTimeout(resolve, attempt * 3000));
+  for (const host of OVERPASS_HOSTS) {
+    for (let attempt = 1; attempt <= attemptsPerHost; attempt++) {
+      try {
+        return await queryOverpass(query, host);
+      } catch (error) {
+        lastError = error;
+        const retryable = /Overpass (429|504|502|503)|timed out|ENOTFOUND|ETIMEDOUT|ECONNRESET|network error/i.test(error.message);
+        if (!retryable || attempt === attemptsPerHost) break;
+        await new Promise((resolve) => setTimeout(resolve, attempt * 3000));
+      }
     }
   }
-  throw lastError;
+  throw lastError ?? new Error('Overpass query failed');
 }
 
 // Re-exported for convenience

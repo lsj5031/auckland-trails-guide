@@ -1,0 +1,179 @@
+{
+  "id": "maraetai-beach",
+  "name": "Maraetai Beach Path",
+  "description": "Maraetai Beach Path is an Auckland Council AKL Paths there and back. Suggested start: 194 Maraetai Drive, Maraetai. Walking time is about 60 minutes. Path type: Walking. Council start marker: Maraetai Beach Path.",
+  "durationMinutes": 60,
+  "distanceKm": 3,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "194 Maraetai Drive, Maraetai",
+    "description": "Auckland Council suggested start for Maraetai Beach Path.",
+    "coordinate": {
+      "lng": 175.042427,
+      "lat": -36.879899
+    }
+  },
+  "path": [
+    {
+      "lng": 175.042413,
+      "lat": -36.87989
+    },
+    {
+      "lng": 175.042722,
+      "lat": -36.880137
+    },
+    {
+      "lng": 175.043104,
+      "lat": -36.880326
+    },
+    {
+      "lng": 175.04407,
+      "lat": -36.880725
+    },
+    {
+      "lng": 175.044315,
+      "lat": -36.880702
+    },
+    {
+      "lng": 175.045334,
+      "lat": -36.881059
+    },
+    {
+      "lng": 175.045762,
+      "lat": -36.881166
+    },
+    {
+      "lng": 175.04715,
+      "lat": -36.881374
+    },
+    {
+      "lng": 175.047448,
+      "lat": -36.881388
+    },
+    {
+      "lng": 175.047863,
+      "lat": -36.881499
+    },
+    {
+      "lng": 175.049328,
+      "lat": -36.881511
+    },
+    {
+      "lng": 175.050542,
+      "lat": -36.881433
+    },
+    {
+      "lng": 175.051247,
+      "lat": -36.881253
+    },
+    {
+      "lng": 175.051564,
+      "lat": -36.881049
+    },
+    {
+      "lng": 175.052208,
+      "lat": -36.880886
+    },
+    {
+      "lng": 175.052453,
+      "lat": -36.881074
+    },
+    {
+      "lng": 175.052861,
+      "lat": -36.88176
+    },
+    {
+      "lng": 175.05327,
+      "lat": -36.882112
+    },
+    {
+      "lng": 175.05418,
+      "lat": -36.882659
+    },
+    {
+      "lng": 175.054833,
+      "lat": -36.882847
+    },
+    {
+      "lng": 175.055671,
+      "lat": -36.882864
+    },
+    {
+      "lng": 175.055804,
+      "lat": -36.882815
+    },
+    {
+      "lng": 175.056468,
+      "lat": -36.883828
+    },
+    {
+      "lng": 175.05654,
+      "lat": -36.884049
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/114:objectid/157",
+      "review-decision:approved-council-candidate"
+    ],
+    "notes": "Maraetai Beach Path approved in route audit; 1.50 km traced line vs 3.0 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 5
+    },
+    {
+      "distance": 0.13,
+      "elevation": 6
+    },
+    {
+      "distance": 0.261,
+      "elevation": 4
+    },
+    {
+      "distance": 0.391,
+      "elevation": 4
+    },
+    {
+      "distance": 0.522,
+      "elevation": 5
+    },
+    {
+      "distance": 0.652,
+      "elevation": 4
+    },
+    {
+      "distance": 0.783,
+      "elevation": 4
+    },
+    {
+      "distance": 0.913,
+      "elevation": 2
+    },
+    {
+      "distance": 1.043,
+      "elevation": 6
+    },
+    {
+      "distance": 1.174,
+      "elevation": 5
+    },
+    {
+      "distance": 1.304,
+      "elevation": 7
+    },
+    {
+      "distance": 1.435,
+      "elevation": 5
+    },
+    {
+      "distance": 1.565,
+      "elevation": 5
+    }
+  ]
+}

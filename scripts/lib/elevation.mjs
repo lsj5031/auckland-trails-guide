@@ -1,15 +1,23 @@
 /**
- * Open-Elevation API client with on-disk caching.
+ * Elevation API client with on-disk caching.
  *
- * Uses the free open-elevation.com API (SRTM 30m DEM).
- * Results are cached per-coordinate in .elevation-cache/ so each
- * lat/lng pair is fetched only once.
+ * Uses the free OpenTopoData public API with the LINZ national 8m DEM
+ * (`nzdem8m`), the LiDAR-derived New Zealand elevation model — the primary
+ * elevation source for trail profiles. Results are cached per-coordinate in
+ * .elevation-cache/ so each lat/lng pair is fetched only once.
+ *
+ * A failed lookup is a hard error rather than a silent 0m fallback: writing a
+ * flat elevation profile for a trail that was never sampled is worse than
+ * failing loudly, because it looks correct and is indistinguishable from real
+ * data.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { haversineKm } from './utils.mjs';
 
-const API_URL = 'https://api.open-elevation.com/api/v1/lookup';
+// LINZ national 8m DEM (LiDAR-derived where available), served by OpenTopoData.
+const DATASET = 'nzdem8m';
+const MAX_BATCH = 100; // OpenTopoData accepts up to 100 locations per request
 const CACHE_DIR = path.join(import.meta.dirname, '..', '..', '.elevation-cache');
 
 fs.mkdirSync(CACHE_DIR, { recursive: true });
@@ -46,10 +54,59 @@ function writeBatch(results) {
   }
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Query a single OpenTopoData dataset with retry/backoff for its ~1 req/s rate
+ * limit. Returns the parsed JSON body or throws a readable error after
+ * exhausting the retries. Exported so the elevation cross-check can query the
+ * LINZ `nzdem8m` dataset through the same retry policy.
+ */
+export async function queryOpenTopoData(dataset, locations) {
+  const url = `https://api.opentopodata.org/v1/${dataset}?locations=${encodeURIComponent(locations)}`;
+  let lastError;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: {
+          Accept: 'application/json',
+          'User-Agent': 'auckland-trails-guide',
+        },
+      });
+      if (res.status === 429 || res.status >= 500) {
+        lastError = new Error(`HTTP ${res.status}`);
+      } else if (!res.ok) {
+        lastError = new Error(`HTTP ${res.status}`);
+      } else {
+        const data = await res.json();
+        if (data.status !== 'OK' || !Array.isArray(data.results)) {
+          throw new Error(`unexpected response: ${JSON.stringify(data).slice(0, 120)}`);
+        }
+        return data;
+      }
+    } catch (err) {
+      lastError = err;
+    }
+    // Exponential backoff; the last attempt rethrows below.
+    if (attempt < 4) await sleep(2000 * 2 ** attempt);
+  }
+  throw new Error(
+    `${dataset} elevation lookup failed (${lastError?.message ?? 'unknown error'}). ` +
+    `Fix the network issue and re-run.`
+  );
+}
+
+async function lookupElevations(locations) {
+  return queryOpenTopoData(DATASET, locations);
+}
+
 /**
  * Fetch elevations for a path, returning an array of elevations (meters).
- * Batches requests in chunks of 200 (API limit).
- * Falls back to 0 if the API is unavailable.
+ *
+ * Batches uncached points in chunks of MAX_BATCH. Points outside the nzdem8m
+ * dataset (e.g. offshore) return 0. Throws if the API cannot provide
+ * elevations — callers that want to proceed without elevation data must opt in
+ * explicitly (sync-trails uses --no-elevation for that).
  */
 export async function fetchElevations(path) {
   loadCache();
@@ -66,33 +123,35 @@ export async function fetchElevations(path) {
     }
   }
 
-  // Batch uncached points
-  for (let batch = 0; batch < uncached.length; batch += 200) {
-    const chunk = uncached.slice(batch, batch + 200);
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          locations: chunk.map((c) => ({ latitude: c.point.lat, longitude: c.point.lng })),
-        }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      writeBatch(data.results ?? []);
-      for (const r of data.results ?? []) {
-        for (const ch of chunk) {
-          if (Math.abs(ch.point.lat - r.latitude) < 0.0001 && Math.abs(ch.point.lng - r.longitude) < 0.0001) {
-            results.set(ch.index, r.elevation);
-          }
-        }
+  for (let batch = 0; batch < uncached.length; batch += MAX_BATCH) {
+    const chunk = uncached.slice(batch, batch + MAX_BATCH);
+    const locations = chunk.map((c) => `${c.point.lat},${c.point.lng}`).join('|');
+
+    const data = await lookupElevations(locations);
+
+    // Normalize to the cache's legacy shape so old and new cache files coexist.
+    const normalized = data.results.map((r) => ({
+      latitude: r.location?.lat,
+      longitude: r.location?.lng,
+      elevation: r.elevation,
+    }));
+    writeBatch(normalized);
+
+    for (const ch of chunk) {
+      const match = data.results.find(
+        (r) =>
+          Math.abs(ch.point.lat - r.location.lat) < 1e-6 &&
+          Math.abs(ch.point.lng - r.location.lng) < 1e-6
+      );
+      if (match && Number.isFinite(match.elevation)) {
+        results.set(ch.index, match.elevation);
       }
-    } catch (err) {
-      console.warn(`  elevation API unavailable: ${err.message}; using 0m fallback`);
     }
+
+    // Respect the public API's ~1 request/s limit between batches.
+    if (batch + MAX_BATCH < uncached.length) await sleep(1100);
   }
 
-  // Assemble in order
   return path.map((_, i) => results.get(i) ?? 0);
 }
 
@@ -121,5 +180,3 @@ export function buildElevationProfile(path, elevations, totalKm) {
   }
   return profile;
 }
-
-

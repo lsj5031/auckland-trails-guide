@@ -1,0 +1,331 @@
+{
+  "id": "mangere-lagoon",
+  "name": "Māngere Lagoon Path",
+  "description": "Māngere Lagoon Path is an Auckland Council AKL Paths loop. Suggested start: 15 Creamery Road, Māngere, Auckland. Walking time is about 30 minutes. Cycling time is about 10 minutes. Path type: Shared. Council start marker: Mangere Lagoon Path.",
+  "durationMinutes": 30,
+  "distanceKm": 2.22,
+  "familyBiking": true,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "15 Creamery Road, Mangere, Auckland",
+    "description": "Auckland Council suggested start for Mangere Lagoon Path.",
+    "coordinate": {
+      "lng": 174.778691,
+      "lat": -36.959827
+    }
+  },
+  "path": [
+    {
+      "lng": 174.778696,
+      "lat": -36.959812
+    },
+    {
+      "lng": 174.778149,
+      "lat": -36.95969
+    },
+    {
+      "lng": 174.777725,
+      "lat": -36.9592
+    },
+    {
+      "lng": 174.77764,
+      "lat": -36.959178
+    },
+    {
+      "lng": 174.777535,
+      "lat": -36.959203
+    },
+    {
+      "lng": 174.777355,
+      "lat": -36.959333
+    },
+    {
+      "lng": 174.777143,
+      "lat": -36.959405
+    },
+    {
+      "lng": 174.776734,
+      "lat": -36.959457
+    },
+    {
+      "lng": 174.776264,
+      "lat": -36.959372
+    },
+    {
+      "lng": 174.776046,
+      "lat": -36.959294
+    },
+    {
+      "lng": 174.775631,
+      "lat": -36.958995
+    },
+    {
+      "lng": 174.774675,
+      "lat": -36.95851
+    },
+    {
+      "lng": 174.774232,
+      "lat": -36.958157
+    },
+    {
+      "lng": 174.773619,
+      "lat": -36.957459
+    },
+    {
+      "lng": 174.773379,
+      "lat": -36.957307
+    },
+    {
+      "lng": 174.773256,
+      "lat": -36.957297
+    },
+    {
+      "lng": 174.773117,
+      "lat": -36.957244
+    },
+    {
+      "lng": 174.773216,
+      "lat": -36.956806
+    },
+    {
+      "lng": 174.773491,
+      "lat": -36.956533
+    },
+    {
+      "lng": 174.773989,
+      "lat": -36.955564
+    },
+    {
+      "lng": 174.774089,
+      "lat": -36.955446
+    },
+    {
+      "lng": 174.774642,
+      "lat": -36.955165
+    },
+    {
+      "lng": 174.775026,
+      "lat": -36.955082
+    },
+    {
+      "lng": 174.775286,
+      "lat": -36.954976
+    },
+    {
+      "lng": 174.776254,
+      "lat": -36.954329
+    },
+    {
+      "lng": 174.776589,
+      "lat": -36.95415
+    },
+    {
+      "lng": 174.776933,
+      "lat": -36.954023
+    },
+    {
+      "lng": 174.77727,
+      "lat": -36.953997
+    },
+    {
+      "lng": 174.777701,
+      "lat": -36.954067
+    },
+    {
+      "lng": 174.778498,
+      "lat": -36.954071
+    },
+    {
+      "lng": 174.77942,
+      "lat": -36.953955
+    },
+    {
+      "lng": 174.779852,
+      "lat": -36.954004
+    },
+    {
+      "lng": 174.78003,
+      "lat": -36.954071
+    },
+    {
+      "lng": 174.780359,
+      "lat": -36.954244
+    },
+    {
+      "lng": 174.780554,
+      "lat": -36.954385
+    },
+    {
+      "lng": 174.780703,
+      "lat": -36.954556
+    },
+    {
+      "lng": 174.78091,
+      "lat": -36.954892
+    },
+    {
+      "lng": 174.781234,
+      "lat": -36.955311
+    },
+    {
+      "lng": 174.781585,
+      "lat": -36.956059
+    },
+    {
+      "lng": 174.781671,
+      "lat": -36.956429
+    },
+    {
+      "lng": 174.781697,
+      "lat": -36.956804
+    },
+    {
+      "lng": 174.781247,
+      "lat": -36.958029
+    },
+    {
+      "lng": 174.780943,
+      "lat": -36.958427
+    },
+    {
+      "lng": 174.780298,
+      "lat": -36.95916
+    },
+    {
+      "lng": 174.779613,
+      "lat": -36.959565
+    },
+    {
+      "lng": 174.778825,
+      "lat": -36.959775
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/10:objectid/6",
+      "review-decision:approved-council-candidate"
+    ],
+    "notes": "Māngere Lagoon Path approved in route audit; 2.24 km traced line vs 2.3 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 2
+    },
+    {
+      "distance": 0.077,
+      "elevation": 2
+    },
+    {
+      "distance": 0.153,
+      "elevation": 2
+    },
+    {
+      "distance": 0.23,
+      "elevation": 0
+    },
+    {
+      "distance": 0.306,
+      "elevation": 2
+    },
+    {
+      "distance": 0.383,
+      "elevation": 1
+    },
+    {
+      "distance": 0.459,
+      "elevation": 2
+    },
+    {
+      "distance": 0.536,
+      "elevation": 2
+    },
+    {
+      "distance": 0.612,
+      "elevation": 2
+    },
+    {
+      "distance": 0.689,
+      "elevation": 2
+    },
+    {
+      "distance": 0.766,
+      "elevation": 3
+    },
+    {
+      "distance": 0.842,
+      "elevation": 3
+    },
+    {
+      "distance": 0.919,
+      "elevation": 2
+    },
+    {
+      "distance": 0.995,
+      "elevation": 3
+    },
+    {
+      "distance": 1.072,
+      "elevation": 5
+    },
+    {
+      "distance": 1.148,
+      "elevation": 8
+    },
+    {
+      "distance": 1.225,
+      "elevation": 9
+    },
+    {
+      "distance": 1.301,
+      "elevation": 12
+    },
+    {
+      "distance": 1.378,
+      "elevation": 13
+    },
+    {
+      "distance": 1.454,
+      "elevation": 15
+    },
+    {
+      "distance": 1.531,
+      "elevation": 12
+    },
+    {
+      "distance": 1.608,
+      "elevation": 9
+    },
+    {
+      "distance": 1.684,
+      "elevation": 9
+    },
+    {
+      "distance": 1.761,
+      "elevation": 4
+    },
+    {
+      "distance": 1.837,
+      "elevation": 2
+    },
+    {
+      "distance": 1.914,
+      "elevation": 2
+    },
+    {
+      "distance": 1.99,
+      "elevation": 2
+    },
+    {
+      "distance": 2.067,
+      "elevation": 2
+    },
+    {
+      "distance": 2.143,
+      "elevation": 2
+    }
+  ]
+}

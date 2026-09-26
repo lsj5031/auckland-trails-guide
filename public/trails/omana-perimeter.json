@@ -1,0 +1,528 @@
+{
+  "id": "omana-perimeter",
+  "name": "Ōmana Perimeter Path",
+  "description": "Ōmana Perimeter Path is an Auckland Council AKL Paths loop. Suggested start: 10 Omana Beach Road, Maraetai. Walking time is about 60 minutes. Path type: Walking. Council start marker: Omana Perimeter Path.",
+  "durationMinutes": 60,
+  "distanceKm": 2.41,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "10 Omana Beach Road, Maraetai",
+    "description": "Auckland Council suggested start for Omana Perimeter Path.",
+    "coordinate": {
+      "lng": 175.027071,
+      "lat": -36.878537
+    }
+  },
+  "path": [
+    {
+      "lng": 175.027075,
+      "lat": -36.878496
+    },
+    {
+      "lng": 175.027153,
+      "lat": -36.878765
+    },
+    {
+      "lng": 175.027268,
+      "lat": -36.878924
+    },
+    {
+      "lng": 175.027301,
+      "lat": -36.879026
+    },
+    {
+      "lng": 175.027376,
+      "lat": -36.879088
+    },
+    {
+      "lng": 175.027421,
+      "lat": -36.879252
+    },
+    {
+      "lng": 175.027497,
+      "lat": -36.87935
+    },
+    {
+      "lng": 175.027487,
+      "lat": -36.879411
+    },
+    {
+      "lng": 175.027449,
+      "lat": -36.879443
+    },
+    {
+      "lng": 175.027337,
+      "lat": -36.879444
+    },
+    {
+      "lng": 175.027258,
+      "lat": -36.879496
+    },
+    {
+      "lng": 175.027242,
+      "lat": -36.879752
+    },
+    {
+      "lng": 175.027153,
+      "lat": -36.879814
+    },
+    {
+      "lng": 175.0271,
+      "lat": -36.879901
+    },
+    {
+      "lng": 175.026741,
+      "lat": -36.88062
+    },
+    {
+      "lng": 175.026706,
+      "lat": -36.880796
+    },
+    {
+      "lng": 175.02663,
+      "lat": -36.880862
+    },
+    {
+      "lng": 175.026425,
+      "lat": -36.881244
+    },
+    {
+      "lng": 175.026345,
+      "lat": -36.881562
+    },
+    {
+      "lng": 175.025791,
+      "lat": -36.882018
+    },
+    {
+      "lng": 175.025465,
+      "lat": -36.882049
+    },
+    {
+      "lng": 175.025248,
+      "lat": -36.882142
+    },
+    {
+      "lng": 175.02512,
+      "lat": -36.882259
+    },
+    {
+      "lng": 175.024803,
+      "lat": -36.882366
+    },
+    {
+      "lng": 175.024722,
+      "lat": -36.88245
+    },
+    {
+      "lng": 175.024457,
+      "lat": -36.882467
+    },
+    {
+      "lng": 175.023606,
+      "lat": -36.882722
+    },
+    {
+      "lng": 175.023436,
+      "lat": -36.882859
+    },
+    {
+      "lng": 175.023228,
+      "lat": -36.883157
+    },
+    {
+      "lng": 175.023039,
+      "lat": -36.88334
+    },
+    {
+      "lng": 175.022882,
+      "lat": -36.883285
+    },
+    {
+      "lng": 175.02271,
+      "lat": -36.883149
+    },
+    {
+      "lng": 175.022591,
+      "lat": -36.883154
+    },
+    {
+      "lng": 175.022572,
+      "lat": -36.883205
+    },
+    {
+      "lng": 175.022356,
+      "lat": -36.88296
+    },
+    {
+      "lng": 175.022143,
+      "lat": -36.88284
+    },
+    {
+      "lng": 175.021928,
+      "lat": -36.882768
+    },
+    {
+      "lng": 175.021849,
+      "lat": -36.882663
+    },
+    {
+      "lng": 175.021851,
+      "lat": -36.882546
+    },
+    {
+      "lng": 175.021798,
+      "lat": -36.882481
+    },
+    {
+      "lng": 175.021737,
+      "lat": -36.882286
+    },
+    {
+      "lng": 175.021581,
+      "lat": -36.882166
+    },
+    {
+      "lng": 175.0214,
+      "lat": -36.882115
+    },
+    {
+      "lng": 175.021228,
+      "lat": -36.882129
+    },
+    {
+      "lng": 175.021039,
+      "lat": -36.882105
+    },
+    {
+      "lng": 175.021003,
+      "lat": -36.882216
+    },
+    {
+      "lng": 175.020811,
+      "lat": -36.88241
+    },
+    {
+      "lng": 175.020095,
+      "lat": -36.882767
+    },
+    {
+      "lng": 175.019893,
+      "lat": -36.882764
+    },
+    {
+      "lng": 175.019717,
+      "lat": -36.882621
+    },
+    {
+      "lng": 175.019558,
+      "lat": -36.882423
+    },
+    {
+      "lng": 175.019692,
+      "lat": -36.882278
+    },
+    {
+      "lng": 175.019677,
+      "lat": -36.882251
+    },
+    {
+      "lng": 175.019634,
+      "lat": -36.882234
+    },
+    {
+      "lng": 175.019547,
+      "lat": -36.882277
+    },
+    {
+      "lng": 175.019478,
+      "lat": -36.882274
+    },
+    {
+      "lng": 175.019451,
+      "lat": -36.882195
+    },
+    {
+      "lng": 175.019255,
+      "lat": -36.881971
+    },
+    {
+      "lng": 175.019026,
+      "lat": -36.881841
+    },
+    {
+      "lng": 175.018697,
+      "lat": -36.881466
+    },
+    {
+      "lng": 175.018678,
+      "lat": -36.88108
+    },
+    {
+      "lng": 175.018744,
+      "lat": -36.880905
+    },
+    {
+      "lng": 175.018548,
+      "lat": -36.880835
+    },
+    {
+      "lng": 175.018477,
+      "lat": -36.88088
+    },
+    {
+      "lng": 175.018354,
+      "lat": -36.880832
+    },
+    {
+      "lng": 175.018366,
+      "lat": -36.880763
+    },
+    {
+      "lng": 175.018426,
+      "lat": -36.880726
+    },
+    {
+      "lng": 175.018405,
+      "lat": -36.880666
+    },
+    {
+      "lng": 175.018322,
+      "lat": -36.880689
+    },
+    {
+      "lng": 175.018244,
+      "lat": -36.880652
+    },
+    {
+      "lng": 175.018181,
+      "lat": -36.880574
+    },
+    {
+      "lng": 175.018176,
+      "lat": -36.88035
+    },
+    {
+      "lng": 175.018277,
+      "lat": -36.880266
+    },
+    {
+      "lng": 175.018337,
+      "lat": -36.879582
+    },
+    {
+      "lng": 175.018637,
+      "lat": -36.879387
+    },
+    {
+      "lng": 175.019079,
+      "lat": -36.879195
+    },
+    {
+      "lng": 175.019413,
+      "lat": -36.878966
+    },
+    {
+      "lng": 175.019516,
+      "lat": -36.878834
+    },
+    {
+      "lng": 175.019489,
+      "lat": -36.878402
+    },
+    {
+      "lng": 175.019588,
+      "lat": -36.87821
+    },
+    {
+      "lng": 175.02096,
+      "lat": -36.877312
+    },
+    {
+      "lng": 175.02118,
+      "lat": -36.877261
+    },
+    {
+      "lng": 175.021403,
+      "lat": -36.877282
+    },
+    {
+      "lng": 175.021606,
+      "lat": -36.877353
+    },
+    {
+      "lng": 175.021779,
+      "lat": -36.87748
+    },
+    {
+      "lng": 175.021956,
+      "lat": -36.877686
+    },
+    {
+      "lng": 175.023054,
+      "lat": -36.877998
+    },
+    {
+      "lng": 175.023351,
+      "lat": -36.878322
+    },
+    {
+      "lng": 175.023736,
+      "lat": -36.878464
+    },
+    {
+      "lng": 175.024116,
+      "lat": -36.878648
+    },
+    {
+      "lng": 175.024011,
+      "lat": -36.878693
+    },
+    {
+      "lng": 175.024358,
+      "lat": -36.87896
+    },
+    {
+      "lng": 175.024445,
+      "lat": -36.879099
+    },
+    {
+      "lng": 175.024627,
+      "lat": -36.879254
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "verified",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/182:objectid/305",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D305",
+    "notes": "Ōmana Perimeter Path approved in route audit; 2.42 km traced line vs 2.7 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 10
+    },
+    {
+      "distance": 0.083,
+      "elevation": 15
+    },
+    {
+      "distance": 0.166,
+      "elevation": 20
+    },
+    {
+      "distance": 0.249,
+      "elevation": 24
+    },
+    {
+      "distance": 0.332,
+      "elevation": 32
+    },
+    {
+      "distance": 0.416,
+      "elevation": 26
+    },
+    {
+      "distance": 0.499,
+      "elevation": 24
+    },
+    {
+      "distance": 0.582,
+      "elevation": 21
+    },
+    {
+      "distance": 0.665,
+      "elevation": 20
+    },
+    {
+      "distance": 0.748,
+      "elevation": 16
+    },
+    {
+      "distance": 0.831,
+      "elevation": 15
+    },
+    {
+      "distance": 0.914,
+      "elevation": 14
+    },
+    {
+      "distance": 0.997,
+      "elevation": 11
+    },
+    {
+      "distance": 1.08,
+      "elevation": 8
+    },
+    {
+      "distance": 1.163,
+      "elevation": 7
+    },
+    {
+      "distance": 1.247,
+      "elevation": 5
+    },
+    {
+      "distance": 1.33,
+      "elevation": 4
+    },
+    {
+      "distance": 1.413,
+      "elevation": 4
+    },
+    {
+      "distance": 1.496,
+      "elevation": 2
+    },
+    {
+      "distance": 1.579,
+      "elevation": 2
+    },
+    {
+      "distance": 1.662,
+      "elevation": 4
+    },
+    {
+      "distance": 1.745,
+      "elevation": 4
+    },
+    {
+      "distance": 1.828,
+      "elevation": 3
+    },
+    {
+      "distance": 1.911,
+      "elevation": 2
+    },
+    {
+      "distance": 1.994,
+      "elevation": 2
+    },
+    {
+      "distance": 2.078,
+      "elevation": 4
+    },
+    {
+      "distance": 2.161,
+      "elevation": 5
+    },
+    {
+      "distance": 2.244,
+      "elevation": 11
+    },
+    {
+      "distance": 2.327,
+      "elevation": 19
+    },
+    {
+      "distance": 2.41,
+      "elevation": 23
+    }
+  ]
+}

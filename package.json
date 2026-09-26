@@ -3,10 +3,12 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build && npm run check-bundle",
-    "check-bundle": "node scripts/check-bundle.mjs",
+    "build": "vite build",
     "preview": "vite preview",
     "clean": "node -e \"const fs=require('fs');['dist'].forEach(d=>fs.rmSync(d,{recursive:true,force:true}))\"",
     "lint": "tsc --noEmit",
@@ -53,6 +55,8 @@
     "typescript": "~5.8.2",
     "typescript-eslint": "^8.62.1",
     "vite": "^6.2.3",
-    "vitest": "^4.1.7"
+    "vitest": "^4.1.7",
+    "yaml": "^2.9.0",
+    "zod": "^3.25.76"
   }
 }

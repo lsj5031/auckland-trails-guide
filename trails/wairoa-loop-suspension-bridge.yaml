@@ -200,3 +200,8 @@ source:
     - [175.118517, -37.104679]
     - [175.118566, -37.104555]
   sourceUrl: "https://www.openstreetmap.org/relation/12244480"
+geometrySource: "osm"
+quality: "partial"
+reviewedOn: "2026-08-19"
+sourceIds: ["relation/12244480"]
+reviewNotes: "Geometry traced from OSM relation 12244480; provenance corrected from manual to OSM."

@@ -1,0 +1,308 @@
+{
+  "id": "mt-victoria",
+  "name": "Takarunga / Mt Victoria Path",
+  "description": "Takarunga / Mt Victoria Path is an Auckland Council AKL Paths there and back. Suggested start: 29 King Edward Parade, Devonport. Walking time is about 40 minutes. Path type: Walking. Council start marker: Takarunga / Mt Victoria Path.",
+  "durationMinutes": 40,
+  "distanceKm": 3.2,
+  "familyBiking": false,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "29 King Edward Parade, Devonport",
+    "description": "Auckland Council suggested start for Takarunga / Mt Victoria Path.",
+    "coordinate": {
+      "lng": 174.803851,
+      "lat": -36.829994
+    }
+  },
+  "path": [
+    {
+      "lng": 174.80398,
+      "lat": -36.829964
+    },
+    {
+      "lng": 174.8038,
+      "lat": -36.829896
+    },
+    {
+      "lng": 174.803447,
+      "lat": -36.829455
+    },
+    {
+      "lng": 174.802955,
+      "lat": -36.828756
+    },
+    {
+      "lng": 174.8025,
+      "lat": -36.828
+    },
+    {
+      "lng": 174.801461,
+      "lat": -36.828505
+    },
+    {
+      "lng": 174.801258,
+      "lat": -36.828541
+    },
+    {
+      "lng": 174.801049,
+      "lat": -36.828629
+    },
+    {
+      "lng": 174.797998,
+      "lat": -36.828569
+    },
+    {
+      "lng": 174.797737,
+      "lat": -36.828019
+    },
+    {
+      "lng": 174.797768,
+      "lat": -36.827876
+    },
+    {
+      "lng": 174.797817,
+      "lat": -36.827814
+    },
+    {
+      "lng": 174.79847,
+      "lat": -36.827852
+    },
+    {
+      "lng": 174.798757,
+      "lat": -36.827959
+    },
+    {
+      "lng": 174.798837,
+      "lat": -36.82795
+    },
+    {
+      "lng": 174.799079,
+      "lat": -36.827688
+    },
+    {
+      "lng": 174.799074,
+      "lat": -36.827608
+    },
+    {
+      "lng": 174.798881,
+      "lat": -36.827374
+    },
+    {
+      "lng": 174.798954,
+      "lat": -36.827256
+    },
+    {
+      "lng": 174.799475,
+      "lat": -36.827067
+    },
+    {
+      "lng": 174.799545,
+      "lat": -36.827009
+    },
+    {
+      "lng": 174.799528,
+      "lat": -36.826944
+    },
+    {
+      "lng": 174.799366,
+      "lat": -36.826891
+    },
+    {
+      "lng": 174.798978,
+      "lat": -36.826987
+    },
+    {
+      "lng": 174.798686,
+      "lat": -36.827101
+    },
+    {
+      "lng": 174.798793,
+      "lat": -36.826888
+    },
+    {
+      "lng": 174.79901,
+      "lat": -36.826705
+    },
+    {
+      "lng": 174.799153,
+      "lat": -36.826649
+    },
+    {
+      "lng": 174.799648,
+      "lat": -36.826576
+    },
+    {
+      "lng": 174.799588,
+      "lat": -36.826448
+    },
+    {
+      "lng": 174.799383,
+      "lat": -36.826256
+    },
+    {
+      "lng": 174.799249,
+      "lat": -36.826173
+    },
+    {
+      "lng": 174.799164,
+      "lat": -36.826144
+    },
+    {
+      "lng": 174.798933,
+      "lat": -36.826191
+    },
+    {
+      "lng": 174.799045,
+      "lat": -36.82658
+    },
+    {
+      "lng": 174.798665,
+      "lat": -36.826671
+    },
+    {
+      "lng": 174.798559,
+      "lat": -36.826666
+    },
+    {
+      "lng": 174.798534,
+      "lat": -36.826555
+    },
+    {
+      "lng": 174.798586,
+      "lat": -36.826499
+    },
+    {
+      "lng": 174.798819,
+      "lat": -36.826471
+    },
+    {
+      "lng": 174.798845,
+      "lat": -36.826432
+    },
+    {
+      "lng": 174.798785,
+      "lat": -36.826336
+    },
+    {
+      "lng": 174.798683,
+      "lat": -36.826305
+    },
+    {
+      "lng": 174.798582,
+      "lat": -36.826294
+    },
+    {
+      "lng": 174.798475,
+      "lat": -36.826327
+    },
+    {
+      "lng": 174.798309,
+      "lat": -36.826458
+    },
+    {
+      "lng": 174.798252,
+      "lat": -36.826575
+    },
+    {
+      "lng": 174.798233,
+      "lat": -36.826727
+    },
+    {
+      "lng": 174.798254,
+      "lat": -36.826931
+    },
+    {
+      "lng": 174.798348,
+      "lat": -36.827066
+    },
+    {
+      "lng": 174.798441,
+      "lat": -36.827132
+    },
+    {
+      "lng": 174.798609,
+      "lat": -36.827142
+    },
+    {
+      "lng": 174.798671,
+      "lat": -36.827106
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/397:objectid/648",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D648",
+    "notes": "Takarunga / Mt Victoria Path approved in route audit; 1.61 km traced line vs 2.7 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 3
+    },
+    {
+      "distance": 0.11,
+      "elevation": 11
+    },
+    {
+      "distance": 0.221,
+      "elevation": 14
+    },
+    {
+      "distance": 0.331,
+      "elevation": 19
+    },
+    {
+      "distance": 0.441,
+      "elevation": 21
+    },
+    {
+      "distance": 0.552,
+      "elevation": 30
+    },
+    {
+      "distance": 0.662,
+      "elevation": 33
+    },
+    {
+      "distance": 0.772,
+      "elevation": 43
+    },
+    {
+      "distance": 0.883,
+      "elevation": 48
+    },
+    {
+      "distance": 0.993,
+      "elevation": 63
+    },
+    {
+      "distance": 1.103,
+      "elevation": 74
+    },
+    {
+      "distance": 1.214,
+      "elevation": 77
+    },
+    {
+      "distance": 1.324,
+      "elevation": 81
+    },
+    {
+      "distance": 1.434,
+      "elevation": 85
+    },
+    {
+      "distance": 1.545,
+      "elevation": 70
+    },
+    {
+      "distance": 1.655,
+      "elevation": 68
+    }
+  ]
+}

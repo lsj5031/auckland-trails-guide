@@ -1,0 +1,304 @@
+{
+  "id": "westhaven-promenade",
+  "name": "Westhaven Path",
+  "description": "Westhaven Path is an Auckland Council AKL Paths there and back. Suggested start: 70 Curran Street, Herne Bay. Walking time is about 80 minutes. Cycling time is about 30 minutes. Path type: Shared. Council start marker: Westhaven Path.",
+  "durationMinutes": 80,
+  "distanceKm": 7.95,
+  "familyBiking": true,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "70 Curran Street, Herne Bay",
+    "description": "Auckland Council suggested start for Westhaven Path.",
+    "coordinate": {
+      "lng": 174.739425,
+      "lat": -36.840121
+    }
+  },
+  "path": [
+    {
+      "lng": 174.739418,
+      "lat": -36.840243
+    },
+    {
+      "lng": 174.739352,
+      "lat": -36.839362
+    },
+    {
+      "lng": 174.739506,
+      "lat": -36.837862
+    },
+    {
+      "lng": 174.739815,
+      "lat": -36.836913
+    },
+    {
+      "lng": 174.74015,
+      "lat": -36.836404
+    },
+    {
+      "lng": 174.740338,
+      "lat": -36.836172
+    },
+    {
+      "lng": 174.740644,
+      "lat": -36.835883
+    },
+    {
+      "lng": 174.741024,
+      "lat": -36.835645
+    },
+    {
+      "lng": 174.74138,
+      "lat": -36.83547
+    },
+    {
+      "lng": 174.74172,
+      "lat": -36.835341
+    },
+    {
+      "lng": 174.74235,
+      "lat": -36.835206
+    },
+    {
+      "lng": 174.743208,
+      "lat": -36.835117
+    },
+    {
+      "lng": 174.743278,
+      "lat": -36.835251
+    },
+    {
+      "lng": 174.743211,
+      "lat": -36.835766
+    },
+    {
+      "lng": 174.742563,
+      "lat": -36.838403
+    },
+    {
+      "lng": 174.743701,
+      "lat": -36.83907
+    },
+    {
+      "lng": 174.743488,
+      "lat": -36.839339
+    },
+    {
+      "lng": 174.745044,
+      "lat": -36.840283
+    },
+    {
+      "lng": 174.745352,
+      "lat": -36.840504
+    },
+    {
+      "lng": 174.745532,
+      "lat": -36.840586
+    },
+    {
+      "lng": 174.745655,
+      "lat": -36.840779
+    },
+    {
+      "lng": 174.745757,
+      "lat": -36.840856
+    },
+    {
+      "lng": 174.745739,
+      "lat": -36.84101
+    },
+    {
+      "lng": 174.745832,
+      "lat": -36.841185
+    },
+    {
+      "lng": 174.746253,
+      "lat": -36.841602
+    },
+    {
+      "lng": 174.74635,
+      "lat": -36.841863
+    },
+    {
+      "lng": 174.746734,
+      "lat": -36.84212
+    },
+    {
+      "lng": 174.746955,
+      "lat": -36.842218
+    },
+    {
+      "lng": 174.748023,
+      "lat": -36.842343
+    },
+    {
+      "lng": 174.749411,
+      "lat": -36.84279
+    },
+    {
+      "lng": 174.749479,
+      "lat": -36.842878
+    },
+    {
+      "lng": 174.749852,
+      "lat": -36.843017
+    },
+    {
+      "lng": 174.750256,
+      "lat": -36.843213
+    },
+    {
+      "lng": 174.751613,
+      "lat": -36.843981
+    },
+    {
+      "lng": 174.752413,
+      "lat": -36.844224
+    },
+    {
+      "lng": 174.752366,
+      "lat": -36.844337
+    },
+    {
+      "lng": 174.752504,
+      "lat": -36.84437
+    },
+    {
+      "lng": 174.752432,
+      "lat": -36.844532
+    },
+    {
+      "lng": 174.752672,
+      "lat": -36.844705
+    },
+    {
+      "lng": 174.752945,
+      "lat": -36.844803
+    },
+    {
+      "lng": 174.752911,
+      "lat": -36.844894
+    },
+    {
+      "lng": 174.753151,
+      "lat": -36.844997
+    },
+    {
+      "lng": 174.753308,
+      "lat": -36.844525
+    },
+    {
+      "lng": 174.755134,
+      "lat": -36.840017
+    },
+    {
+      "lng": 174.759662,
+      "lat": -36.841214
+    },
+    {
+      "lng": 174.761736,
+      "lat": -36.841795
+    },
+    {
+      "lng": 174.761907,
+      "lat": -36.841852
+    },
+    {
+      "lng": 174.761873,
+      "lat": -36.842068
+    },
+    {
+      "lng": 174.762272,
+      "lat": -36.84218
+    },
+    {
+      "lng": 174.764276,
+      "lat": -36.842657
+    },
+    {
+      "lng": 174.764362,
+      "lat": -36.842534
+    },
+    {
+      "lng": 174.765001,
+      "lat": -36.842684
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/243:objectid/619",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D619",
+    "notes": "Westhaven Path approved in route audit; 3.98 km traced line vs 6.6 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 6
+    },
+    {
+      "distance": 0.274,
+      "elevation": 2
+    },
+    {
+      "distance": 0.548,
+      "elevation": 2
+    },
+    {
+      "distance": 0.822,
+      "elevation": 1
+    },
+    {
+      "distance": 1.097,
+      "elevation": 1
+    },
+    {
+      "distance": 1.371,
+      "elevation": 7
+    },
+    {
+      "distance": 1.645,
+      "elevation": 2
+    },
+    {
+      "distance": 1.919,
+      "elevation": 0
+    },
+    {
+      "distance": 2.193,
+      "elevation": 10
+    },
+    {
+      "distance": 2.467,
+      "elevation": 12
+    },
+    {
+      "distance": 2.741,
+      "elevation": 4
+    },
+    {
+      "distance": 3.016,
+      "elevation": 0
+    },
+    {
+      "distance": 3.29,
+      "elevation": 2
+    },
+    {
+      "distance": 3.564,
+      "elevation": 2
+    },
+    {
+      "distance": 3.838,
+      "elevation": 6
+    },
+    {
+      "distance": 4.112,
+      "elevation": 4
+    }
+  ]
+}

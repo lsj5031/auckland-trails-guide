@@ -68,7 +68,7 @@ needs its first elevation profile.
 Stage all the files that changed:
 
 ```bash
-git add trails/ src/generated-trails.ts public/route-audit-data.json
+git add trails/ public/trails/ public/trail-summaries.json public/route-audit-data.json
 ```
 
 Use conventional commit format:
@@ -141,8 +141,8 @@ npx tsc --noEmit
 ```
 
 Fix type errors. Common causes:
-- `generated-trails.ts` has syntax errors from a failed sync
-- A YAML field changed format and the generated TS doesn't match `types.ts`
+- a `public/trails/<id>.json` file is invalid JSON from a failed sync
+- A YAML field changed format and the generated JSON doesn't match `types.ts`
 
 ### Wrangler deploy fails
 
@@ -181,7 +181,7 @@ Then commit the updated JSON.
 ```bash
 # Full deploy pipeline
 npm run check && \
-  git add trails/ src/generated-trails.ts public/route-audit-data.json && \
+  git add trails/ public/trails/ public/trail-summaries.json public/route-audit-data.json && \
   git commit -m "feat: description" && \
   npm run build && \
   npx wrangler pages deploy dist --project-name=auckland-trails-guide

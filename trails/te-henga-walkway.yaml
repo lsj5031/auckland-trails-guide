@@ -434,3 +434,12 @@ source:
     - [174.449711, -36.884769]
     - [174.449778, -36.884743]
   sourceUrl: "https://www.openstreetmap.org/relation/17056983"
+geometrySource: "osm"
+quality: "partial"
+reviewedOn: "2026-08-19"
+sourceIds: ["relation/17056983"]
+reviewNotes: "Geometry traced from OSM relation 17056983; provenance corrected from manual to OSM."
+knownIssues:
+  - code: elevation-crosscheck
+    reason: "nzdem8m LiDAR profile disagrees with SRTM by up to 55m."
+    acknowledgedOn: "2026-08-19"

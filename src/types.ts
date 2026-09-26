@@ -25,6 +25,11 @@ export interface TrailSource {
   osmWays?: number[];
   gpxFile?: string;
   manual?: Coordinate[];
+  /** Fetch geometry directly from the Auckland Council ArcGIS layer. */
+  council?: {
+    objectId: number;
+    itemId?: number;
+  };
   sourceUrl?: string;
 }
 
@@ -37,12 +42,26 @@ export interface TrailInput {
   difficulty: "Easy" | "Moderate" | "Hard";
   familyBiking: boolean;
   paceMinPerKm?: number;
+  /** Explicit walking time (minutes); when absent, sync derives pace × distance. */
+  durationMinutes?: number;
   parking: {
     name: string;
     description: string;
     coordinate: Coordinate;
   };
   source: TrailSource;
+  /** Geometry provenance authored in YAML; sync falls back to computed values. */
+  geometrySource?: TrailGeometrySource["source"];
+  quality?: TrailGeometryQuality;
+  reviewedOn?: string;
+  sourceIds?: string[];
+  reviewNotes?: string;
+  /** Warnings a reviewer has explicitly accepted (see verify-trails.mjs). */
+  knownIssues?: {
+    code: string;
+    reason?: string;
+    acknowledgedOn?: string;
+  }[];
 }
 
 /** Lightweight per-trail metadata used by the list view (no path/elevation). */
@@ -59,6 +78,8 @@ export interface TrailSummary {
     description: string;
     coordinate: Coordinate;
   };
+  /** Content hash of public/trails/<id>.json, used to cache-bust the per-trail fetch. */
+  version?: string;
 }
 
 export interface Trail extends TrailSummary {

@@ -1,0 +1,380 @@
+{
+  "id": "opanuku-stream",
+  "name": "Opanuku Stream Path",
+  "description": "Opanuku Stream Path is an Auckland Council AKL Paths there and back. Suggested start: 25 Mt Lebanon Lane, Henderson. Walking time is about 80 minutes. Cycling time is about 40 minutes. Path type: Shared. Council start marker: Opanuku Stream Path.",
+  "durationMinutes": 80,
+  "distanceKm": 6.26,
+  "familyBiking": true,
+  "difficulty": "Easy",
+  "parking": {
+    "name": "25 Mt Lebanon Lane, Henderson",
+    "description": "Auckland Council suggested start for Opanuku Stream Path.",
+    "coordinate": {
+      "lng": 174.626745,
+      "lat": -36.876875
+    }
+  },
+  "path": [
+    {
+      "lng": 174.626738,
+      "lat": -36.876874
+    },
+    {
+      "lng": 174.626231,
+      "lat": -36.877028
+    },
+    {
+      "lng": 174.626109,
+      "lat": -36.877002
+    },
+    {
+      "lng": 174.625745,
+      "lat": -36.877229
+    },
+    {
+      "lng": 174.625614,
+      "lat": -36.877269
+    },
+    {
+      "lng": 174.625578,
+      "lat": -36.877497
+    },
+    {
+      "lng": 174.625369,
+      "lat": -36.877732
+    },
+    {
+      "lng": 174.625159,
+      "lat": -36.878071
+    },
+    {
+      "lng": 174.624879,
+      "lat": -36.878348
+    },
+    {
+      "lng": 174.624761,
+      "lat": -36.878426
+    },
+    {
+      "lng": 174.624383,
+      "lat": -36.878565
+    },
+    {
+      "lng": 174.624087,
+      "lat": -36.878843
+    },
+    {
+      "lng": 174.623034,
+      "lat": -36.880355
+    },
+    {
+      "lng": 174.622738,
+      "lat": -36.88065
+    },
+    {
+      "lng": 174.622411,
+      "lat": -36.880707
+    },
+    {
+      "lng": 174.622309,
+      "lat": -36.880764
+    },
+    {
+      "lng": 174.622186,
+      "lat": -36.880976
+    },
+    {
+      "lng": 174.622186,
+      "lat": -36.881393
+    },
+    {
+      "lng": 174.622043,
+      "lat": -36.881876
+    },
+    {
+      "lng": 174.621787,
+      "lat": -36.882104
+    },
+    {
+      "lng": 174.62145,
+      "lat": -36.882538
+    },
+    {
+      "lng": 174.621307,
+      "lat": -36.882791
+    },
+    {
+      "lng": 174.62095,
+      "lat": -36.883911
+    },
+    {
+      "lng": 174.62097,
+      "lat": -36.884189
+    },
+    {
+      "lng": 174.621164,
+      "lat": -36.884401
+    },
+    {
+      "lng": 174.621705,
+      "lat": -36.884577
+    },
+    {
+      "lng": 174.621318,
+      "lat": -36.885357
+    },
+    {
+      "lng": 174.621358,
+      "lat": -36.885749
+    },
+    {
+      "lng": 174.621123,
+      "lat": -36.886134
+    },
+    {
+      "lng": 174.62048,
+      "lat": -36.886346
+    },
+    {
+      "lng": 174.62003,
+      "lat": -36.886812
+    },
+    {
+      "lng": 174.619652,
+      "lat": -36.887
+    },
+    {
+      "lng": 174.619356,
+      "lat": -36.887645
+    },
+    {
+      "lng": 174.619284,
+      "lat": -36.887727
+    },
+    {
+      "lng": 174.619018,
+      "lat": -36.887874
+    },
+    {
+      "lng": 174.618508,
+      "lat": -36.888683
+    },
+    {
+      "lng": 174.618293,
+      "lat": -36.888969
+    },
+    {
+      "lng": 174.617935,
+      "lat": -36.889059
+    },
+    {
+      "lng": 174.617138,
+      "lat": -36.889067
+    },
+    {
+      "lng": 174.616648,
+      "lat": -36.888953
+    },
+    {
+      "lng": 174.616464,
+      "lat": -36.889002
+    },
+    {
+      "lng": 174.61628,
+      "lat": -36.889198
+    },
+    {
+      "lng": 174.616157,
+      "lat": -36.889566
+    },
+    {
+      "lng": 174.615984,
+      "lat": -36.889754
+    },
+    {
+      "lng": 174.61583,
+      "lat": -36.889811
+    },
+    {
+      "lng": 174.615657,
+      "lat": -36.889926
+    },
+    {
+      "lng": 174.615228,
+      "lat": -36.890473
+    },
+    {
+      "lng": 174.615217,
+      "lat": -36.89053
+    },
+    {
+      "lng": 174.61534,
+      "lat": -36.890669
+    },
+    {
+      "lng": 174.615258,
+      "lat": -36.891029
+    },
+    {
+      "lng": 174.615136,
+      "lat": -36.891258
+    },
+    {
+      "lng": 174.614737,
+      "lat": -36.891593
+    },
+    {
+      "lng": 174.614635,
+      "lat": -36.891781
+    },
+    {
+      "lng": 174.614185,
+      "lat": -36.892107
+    },
+    {
+      "lng": 174.613869,
+      "lat": -36.89223
+    },
+    {
+      "lng": 174.613756,
+      "lat": -36.892418
+    },
+    {
+      "lng": 174.613685,
+      "lat": -36.893211
+    },
+    {
+      "lng": 174.613194,
+      "lat": -36.893807
+    },
+    {
+      "lng": 174.612714,
+      "lat": -36.893791
+    },
+    {
+      "lng": 174.611764,
+      "lat": -36.894502
+    },
+    {
+      "lng": 174.611294,
+      "lat": -36.894755
+    },
+    {
+      "lng": 174.610936,
+      "lat": -36.894812
+    },
+    {
+      "lng": 174.610721,
+      "lat": -36.894698
+    },
+    {
+      "lng": 174.610456,
+      "lat": -36.894314
+    },
+    {
+      "lng": 174.609965,
+      "lat": -36.894355
+    },
+    {
+      "lng": 174.609781,
+      "lat": -36.894428
+    },
+    {
+      "lng": 174.609465,
+      "lat": -36.894747
+    },
+    {
+      "lng": 174.609005,
+      "lat": -36.894788
+    },
+    {
+      "lng": 174.608484,
+      "lat": -36.895066
+    },
+    {
+      "lng": 174.608402,
+      "lat": -36.895196
+    },
+    {
+      "lng": 174.60829,
+      "lat": -36.895785
+    }
+  ],
+  "geometry": {
+    "source": "council",
+    "quality": "partial",
+    "reviewedOn": "2026-05-22",
+    "sourceIds": [
+      "council-arcgis:itemid/95:objectid/201",
+      "review-decision:approved-council-candidate"
+    ],
+    "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D201",
+    "notes": "Opanuku Stream Path approved in route audit; 3.13 km traced line vs 8.0 km council distance"
+  },
+  "elevationProfile": [
+    {
+      "distance": 0,
+      "elevation": 20
+    },
+    {
+      "distance": 0.216,
+      "elevation": 20
+    },
+    {
+      "distance": 0.432,
+      "elevation": 20
+    },
+    {
+      "distance": 0.648,
+      "elevation": 20
+    },
+    {
+      "distance": 0.863,
+      "elevation": 20
+    },
+    {
+      "distance": 1.079,
+      "elevation": 20
+    },
+    {
+      "distance": 1.295,
+      "elevation": 20
+    },
+    {
+      "distance": 1.511,
+      "elevation": 20
+    },
+    {
+      "distance": 1.727,
+      "elevation": 20
+    },
+    {
+      "distance": 1.943,
+      "elevation": 20
+    },
+    {
+      "distance": 2.159,
+      "elevation": 20
+    },
+    {
+      "distance": 2.374,
+      "elevation": 20
+    },
+    {
+      "distance": 2.59,
+      "elevation": 20
+    },
+    {
+      "distance": 2.806,
+      "elevation": 20
+    },
+    {
+      "distance": 3.022,
+      "elevation": 20
+    },
+    {
+      "distance": 3.238,
+      "elevation": 20
+    }
+  ]
+}
