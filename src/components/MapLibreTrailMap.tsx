@@ -8,9 +8,10 @@ import {
   getWorkerUrl,
 } from 'maplibre-gl';
 import type { GeoJSONSource, FlyToOptions } from 'maplibre-gl';
-// Vite serves the bundled worker file at a stable URL; maplibre-gl v6 loads
-// its tile/DEM worker as a module Worker and needs this under Vite.
-import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+// Vite bundles the worker (with its shared-chunk imports) and returns the
+// emitted asset URL; maplibre-gl v6 loads its tile/DEM worker as a module
+// Worker and needs this under Vite in both dev and production.
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 // Must run before any Map instance is created (module top level).
@@ -18,7 +19,7 @@ if (getWorkerUrl() !== maplibreWorkerUrl) {
   setWorkerUrl(maplibreWorkerUrl);
 }
 import type { Trail, TrailSummary } from '../types';
-import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_EXAGGERATION } from '../tile-provider';
+import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_EXAGGERATION, is3dTerrainEnabled, is3dRouteAllowed } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
 import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
 import type { TrailMapProps } from './LeafletTrailMap';
@@ -239,11 +240,17 @@ export default function MapLibreTrailMap({
   }, [activeTrailId, activeTrail, filterFamilyBiking, searchQuery, reducedMotion, summaries, mapKey]);
 
   // ── 3D terrain opt-in (plan B5/D2: flat default, exaggeration 1.0) ──
-  const terrain3dEligible = activeTrail?.terrain3d?.eligible ?? false;
+  // The rollout flag (E3) gates the feature; the data stamp gates the route;
+  // the stage allowlist paces the expansion.
+  const terrain3dEligible = is3dTerrainEnabled()
+    && (activeTrail?.terrain3d?.eligible ?? false)
+    && (!activeTrailId || is3dRouteAllowed(activeTrailId));
   useEffect(() => {
     const map = mapRef.current;
     if (!mode3d || !map) return;
-    setTerrainState('loading');
+    if (!is3dTerrainEnabled()) return;
+    // terrainState is already 'loading': the handlers that raise mode3d set
+    // it, and this effect only transitions loading→ok/failed asynchronously.
     let cancelled = false;
     const rm = latestRef.current.reducedMotion;
 
@@ -325,11 +332,19 @@ export default function MapLibreTrailMap({
   }
 
   // ── Control handlers ──
-  const handleToggle3d = () => setMode3d((v) => !v);
+  const handleToggle3d = () => {
+    if (mode3d) {
+      setMode3d(false);
+      setTerrainState('idle');
+    } else {
+      setMode3d(true);
+      setTerrainState('loading');
+    }
+  };
 
   const handleRetryTerrain = () => {
     // Off→on across a tick re-runs the terrain effect cleanly.
-    setTerrainState('idle');
+    setTerrainState('loading');
     setMode3d(false);
     window.setTimeout(() => setMode3d(true), 0);
   };

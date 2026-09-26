@@ -88,6 +88,35 @@ export const TERRAIN_SOURCE = {
 export const TERRAIN_EXAGGERATION = 1.0;
 
 /**
+ * Rollout flag for opt-in 3D terrain (plan E3.3/E3.5). The per-route
+ * eligibility stamp decides WHICH routes offer 3D; this flag decides whether
+ * the app offers it at all. Rolling back to flat behaviour is a one-line env
+ * change (VITE_ENABLE_3D_TERRAIN=false), not a code revert.
+ */
+export function is3dTerrainEnabled(): boolean {
+  return import.meta.env.VITE_ENABLE_3D_TERRAIN !== 'false';
+}
+
+/**
+ * Staged rollout (plan E3.3/E3.4): stage 1 enables 3D only on the
+ * pilot-approved routes (stable-ground classes from the B5 decision);
+ * expansion to the broader cross-check-eligible set happens when device
+ * validation catches up. Override per build with VITE_3D_ROUTE_ALLOWLIST
+ * (comma-separated ids); setting it to an empty value allows every
+ * stamp-eligible route. The per-route data stamp remains the permanent gate.
+ */
+const STAGE_1_ROUTES = ['rangitoto-summit', 'westhaven-promenade'];
+
+export function is3dRouteAllowed(id: string): boolean {
+  const raw = import.meta.env.VITE_3D_ROUTE_ALLOWLIST;
+  if (raw !== undefined && raw.trim() === '') return true;
+  const list: string[] = raw
+    ? raw.split(',').map((s: string) => s.trim()).filter(Boolean)
+    : STAGE_1_ROUTES;
+  return list.includes(id);
+}
+
+/**
  * WebGL capability probe. A flat MapLibre view is NOT a non-WebGL fallback
  * (plan D3): callers must offer the retained Leaflet map instead.
  * Returns false only for the two permanent outcomes (no context, context
