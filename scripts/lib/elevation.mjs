@@ -221,61 +221,195 @@ export async function fetchElevations(path, { dataset = PRIMARY_DATASET, onNulls
 }
 
 /**
- * Build an ElevationProfile array (~30 evenly-spaced samples) from a full path
- * + its per-point elevations. Positions are tracked alongside each sample so
- * the chart's distance axis describes the place the height actually came from.
+ * Journey type for a trail:
+ *  - 'loop': circuit returning to its start without retracing;
+ *  - 'one-way': open A→B journey;
+ *  - 'out-and-back': geometry is ONLY the outward leg — the walked journey
+ *    doubles it, and the profile constructs the return leg;
+ *  - 'out-and-back-traced': geometry already contains both legs — never doubled;
+ *  - 'unknown': evidence does not establish the shape.
  *
- * `elevations` may contain null (no-data); those samples are skipped by taking
- * the nearest valid sample, so a chart never shows a fabricated 0. Throws if
- * no valid samples exist at all (callers treat that as a failed profile).
+ * @typedef {'loop' | 'one-way' | 'out-and-back' | 'out-and-back-traced' | 'unknown'} JourneyType
  */
-export function buildElevationProfile(path, elevations, totalKm) {
-  if (path.length < 2) {
-    if (elevations[0] == null || !Number.isFinite(elevations[0])) {
-      throw new Error('elevation profile: no valid elevation samples for path');
-    }
-    return [{ distance: 0, elevation: Math.round(elevations[0]), lat: path[0]?.lat, lng: path[0]?.lng }];
+
+/** Shared projection helpers for the retrace check (local equirectangular). */
+function projectForRetrace(path) {
+  const M_PER_DEG_LAT = 111132;
+  let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+  for (const p of path) {
+    if (p.lat < minLat) minLat = p.lat;
+    if (p.lat > maxLat) maxLat = p.lat;
+    if (p.lng < minLng) minLng = p.lng;
+    if (p.lng > maxLng) maxLng = p.lng;
   }
-
-  const sampleCount = Math.min(30, path.length);
-  const profile = [];
-
-  // Walk the path cumulatively and sample at even km intervals
-  let cumKm = 0;
-  let sampleIdx = 0;
-
-  for (let i = 0; i < path.length; i++) {
-    if (i > 0) cumKm += haversineKm(path[i - 1], path[i]);
-    const targetDist = (sampleIdx / (sampleCount - 1)) * totalKm;
-    if (cumKm >= targetDist || i === path.length - 1) {
-      const elevation = nearestValid(elevations, i);
-      if (elevation == null) {
-        throw new Error(
-          `elevation profile: no valid elevation sample near path[${i}] ` +
-          `(${path[i].lat}, ${path[i].lng})`
-        );
-      }
-      profile.push({
-        distance: Number(targetDist.toFixed(3)),
-        elevation: Math.round(elevation),
-        lat: path[i].lat,
-        lng: path[i].lng,
-      });
-      sampleIdx++;
-      if (sampleIdx > sampleCount - 1) break;
-    }
-  }
-  return profile;
+  const lat0 = (minLat + maxLat) / 2;
+  const kLng = 111320 * Math.cos((lat0 * Math.PI) / 180);
+  return path.map((p) => ({
+    x: (p.lng - (minLng + maxLng) / 2) * kLng,
+    y: (p.lat - lat0) * M_PER_DEG_LAT,
+  }));
 }
 
-/** Nearest finite elevation at or before index i, searching outward. */
-function nearestValid(elevations, i) {
-  if (elevations[i] != null && Number.isFinite(elevations[i])) return elevations[i];
-  for (let radius = 1; radius < elevations.length; radius++) {
-    const before = elevations[i - radius];
-    if (before != null && Number.isFinite(before)) return before;
-    const after = elevations[i + radius];
-    if (after != null && Number.isFinite(after)) return after;
+function pointToPolylineMeters(px, py, xy) {
+  let best = Infinity;
+  for (let i = 1; i < xy.length; i++) {
+    const ax = xy[i - 1].x, ay = xy[i - 1].y, bx = xy[i].x, by = xy[i].y;
+    const dx = bx - ax, dy = by - ay;
+    const lenSq = dx * dx + dy * dy;
+    let t = lenSq === 0 ? 0 : ((px - ax) * dx + (py - ay) * dy) / lenSq;
+    t = Math.max(0, Math.min(1, t));
+    const d = Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+    if (d < best) best = d;
   }
-  return null;
+  return best;
+}
+
+/**
+ * Fraction of the second half of the path lying within `corridorM` of the
+ * first half — the retraced-corridor signal that separates a genuine circuit
+ * from a there-and-back spike that also "closes the loop".
+ */
+export function retraceFraction(path, corridorM = 30) {
+  if (!Array.isArray(path) || path.length < 8) return 0;
+  const xy = projectForRetrace(path);
+  const half = Math.floor(xy.length / 2);
+  const firstHalf = xy.slice(0, half);
+  let close = 0;
+  let total = 0;
+  for (let i = half; i < xy.length; i++) {
+    total++;
+    if (pointToPolylineMeters(xy[i].x, xy[i].y, firstHalf) <= corridorM) close++;
+  }
+  return total ? close / total : 0;
+}
+
+/**
+ * Infer the journey type from geometry, with the authored distance used only
+ * as corroboration (never as the sole evidence — plan C2):
+ *  - closes on its start + retraces its own corridor → 'out-and-back-traced';
+ *  - closes on its start without retracing → 'loop';
+ *  - open path whose endpoint is essentially its farthest point AND whose
+ *    authored distance corroborates a doubled journey → 'out-and-back'
+ *    (outward-only leg); shape alone is insufficient because any monotonic
+ *    one-way path also ends at its farthest point;
+ *  - otherwise 'one-way'.
+ *
+ * @param {number | null} [authoredDistanceKm]
+ */
+export function inferJourneyType(path, authoredDistanceKm = undefined) {
+  if (!Array.isArray(path) || path.length < 2) return 'unknown';
+  const start = path[0];
+  const end = path[path.length - 1];
+  const startEndKm = haversineKm(start, end);
+  if (startEndKm < 0.1 && path.length >= 15) {
+    // Closes on itself: loop, unless the second half just retraces the first.
+    return retraceFraction(path) > 0.6 ? 'out-and-back-traced' : 'loop';
+  }
+  if (startEndKm >= 0.1) {
+    let farthest = 0;
+    for (const p of path) {
+      const d = haversineKm(start, p);
+      if (d > farthest) farthest = d;
+    }
+    const endFromStart = haversineKm(start, end);
+    const endsAtFarthest = farthest > 0 && endFromStart / farthest > 0.95;
+    if (endsAtFarthest && authoredDistanceKm > 0) {
+      const geometryKm = pathDistanceKm(path);
+      const doubled = Math.abs(geometryKm * 2 / authoredDistanceKm - 1) < 0.35;
+      if (doubled) return 'out-and-back';
+    }
+  }
+  return 'one-way';
+}
+
+function pathDistanceKm(path) {
+  let total = 0;
+  for (let i = 1; i < path.length; i++) total += haversineKm(path[i - 1], path[i]);
+  return total;
+}
+
+/**
+ * Build an ElevationProfile array (~30 evenly-spaced samples) over the
+ * journey distance.
+ *
+ * For an out-and-back whose geometry is only the outward leg, the return leg
+ * is constructed explicitly by mirroring the path (excluding the duplicated
+ * turnaround vertex), so the chart extends to the represented journey
+ * distance with real sampled elevations instead of a pinned tail. A fully
+ * traced return journey ('out-and-back-traced') is used as-is — never doubled.
+ *
+ * Sampling is target-driven: each chart sample sits at its exact target
+ * journey distance, with position AND elevation interpolated along the
+ * geometry (sparse vertices therefore still fill every interval, and the
+ * chart always ends exactly at the journey distance). Null (no-data)
+ * elevations take the nearest valid vertex value before interpolation, so a
+ * chart never shows a fabricated 0. Throws when no valid sample exists.
+ */
+export function buildJourneyProfile(path, elevations, journeyType, totalKm) {
+  const outwardOnly = journeyType === 'out-and-back';
+  const virtualPath = outwardOnly
+    ? [...path, ...path.slice(0, -1).reverse().map((p) => ({ lat: p.lat, lng: p.lng }))]
+    : path;
+  const virtualElevations = outwardOnly
+    ? [...elevations, ...elevations.slice(0, -1).reverse()]
+    : elevations;
+
+  if (virtualPath.length < 2) {
+    if (virtualElevations[0] == null || !Number.isFinite(virtualElevations[0])) {
+      throw new Error('elevation profile: no valid elevation samples for path');
+    }
+    return [{ distance: 0, elevation: Math.round(virtualElevations[0]), lat: virtualPath[0]?.lat, lng: virtualPath[0]?.lng }];
+  }
+
+  // Per-vertex elevations with no-data gaps filled from the nearest valid
+  // vertex (searching outward) — zero and negative values are valid data.
+  const filled = virtualElevations.map((e, i) => {
+    if (e != null && Number.isFinite(e)) return e;
+    for (let r = 1; r < virtualElevations.length; r++) {
+      const before = virtualElevations[i - r];
+      if (before != null && Number.isFinite(before)) return before;
+      const after = virtualElevations[i + r];
+      if (after != null && Number.isFinite(after)) return after;
+    }
+    return null;
+  });
+  if (filled.every((e) => e == null)) {
+    throw new Error('elevation profile: no valid elevation samples for path');
+  }
+
+  // Cumulative journey distances per vertex.
+  const cum = [0];
+  for (let i = 1; i < virtualPath.length; i++) {
+    cum.push(cum[i - 1] + haversineKm(virtualPath[i - 1], virtualPath[i]));
+  }
+  const geometryKm = cum[cum.length - 1];
+  if (geometryKm === 0) {
+    return [{ distance: 0, elevation: Math.round(filled[0]), lat: virtualPath[0].lat, lng: virtualPath[0].lng }];
+  }
+
+  const sampleCount = 30;
+  const profile = [];
+  for (let k = 0; k < sampleCount; k++) {
+    // The final sample is pinned to the journey distance; everything in
+    // between is evenly spaced. Targets clamp to the traced geometry so an
+    // authored journeyKm shorter than the trace cannot fabricate positions.
+    const target = k === sampleCount - 1
+      ? Math.min(totalKm, geometryKm)
+      : Math.min((k / (sampleCount - 1)) * totalKm, geometryKm);
+
+    // Find the segment containing the target and interpolate within it.
+    let j = 1;
+    while (j < cum.length - 1 && cum[j] < target) j++;
+    const segStart = cum[j - 1];
+    const segLen = cum[j] - segStart;
+    const t = segLen > 0 ? (target - segStart) / segLen : 0;
+    const a = virtualPath[j - 1], b = virtualPath[j];
+    profile.push({
+      distance: Number(target.toFixed(3)),
+      elevation: Math.round(filled[j - 1] + (filled[j] - filled[j - 1]) * t),
+      lat: a.lat + (b.lat - a.lat) * t,
+      lng: a.lng + (b.lng - a.lng) * t,
+    });
+  }
+  return profile;
 }

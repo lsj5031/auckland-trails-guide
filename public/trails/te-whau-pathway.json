@@ -2,8 +2,8 @@
   "id": "te-whau-pathway",
   "name": "Te Whau Pathway",
   "description": "A shared walking and cycling path along the Whau River in West Auckland, connecting Te Atatū South through Kelston to New Lynn. The pathway follows the river corridor with boardwalks, bridges, and paved sections through parks and reserves. This traced section covers 5.8km of the longer planned 12km route. Walking time is about 1 hour. Path type: Walking / Cycling.",
-  "durationMinutes": 60,
-  "distanceKm": 5.76,
+  "durationMinutes": 30,
+  "distanceKm": 2.88,
   "familyBiking": true,
   "difficulty": "Easy",
   "parking": {
@@ -274,94 +274,190 @@
       "lng": 174.655379
     },
     {
+      "distance": 0.099,
+      "elevation": 5,
+      "lat": -36.860847111519305,
+      "lng": 174.65635544808896
+    },
+    {
       "distance": 0.199,
-      "elevation": 9,
-      "lat": -36.861737,
-      "lng": 174.655489
+      "elevation": 7,
+      "lat": -36.86141462046209,
+      "lng": 174.65588126601114
+    },
+    {
+      "distance": 0.298,
+      "elevation": 7,
+      "lat": -36.86216765349142,
+      "lng": 174.65561986155816
     },
     {
       "distance": 0.397,
       "elevation": 7,
-      "lat": -36.863135,
-      "lng": 174.656155
+      "lat": -36.86298397674137,
+      "lng": 174.65606650566951
+    },
+    {
+      "distance": 0.497,
+      "elevation": 7,
+      "lat": -36.863836728433554,
+      "lng": 174.65635311557799
     },
     {
       "distance": 0.596,
       "elevation": 7,
-      "lat": -36.864779,
-      "lng": 174.65532
+      "lat": -36.86455723123045,
+      "lng": 174.65577118473806
+    },
+    {
+      "distance": 0.695,
+      "elevation": 7,
+      "lat": -36.865178956573814,
+      "lng": 174.65502622627596
     },
     {
       "distance": 0.794,
       "elevation": 7,
-      "lat": -36.866137,
-      "lng": 174.655269
+      "lat": -36.866029673126846,
+      "lng": 174.65521007973697
+    },
+    {
+      "distance": 0.894,
+      "elevation": 7,
+      "lat": -36.866885666187436,
+      "lng": 174.65514958010172
     },
     {
       "distance": 0.993,
       "elevation": 7,
-      "lat": -36.867753,
-      "lng": 174.654802
+      "lat": -36.86772603602551,
+      "lng": 174.6548029986657
+    },
+    {
+      "distance": 1.092,
+      "elevation": 7,
+      "lat": -36.86857706732157,
+      "lng": 174.65511524942366
     },
     {
       "distance": 1.192,
-      "elevation": 5,
-      "lat": -36.869503,
-      "lng": 174.655218
+      "elevation": 4,
+      "lat": -36.86942954258024,
+      "lng": 174.65524397244482
+    },
+    {
+      "distance": 1.291,
+      "elevation": 3,
+      "lat": -36.870254891211935,
+      "lng": 174.65556829391153
     },
     {
       "distance": 1.39,
       "elevation": 5,
-      "lat": -36.866371,
-      "lng": 174.655323
+      "lat": -36.86965684956982,
+      "lng": 174.6552914999442
+    },
+    {
+      "distance": 1.49,
+      "elevation": 5,
+      "lat": -36.86876375644756,
+      "lng": 174.6553000616518
     },
     {
       "distance": 1.589,
       "elevation": 5,
-      "lat": -36.864353,
-      "lng": 174.656079
+      "lat": -36.8678706633253,
+      "lng": 174.6553086233594
+    },
+    {
+      "distance": 1.688,
+      "elevation": 5,
+      "lat": -36.866977570203034,
+      "lng": 174.65531718506696
     },
     {
       "distance": 1.788,
-      "elevation": 10,
-      "lat": -36.861106,
-      "lng": 174.655381
+      "elevation": 5,
+      "lat": -36.86609653163819,
+      "lng": 174.65542582362812
+    },
+    {
+      "distance": 1.887,
+      "elevation": 5,
+      "lat": -36.86524101262117,
+      "lng": 174.6557463253015
     },
     {
       "distance": 1.986,
-      "elevation": 11,
-      "lat": -36.860541,
-      "lng": 174.65532
+      "elevation": 5,
+      "lat": -36.86438549360415,
+      "lng": 174.65606682697486
+    },
+    {
+      "distance": 2.086,
+      "elevation": 6,
+      "lat": -36.86350623498077,
+      "lng": 174.65589697290318
     },
     {
       "distance": 2.185,
-      "elevation": 11,
-      "lat": -36.860444,
-      "lng": 174.655375
+      "elevation": 7,
+      "lat": -36.86262603910154,
+      "lng": 174.65570775925252
+    },
+    {
+      "distance": 2.284,
+      "elevation": 9,
+      "lat": -36.86174584322232,
+      "lng": 174.65551854560184
     },
     {
       "distance": 2.383,
       "elevation": 11,
-      "lat": -36.860518,
-      "lng": 174.65533
+      "lat": -36.86086302319842,
+      "lng": 174.6553547671064
+    },
+    {
+      "distance": 2.483,
+      "elevation": 10,
+      "lat": -36.860227025995464,
+      "lng": 174.65563757696998
     },
     {
       "distance": 2.582,
-      "elevation": 7,
-      "lat": -36.859484,
-      "lng": 174.656423
+      "elevation": 8,
+      "lat": -36.85954509764834,
+      "lng": 174.6563584161222
+    },
+    {
+      "distance": 2.681,
+      "elevation": 3,
+      "lat": -36.86007110500224,
+      "lng": 174.65679466335595
     },
     {
       "distance": 2.781,
       "elevation": 3,
-      "lat": -36.860864,
-      "lng": 174.656983
+      "lat": -36.86086157027207,
+      "lng": 174.65698582161951
     },
     {
-      "distance": 2.979,
+      "distance": 2.879,
       "elevation": 4,
       "lat": -36.860682,
       "lng": 174.657127
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 2.88,
+    "journeyKm": 2.88
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-07-20",
+    "gapSamples": 27,
+    "gapNote": "no-data cells (water/coverage) filled from nearest valid sample"
+  }
 }

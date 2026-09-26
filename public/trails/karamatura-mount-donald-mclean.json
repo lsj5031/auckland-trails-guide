@@ -2,8 +2,8 @@
   "id": "karamatura-mount-donald-mclean",
   "name": "Karamatura Track to Mount Donald McLean",
   "description": "A challenging out-and-back through the lush Karamatura Valley in the southern Waitākere Ranges. The track climbs steadily through mixed podocarp forest alongside the Karamatura Stream before ascending the Donald McLean Track to the trig station on Mount Donald McLean.",
-  "durationMinutes": 115,
-  "distanceKm": 7.69,
+  "durationMinutes": 60,
+  "distanceKm": 3.85,
   "familyBiking": false,
   "difficulty": "Hard",
   "parking": {
@@ -662,94 +662,188 @@
       "lng": 174.537773
     },
     {
-      "distance": 0.265,
+      "distance": 0.133,
+      "elevation": 325,
+      "lat": -37.013816410029435,
+      "lng": 174.53696375132387
+    },
+    {
+      "distance": 0.266,
       "elevation": 319,
-      "lat": -37.012785,
-      "lng": 174.538051
+      "lat": -37.013006066560415,
+      "lng": 174.53787298760116
     },
     {
-      "distance": 0.53,
-      "elevation": 329,
-      "lat": -37.010429,
-      "lng": 174.53883
+      "distance": 0.398,
+      "elevation": 319,
+      "lat": -37.01188317309504,
+      "lng": 174.53832596161268
     },
     {
-      "distance": 0.796,
-      "elevation": 340,
-      "lat": -37.008781,
-      "lng": 174.537362
+      "distance": 0.531,
+      "elevation": 325,
+      "lat": -37.01072745031011,
+      "lng": 174.53867437582457
     },
     {
-      "distance": 1.061,
-      "elevation": 361,
-      "lat": -37.006706,
-      "lng": 174.536023
+      "distance": 0.664,
+      "elevation": 342,
+      "lat": -37.00967968231532,
+      "lng": 174.53839941214318
     },
     {
-      "distance": 1.326,
-      "elevation": 374,
-      "lat": -37.005078,
-      "lng": 174.535112
-    },
-    {
-      "distance": 1.591,
-      "elevation": 400,
-      "lat": -37.003996,
-      "lng": 174.532518
-    },
-    {
-      "distance": 1.856,
-      "elevation": 418,
-      "lat": -37.002606,
-      "lng": 174.530949
-    },
-    {
-      "distance": 2.121,
-      "elevation": 411,
-      "lat": -37.001773,
-      "lng": 174.533646
-    },
-    {
-      "distance": 2.387,
-      "elevation": 367,
-      "lat": -37.001417,
-      "lng": 174.536272
-    },
-    {
-      "distance": 2.652,
+      "distance": 0.797,
       "elevation": 339,
-      "lat": -37.002036,
-      "lng": 174.538891
+      "lat": -37.00884519227413,
+      "lng": 174.5373943752339
     },
     {
-      "distance": 2.917,
-      "elevation": 317,
-      "lat": -37.000309,
-      "lng": 174.540817
+      "distance": 0.929,
+      "elevation": 357,
+      "lat": -37.007973886580324,
+      "lng": 174.5364335442508
     },
     {
-      "distance": 3.182,
-      "elevation": 277,
-      "lat": -36.999964,
-      "lng": 174.543323
+      "distance": 1.062,
+      "elevation": 361,
+      "lat": -37.00692806465238,
+      "lng": 174.5360219272239
     },
     {
-      "distance": 3.447,
-      "elevation": 165,
-      "lat": -37.000151,
-      "lng": 174.545478
+      "distance": 1.195,
+      "elevation": 361,
+      "lat": -37.0057487949867,
+      "lng": 174.53612282747162
     },
     {
-      "distance": 3.712,
-      "elevation": 116,
-      "lat": -36.999917,
-      "lng": 174.548392
+      "distance": 1.328,
+      "elevation": 374,
+      "lat": -37.00507974570457,
+      "lng": 174.53514478045258
     },
     {
-      "distance": 3.978,
+      "distance": 1.46,
+      "elevation": 392,
+      "lat": -37.00448244637884,
+      "lng": 174.53389228398177
+    },
+    {
+      "distance": 1.593,
+      "elevation": 400,
+      "lat": -37.004044489545095,
+      "lng": 174.53260246565918
+    },
+    {
+      "distance": 1.726,
+      "elevation": 408,
+      "lat": -37.003271991982984,
+      "lng": 174.53155935007652
+    },
+    {
+      "distance": 1.859,
+      "elevation": 418,
+      "lat": -37.00267728541431,
+      "lng": 174.53085605825729
+    },
+    {
+      "distance": 1.991,
+      "elevation": 407,
+      "lat": -37.00220500144496,
+      "lng": 174.53218758385506
+    },
+    {
+      "distance": 2.124,
+      "elevation": 412,
+      "lat": -37.00175630641854,
+      "lng": 174.5335098429762
+    },
+    {
+      "distance": 2.257,
+      "elevation": 395,
+      "lat": -37.00130828032387,
+      "lng": 174.53480365645828
+    },
+    {
+      "distance": 2.39,
+      "elevation": 368,
+      "lat": -37.00142975919651,
+      "lng": 174.5361909521461
+    },
+    {
+      "distance": 2.522,
+      "elevation": 354,
+      "lat": -37.00178606214416,
+      "lng": 174.5374778464092
+    },
+    {
+      "distance": 2.655,
+      "elevation": 339,
+      "lat": -37.00202255650472,
+      "lng": 174.53890660681637
+    },
+    {
+      "distance": 2.788,
+      "elevation": 328,
+      "lat": -37.00105314079531,
+      "lng": 174.53949476082468
+    },
+    {
+      "distance": 2.921,
+      "elevation": 319,
+      "lat": -37.0004039189061,
+      "lng": 174.54065075474827
+    },
+    {
+      "distance": 3.053,
+      "elevation": 294,
+      "lat": -36.99999566660507,
+      "lng": 174.54196884320214
+    },
+    {
+      "distance": 3.186,
+      "elevation": 279,
+      "lat": -36.99996851756836,
+      "lng": 174.54320755103072
+    },
+    {
+      "distance": 3.319,
+      "elevation": 233,
+      "lat": -37.0001159492037,
+      "lng": 174.54436612088548
+    },
+    {
+      "distance": 3.452,
+      "elevation": 173,
+      "lat": -37.000169442445866,
+      "lng": 174.5453481935541
+    },
+    {
+      "distance": 3.584,
+      "elevation": 157,
+      "lat": -37.000001509405436,
+      "lng": 174.54657340673677
+    },
+    {
+      "distance": 3.717,
+      "elevation": 123,
+      "lat": -36.999989387236354,
+      "lng": 174.54802316979575
+    },
+    {
+      "distance": 3.846,
       "elevation": 108,
       "lat": -37.000124,
       "lng": 174.549392
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 3.85,
+    "journeyKm": 3.85
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-08-19"
+  }
 }

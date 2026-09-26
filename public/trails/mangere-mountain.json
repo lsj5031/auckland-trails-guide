@@ -3,7 +3,7 @@
   "name": "Māngere Mountain Track",
   "description": "Māngere Mountain Track is a loop walk to the summit of Māngere Mountain (Maungataketake), one of Auckland's best-preserved volcanic cones. Panoramic views of the Manukau Harbour, Onehunga, and the Waitākere Ranges. Walking time is about 35 minutes. Path type: Walking.",
   "durationMinutes": 35,
-  "distanceKm": 2.65,
+  "distanceKm": 1.32,
   "familyBiking": false,
   "difficulty": "Moderate",
   "parking": {
@@ -90,40 +90,188 @@
       "lng": 174.795912
     },
     {
-      "distance": 0.221,
-      "elevation": 5,
-      "lat": -36.942483,
-      "lng": 174.794102
-    },
-    {
-      "distance": 0.442,
-      "elevation": 4,
-      "lat": -36.9419,
-      "lng": 174.793938
-    },
-    {
-      "distance": 0.662,
-      "elevation": 4,
-      "lat": -36.944499,
-      "lng": 174.797494
-    },
-    {
-      "distance": 0.883,
-      "elevation": 8,
-      "lat": -36.944884,
-      "lng": 174.795521
-    },
-    {
-      "distance": 1.104,
+      "distance": 0.046,
       "elevation": 9,
-      "lat": -36.944935,
-      "lng": 174.79514
+      "lat": -36.9450429718966,
+      "lng": 174.79541319839603
     },
     {
-      "distance": 1.325,
-      "elevation": 3,
-      "lat": -36.944506,
-      "lng": 174.797512
+      "distance": 0.091,
+      "elevation": 9,
+      "lat": -36.944974240132794,
+      "lng": 174.7949960094522
+    },
+    {
+      "distance": 0.137,
+      "elevation": 9,
+      "lat": -36.94472130156725,
+      "lng": 174.79504786860068
+    },
+    {
+      "distance": 0.182,
+      "elevation": 9,
+      "lat": -36.944330108758905,
+      "lng": 174.7948989309123
+    },
+    {
+      "distance": 0.228,
+      "elevation": 8,
+      "lat": -36.94394312346688,
+      "lng": 174.79473196697998
+    },
+    {
+      "distance": 0.273,
+      "elevation": 7,
+      "lat": -36.943556138174856,
+      "lng": 174.79456500304764
+    },
+    {
+      "distance": 0.319,
+      "elevation": 7,
+      "lat": -36.94316915288284,
+      "lng": 174.79439803911532
+    },
+    {
+      "distance": 0.364,
+      "elevation": 6,
+      "lat": -36.94278216759081,
+      "lng": 174.794231075183
+    },
+    {
+      "distance": 0.41,
+      "elevation": 5,
+      "lat": -36.94239237030247,
+      "lng": 174.79407650553964
+    },
+    {
+      "distance": 0.455,
+      "elevation": 4,
+      "lat": -36.94199299341737,
+      "lng": 174.79396415938328
+    },
+    {
+      "distance": 0.501,
+      "elevation": 4,
+      "lat": -36.942111922741105,
+      "lng": 174.7942279566246
+    },
+    {
+      "distance": 0.546,
+      "elevation": 4,
+      "lat": -36.94238816820844,
+      "lng": 174.79460592079616
+    },
+    {
+      "distance": 0.592,
+      "elevation": 4,
+      "lat": -36.94266441367578,
+      "lng": 174.7949838849677
+    },
+    {
+      "distance": 0.637,
+      "elevation": 4,
+      "lat": -36.94294065914312,
+      "lng": 174.79536184913925
+    },
+    {
+      "distance": 0.683,
+      "elevation": 4,
+      "lat": -36.94321690461045,
+      "lng": 174.7957398133108
+    },
+    {
+      "distance": 0.728,
+      "elevation": 4,
+      "lat": -36.94349315007779,
+      "lng": 174.79611777748235
+    },
+    {
+      "distance": 0.774,
+      "elevation": 4,
+      "lat": -36.943769395545125,
+      "lng": 174.7964957416539
+    },
+    {
+      "distance": 0.819,
+      "elevation": 4,
+      "lat": -36.944045641012465,
+      "lng": 174.79687370582545
+    },
+    {
+      "distance": 0.865,
+      "elevation": 4,
+      "lat": -36.944321886479806,
+      "lng": 174.797251669997
+    },
+    {
+      "distance": 0.91,
+      "elevation": 4,
+      "lat": -36.94453384217747,
+      "lng": 174.79731544515286
+    },
+    {
+      "distance": 0.956,
+      "elevation": 5,
+      "lat": -36.944630934929876,
+      "lng": 174.7968178763204
+    },
+    {
+      "distance": 1.001,
+      "elevation": 6,
+      "lat": -36.94472802768228,
+      "lng": 174.79632030748797
+    },
+    {
+      "distance": 1.047,
+      "elevation": 8,
+      "lat": -36.944825120434686,
+      "lng": 174.79582273865552
+    },
+    {
+      "distance": 1.092,
+      "elevation": 9,
+      "lat": -36.944910612893075,
+      "lng": 174.79532218603407
+    },
+    {
+      "distance": 1.138,
+      "elevation": 8,
+      "lat": -36.9448772358375,
+      "lng": 174.7954593859987
+    },
+    {
+      "distance": 1.183,
+      "elevation": 7,
+      "lat": -36.94478688655213,
+      "lng": 174.79595893962318
+    },
+    {
+      "distance": 1.229,
+      "elevation": 6,
+      "lat": -36.944696537266765,
+      "lng": 174.79645849324766
+    },
+    {
+      "distance": 1.274,
+      "elevation": 5,
+      "lat": -36.94460618798139,
+      "lng": 174.7969580468721
+    },
+    {
+      "distance": 1.32,
+      "elevation": 4,
+      "lat": -36.94451583869602,
+      "lng": 174.79745760049659
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 1.32,
+    "journeyKm": 1.32
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-07-19"
+  }
 }

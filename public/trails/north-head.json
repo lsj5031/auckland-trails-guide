@@ -3,7 +3,7 @@
   "name": "Maungauika / North Head Path",
   "description": "Maungauika / North Head Path is an Auckland Council AKL Paths there and back. Suggested start: 2 Cheltenham Road, Devonport. Walking time is about 40 minutes. Path type: Walking. Council start marker: Maungauika / North Head Path.",
   "durationMinutes": 40,
-  "distanceKm": 2.15,
+  "distanceKm": 1.08,
   "familyBiking": false,
   "difficulty": "Moderate",
   "parking": {
@@ -159,88 +159,188 @@
       "lng": 174.80806
     },
     {
+      "distance": 0.037,
+      "elevation": 4,
+      "lat": -36.82761524173922,
+      "lng": 174.80810746028376
+    },
+    {
       "distance": 0.074,
+      "elevation": 4,
+      "lat": -36.82728248347843,
+      "lng": 174.80815492056755
+    },
+    {
+      "distance": 0.112,
       "elevation": 5,
-      "lat": -36.826707,
-      "lng": 174.808237
+      "lat": -36.826949725217645,
+      "lng": 174.8082023808513
     },
     {
-      "distance": 0.148,
-      "elevation": 20,
-      "lat": -36.827072,
-      "lng": 174.810082
+      "distance": 0.149,
+      "elevation": 6,
+      "lat": -36.8267287420893,
+      "lng": 174.80834690179384
     },
     {
-      "distance": 0.222,
-      "elevation": 24,
-      "lat": -36.827094,
-      "lng": 174.810319
+      "distance": 0.186,
+      "elevation": 9,
+      "lat": -36.8268090999176,
+      "lng": 174.808753094104
     },
     {
-      "distance": 0.297,
+      "distance": 0.223,
+      "elevation": 12,
+      "lat": -36.82688945774589,
+      "lng": 174.80915928641414
+    },
+    {
+      "distance": 0.261,
+      "elevation": 15,
+      "lat": -36.82696981557419,
+      "lng": 174.8095654787243
+    },
+    {
+      "distance": 0.298,
+      "elevation": 19,
+      "lat": -36.82705017340248,
+      "lng": 174.80997167103445
+    },
+    {
+      "distance": 0.335,
+      "elevation": 25,
+      "lat": -36.82705475727956,
+      "lng": 174.8103634519311
+    },
+    {
+      "distance": 0.372,
+      "elevation": 26,
+      "lat": -36.82680664234612,
+      "lng": 174.81064450247518
+    },
+    {
+      "distance": 0.41,
       "elevation": 28,
-      "lat": -36.826529,
-      "lng": 174.810959
+      "lat": -36.82655852741268,
+      "lng": 174.81092555301927
     },
     {
-      "distance": 0.371,
+      "distance": 0.447,
       "elevation": 28,
-      "lat": -36.826274,
-      "lng": 174.811335
+      "lat": -36.82633826229264,
+      "lng": 174.81124024461948
     },
     {
-      "distance": 0.445,
-      "elevation": 30,
-      "lat": -36.826269,
-      "lng": 174.811429
+      "distance": 0.484,
+      "elevation": 33,
+      "lat": -36.82640813836995,
+      "lng": 174.81139575814188
     },
     {
-      "distance": 0.519,
+      "distance": 0.521,
       "elevation": 35,
-      "lat": -36.826737,
-      "lng": 174.811037
+      "lat": -36.82666041334675,
+      "lng": 174.81112054907626
     },
     {
-      "distance": 0.593,
+      "distance": 0.559,
+      "elevation": 37,
+      "lat": -36.82694931015057,
+      "lng": 174.81091634797613
+    },
+    {
+      "distance": 0.596,
+      "elevation": 39,
+      "lat": -36.827281488198835,
+      "lng": 174.8108721619689
+    },
+    {
+      "distance": 0.633,
       "elevation": 41,
-      "lat": -36.827655,
-      "lng": 174.81083
+      "lat": -36.827615049160144,
+      "lng": 174.81083450964618
     },
     {
-      "distance": 0.667,
+      "distance": 0.67,
+      "elevation": 42,
+      "lat": -36.82789808544414,
+      "lng": 174.81103084151096
+    },
+    {
+      "distance": 0.708,
       "elevation": 44,
-      "lat": -36.828116,
-      "lng": 174.811254
+      "lat": -36.82814557826344,
+      "lng": 174.8113091708034
     },
     {
-      "distance": 0.741,
+      "distance": 0.745,
+      "elevation": 48,
+      "lat": -36.828331959053564,
+      "lng": 174.81165681724175
+    },
+    {
+      "distance": 0.782,
+      "elevation": 50,
+      "lat": -36.82848930602959,
+      "lng": 174.8120248983429
+    },
+    {
+      "distance": 0.819,
       "elevation": 49,
-      "lat": -36.828398,
-      "lng": 174.81178
+      "lat": -36.82846153243494,
+      "lng": 174.8124145882407
     },
     {
-      "distance": 0.816,
-      "elevation": 49,
-      "lat": -36.828461,
-      "lng": 174.812416
+      "distance": 0.857,
+      "elevation": 58,
+      "lat": -36.8281512220032,
+      "lng": 174.81248383693483
     },
     {
-      "distance": 0.89,
+      "distance": 0.894,
       "elevation": 61,
-      "lat": -36.827937,
-      "lng": 174.812113
+      "lat": -36.82795597927973,
+      "lng": 174.81216704968793
     },
     {
-      "distance": 0.964,
+      "distance": 0.931,
+      "elevation": 61,
+      "lat": -36.827659050982476,
+      "lng": 174.81204132200568
+    },
+    {
+      "distance": 0.968,
       "elevation": 60,
-      "lat": -36.827383,
-      "lng": 174.811898
+      "lat": -36.82738822670616,
+      "lng": 174.81188924830596
     },
     {
-      "distance": 1.038,
+      "distance": 1.006,
+      "elevation": 57,
+      "lat": -36.827567701922334,
+      "lng": 174.81162472360896
+    },
+    {
+      "distance": 1.043,
+      "elevation": 49,
+      "lat": -36.827531332340605,
+      "lng": 174.81120971238676
+    },
+    {
+      "distance": 1.075,
       "elevation": 42,
       "lat": -36.827514,
       "lng": 174.810844
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 1.08,
+    "journeyKm": 1.08
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-05-22"
+  }
 }

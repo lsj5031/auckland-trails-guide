@@ -20,7 +20,7 @@ import { fetchRelation, fetchWaysById, fetchWaysForTrail } from './lib/overpass.
 import { haversineKm, pathDistanceKm, simplifyPath } from './lib/utils.mjs';
 import { chainWays, dedupePath } from './lib/stitch-ways.mjs';
 import { parseGpx } from './lib/gpx.mjs';
-import { fetchElevations, buildElevationProfile, PRIMARY_DATASET, PRIMARY_DATASET_DESCRIPTION } from './lib/elevation.mjs';
+import { fetchElevations, buildJourneyProfile, inferJourneyType, PRIMARY_DATASET, PRIMARY_DATASET_DESCRIPTION } from './lib/elevation.mjs';
 import { fetchCouncilFeature, councilSourceId } from './lib/council.mjs';
 import { parseTrailYaml } from './lib/schema.mjs';
 
@@ -220,25 +220,23 @@ function resolveFromManual(coords) {
 }
 
 /**
- * Derive the distance and walking time from a resolved path + authored input.
- * Shared by the online sync and the offline drift-check paths so they can
- * never disagree on these calculations.
+ * Derive the journey distance and walking time from a resolved path + authored
+ * input. Shared by the online sync and the offline drift-check paths so they
+ * can never disagree on these calculations.
+ *
+ * Journey type: an explicitly authored `journeyType` wins; otherwise geometry
+ * decides (loop closes on itself; an endpoint at the farthest point is an
+ * outward-only out-and-back). The advertised-distance ratio is NEVER used as
+ * evidence (plan C2) — a mismatch with the authored distanceKm is the
+ * reviewer's signal, surfaced by verify-trails instead of being silently
+ * reconciled here.
  */
 function deriveDistanceDuration(input, path) {
-  const oneWayKm = pathDistanceKm(path);
-  const start = path[0], end = path[path.length - 1];
-  const startEndKm = haversineKm(start, end);
-  const looksLoop = startEndKm < 0.1;
-
-  // Only treat as a loop if the path actually returns near its start AND has
-  // enough points to represent a full circuit.
-  const authDistance = input.distanceKm;
-  const effectiveLoop = looksLoop && path.length >= 15;
-  // Out-and-back: one-way is roughly half the authored distance (tolerance 45%)
-  const isOutAndBack = !effectiveLoop && authDistance > 0
-    && Math.abs(oneWayKm / (authDistance / 2) - 1) < 0.45;
-  // Round to 2 decimal places; double for out-and-back
-  const distanceKm = Math.round((isOutAndBack ? oneWayKm * 2 : oneWayKm) * 100) / 100;
+  const geometryKm = pathDistanceKm(path);
+  const journeyType = input.journeyType ?? inferJourneyType(path);
+  const journeyKm = journeyType === 'out-and-back' ? geometryKm * 2 : geometryKm;
+  // Round to 2 decimal places.
+  const distanceKm = Math.round(journeyKm * 100) / 100;
 
   const pace = input.paceMinPerKm ?? PACE[input.difficulty] ?? 12;
   // Prefer an explicitly-authored duration, then the walking time stated in the
@@ -248,7 +246,7 @@ function deriveDistanceDuration(input, path) {
     ?? councilWalkingMinutes(input.description)
     ?? Math.round(distanceKm * pace / 5) * 5; // round to 5 min
 
-  return { distanceKm, durationMinutes, looksLoop, isOutAndBack };
+  return { distanceKm, durationMinutes, journeyType, geometryKm };
 }
 
 // ── Main ──
@@ -281,7 +279,7 @@ async function syncTrail(input, existingTrail) {
   }
 
   const path = resolved.path;
-  const { distanceKm, durationMinutes, looksLoop, isOutAndBack } = deriveDistanceDuration(input, path);
+  const { distanceKm, durationMinutes, journeyType, geometryKm } = deriveDistanceDuration(input, path);
 
   // Elevation. fetchElevations returns null for explicit no-data samples.
   // Waterfront and estuary paths legitimately cross cells where the contour
@@ -320,7 +318,7 @@ async function syncTrail(input, existingTrail) {
       );
     }
   }
-  const elevationProfile = buildElevationProfile(path, elevations, distanceKm);
+  const elevationProfile = buildJourneyProfile(path, elevations, journeyType, distanceKm);
 
   // Belt-and-braces: never ship a silently-degraded flat profile. The elevation
   // client already throws on API failure, but this catches any other path that
@@ -358,7 +356,7 @@ async function syncTrail(input, existingTrail) {
 
   // Use YAML-declared reviewNotes if present, otherwise auto-generate
   const notes = input.reviewNotes
-    ?? `Synced via ${resolved.sourceRef} | ${path.length} pts, ${distanceKm.toFixed(2)} km${looksLoop ? ' loop' : isOutAndBack ? ' out-and-back' : ' one-way'}`;
+    ?? `Synced via ${resolved.sourceRef} | ${path.length} pts, ${distanceKm.toFixed(2)} km journey (${journeyType})`;
 
   const geometry = existingTrail?.geometry ?? {
     source: declaredSource ?? computedSource,
@@ -381,6 +379,13 @@ async function syncTrail(input, existingTrail) {
     path,
     geometry,
     elevationProfile,
+    journey: {
+      type: journeyType,
+      geometryKm: Math.round(geometryKm * 100) / 100,
+      // Distance the chart spans: geometry length, doubled for outward-only
+      // out-and-backs whose return leg is constructed in the profile.
+      journeyKm: distanceKm,
+    },
     // Provenance for the profile heights. Absent under --no-elevation (no
     // meaningful heights were written); every other path declares its source.
     elevationSource: NO_ELEVATION
@@ -554,7 +559,7 @@ async function syncTrailOffline(input, existingTrail) {
     throw new Error('No source defined — set one of osmRelation, osmWays, gpxFile, manual, or council');
   }
 
-  const { distanceKm, durationMinutes } = deriveDistanceDuration(input, resolved.path);
+  const { distanceKm, durationMinutes, journeyType, geometryKm } = deriveDistanceDuration(input, resolved.path);
 
   // Geometry metadata: YAML-declared values win; otherwise preserve what the
   // committed JSON already has (auto-derived values are not recomputed here).
@@ -580,6 +585,13 @@ async function syncTrailOffline(input, existingTrail) {
     path: resolved.path,
     geometry,
     elevationProfile: existingTrail.elevationProfile,
+    journey: {
+      type: journeyType,
+      geometryKm: Math.round(geometryKm * 100) / 100,
+      journeyKm: distanceKm,
+    },
+    // Preserve committed provenance verbatim (offline never re-queries sources).
+    elevationSource: existingTrail.elevationSource,
   };
 }
 

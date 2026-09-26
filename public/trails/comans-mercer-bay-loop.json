@@ -2,8 +2,8 @@
   "id": "comans-mercer-bay-loop",
   "name": "Comans Track and Mercer Bay Loop",
   "description": "A moderately challenging loop in the Waitākere Ranges combining the historic Comans Track with the stunning Mercer Bay Loop. The route traverses regenerating bush, kauri groves, and a section of the famous Piha coastline with the iconic Lion Rock dominating the view.",
-  "durationMinutes": 85,
-  "distanceKm": 7.09,
+  "durationMinutes": 40,
+  "distanceKm": 3.54,
   "familyBiking": false,
   "difficulty": "Moderate",
   "parking": {
@@ -485,88 +485,188 @@
       "lng": 174.468158
     },
     {
+      "distance": 0.122,
+      "elevation": 241,
+      "lat": -36.971107895735045,
+      "lng": 174.46818248601784
+    },
+    {
       "distance": 0.244,
       "elevation": 226,
-      "lat": -36.972206,
-      "lng": 174.468109
+      "lat": -36.97214222328144,
+      "lng": 174.46805843827718
     },
     {
-      "distance": 0.489,
-      "elevation": 176,
-      "lat": -36.973716,
-      "lng": 174.468853
+      "distance": 0.366,
+      "elevation": 197,
+      "lat": -36.97308833846886,
+      "lng": 174.4678803503939
     },
     {
-      "distance": 0.733,
-      "elevation": 170,
-      "lat": -36.973962,
-      "lng": 174.471169
+      "distance": 0.488,
+      "elevation": 180,
+      "lat": -36.97360894267154,
+      "lng": 174.4687405220473
     },
     {
-      "distance": 0.978,
-      "elevation": 212,
-      "lat": -36.974252,
-      "lng": 174.473077
-    },
-    {
-      "distance": 1.222,
-      "elevation": 214,
-      "lat": -36.976663,
-      "lng": 174.472953
-    },
-    {
-      "distance": 1.467,
-      "elevation": 199,
-      "lat": -36.978315,
-      "lng": 174.472554
-    },
-    {
-      "distance": 1.711,
-      "elevation": 175,
-      "lat": -36.980342,
-      "lng": 174.472104
-    },
-    {
-      "distance": 1.956,
-      "elevation": 178,
-      "lat": -36.982045,
-      "lng": 174.471463
-    },
-    {
-      "distance": 2.2,
+      "distance": 0.61,
       "elevation": 174,
-      "lat": -36.981626,
-      "lng": 174.47155
+      "lat": -36.974040250453896,
+      "lng": 174.46980566309273
     },
     {
-      "distance": 2.445,
-      "elevation": 179,
-      "lat": -36.97943,
-      "lng": 174.471968
+      "distance": 0.732,
+      "elevation": 171,
+      "lat": -36.973945184061606,
+      "lng": 174.47114932177422
     },
     {
-      "distance": 2.689,
+      "distance": 0.854,
+      "elevation": 184,
+      "lat": -36.974216845576755,
+      "lng": 174.4716579365846
+    },
+    {
+      "distance": 0.977,
+      "elevation": 210,
+      "lat": -36.974175546557824,
+      "lng": 174.47291838763488
+    },
+    {
+      "distance": 1.099,
+      "elevation": 213,
+      "lat": -36.97520099797782,
+      "lng": 174.4730281921405
+    },
+    {
+      "distance": 1.221,
+      "elevation": 214,
+      "lat": -36.976297865078365,
+      "lng": 174.47297177923278
+    },
+    {
+      "distance": 1.343,
+      "elevation": 229,
+      "lat": -36.977234564520195,
+      "lng": 174.4730623828262
+    },
+    {
+      "distance": 1.465,
+      "elevation": 205,
+      "lat": -36.97820971329461,
+      "lng": 174.47259831710815
+    },
+    {
+      "distance": 1.587,
+      "elevation": 189,
+      "lat": -36.97919546142894,
+      "lng": 174.47210213851412
+    },
+    {
+      "distance": 1.709,
+      "elevation": 173,
+      "lat": -36.98020380730324,
+      "lng": 174.47206931945732
+    },
+    {
+      "distance": 1.831,
+      "elevation": 195,
+      "lat": -36.98127008726062,
+      "lng": 174.47233805765018
+    },
+    {
+      "distance": 1.953,
+      "elevation": 171,
+      "lat": -36.98188200716808,
+      "lng": 174.47134209529148
+    },
+    {
+      "distance": 2.075,
+      "elevation": 163,
+      "lat": -36.982724264599064,
+      "lng": 174.47200326459907
+    },
+    {
+      "distance": 2.197,
+      "elevation": 174,
+      "lat": -36.981868078945034,
+      "lng": 174.4715739740018
+    },
+    {
+      "distance": 2.319,
+      "elevation": 189,
+      "lat": -36.98088067754853,
+      "lng": 174.47207434358415
+    },
+    {
+      "distance": 2.441,
+      "elevation": 178,
+      "lat": -36.98014283815554,
+      "lng": 174.47204660703505
+    },
+    {
+      "distance": 2.563,
+      "elevation": 181,
+      "lat": -36.97930065032045,
+      "lng": 174.47198138053932
+    },
+    {
+      "distance": 2.686,
+      "elevation": 204,
+      "lat": -36.97833140087425,
+      "lng": 174.4725672828127
+    },
+    {
+      "distance": 2.808,
+      "elevation": 203,
+      "lat": -36.97820809328831,
+      "lng": 174.47256959566243
+    },
+    {
+      "distance": 2.93,
+      "elevation": 224,
+      "lat": -36.977287086562065,
+      "lng": 174.4729361926333
+    },
+    {
+      "distance": 3.052,
+      "elevation": 212,
+      "lat": -36.97632061921196,
+      "lng": 174.4730573676903
+    },
+    {
+      "distance": 3.174,
       "elevation": 207,
-      "lat": -36.978163,
-      "lng": 174.472607
+      "lat": -36.97581612093258,
+      "lng": 174.47322373113462
     },
     {
-      "distance": 2.934,
-      "elevation": 225,
-      "lat": -36.976867,
-      "lng": 174.473152
+      "distance": 3.296,
+      "elevation": 222,
+      "lat": -36.976806613637905,
+      "lng": 174.4730920244295
     },
     {
-      "distance": 3.178,
-      "elevation": 219,
-      "lat": -36.976753,
-      "lng": 174.473028
+      "distance": 3.418,
+      "elevation": 211,
+      "lat": -36.97784478725316,
+      "lng": 174.47278538937218
     },
     {
-      "distance": 3.423,
+      "distance": 3.54,
       "elevation": 196,
-      "lat": -36.978918,
-      "lng": 174.472383
+      "lat": -36.978896418740106,
+      "lng": 174.4723910916572
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 3.54,
+    "journeyKm": 3.54
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-09-26"
+  }
 }

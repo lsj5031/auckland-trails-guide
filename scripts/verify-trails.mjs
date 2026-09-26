@@ -78,21 +78,29 @@ function checkTrail(t) {
     }
   }
 
-  // 3. Path distance vs declared distance — expect loop (~1.0) or out-and-back (~0.5)
+  // 3. Journey accounting: the represented journey distance (chart span) must
+  //    agree with the declared distance, and the journey type must be
+  //    consistent with the geometry. Ratios no longer guess the journey type —
+  //    they only flag disagreement for review.
   const pk = pathKm(t.path);
-  const ratio = t.distanceKm > 0 ? pk / t.distanceKm : 0;
   const start = t.path[0], end = t.path[t.path.length - 1];
   const startEndKm = haversineKm(start, end);
-  const looksLoop = startEndKm < 0.1; // start within 100m of end
+  const journeyType = t.journey?.type ?? 'unknown';
+  const chartKm = t.journey?.journeyKm ?? t.distanceKm;
   if (t.distanceKm > 0) {
-    const okLoop = looksLoop && Math.abs(ratio - 1) <= 0.25;
-    const okOutAndBack = !looksLoop && Math.abs(ratio - 0.5) <= 0.15;
-    const okFullTrace = !looksLoop && Math.abs(ratio - 1) <= 0.25;
-    if (!okLoop && !okOutAndBack && !okFullTrace) {
-      const kind = looksLoop ? 'loop' : 'open';
+    const rel = Math.abs(chartKm - t.distanceKm) / t.distanceKm;
+    if (rel > 0.25) {
       report('WARN', t.id, 'distance-ratio',
-        `${kind} trail: path ${pk.toFixed(2)}km vs declared ${t.distanceKm}km ` +
-        `(ratio ${ratio.toFixed(2)}; expected ~1.0 loop or ~0.5 one-way trace)`);
+        `journey ${chartKm.toFixed(2)}km (${journeyType}) vs declared ${t.distanceKm}km — ` +
+        `review the YAML distanceKm/journeyType`);
+    }
+    if (journeyType === 'loop' && startEndKm >= 0.1) {
+      report('WARN', t.id, 'journey-type',
+        `declared loop but path ends ${(startEndKm * 1000).toFixed(0)}m from its start`);
+    }
+    if (journeyType === 'out-and-back' && startEndKm < 0.1 && pk > 0.5) {
+      report('WARN', t.id, 'journey-type',
+        `declared out-and-back but the trace already returns to its start — the profile must not be doubled`);
     }
   }
 
@@ -138,6 +146,17 @@ function checkTrail(t) {
     if (allZero && t.distanceKm > 0.5) {
       report('ERROR', t.id, 'elevation-all-zero',
         `elevation profile is all zeros for a ${t.distanceKm}km trail — re-run sync-trails with elevation enabled`);
+    }
+  }
+
+  // 8b. Profile span should represent the journey distance (C2): for
+  //     out-and-backs the chart must reach ~2× geometry; otherwise ~1×.
+  if (Array.isArray(t.elevationProfile) && t.elevationProfile.length >= 2 && t.distanceKm > 0) {
+    const spanKm = t.elevationProfile[t.elevationProfile.length - 1].distance;
+    const rel = Math.abs(spanKm - t.distanceKm) / t.distanceKm;
+    if (rel > 0.15) {
+      report('WARN', t.id, 'profile-span',
+        `profile chart ends at ${spanKm.toFixed(2)}km but journey distance is ${t.distanceKm}km — regenerate the profile`);
     }
   }
 

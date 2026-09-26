@@ -2,8 +2,8 @@
   "id": "te-ara-ki-uta-ki-tai",
   "name": "Te Ara ki Uta ki Tai",
   "description": "A purpose-built shared cycleway and walkway connecting Glen Innes to Tāmaki Drive via the Tāmaki River valley. The path follows a gentle, mostly flat route through Meadowbank and Ōrākei with dedicated bridges and separated from traffic. Part of Auckland's major cycling network. Walking time is about 1 hour one-way. Path type: Walking / Cycling.",
-  "durationMinutes": 65,
-  "distanceKm": 6.28,
+  "durationMinutes": 30,
+  "distanceKm": 3.14,
   "familyBiking": true,
   "difficulty": "Easy",
   "parking": {
@@ -231,82 +231,188 @@
       "lng": 174.837901
     },
     {
+      "distance": 0.108,
+      "elevation": 29,
+      "lat": -36.86638515381094,
+      "lng": 174.83906062774415
+    },
+    {
       "distance": 0.217,
-      "elevation": 49,
-      "lat": -36.867591,
-      "lng": 174.842112
+      "elevation": 39,
+      "lat": -36.86665709144744,
+      "lng": 174.84016610450126
+    },
+    {
+      "distance": 0.325,
+      "elevation": 44,
+      "lat": -36.86715801884539,
+      "lng": 174.8412098387793
     },
     {
       "distance": 0.433,
-      "elevation": 52,
-      "lat": -36.867826,
-      "lng": 174.842809
+      "elevation": 49,
+      "lat": -36.86764229433584,
+      "lng": 174.84226413681733
+    },
+    {
+      "distance": 0.541,
+      "elevation": 55,
+      "lat": -36.86790483255899,
+      "lng": 174.8434270737608
     },
     {
       "distance": 0.65,
       "elevation": 60,
-      "lat": -36.868064,
-      "lng": 174.844675
+      "lat": -36.868058139069895,
+      "lng": 174.8446290483379
+    },
+    {
+      "distance": 0.758,
+      "elevation": 61,
+      "lat": -36.868386943393425,
+      "lng": 174.84535152824577
     },
     {
       "distance": 0.866,
       "elevation": 60,
-      "lat": -36.869694,
-      "lng": 174.845997
+      "lat": -36.86929257621863,
+      "lng": 174.8457987624401
+    },
+    {
+      "distance": 0.974,
+      "elevation": 60,
+      "lat": -36.86988132029593,
+      "lng": 174.8466255424384
     },
     {
       "distance": 1.083,
       "elevation": 58,
-      "lat": -36.870628,
-      "lng": 174.847181
+      "lat": -36.870619870752215,
+      "lng": 174.8471702841734
+    },
+    {
+      "distance": 1.191,
+      "elevation": 48,
+      "lat": -36.87140260474196,
+      "lng": 174.84745757775926
     },
     {
       "distance": 1.299,
       "elevation": 40,
-      "lat": -36.87245,
-      "lng": 174.849083
+      "lat": -36.87208008814613,
+      "lng": 174.84821621889054
+    },
+    {
+      "distance": 1.408,
+      "elevation": 40,
+      "lat": -36.87256009104951,
+      "lng": 174.8492731148114
     },
     {
       "distance": 1.516,
-      "elevation": 32,
-      "lat": -36.87326,
-      "lng": 174.850252
+      "elevation": 33,
+      "lat": -36.87320953635303,
+      "lng": 174.8501697373426
+    },
+    {
+      "distance": 1.624,
+      "elevation": 28,
+      "lat": -36.873903830343,
+      "lng": 174.85102161724805
     },
     {
       "distance": 1.732,
+      "elevation": 25,
+      "lat": -36.874694424741165,
+      "lng": 174.851727212285
+    },
+    {
+      "distance": 1.841,
       "elevation": 24,
-      "lat": -36.875248,
-      "lng": 174.852187
+      "lat": -36.875530221378504,
+      "lng": 174.8523446683358
     },
     {
       "distance": 1.949,
-      "elevation": 25,
-      "lat": -36.877226,
-      "lng": 174.852778
+      "elevation": 24,
+      "lat": -36.87646963500986,
+      "lng": 174.852577898376
+    },
+    {
+      "distance": 2.057,
+      "elevation": 26,
+      "lat": -36.87741237556925,
+      "lng": 174.85287085615548
     },
     {
       "distance": 2.166,
+      "elevation": 28,
+      "lat": -36.87837225904378,
+      "lng": 174.8528662630932
+    },
+    {
+      "distance": 2.274,
       "elevation": 29,
-      "lat": -36.87884,
-      "lng": 174.852899
+      "lat": -36.87934150200374,
+      "lng": 174.85282431936963
     },
     {
       "distance": 2.382,
       "elevation": 29,
-      "lat": -36.880333,
-      "lng": 174.852744
+      "lat": -36.88031321235664,
+      "lng": 174.8527456029594
+    },
+    {
+      "distance": 2.49,
+      "elevation": 28,
+      "lat": -36.87966580587432,
+      "lng": 174.85270443509546
     },
     {
       "distance": 2.599,
       "elevation": 28,
-      "lat": -36.878151,
-      "lng": 174.852844
+      "lat": -36.87869469133556,
+      "lng": 174.85279390762142
+    },
+    {
+      "distance": 2.707,
+      "elevation": 28,
+      "lat": -36.87774319326264,
+      "lng": 174.85267921157367
     },
     {
       "distance": 2.815,
       "elevation": 27,
+      "lat": -36.876816647748264,
+      "lng": 174.85230480879105
+    },
+    {
+      "distance": 2.923,
+      "elevation": 27,
+      "lat": -36.875890102233896,
+      "lng": 174.85193040600845
+    },
+    {
+      "distance": 3.032,
+      "elevation": 27,
+      "lat": -36.87496355671953,
+      "lng": 174.85155600322582
+    },
+    {
+      "distance": 3.14,
+      "elevation": 27,
       "lat": -36.874038,
       "lng": 174.851182
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 3.14,
+    "journeyKm": 3.14
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-07-20"
+  }
 }

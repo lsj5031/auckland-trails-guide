@@ -2,8 +2,8 @@
   "id": "omanawanui-track",
   "name": "Omanawanui Track",
   "description": "A steep but rewarding coastal track in the Waitākere Ranges heading south from Whatipu Beach to the trig station at the entrance to Āwhitu Peninsula. The track climbs through regenerating native bush to commanding views down the Manukau Harbour and across to the Tasman Sea with Puketītī (Paratutae Island) anchoring the foreground.",
-  "durationMinutes": 70,
-  "distanceKm": 5.93,
+  "durationMinutes": 35,
+  "distanceKm": 2.96,
   "familyBiking": false,
   "difficulty": "Moderate",
   "parking": {
@@ -472,94 +472,188 @@
       "lng": 174.507636
     },
     {
+      "distance": 0.102,
+      "elevation": 33,
+      "lat": -37.04010689121759,
+      "lng": 174.50856713809233
+    },
+    {
       "distance": 0.204,
       "elevation": 51,
-      "lat": -37.040469,
-      "lng": 174.509399
+      "lat": -37.040458925938005,
+      "lng": 174.50940145393818
     },
     {
-      "distance": 0.409,
-      "elevation": 148,
-      "lat": -37.040863,
-      "lng": 174.512262
+      "distance": 0.306,
+      "elevation": 73,
+      "lat": -37.04037575060596,
+      "lng": 174.51046914929577
     },
     {
-      "distance": 0.613,
+      "distance": 0.408,
+      "elevation": 113,
+      "lat": -37.04071350668549,
+      "lng": 174.51145028310933
+    },
+    {
+      "distance": 0.51,
+      "elevation": 159,
+      "lat": -37.04085400923392,
+      "lng": 174.51254287853854
+    },
+    {
+      "distance": 0.612,
+      "elevation": 174,
+      "lat": -37.04088168228602,
+      "lng": 174.51327224479957
+    },
+    {
+      "distance": 0.714,
       "elevation": 170,
-      "lat": -37.040764,
-      "lng": 174.513437
+      "lat": -37.040922641471866,
+      "lng": 174.51342719035858
     },
     {
-      "distance": 0.818,
-      "elevation": 162,
-      "lat": -37.04097,
-      "lng": 174.51254
+      "distance": 0.817,
+      "elevation": 167,
+      "lat": -37.04099186925566,
+      "lng": 174.5126927011185
     },
     {
-      "distance": 1.022,
-      "elevation": 123,
-      "lat": -37.041482,
-      "lng": 174.511551
+      "distance": 0.919,
+      "elevation": 145,
+      "lat": -37.04092405663566,
+      "lng": 174.51217159994366
     },
     {
-      "distance": 1.227,
+      "distance": 1.021,
+      "elevation": 128,
+      "lat": -37.041422545300506,
+      "lng": 174.51169457208917
+    },
+    {
+      "distance": 1.123,
+      "elevation": 100,
+      "lat": -37.04207429379923,
+      "lng": 174.5109897363024
+    },
+    {
+      "distance": 1.225,
+      "elevation": 112,
+      "lat": -37.041805603146706,
+      "lng": 174.51122773334944
+    },
+    {
+      "distance": 1.327,
       "elevation": 125,
-      "lat": -37.041412,
-      "lng": 174.51161
+      "lat": -37.041222700384495,
+      "lng": 174.51166782203143
     },
     {
-      "distance": 1.431,
-      "elevation": 99,
-      "lat": -37.041268,
-      "lng": 174.510665
-    },
-    {
-      "distance": 1.636,
-      "elevation": 91,
-      "lat": -37.040835,
-      "lng": 174.510486
-    },
-    {
-      "distance": 1.84,
-      "elevation": 65,
-      "lat": -37.0403,
-      "lng": 174.510215
-    },
-    {
-      "distance": 2.045,
-      "elevation": 49,
-      "lat": -37.040346,
-      "lng": 174.509324
-    },
-    {
-      "distance": 2.249,
-      "elevation": 54,
-      "lat": -37.040412,
-      "lng": 174.509549
-    },
-    {
-      "distance": 2.454,
-      "elevation": 94,
-      "lat": -37.04242,
-      "lng": 174.510758
-    },
-    {
-      "distance": 2.658,
-      "elevation": 82,
-      "lat": -37.043511,
-      "lng": 174.509231
-    },
-    {
-      "distance": 2.863,
-      "elevation": 87,
-      "lat": -37.042705,
-      "lng": 174.510096
-    },
-    {
-      "distance": 3.067,
+      "distance": 1.429,
       "elevation": 93,
-      "lat": -37.042466,
-      "lng": 174.510693
+      "lat": -37.040752739515895,
+      "lng": 174.5107779871761
+    },
+    {
+      "distance": 1.531,
+      "elevation": 96,
+      "lat": -37.04095237010853,
+      "lng": 174.51067439278248
+    },
+    {
+      "distance": 1.633,
+      "elevation": 94,
+      "lat": -37.04097629570523,
+      "lng": 174.51046096025476
+    },
+    {
+      "distance": 1.735,
+      "elevation": 104,
+      "lat": -37.0412415049441,
+      "lng": 174.51086143864453
+    },
+    {
+      "distance": 1.837,
+      "elevation": 111,
+      "lat": -37.04142148811182,
+      "lng": 174.51130720193993
+    },
+    {
+      "distance": 1.939,
+      "elevation": 82,
+      "lat": -37.04069677308959,
+      "lng": 174.51060141188756
+    },
+    {
+      "distance": 2.041,
+      "elevation": 58,
+      "lat": -37.040332242601934,
+      "lng": 174.50981391623122
+    },
+    {
+      "distance": 2.143,
+      "elevation": 41,
+      "lat": -37.040311798981776,
+      "lng": 174.50867972326154
+    },
+    {
+      "distance": 2.246,
+      "elevation": 42,
+      "lat": -37.04025826719211,
+      "lng": 174.50903349141055
+    },
+    {
+      "distance": 2.348,
+      "elevation": 61,
+      "lat": -37.04066804738355,
+      "lng": 174.5098558373219
+    },
+    {
+      "distance": 2.45,
+      "elevation": 77,
+      "lat": -37.04151705469014,
+      "lng": 174.51029303105548
+    },
+    {
+      "distance": 2.552,
+      "elevation": 93,
+      "lat": -37.04236606199673,
+      "lng": 174.51073022478906
+    },
+    {
+      "distance": 2.654,
+      "elevation": 90,
+      "lat": -37.04277748717222,
+      "lng": 174.51014625239924
+    },
+    {
+      "distance": 2.756,
+      "elevation": 83,
+      "lat": -37.043427876886746,
+      "lng": 174.50933471819818
+    },
+    {
+      "distance": 2.858,
+      "elevation": 85,
+      "lat": -37.043008602072966,
+      "lng": 174.50974879112522
+    },
+    {
+      "distance": 2.96,
+      "elevation": 93,
+      "lat": -37.04248592588906,
+      "lng": 174.5106619832859
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 2.96,
+    "journeyKm": 2.96
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-09-26"
+  }
 }

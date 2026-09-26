@@ -2,8 +2,8 @@
   "id": "st-heliers-achilles-point",
   "name": "St Heliers to Achilles Point Path",
   "description": "An easy coastal stroll along Cliff Road from St Heliers Beach to Achilles Point with spectacular views over St Heliers Bay, Rangitoto Island and Browns Island. The paved path is popular for walking, running, and family outings.",
-  "durationMinutes": 15,
-  "distanceKm": 1.52,
+  "durationMinutes": 10,
+  "distanceKm": 0.76,
   "familyBiking": true,
   "difficulty": "Easy",
   "parking": {
@@ -92,46 +92,188 @@
       "lng": 174.859945
     },
     {
-      "distance": 0.117,
+      "distance": 0.026,
+      "elevation": 5,
+      "lat": -36.84934768042483,
+      "lng": 174.86022003191275
+    },
+    {
+      "distance": 0.052,
+      "elevation": 5,
+      "lat": -36.849263360849655,
+      "lng": 174.86049506382548
+    },
+    {
+      "distance": 0.079,
+      "elevation": 6,
+      "lat": -36.84914056216843,
+      "lng": 174.8607407541403
+    },
+    {
+      "distance": 0.105,
+      "elevation": 7,
+      "lat": -36.848933393774395,
+      "lng": 174.86086535100893
+    },
+    {
+      "distance": 0.131,
+      "elevation": 9,
+      "lat": -36.84870638810782,
+      "lng": 174.86094453903215
+    },
+    {
+      "distance": 0.157,
+      "elevation": 10,
+      "lat": -36.848479382441255,
+      "lng": 174.86102372705537
+    },
+    {
+      "distance": 0.183,
       "elevation": 12,
-      "lat": -36.848212,
-      "lng": 174.861117
+      "lat": -36.84825237677468,
+      "lng": 174.86110291507862
     },
     {
-      "distance": 0.234,
+      "distance": 0.21,
+      "elevation": 13,
+      "lat": -36.84802782840394,
+      "lng": 174.86119224083498
+    },
+    {
+      "distance": 0.236,
+      "elevation": 14,
+      "lat": -36.847803811664065,
+      "lng": 174.86128375986894
+    },
+    {
+      "distance": 0.262,
+      "elevation": 15,
+      "lat": -36.847579794924194,
+      "lng": 174.86137527890293
+    },
+    {
+      "distance": 0.288,
+      "elevation": 15,
+      "lat": -36.84735577818432,
+      "lng": 174.86146679793688
+    },
+    {
+      "distance": 0.314,
       "elevation": 16,
-      "lat": -36.847228,
-      "lng": 174.861519
+      "lat": -36.84713565668846,
+      "lng": 174.86157089254928
     },
     {
-      "distance": 0.351,
+      "distance": 0.341,
+      "elevation": 16,
+      "lat": -36.846920706999306,
+      "lng": 174.8616916840517
+    },
+    {
+      "distance": 0.367,
+      "elevation": 17,
+      "lat": -36.84670575731015,
+      "lng": 174.8618124755541
+    },
+    {
+      "distance": 0.393,
+      "elevation": 17,
+      "lat": -36.846490807620995,
+      "lng": 174.86193326705651
+    },
+    {
+      "distance": 0.419,
+      "elevation": 17,
+      "lat": -36.846275857931836,
+      "lng": 174.86205405855895
+    },
+    {
+      "distance": 0.446,
+      "elevation": 17,
+      "lat": -36.846060908242684,
+      "lng": 174.86217485006136
+    },
+    {
+      "distance": 0.472,
       "elevation": 18,
-      "lat": -36.84563,
-      "lng": 174.862417
+      "lat": -36.845845958553525,
+      "lng": 174.86229564156378
     },
     {
-      "distance": 0.468,
+      "distance": 0.498,
+      "elevation": 18,
+      "lat": -36.84563100886437,
+      "lng": 174.8624164330662
+    },
+    {
+      "distance": 0.524,
       "elevation": 17,
-      "lat": -36.84517,
-      "lng": 174.862697
+      "lat": -36.84541911111285,
+      "lng": 174.8625453671487
     },
     {
-      "distance": 0.585,
+      "distance": 0.55,
       "elevation": 17,
-      "lat": -36.844846,
-      "lng": 174.862963
+      "lat": -36.845207227753114,
+      "lng": 174.86267433962854
     },
     {
-      "distance": 0.702,
-      "elevation": 22,
-      "lat": -36.844257,
-      "lng": 174.8641
+      "distance": 0.577,
+      "elevation": 17,
+      "lat": -36.84500763320474,
+      "lng": 174.86283030113438
     },
     {
-      "distance": 0.818,
+      "distance": 0.603,
+      "elevation": 17,
+      "lat": -36.844819099347816,
+      "lng": 174.86300377130098
+    },
+    {
+      "distance": 0.629,
+      "elevation": 19,
+      "lat": -36.84466917113977,
+      "lng": 174.86323100624128
+    },
+    {
+      "distance": 0.655,
+      "elevation": 20,
+      "lat": -36.84454684591292,
+      "lng": 174.8634823434702
+    },
+    {
+      "distance": 0.681,
+      "elevation": 21,
+      "lat": -36.84442762826842,
+      "lng": 174.86373639416857
+    },
+    {
+      "distance": 0.708,
+      "elevation": 21,
+      "lat": -36.84430841062391,
+      "lng": 174.86399044486694
+    },
+    {
+      "distance": 0.734,
+      "elevation": 25,
+      "lat": -36.84429492414923,
+      "lng": 174.8642417837153
+    },
+    {
+      "distance": 0.759,
       "elevation": 30,
       "lat": -36.844491,
       "lng": 174.864374
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 0.76,
+    "journeyKm": 0.76
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-09-26"
+  }
 }

@@ -3,7 +3,7 @@
   "name": "Henderson Creek Path",
   "description": "Henderson Creek Path is an Auckland Council AKL Paths there and back. Suggested start: 27 Marewa Street, Te Atatu South. Walking time is about 80 minutes. Cycling time is about 50 minutes. Path type: Shared. Council start marker: Henderson Creek Path.",
   "durationMinutes": 80,
-  "distanceKm": 8.6,
+  "distanceKm": 4.3,
   "familyBiking": true,
   "difficulty": "Easy",
   "parking": {
@@ -582,94 +582,190 @@
       "lng": 174.641426
     },
     {
+      "distance": 0.148,
+      "elevation": 2,
+      "lat": -36.85460581002601,
+      "lng": 174.64141298213642
+    },
+    {
       "distance": 0.297,
       "elevation": 2,
-      "lat": -36.856139,
-      "lng": 174.6408
+      "lat": -36.85585335640103,
+      "lng": 174.64091517887056
+    },
+    {
+      "distance": 0.445,
+      "elevation": 5,
+      "lat": -36.85707030541319,
+      "lng": 174.6405854341782
     },
     {
       "distance": 0.593,
       "elevation": 10,
-      "lat": -36.857676,
-      "lng": 174.639188
+      "lat": -36.857622787555265,
+      "lng": 174.63924987493573
+    },
+    {
+      "distance": 0.741,
+      "elevation": 18,
+      "lat": -36.85888835266868,
+      "lng": 174.63907587797544
     },
     {
       "distance": 0.89,
       "elevation": 20,
-      "lat": -36.860255,
-      "lng": 174.639019
+      "lat": -36.860191120070844,
+      "lng": 174.63902107280006
+    },
+    {
+      "distance": 1.038,
+      "elevation": 20,
+      "lat": -36.86146243260552,
+      "lng": 174.63920127452897
     },
     {
       "distance": 1.186,
       "elevation": 20,
-      "lat": -36.86261,
-      "lng": 174.638774
+      "lat": -36.86260011832537,
+      "lng": 174.63880140296325
+    },
+    {
+      "distance": 1.334,
+      "elevation": 20,
+      "lat": -36.86342998392047,
+      "lng": 174.63823607489422
     },
     {
       "distance": 1.483,
       "elevation": 20,
-      "lat": -36.864116,
-      "lng": 174.636751
+      "lat": -36.86405962240262,
+      "lng": 174.6368318286548
+    },
+    {
+      "distance": 1.631,
+      "elevation": 20,
+      "lat": -36.86515947168702,
+      "lng": 174.63675612922432
     },
     {
       "distance": 1.779,
       "elevation": 20,
-      "lat": -36.867043,
-      "lng": 174.637019
+      "lat": -36.8664779294794,
+      "lng": 174.63685654222533
+    },
+    {
+      "distance": 1.928,
+      "elevation": 20,
+      "lat": -36.86778747985996,
+      "lng": 174.63716551997246
     },
     {
       "distance": 2.076,
       "elevation": 20,
-      "lat": -36.869225,
-      "lng": 174.637104
+      "lat": -36.86911998266003,
+      "lng": 174.63712790049806
+    },
+    {
+      "distance": 2.224,
+      "elevation": 20,
+      "lat": -36.8698515462016,
+      "lng": 174.63666181981702
     },
     {
       "distance": 2.372,
       "elevation": 20,
-      "lat": -36.870854,
-      "lng": 174.635305
+      "lat": -36.870747639395056,
+      "lng": 174.63544132597661
+    },
+    {
+      "distance": 2.521,
+      "elevation": 20,
+      "lat": -36.87197767769772,
+      "lng": 174.63505741872248
     },
     {
       "distance": 2.669,
       "elevation": 20,
-      "lat": -36.873453,
-      "lng": 174.635464
+      "lat": -36.87323732186182,
+      "lng": 174.63549600385278
+    },
+    {
+      "distance": 2.817,
+      "elevation": 20,
+      "lat": -36.87395319829989,
+      "lng": 174.635063
     },
     {
       "distance": 2.966,
       "elevation": 20,
-      "lat": -36.875389,
-      "lng": 174.635911
+      "lat": -36.87507984944458,
+      "lng": 174.63578645649054
+    },
+    {
+      "distance": 3.114,
+      "elevation": 20,
+      "lat": -36.87505364941598,
+      "lng": 174.63516858860532
     },
     {
       "distance": 3.262,
       "elevation": 20,
-      "lat": -36.874161,
-      "lng": 174.633716
+      "lat": -36.874042796530695,
+      "lng": 174.63421364653885
+    },
+    {
+      "distance": 3.41,
+      "elevation": 20,
+      "lat": -36.87367309965379,
+      "lng": 174.63341495836062
     },
     {
       "distance": 3.559,
       "elevation": 20,
-      "lat": -36.874825,
-      "lng": 174.633481
+      "lat": -36.874758239725345,
+      "lng": 174.63315053664047
+    },
+    {
+      "distance": 3.707,
+      "elevation": 20,
+      "lat": -36.87583173328221,
+      "lng": 174.63330173101946
     },
     {
       "distance": 3.855,
       "elevation": 20,
-      "lat": -36.876905,
-      "lng": 174.632457
+      "lat": -36.87687442786275,
+      "lng": 174.63248271129532
+    },
+    {
+      "distance": 4.003,
+      "elevation": 20,
+      "lat": -36.87717606381326,
+      "lng": 174.63089984750863
     },
     {
       "distance": 4.152,
       "elevation": 20,
-      "lat": -36.87819,
-      "lng": 174.630677
+      "lat": -36.878170203014996,
+      "lng": 174.63070782889267
     },
     {
-      "distance": 4.448,
+      "distance": 4.298,
       "elevation": 20,
       "lat": -36.877996,
       "lng": 174.629468
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 4.3,
+    "journeyKm": 4.3
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-05-22",
+    "gapSamples": 2,
+    "gapNote": "no-data cells (water/coverage) filled from nearest valid sample"
+  }
 }

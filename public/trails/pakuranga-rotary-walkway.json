@@ -2,8 +2,8 @@
   "id": "pakuranga-rotary-walkway",
   "name": "Pakuranga Rotary Walkway",
   "description": "An easy, flat, and fully paved shared pathway that runs along the Tāmaki River in East Auckland. Popular for walking, running, and family biking, it offers beautiful river views, boardwalk sections, and local parks.",
-  "durationMinutes": 140,
-  "distanceKm": 13.78,
+  "durationMinutes": 70,
+  "distanceKm": 6.89,
   "familyBiking": true,
   "difficulty": "Easy",
   "parking": {
@@ -951,94 +951,190 @@
       "lng": 174.860061
     },
     {
+      "distance": 0.238,
+      "elevation": 1,
+      "lat": -36.907666658590124,
+      "lng": 174.86161268193703
+    },
+    {
       "distance": 0.475,
       "elevation": 1,
-      "lat": -36.907388,
-      "lng": 174.863716
+      "lat": -36.90736192608212,
+      "lng": 174.86361530073094
+    },
+    {
+      "distance": 0.713,
+      "elevation": 1,
+      "lat": -36.90743286913137,
+      "lng": 174.8659489677082
     },
     {
       "distance": 0.95,
       "elevation": 1,
-      "lat": -36.908675,
-      "lng": 174.868602
+      "lat": -36.90852406031922,
+      "lng": 174.86823038994942
+    },
+    {
+      "distance": 1.188,
+      "elevation": 1,
+      "lat": -36.91012478993291,
+      "lng": 174.8693514692953
     },
     {
       "distance": 1.426,
-      "elevation": 2,
-      "lat": -36.909913,
-      "lng": 174.869921
+      "elevation": 4,
+      "lat": -36.909989420165964,
+      "lng": 174.86996039183813
+    },
+    {
+      "distance": 1.663,
+      "elevation": 3,
+      "lat": -36.90812430661769,
+      "lng": 174.86957302795935
     },
     {
       "distance": 1.901,
       "elevation": 2,
-      "lat": -36.906679,
-      "lng": 174.871645
+      "lat": -36.90681965209172,
+      "lng": 174.87144046608176
+    },
+    {
+      "distance": 2.138,
+      "elevation": 3,
+      "lat": -36.905737465107585,
+      "lng": 174.87360205515887
     },
     {
       "distance": 2.376,
-      "elevation": 4,
-      "lat": -36.905197,
-      "lng": 174.876072
+      "elevation": 5,
+      "lat": -36.90539920528571,
+      "lng": 174.8760651289466
+    },
+    {
+      "distance": 2.613,
+      "elevation": 3,
+      "lat": -36.903326469684714,
+      "lng": 174.87625194987874
     },
     {
       "distance": 2.851,
       "elevation": 3,
-      "lat": -36.901488,
-      "lng": 174.877725
+      "lat": -36.90157397976816,
+      "lng": 174.8774098779789
+    },
+    {
+      "distance": 3.089,
+      "elevation": 3,
+      "lat": -36.90001743475067,
+      "lng": 174.87866897697083
     },
     {
       "distance": 3.326,
-      "elevation": 1,
-      "lat": -36.898219,
-      "lng": 174.877775
+      "elevation": 2,
+      "lat": -36.89817256611352,
+      "lng": 174.87789796381048
+    },
+    {
+      "distance": 3.564,
+      "elevation": 2,
+      "lat": -36.89656416324954,
+      "lng": 174.87794177576978
     },
     {
       "distance": 3.801,
-      "elevation": 2,
-      "lat": -36.895485,
-      "lng": 174.879788
+      "elevation": 3,
+      "lat": -36.89566912943277,
+      "lng": 174.8797503126892
+    },
+    {
+      "distance": 4.039,
+      "elevation": 3,
+      "lat": -36.893921638300135,
+      "lng": 174.88036520365017
     },
     {
       "distance": 4.277,
       "elevation": 2,
-      "lat": -36.892122,
-      "lng": 174.879456
+      "lat": -36.89220056834055,
+      "lng": 174.87943181568266
+    },
+    {
+      "distance": 4.514,
+      "elevation": 2,
+      "lat": -36.89173575691724,
+      "lng": 174.8816372277638
     },
     {
       "distance": 4.752,
       "elevation": 2,
-      "lat": -36.891567,
-      "lng": 174.884827
+      "lat": -36.89157999006976,
+      "lng": 174.8842859136327
+    },
+    {
+      "distance": 4.989,
+      "elevation": 2,
+      "lat": -36.89161995517839,
+      "lng": 174.88682951335687
     },
     {
       "distance": 5.227,
       "elevation": 3,
-      "lat": -36.892336,
-      "lng": 174.889641
+      "lat": -36.89232765383839,
+      "lng": 174.88926885938258
+    },
+    {
+      "distance": 5.464,
+      "elevation": 3,
+      "lat": -36.893182136143345,
+      "lng": 174.8903288818438
     },
     {
       "distance": 5.702,
       "elevation": 2,
-      "lat": -36.893437,
-      "lng": 174.89252
+      "lat": -36.893398074668404,
+      "lng": 174.89246268662833
+    },
+    {
+      "distance": 5.94,
+      "elevation": 3,
+      "lat": -36.89393028570411,
+      "lng": 174.8943029810202
     },
     {
       "distance": 6.177,
       "elevation": 3,
-      "lat": -36.893137,
-      "lng": 174.896661
+      "lat": -36.893195457671744,
+      "lng": 174.89655065293422
+    },
+    {
+      "distance": 6.415,
+      "elevation": 2,
+      "lat": -36.892238060141956,
+      "lng": 174.89559733078076
     },
     {
       "distance": 6.652,
-      "elevation": 16,
-      "lat": -36.889862,
-      "lng": 174.894137
+      "elevation": 11,
+      "lat": -36.890401874536096,
+      "lng": 174.89441836318414
     },
     {
-      "distance": 7.128,
+      "distance": 6.89,
       "elevation": 22,
       "lat": -36.888338,
       "lng": 174.893908
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 6.89,
+    "journeyKm": 6.89
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-07-19",
+    "gapSamples": 51,
+    "gapNote": "no-data cells (water/coverage) filled from nearest valid sample"
+  }
 }

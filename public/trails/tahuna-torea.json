@@ -3,7 +3,7 @@
   "name": "Glendowie Park to Tahuna Torea Path",
   "description": "Glendowie Park to Tahuna Torea Path is an Auckland Council AKL Paths there and back. Suggested start: 194 Riddell Road, Glendowie. Walking time is about 40 minutes. Path type: Walking. Council start marker: Glendowie Park to Tahuna Torea Path.",
   "durationMinutes": 40,
-  "distanceKm": 2.69,
+  "distanceKm": 1.34,
   "familyBiking": false,
   "difficulty": "Easy",
   "parking": {
@@ -247,94 +247,188 @@
       "lng": 174.878235
     },
     {
-      "distance": 0.093,
+      "distance": 0.046,
       "elevation": 8,
-      "lat": -36.863561,
-      "lng": 174.878248
+      "lat": -36.86305968693544,
+      "lng": 174.8783092556202
     },
     {
-      "distance": 0.186,
+      "distance": 0.092,
+      "elevation": 8,
+      "lat": -36.86347029953564,
+      "lng": 174.87824343964147
+    },
+    {
+      "distance": 0.139,
+      "elevation": 8,
+      "lat": -36.86382752173944,
+      "lng": 174.87847997262506
+    },
+    {
+      "distance": 0.185,
       "elevation": 9,
-      "lat": -36.864283,
-      "lng": 174.878792
+      "lat": -36.8641980849115,
+      "lng": 174.87870601003698
     },
     {
-      "distance": 0.278,
-      "elevation": 4,
-      "lat": -36.86468,
-      "lng": 174.879814
+      "distance": 0.231,
+      "elevation": 9,
+      "lat": -36.86446303475447,
+      "lng": 174.879095265632
     },
     {
-      "distance": 0.371,
-      "elevation": 8,
-      "lat": -36.865294,
-      "lng": 174.879977
+      "distance": 0.277,
+      "elevation": 6,
+      "lat": -36.864592670054975,
+      "lng": 174.87958874400928
     },
     {
-      "distance": 0.464,
+      "distance": 0.323,
       "elevation": 5,
-      "lat": -36.865821,
-      "lng": 174.880732
+      "lat": -36.86488121411892,
+      "lng": 174.8797183408287
     },
     {
-      "distance": 0.557,
+      "distance": 0.37,
+      "elevation": 8,
+      "lat": -36.86523775564641,
+      "lng": 174.8798861437365
+    },
+    {
+      "distance": 0.416,
+      "elevation": 5,
+      "lat": -36.865436397283034,
+      "lng": 174.88033692542686
+    },
+    {
+      "distance": 0.462,
+      "elevation": 5,
+      "lat": -36.86575743966261,
+      "lng": 174.88066670905937
+    },
+    {
+      "distance": 0.508,
+      "elevation": 6,
+      "lat": -36.8661389119262,
+      "lng": 174.88084103778368
+    },
+    {
+      "distance": 0.554,
+      "elevation": 5,
+      "lat": -36.86649296401065,
+      "lng": 174.8811098049398
+    },
+    {
+      "distance": 0.601,
       "elevation": 4,
-      "lat": -36.866654,
-      "lng": 174.881336
+      "lat": -36.86680598895102,
+      "lng": 174.88144009168855
     },
     {
-      "distance": 0.649,
+      "distance": 0.647,
+      "elevation": 6,
+      "lat": -36.86718433021073,
+      "lng": 174.88164031157055
+    },
+    {
+      "distance": 0.693,
+      "elevation": 8,
+      "lat": -36.86759345631724,
+      "lng": 174.8817312797906
+    },
+    {
+      "distance": 0.739,
       "elevation": 11,
-      "lat": -36.867943,
-      "lng": 174.881809
+      "lat": -36.86798814429025,
+      "lng": 174.88175862158914
     },
     {
-      "distance": 0.742,
-      "elevation": 11,
-      "lat": -36.868012,
-      "lng": 174.881732
+      "distance": 0.786,
+      "elevation": 12,
+      "lat": -36.86832578544911,
+      "lng": 174.8818918041855
     },
     {
-      "distance": 0.835,
+      "distance": 0.832,
+      "elevation": 16,
+      "lat": -36.86863717509627,
+      "lng": 174.8815808844564
+    },
+    {
+      "distance": 0.878,
       "elevation": 17,
-      "lat": -36.868791,
-      "lng": 174.8815
+      "lat": -36.869018460266865,
+      "lng": 174.88162560556904
     },
     {
-      "distance": 0.928,
-      "elevation": 13,
-      "lat": -36.869275,
-      "lng": 174.88196
+      "distance": 0.924,
+      "elevation": 14,
+      "lat": -36.86929208958547,
+      "lng": 174.88191367822887
     },
     {
-      "distance": 1.02,
+      "distance": 0.97,
+      "elevation": 11,
+      "lat": -36.869576782062985,
+      "lng": 174.88215718719306
+    },
+    {
+      "distance": 1.017,
       "elevation": 10,
-      "lat": -36.869959,
-      "lng": 174.882307
+      "lat": -36.86990872800134,
+      "lng": 174.88234316056042
     },
     {
-      "distance": 1.113,
+      "distance": 1.063,
+      "elevation": 13,
+      "lat": -36.87030817210738,
+      "lng": 174.88228265133557
+    },
+    {
+      "distance": 1.109,
+      "elevation": 17,
+      "lat": -36.87066734841091,
+      "lng": 174.88211698902808
+    },
+    {
+      "distance": 1.155,
       "elevation": 19,
-      "lat": -36.870993,
-      "lng": 174.88206
+      "lat": -36.87107823228826,
+      "lng": 174.88208000117697
     },
     {
-      "distance": 1.206,
-      "elevation": 9,
-      "lat": -36.871991,
-      "lng": 174.882007
+      "distance": 1.201,
+      "elevation": 15,
+      "lat": -36.87148678772891,
+      "lng": 174.8821211154578
     },
     {
-      "distance": 1.299,
+      "distance": 1.248,
+      "elevation": 10,
+      "lat": -36.871895688296654,
+      "lng": 174.88202857134857
+    },
+    {
+      "distance": 1.294,
+      "elevation": 7,
+      "lat": -36.87227254078295,
+      "lng": 174.88187092602908
+    },
+    {
+      "distance": 1.34,
       "elevation": 4,
-      "lat": -36.872623,
-      "lng": 174.8819
-    },
-    {
-      "distance": 1.391,
-      "elevation": 4,
-      "lat": -36.872719,
-      "lng": 174.881844
+      "lat": -36.87268128467917,
+      "lng": 174.88186600060382
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 1.34,
+    "journeyKm": 1.34
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-05-22"
+  }
 }

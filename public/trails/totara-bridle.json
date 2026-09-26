@@ -3,7 +3,7 @@
   "name": "Tōtara Bridle Path",
   "description": "Tōtara Bridle Path is an Auckland Council AKL Paths there and back. Suggested start: 12 Dawood Place, The Gardens, Auckland. Walking time is about 60 minutes. Cycling time is about 30 minutes. Path type: Shared. Council start marker: Totara Bridle Path.",
   "durationMinutes": 60,
-  "distanceKm": 2.97,
+  "distanceKm": 1.49,
   "familyBiking": true,
   "difficulty": "Moderate",
   "parking": {
@@ -222,94 +222,188 @@
       "lng": 174.922973
     },
     {
-      "distance": 0.102,
+      "distance": 0.051,
+      "elevation": 72,
+      "lat": -37.001547887882595,
+      "lng": 174.92311540656883
+    },
+    {
+      "distance": 0.103,
+      "elevation": 67,
+      "lat": -37.00139368958686,
+      "lng": 174.9227578082209
+    },
+    {
+      "distance": 0.154,
       "elevation": 66,
-      "lat": -37.001437,
-      "lng": 174.922669
+      "lat": -37.00171792121483,
+      "lng": 174.92235050701777
     },
     {
-      "distance": 0.205,
+      "distance": 0.206,
       "elevation": 66,
-      "lat": -37.002379,
-      "lng": 174.921505
+      "lat": -37.0020793528798,
+      "lng": 174.9219963827373
     },
     {
-      "distance": 0.307,
-      "elevation": 63,
-      "lat": -37.002374,
-      "lng": 174.920771
+      "distance": 0.257,
+      "elevation": 66,
+      "lat": -37.002359773383034,
+      "lng": 174.92153652917892
     },
     {
-      "distance": 0.41,
+      "distance": 0.308,
+      "elevation": 64,
+      "lat": -37.00237532904006,
+      "lng": 174.92096610308116
+    },
+    {
+      "distance": 0.36,
+      "elevation": 62,
+      "lat": -37.002259953625156,
+      "lng": 174.9204151065388
+    },
+    {
+      "distance": 0.411,
       "elevation": 61,
-      "lat": -37.002189,
-      "lng": 174.919859
+      "lat": -37.00218918789994,
+      "lng": 174.9198576147842
     },
     {
-      "distance": 0.512,
+      "distance": 0.462,
+      "elevation": 61,
+      "lat": -37.00237887578524,
+      "lng": 174.91936041726552
+    },
+    {
+      "distance": 0.514,
       "elevation": 60,
-      "lat": -37.002629,
-      "lng": 174.918479
+      "lat": -37.00260985705054,
+      "lng": 174.9188792616706
     },
     {
-      "distance": 0.614,
+      "distance": 0.565,
+      "elevation": 60,
+      "lat": -37.00262078855326,
+      "lng": 174.91830168842128
+    },
+    {
+      "distance": 0.617,
       "elevation": 59,
-      "lat": -37.00257,
-      "lng": 174.917205
+      "lat": -37.002594038594204,
+      "lng": 174.91772407066128
     },
     {
-      "distance": 0.717,
+      "distance": 0.668,
+      "elevation": 59,
+      "lat": -37.00258306450723,
+      "lng": 174.91714868237844
+    },
+    {
+      "distance": 0.719,
       "elevation": 58,
-      "lat": -37.002747,
-      "lng": 174.916442
+      "lat": -37.00271195716923,
+      "lng": 174.91659306033827
     },
     {
-      "distance": 0.819,
+      "distance": 0.771,
+      "elevation": 56,
+      "lat": -37.00274298206562,
+      "lng": 174.91602146386757
+    },
+    {
+      "distance": 0.822,
+      "elevation": 54,
+      "lat": -37.00257353079402,
+      "lng": 174.91549178969157
+    },
+    {
+      "distance": 0.873,
       "elevation": 53,
-      "lat": -37.002519,
-      "lng": 174.915378
+      "lat": -37.00251209330319,
+      "lng": 174.91497684005168
     },
     {
-      "distance": 0.922,
+      "distance": 0.925,
       "elevation": 55,
-      "lat": -37.002814,
-      "lng": 174.914508
+      "lat": -37.00280088368396,
+      "lng": 174.9145261678702
     },
     {
-      "distance": 1.024,
-      "elevation": 60,
-      "lat": -37.003885,
-      "lng": 174.914202
-    },
-    {
-      "distance": 1.127,
+      "distance": 0.976,
       "elevation": 58,
-      "lat": -37.0034,
-      "lng": 174.913705
+      "lat": -37.00323566572622,
+      "lng": 174.91441317501764
     },
     {
-      "distance": 1.229,
+      "distance": 1.028,
+      "elevation": 60,
+      "lat": -37.00368551290353,
+      "lng": 174.91430996613465
+    },
+    {
+      "distance": 1.079,
+      "elevation": 59,
+      "lat": -37.00395101721889,
+      "lng": 174.91393822921148
+    },
+    {
+      "distance": 1.13,
+      "elevation": 58,
+      "lat": -37.003528417074726,
+      "lng": 174.9137990668284
+    },
+    {
+      "distance": 1.182,
       "elevation": 57,
-      "lat": -37.002094,
-      "lng": 174.913384
+      "lat": -37.00309725019348,
+      "lng": 174.9137809507913
     },
     {
-      "distance": 1.331,
+      "distance": 1.233,
+      "elevation": 57,
+      "lat": -37.00265069803841,
+      "lng": 174.91363992645933
+    },
+    {
+      "distance": 1.284,
+      "elevation": 57,
+      "lat": -37.002216942135384,
+      "lng": 174.9134405192317
+    },
+    {
+      "distance": 1.336,
       "elevation": 58,
-      "lat": -37.001811,
-      "lng": 174.913202
+      "lat": -37.00180865912228,
+      "lng": 174.91320014450113
     },
     {
-      "distance": 1.434,
+      "distance": 1.387,
+      "elevation": 59,
+      "lat": -37.00141730971604,
+      "lng": 174.91289285456986
+    },
+    {
+      "distance": 1.439,
       "elevation": 60,
-      "lat": -37.001067,
-      "lng": 174.912599
+      "lat": -37.00107567035929,
+      "lng": 174.91255851383076
     },
     {
-      "distance": 1.536,
+      "distance": 1.486,
       "elevation": 59,
       "lat": -37.001185,
       "lng": 174.912048
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 1.49,
+    "journeyKm": 1.49
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-05-22"
+  }
 }

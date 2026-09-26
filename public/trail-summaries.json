@@ -15,7 +15,7 @@
         "lat": -36.946204
       }
     },
-    "version": "9821ef8dd743"
+    "version": "ace53ac589c6"
   },
   {
     "id": "auckland-domain",
@@ -33,14 +33,14 @@
         "lat": -36.861022
       }
     },
-    "version": "b0fc07ce9413"
+    "version": "be0e9728bf15"
   },
   {
     "id": "comans-mercer-bay-loop",
     "name": "Comans Track and Mercer Bay Loop",
     "description": "A moderately challenging loop in the Waitākere Ranges combining the historic Comans Track with the stunning Mercer Bay Loop. The route traverses regenerating bush, kauri groves, and a section of the famous Piha coastline with the iconic Lion Rock dominating the view.",
-    "durationMinutes": 85,
-    "distanceKm": 7.09,
+    "durationMinutes": 40,
+    "distanceKm": 3.54,
     "familyBiking": false,
     "difficulty": "Moderate",
     "parking": {
@@ -51,7 +51,7 @@
         "lat": -36.970077
       }
     },
-    "version": "4b9960e7bf6e"
+    "version": "e8132f7a3bca"
   },
   {
     "id": "cornwall-park-loop",
@@ -69,7 +69,7 @@
         "lat": -36.896936
       }
     },
-    "version": "edd9b12e6b7b"
+    "version": "a9eaddd6f7b1"
   },
   {
     "id": "cossey-massey-loop",
@@ -87,7 +87,7 @@
         "lat": -37.066913
       }
     },
-    "version": "bf5a3954fae3"
+    "version": "28d4b1733736"
   },
   {
     "id": "devonport-waterfront",
@@ -105,7 +105,7 @@
         "lat": -36.832444
       }
     },
-    "version": "652e306c1cb0"
+    "version": "d0ed5f1dc799"
   },
   {
     "id": "duder-farm-loop",
@@ -123,14 +123,14 @@
         "lat": -36.913105
       }
     },
-    "version": "68c37f5abe37"
+    "version": "77284a25082b"
   },
   {
     "id": "henderson-creek",
     "name": "Henderson Creek Path",
     "description": "Henderson Creek Path is an Auckland Council AKL Paths there and back. Suggested start: 27 Marewa Street, Te Atatu South. Walking time is about 80 minutes. Cycling time is about 50 minutes. Path type: Shared. Council start marker: Henderson Creek Path.",
     "durationMinutes": 80,
-    "distanceKm": 8.6,
+    "distanceKm": 4.3,
     "familyBiking": true,
     "difficulty": "Easy",
     "parking": {
@@ -141,7 +141,7 @@
         "lat": -36.853324
       }
     },
-    "version": "98270c071f21"
+    "version": "d2a544c52cc9"
   },
   {
     "id": "hobsonville-point-coastal",
@@ -159,14 +159,14 @@
         "lat": -36.78851
       }
     },
-    "version": "decca5a15182"
+    "version": "7ab940906ccd"
   },
   {
     "id": "karamatura-mount-donald-mclean",
     "name": "Karamatura Track to Mount Donald McLean",
     "description": "A challenging out-and-back through the lush Karamatura Valley in the southern Waitākere Ranges. The track climbs steadily through mixed podocarp forest alongside the Karamatura Stream before ascending the Donald McLean Track to the trig station on Mount Donald McLean.",
-    "durationMinutes": 115,
-    "distanceKm": 7.69,
+    "durationMinutes": 60,
+    "distanceKm": 3.85,
     "familyBiking": false,
     "difficulty": "Hard",
     "parking": {
@@ -177,7 +177,7 @@
         "lat": -37.0054
       }
     },
-    "version": "3b182322bffb"
+    "version": "b60a24a1e7f2"
   },
   {
     "id": "kitekite-falls",
@@ -195,7 +195,7 @@
         "lat": -36.952304
       }
     },
-    "version": "0b1df0772926"
+    "version": "42ddaaaf1b79"
   },
   {
     "id": "long-bay-coastal",
@@ -213,7 +213,7 @@
         "lat": -36.682205
       }
     },
-    "version": "a201bef24734"
+    "version": "64c2c82d8b62"
   },
   {
     "id": "mangere-lagoon",
@@ -231,14 +231,14 @@
         "lat": -36.959827
       }
     },
-    "version": "ce962f7daf81"
+    "version": "3d7ce06ebf69"
   },
   {
     "id": "mangere-mountain",
     "name": "Māngere Mountain Track",
     "description": "Māngere Mountain Track is a loop walk to the summit of Māngere Mountain (Maungataketake), one of Auckland's best-preserved volcanic cones. Panoramic views of the Manukau Harbour, Onehunga, and the Waitākere Ranges. Walking time is about 35 minutes. Path type: Walking.",
     "durationMinutes": 35,
-    "distanceKm": 2.65,
+    "distanceKm": 1.32,
     "familyBiking": false,
     "difficulty": "Moderate",
     "parking": {
@@ -249,14 +249,14 @@
         "lat": -36.9445
       }
     },
-    "version": "f4402c2cde20"
+    "version": "d0b1a5fbde1f"
   },
   {
     "id": "maraetai-beach",
     "name": "Maraetai Beach Path",
     "description": "Maraetai Beach Path is an Auckland Council AKL Paths there and back. Suggested start: 194 Maraetai Drive, Maraetai. Walking time is about 60 minutes. Path type: Walking. Council start marker: Maraetai Beach Path.",
     "durationMinutes": 60,
-    "distanceKm": 3,
+    "distanceKm": 1.5,
     "familyBiking": false,
     "difficulty": "Easy",
     "parking": {
@@ -267,7 +267,7 @@
         "lat": -36.879899
       }
     },
-    "version": "1cae5cf1fae7"
+    "version": "de9ac73706a3"
   },
   {
     "id": "mercer-bay-loop",
@@ -285,7 +285,7 @@
         "lat": -36.970194
       }
     },
-    "version": "96b654030570"
+    "version": "01261b565ff4"
   },
   {
     "id": "milford-takapuna-coastal",
@@ -303,7 +303,7 @@
         "lat": -36.764
       }
     },
-    "version": "756432aedca1"
+    "version": "38e3aba7b627"
   },
   {
     "id": "monte-cecilia-park",
@@ -321,7 +321,7 @@
         "lat": -36.8877
       }
     },
-    "version": "cea4dbcd92c6"
+    "version": "c951662dc9cd"
   },
   {
     "id": "mt-eden-summit",
@@ -339,14 +339,14 @@
         "lat": -36.873295
       }
     },
-    "version": "f3cc67beed7e"
+    "version": "8c06b7031bf1"
   },
   {
     "id": "mt-victoria",
     "name": "Takarunga / Mt Victoria Path",
     "description": "Takarunga / Mt Victoria Path is an Auckland Council AKL Paths there and back. Suggested start: 29 King Edward Parade, Devonport. Walking time is about 40 minutes. Path type: Walking. Council start marker: Takarunga / Mt Victoria Path.",
     "durationMinutes": 40,
-    "distanceKm": 3.2,
+    "distanceKm": 1.6,
     "familyBiking": false,
     "difficulty": "Easy",
     "parking": {
@@ -357,14 +357,14 @@
         "lat": -36.829994
       }
     },
-    "version": "38f93b17858f"
+    "version": "d0b07ba211f9"
   },
   {
     "id": "muriwai-gannet",
     "name": "Maukatia Gannet Path",
     "description": "Maukatia Gannet Path is an Auckland Council AKL Paths loop. Suggested start: 1 Waitea Road, Waitakere, Muriwai. Walking time is about 25 minutes. Path type: Walking. Council start marker: Maukatia Gannet Path.",
     "durationMinutes": 25,
-    "distanceKm": 1.84,
+    "distanceKm": 0.92,
     "familyBiking": false,
     "difficulty": "Easy",
     "parking": {
@@ -375,14 +375,14 @@
         "lat": -36.830371
       }
     },
-    "version": "dd517fdb6287"
+    "version": "c3d312a0465b"
   },
   {
     "id": "north-head",
     "name": "Maungauika / North Head Path",
     "description": "Maungauika / North Head Path is an Auckland Council AKL Paths there and back. Suggested start: 2 Cheltenham Road, Devonport. Walking time is about 40 minutes. Path type: Walking. Council start marker: Maungauika / North Head Path.",
     "durationMinutes": 40,
-    "distanceKm": 2.15,
+    "distanceKm": 1.08,
     "familyBiking": false,
     "difficulty": "Moderate",
     "parking": {
@@ -393,7 +393,7 @@
         "lat": -36.827926
       }
     },
-    "version": "321915a464c3"
+    "version": "e2ab9d638050"
   },
   {
     "id": "omana-perimeter",
@@ -411,14 +411,14 @@
         "lat": -36.878537
       }
     },
-    "version": "ac14e2640a1e"
+    "version": "e9f59332a6f8"
   },
   {
     "id": "omanawanui-track",
     "name": "Omanawanui Track",
     "description": "A steep but rewarding coastal track in the Waitākere Ranges heading south from Whatipu Beach to the trig station at the entrance to Āwhitu Peninsula. The track climbs through regenerating native bush to commanding views down the Manukau Harbour and across to the Tasman Sea with Puketītī (Paratutae Island) anchoring the foreground.",
-    "durationMinutes": 70,
-    "distanceKm": 5.93,
+    "durationMinutes": 35,
+    "distanceKm": 2.96,
     "familyBiking": false,
     "difficulty": "Moderate",
     "parking": {
@@ -429,7 +429,7 @@
         "lat": -37.039491
       }
     },
-    "version": "022cc89734ff"
+    "version": "a15f482ef3de"
   },
   {
     "id": "onepoto-domain",
@@ -447,14 +447,14 @@
         "lat": -36.808515
       }
     },
-    "version": "245c55341a3c"
+    "version": "56b62e01c106"
   },
   {
     "id": "opanuku-stream",
     "name": "Opanuku Stream Path",
     "description": "Opanuku Stream Path is an Auckland Council AKL Paths there and back. Suggested start: 25 Mt Lebanon Lane, Henderson. Walking time is about 80 minutes. Cycling time is about 40 minutes. Path type: Shared. Council start marker: Opanuku Stream Path.",
     "durationMinutes": 80,
-    "distanceKm": 6.26,
+    "distanceKm": 3.13,
     "familyBiking": true,
     "difficulty": "Easy",
     "parking": {
@@ -465,7 +465,7 @@
         "lat": -36.876875
       }
     },
-    "version": "f9ef22f18cf6"
+    "version": "c4f16ac0a04e"
   },
   {
     "id": "orakei-basin",
@@ -483,7 +483,7 @@
         "lat": -36.866223
       }
     },
-    "version": "cc0311e99246"
+    "version": "6083d7b82fd2"
   },
   {
     "id": "orewa-estuary",
@@ -501,7 +501,7 @@
         "lat": -36.599077
       }
     },
-    "version": "543e3a35b6df"
+    "version": "7a38f28e1322"
   },
   {
     "id": "otuataua-stonefields",
@@ -519,7 +519,7 @@
         "lat": -36.947
       }
     },
-    "version": "4fdeabbd4af3"
+    "version": "a008b7fcd982"
   },
   {
     "id": "owairaka-summit",
@@ -537,14 +537,14 @@
         "lat": -36.8803
       }
     },
-    "version": "09b40b1244d0"
+    "version": "8e0b02b49618"
   },
   {
     "id": "pakuranga-rotary-walkway",
     "name": "Pakuranga Rotary Walkway",
     "description": "An easy, flat, and fully paved shared pathway that runs along the Tāmaki River in East Auckland. Popular for walking, running, and family biking, it offers beautiful river views, boardwalk sections, and local parks.",
-    "durationMinutes": 140,
-    "distanceKm": 13.78,
+    "durationMinutes": 70,
+    "distanceKm": 6.89,
     "familyBiking": true,
     "difficulty": "Easy",
     "parking": {
@@ -555,7 +555,7 @@
         "lat": -36.908017
       }
     },
-    "version": "ad20a1645355"
+    "version": "3d410ab687eb"
   },
   {
     "id": "parnell-judges-bay",
@@ -573,14 +573,14 @@
         "lat": -36.851549
       }
     },
-    "version": "6d11816554d8"
+    "version": "4c0a9edf09b8"
   },
   {
     "id": "rangitoto-summit",
     "name": "Rangitoto Island Summit Track",
     "description": "Rangitoto Island Summit Track is a return walk to the summit of Rangitoto, Auckland's youngest and largest volcanic cone. Pass through the world's largest pōhutukawa forest and across dramatic lava fields to the 260m summit crater. Walking time is about 2 hours return (includes lava caves detour). Path type: Walking.",
-    "durationMinutes": 75,
-    "distanceKm": 6.21,
+    "durationMinutes": 35,
+    "distanceKm": 3.1,
     "familyBiking": false,
     "difficulty": "Moderate",
     "parking": {
@@ -591,7 +591,7 @@
         "lat": -36.785
       }
     },
-    "version": "8bef1bfcbe82"
+    "version": "ad07615d5e24"
   },
   {
     "id": "shakespear-heritage",
@@ -609,14 +609,14 @@
         "lat": -36.606731
       }
     },
-    "version": "d7c24238e637"
+    "version": "340278a30179"
   },
   {
     "id": "slip-pipeline-beveridge-loop",
     "name": "Slip Track, Pipeline Track and Beveridge Track Loop",
     "description": "An undulating loop from the Arataki Visitor Centre descending the Slip Track through mature kauri and rimu forest to the Pipeline Track, then climbing back up the Beveridge Track.",
-    "durationMinutes": 70,
-    "distanceKm": 5.73,
+    "durationMinutes": 35,
+    "distanceKm": 2.87,
     "familyBiking": false,
     "difficulty": "Moderate",
     "parking": {
@@ -627,14 +627,14 @@
         "lat": -36.94701
       }
     },
-    "version": "1288d0c1aa2b"
+    "version": "245d67ca7dad"
   },
   {
     "id": "st-heliers-achilles-point",
     "name": "St Heliers to Achilles Point Path",
     "description": "An easy coastal stroll along Cliff Road from St Heliers Beach to Achilles Point with spectacular views over St Heliers Bay, Rangitoto Island and Browns Island. The paved path is popular for walking, running, and family outings.",
-    "durationMinutes": 15,
-    "distanceKm": 1.52,
+    "durationMinutes": 10,
+    "distanceKm": 0.76,
     "familyBiking": true,
     "difficulty": "Easy",
     "parking": {
@@ -645,14 +645,14 @@
         "lat": -36.8502
       }
     },
-    "version": "64c9b9386862"
+    "version": "01f8c7b92005"
   },
   {
     "id": "tahuna-torea",
     "name": "Glendowie Park to Tahuna Torea Path",
     "description": "Glendowie Park to Tahuna Torea Path is an Auckland Council AKL Paths there and back. Suggested start: 194 Riddell Road, Glendowie. Walking time is about 40 minutes. Path type: Walking. Council start marker: Glendowie Park to Tahuna Torea Path.",
     "durationMinutes": 40,
-    "distanceKm": 2.69,
+    "distanceKm": 1.34,
     "familyBiking": false,
     "difficulty": "Easy",
     "parking": {
@@ -663,7 +663,7 @@
         "lat": -36.862692
       }
     },
-    "version": "c12d341a04c6"
+    "version": "bd5eeb121584"
   },
   {
     "id": "tamaki-drive",
@@ -681,7 +681,7 @@
         "lat": -36.846744
       }
     },
-    "version": "db947eb8a70d"
+    "version": "4276c51161e7"
   },
   {
     "id": "tapapakanga-coastal-loop",
@@ -699,7 +699,7 @@
         "lat": -36.973726
       }
     },
-    "version": "e9dafb322a9b"
+    "version": "95790c4724ca"
   },
   {
     "id": "tapapakanga-historic-loop",
@@ -717,7 +717,7 @@
         "lat": -36.974806
       }
     },
-    "version": "0fde153815ba"
+    "version": "9c3d3b7e1059"
   },
   {
     "id": "tawharanui-ecology",
@@ -735,7 +735,7 @@
         "lat": -36.369421
       }
     },
-    "version": "7eb337e12e49"
+    "version": "34d2a0fcdec5"
   },
   {
     "id": "tawharanui-point-loop",
@@ -753,7 +753,7 @@
         "lat": -36.3662
       }
     },
-    "version": "7c48719f3737"
+    "version": "20f9cf6f92b7"
   },
   {
     "id": "tawhitokino-beach-path",
@@ -771,14 +771,14 @@
         "lat": -36.944101
       }
     },
-    "version": "8dc0616b1f1e"
+    "version": "ee2cf9cbb963"
   },
   {
     "id": "te-ara-ki-uta-ki-tai",
     "name": "Te Ara ki Uta ki Tai",
     "description": "A purpose-built shared cycleway and walkway connecting Glen Innes to Tāmaki Drive via the Tāmaki River valley. The path follows a gentle, mostly flat route through Meadowbank and Ōrākei with dedicated bridges and separated from traffic. Part of Auckland's major cycling network. Walking time is about 1 hour one-way. Path type: Walking / Cycling.",
-    "durationMinutes": 65,
-    "distanceKm": 6.28,
+    "durationMinutes": 30,
+    "distanceKm": 3.14,
     "familyBiking": true,
     "difficulty": "Easy",
     "parking": {
@@ -789,7 +789,7 @@
         "lat": -36.865
       }
     },
-    "version": "dec5e213d003"
+    "version": "cd771cd8a422"
   },
   {
     "id": "te-atatu-peninsula",
@@ -807,7 +807,7 @@
         "lat": -36.8493
       }
     },
-    "version": "5651675026f6"
+    "version": "7efbb8a9f563"
   },
   {
     "id": "te-henga-walkway",
@@ -825,7 +825,7 @@
         "lat": -36.8488
       }
     },
-    "version": "cbcfe596491b"
+    "version": "08032341d571"
   },
   {
     "id": "te-waha-point",
@@ -843,14 +843,14 @@
         "lat": -36.932
       }
     },
-    "version": "305ed4dbd753"
+    "version": "b056f8663cb6"
   },
   {
     "id": "te-whau-pathway",
     "name": "Te Whau Pathway",
     "description": "A shared walking and cycling path along the Whau River in West Auckland, connecting Te Atatū South through Kelston to New Lynn. The pathway follows the river corridor with boardwalks, bridges, and paved sections through parks and reserves. This traced section covers 5.8km of the longer planned 12km route. Walking time is about 1 hour. Path type: Walking / Cycling.",
-    "durationMinutes": 60,
-    "distanceKm": 5.76,
+    "durationMinutes": 30,
+    "distanceKm": 2.88,
     "familyBiking": true,
     "difficulty": "Easy",
     "parking": {
@@ -861,14 +861,14 @@
         "lat": -36.858
       }
     },
-    "version": "fa2934306381"
+    "version": "2a733c8de4f8"
   },
   {
     "id": "totara-bridle",
     "name": "Tōtara Bridle Path",
     "description": "Tōtara Bridle Path is an Auckland Council AKL Paths there and back. Suggested start: 12 Dawood Place, The Gardens, Auckland. Walking time is about 60 minutes. Cycling time is about 30 minutes. Path type: Shared. Council start marker: Totara Bridle Path.",
     "durationMinutes": 60,
-    "distanceKm": 2.97,
+    "distanceKm": 1.49,
     "familyBiking": true,
     "difficulty": "Moderate",
     "parking": {
@@ -879,7 +879,7 @@
         "lat": -37.001852
       }
     },
-    "version": "a1153d9d1e78"
+    "version": "f8ee9d4fdda4"
   },
   {
     "id": "tuff-crater",
@@ -897,7 +897,7 @@
         "lat": -36.806861
       }
     },
-    "version": "4e0f3a9dc8a6"
+    "version": "7d6840592dfc"
   },
   {
     "id": "waiatarua-reserve",
@@ -915,7 +915,7 @@
         "lat": -36.88605
       }
     },
-    "version": "7f647a2a99d5"
+    "version": "c4db5a3fe64f"
   },
   {
     "id": "wairoa-loop-suspension-bridge",
@@ -933,7 +933,7 @@
         "lat": -37.112037
       }
     },
-    "version": "793c2095ec6a"
+    "version": "d51d5afa1c06"
   },
   {
     "id": "waitawa-kereru",
@@ -951,7 +951,7 @@
         "lat": -36.931027
       }
     },
-    "version": "0bd160e0b52e"
+    "version": "cdd9f8353a9c"
   },
   {
     "id": "waterview-shared-path",
@@ -969,7 +969,7 @@
         "lat": -36.872
       }
     },
-    "version": "d611a1818c61"
+    "version": "6d3fb8bbf0cf"
   },
   {
     "id": "wenderholm-perimeter",
@@ -987,14 +987,14 @@
         "lat": -36.534493
       }
     },
-    "version": "9a74cfa2cf9b"
+    "version": "eb278ede782c"
   },
   {
     "id": "weona-westmere-coastal",
     "name": "Weona Westmere Coastal Walkway",
     "description": "A scenic coastal walkway and boardwalk linking Point Chevalier Beach with Westmere. The trail winds through Coyle Park, Eric Armishaw Park, and along the Waitematā Harbour foreshore with views of the Auckland city skyline and Harbour Bridge. Walking time is about 25 minutes. Path type: Walking.",
     "durationMinutes": 25,
-    "distanceKm": 1.96,
+    "distanceKm": 0.98,
     "familyBiking": false,
     "difficulty": "Easy",
     "parking": {
@@ -1005,14 +1005,14 @@
         "lat": -36.8535
       }
     },
-    "version": "c3f7695a7590"
+    "version": "e5252f7d40bc"
   },
   {
     "id": "westhaven-promenade",
     "name": "Westhaven Path",
     "description": "Westhaven Path is an Auckland Council AKL Paths there and back. Suggested start: 70 Curran Street, Herne Bay. Walking time is about 80 minutes. Cycling time is about 30 minutes. Path type: Shared. Council start marker: Westhaven Path.",
     "durationMinutes": 80,
-    "distanceKm": 7.95,
+    "distanceKm": 3.97,
     "familyBiking": true,
     "difficulty": "Easy",
     "parking": {
@@ -1023,6 +1023,6 @@
         "lat": -36.840121
       }
     },
-    "version": "de9adcc2ab8a"
+    "version": "c8b88bb16944"
   }
 ]

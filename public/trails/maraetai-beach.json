@@ -3,7 +3,7 @@
   "name": "Maraetai Beach Path",
   "description": "Maraetai Beach Path is an Auckland Council AKL Paths there and back. Suggested start: 194 Maraetai Drive, Maraetai. Walking time is about 60 minutes. Path type: Walking. Council start marker: Maraetai Beach Path.",
   "durationMinutes": 60,
-  "distanceKm": 3,
+  "distanceKm": 1.5,
   "familyBiking": false,
   "difficulty": "Easy",
   "parking": {
@@ -130,76 +130,188 @@
       "lng": 175.042413
     },
     {
-      "distance": 0.13,
-      "elevation": 6,
-      "lat": -36.880725,
-      "lng": 175.04407
-    },
-    {
-      "distance": 0.261,
-      "elevation": 4,
-      "lat": -36.881059,
-      "lng": 175.045334
-    },
-    {
-      "distance": 0.391,
-      "elevation": 4,
-      "lat": -36.881374,
-      "lng": 175.04715
-    },
-    {
-      "distance": 0.522,
+      "distance": 0.052,
       "elevation": 5,
-      "lat": -36.881499,
-      "lng": 175.047863
+      "lat": -36.88019788267992,
+      "lng": 175.0428450538822
     },
     {
-      "distance": 0.652,
+      "distance": 0.103,
+      "elevation": 5,
+      "lat": -36.880427681374215,
+      "lng": 175.04335017595864
+    },
+    {
+      "distance": 0.155,
+      "elevation": 6,
+      "lat": -36.88064110728899,
+      "lng": 175.04386689133125
+    },
+    {
+      "distance": 0.207,
       "elevation": 4,
-      "lat": -36.881511,
-      "lng": 175.049328
+      "lat": -36.88073610300596,
+      "lng": 175.04441234163326
     },
     {
-      "distance": 0.783,
+      "distance": 0.259,
       "elevation": 4,
-      "lat": -36.881253,
-      "lng": 175.051247
+      "lat": -36.88092272649357,
+      "lng": 175.044945028843
     },
     {
-      "distance": 0.913,
+      "distance": 0.31,
+      "elevation": 3,
+      "lat": -36.8810964383102,
+      "lng": 175.0454837532408
+    },
+    {
+      "distance": 0.362,
+      "elevation": 3,
+      "lat": -36.88120871850867,
+      "lng": 175.04604706389435
+    },
+    {
+      "distance": 0.414,
+      "elevation": 4,
+      "lat": -36.88129437609844,
+      "lng": 175.04661866357998
+    },
+    {
+      "distance": 0.466,
+      "elevation": 4,
+      "lat": -36.881375921164675,
+      "lng": 175.04719089336228
+    },
+    {
+      "distance": 0.517,
+      "elevation": 5,
+      "lat": -36.88147018604702,
+      "lng": 175.04775527215776
+    },
+    {
+      "distance": 0.569,
+      "elevation": 5,
+      "lat": -36.88150283287854,
+      "lng": 175.04833093058815
+    },
+    {
+      "distance": 0.621,
+      "elevation": 5,
+      "lat": -36.881507596148026,
+      "lng": 175.0489124464049
+    },
+    {
+      "distance": 0.672,
+      "elevation": 4,
+      "lat": -36.88150037054064,
+      "lng": 175.04949343799564
+    },
+    {
+      "distance": 0.724,
+      "elevation": 5,
+      "lat": -36.88146312592752,
+      "lng": 175.05007311697435
+    },
+    {
+      "distance": 0.776,
+      "elevation": 5,
+      "lat": -36.88140596448361,
+      "lng": 175.05064788910585
+    },
+    {
+      "distance": 0.828,
+      "elevation": 4,
+      "lat": -36.88126451599118,
+      "lng": 175.0512018957012
+    },
+    {
+      "distance": 0.879,
+      "elevation": 3,
+      "lat": -36.881018271365235,
+      "lng": 175.05168540638522
+    },
+    {
+      "distance": 0.931,
       "elevation": 2,
-      "lat": -36.880886,
-      "lng": 175.052208
+      "lat": -36.88090450044,
+      "lng": 175.05223210961597
     },
     {
-      "distance": 1.043,
-      "elevation": 6,
-      "lat": -36.882112,
-      "lng": 175.05327
+      "distance": 0.983,
+      "elevation": 4,
+      "lat": -36.88127295645943,
+      "lng": 175.0525713297893
     },
     {
-      "distance": 1.174,
-      "elevation": 5,
-      "lat": -36.882659,
-      "lng": 175.05418
-    },
-    {
-      "distance": 1.304,
+      "distance": 1.034,
       "elevation": 7,
-      "lat": -36.882864,
-      "lng": 175.055671
+      "lat": -36.88169301184293,
+      "lng": 175.0528211586471
     },
     {
-      "distance": 1.435,
+      "distance": 1.086,
+      "elevation": 6,
+      "lat": -36.88204639242987,
+      "lng": 175.05319376847675
+    },
+    {
+      "distance": 1.138,
+      "elevation": 6,
+      "lat": -36.88233764664632,
+      "lng": 175.05364539021602
+    },
+    {
+      "distance": 1.19,
+      "elevation": 6,
+      "lat": -36.88261710248258,
+      "lng": 175.0541102984628
+    },
+    {
+      "distance": 1.241,
+      "elevation": 6,
+      "lat": -36.88279291812399,
+      "lng": 175.05464515178176
+    },
+    {
+      "distance": 1.293,
+      "elevation": 7,
+      "lat": -36.88285474509133,
+      "lng": 175.05521478744325
+    },
+    {
+      "distance": 1.345,
+      "elevation": 6,
+      "lat": -36.88282210520285,
+      "lng": 175.0557847144494
+    },
+    {
+      "distance": 1.397,
       "elevation": 5,
-      "lat": -36.883828,
-      "lng": 175.056468
+      "lat": -36.883211935920166,
+      "lng": 175.05606418307107
     },
     {
-      "distance": 1.565,
+      "distance": 1.448,
+      "elevation": 5,
+      "lat": -36.88362391340289,
+      "lng": 175.05633422556716
+    },
+    {
+      "distance": 1.499,
       "elevation": 5,
       "lat": -36.884049,
       "lng": 175.05654
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 1.5,
+    "journeyKm": 1.5
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-05-22"
+  }
 }

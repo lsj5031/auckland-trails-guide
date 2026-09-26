@@ -2,8 +2,8 @@
   "id": "rangitoto-summit",
   "name": "Rangitoto Island Summit Track",
   "description": "Rangitoto Island Summit Track is a return walk to the summit of Rangitoto, Auckland's youngest and largest volcanic cone. Pass through the world's largest pōhutukawa forest and across dramatic lava fields to the 260m summit crater. Walking time is about 2 hours return (includes lava caves detour). Path type: Walking.",
-  "durationMinutes": 75,
-  "distanceKm": 6.21,
+  "durationMinutes": 35,
+  "distanceKm": 3.1,
   "familyBiking": false,
   "difficulty": "Moderate",
   "parking": {
@@ -255,94 +255,188 @@
       "lng": 174.862221
     },
     {
+      "distance": 0.107,
+      "elevation": 158,
+      "lat": -36.785241657558394,
+      "lng": 174.86141930499767
+    },
+    {
       "distance": 0.214,
-      "elevation": 170,
-      "lat": -36.78457,
-      "lng": 174.860332
+      "elevation": 168,
+      "lat": -36.784639975649796,
+      "lng": 174.86052452968838
+    },
+    {
+      "distance": 0.321,
+      "elevation": 181,
+      "lat": -36.7846672948789,
+      "lng": 174.85935742656432
     },
     {
       "distance": 0.428,
-      "elevation": 180,
-      "lat": -36.784652,
-      "lng": 174.857841
+      "elevation": 181,
+      "lat": -36.78465468564701,
+      "lng": 174.8581605919945
     },
     {
-      "distance": 0.642,
-      "elevation": 151,
-      "lat": -36.783723,
-      "lng": 174.856461
+      "distance": 0.534,
+      "elevation": 168,
+      "lat": -36.78467219913127,
+      "lng": 174.8569757586297
     },
     {
-      "distance": 0.857,
-      "elevation": 141,
-      "lat": -36.783584,
-      "lng": 174.854158
+      "distance": 0.641,
+      "elevation": 152,
+      "lat": -36.783810329650464,
+      "lng": 174.8565144152231
     },
     {
-      "distance": 1.071,
-      "elevation": 110,
-      "lat": -36.784841,
-      "lng": 174.850183
+      "distance": 0.748,
+      "elevation": 149,
+      "lat": -36.78341978527367,
+      "lng": 174.85550672889997
     },
     {
-      "distance": 1.285,
-      "elevation": 103,
-      "lat": -36.784521,
-      "lng": 174.849559
+      "distance": 0.855,
+      "elevation": 142,
+      "lat": -36.78354910584733,
+      "lng": 174.85432206373534
     },
     {
-      "distance": 1.499,
-      "elevation": 89,
-      "lat": -36.784164,
-      "lng": 174.84747
+      "distance": 0.962,
+      "elevation": 135,
+      "lat": -36.78408244363401,
+      "lng": 174.85333886941177
     },
     {
-      "distance": 1.713,
+      "distance": 1.069,
+      "elevation": 126,
+      "lat": -36.78460242731887,
+      "lng": 174.85235526704392
+    },
+    {
+      "distance": 1.176,
+      "elevation": 117,
+      "lat": -36.78473303456061,
+      "lng": 174.85116605373761
+    },
+    {
+      "distance": 1.283,
+      "elevation": 108,
+      "lat": -36.78475113208358,
+      "lng": 174.85000775756296
+    },
+    {
+      "distance": 1.39,
+      "elevation": 98,
+      "lat": -36.784376848849135,
+      "lng": 174.84891625545674
+    },
+    {
+      "distance": 1.497,
+      "elevation": 90,
+      "lat": -36.78421103998417,
+      "lng": 174.8477362262934
+    },
+    {
+      "distance": 1.603,
+      "elevation": 82,
+      "lat": -36.78387056427335,
+      "lng": 174.84662114206742
+    },
+    {
+      "distance": 1.71,
       "elevation": 76,
-      "lat": -36.783245,
-      "lng": 174.84551
+      "lat": -36.78332875916244,
+      "lng": 174.84563530191056
     },
     {
-      "distance": 1.927,
-      "elevation": 64,
-      "lat": -36.7822,
-      "lng": 174.843361
+      "distance": 1.817,
+      "elevation": 71,
+      "lat": -36.782664660646915,
+      "lng": 174.84478417116694
     },
     {
-      "distance": 2.141,
-      "elevation": 49,
-      "lat": -36.782294,
-      "lng": 174.840776
+      "distance": 1.924,
+      "elevation": 65,
+      "lat": -36.78222625871,
+      "lng": 174.8437159403265
     },
     {
-      "distance": 2.356,
+      "distance": 2.031,
+      "elevation": 61,
+      "lat": -36.78242527167827,
+      "lng": 174.84258396698917
+    },
+    {
+      "distance": 2.138,
+      "elevation": 54,
+      "lat": -36.78240393788497,
+      "lng": 174.84138685787215
+    },
+    {
+      "distance": 2.245,
+      "elevation": 46,
+      "lat": -36.7823515133303,
+      "lng": 174.84020629248295
+    },
+    {
+      "distance": 2.352,
+      "elevation": 43,
+      "lat": -36.78250332255625,
+      "lng": 174.83902852024235
+    },
+    {
+      "distance": 2.459,
       "elevation": 41,
-      "lat": -36.782206,
-      "lng": 174.83788
+      "lat": -36.78220765512884,
+      "lng": 174.8378863935579
     },
     {
-      "distance": 2.57,
-      "elevation": 33,
-      "lat": -36.781583,
-      "lng": 174.835862
+      "distance": 2.566,
+      "elevation": 38,
+      "lat": -36.781924601373134,
+      "lng": 174.83674755697334
     },
     {
-      "distance": 2.784,
-      "elevation": 24,
-      "lat": -36.781241,
-      "lng": 174.833906
+      "distance": 2.672,
+      "elevation": 32,
+      "lat": -36.78154586621173,
+      "lng": 174.83564962078992
     },
     {
-      "distance": 2.998,
-      "elevation": 8,
-      "lat": -36.781538,
-      "lng": 174.831278
+      "distance": 2.779,
+      "elevation": 26,
+      "lat": -36.7813408283181,
+      "lng": 174.8344769479246
     },
     {
-      "distance": 3.212,
+      "distance": 2.886,
+      "elevation": 20,
+      "lat": -36.78131341195772,
+      "lng": 174.8332981969494
+    },
+    {
+      "distance": 2.993,
+      "elevation": 13,
+      "lat": -36.78151571430253,
+      "lng": 174.83212742793052
+    },
+    {
+      "distance": 3.1,
       "elevation": 7,
-      "lat": -36.78174,
-      "lng": 174.830981
+      "lat": -36.781712597525555,
+      "lng": 174.83100810134837
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 3.1,
+    "journeyKm": 3.1
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-07-19"
+  }
 }

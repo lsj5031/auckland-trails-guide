@@ -3,7 +3,7 @@
   "name": "Weona Westmere Coastal Walkway",
   "description": "A scenic coastal walkway and boardwalk linking Point Chevalier Beach with Westmere. The trail winds through Coyle Park, Eric Armishaw Park, and along the Waitematā Harbour foreshore with views of the Auckland city skyline and Harbour Bridge. Walking time is about 25 minutes. Path type: Walking.",
   "durationMinutes": 25,
-  "distanceKm": 1.96,
+  "distanceKm": 0.98,
   "familyBiking": false,
   "difficulty": "Easy",
   "parking": {
@@ -185,94 +185,190 @@
       "lng": 174.7138
     },
     {
+      "distance": 0.034,
+      "elevation": 3,
+      "lat": -36.853829925985664,
+      "lng": 174.71356907399164
+    },
+    {
       "distance": 0.068,
       "elevation": 2,
-      "lat": -36.8544,
-      "lng": 174.71274
+      "lat": -36.854042678852394,
+      "lng": 174.71330510260788
+    },
+    {
+      "distance": 0.101,
+      "elevation": 2,
+      "lat": -36.85423110481714,
+      "lng": 174.7130071073597
     },
     {
       "distance": 0.135,
       "elevation": 2,
-      "lat": -36.855019,
-      "lng": 174.712674
+      "lat": -36.85443138680743,
+      "lng": 174.71273665342602
+    },
+    {
+      "distance": 0.169,
+      "elevation": 2,
+      "lat": -36.85473419544593,
+      "lng": 174.71270436688297
     },
     {
       "distance": 0.203,
+      "elevation": 2,
+      "lat": -36.855037001950706,
+      "lng": 174.71267595067576
+    },
+    {
+      "distance": 0.237,
       "elevation": 3,
-      "lat": -36.855342,
-      "lng": 174.712709
+      "lat": -36.85533977470235,
+      "lng": 174.71270875886867
     },
     {
       "distance": 0.27,
       "elevation": 3,
-      "lat": -36.855762,
-      "lng": 174.712364
+      "lat": -36.855582493310074,
+      "lng": 174.71249145461454
+    },
+    {
+      "distance": 0.304,
+      "elevation": 3,
+      "lat": -36.855859433351014,
+      "lng": 174.71236656403556
     },
     {
       "distance": 0.338,
       "elevation": 3,
-      "lat": -36.856186,
-      "lng": 174.712311
+      "lat": -36.856157460296124,
+      "lng": 174.71232183786222
+    },
+    {
+      "distance": 0.372,
+      "elevation": 3,
+      "lat": -36.85643328636125,
+      "lng": 174.71228073050827
     },
     {
       "distance": 0.406,
       "elevation": 3,
-      "lat": -36.856774,
-      "lng": 174.712541
+      "lat": -36.85670148592523,
+      "lng": 174.71242887739697
+    },
+    {
+      "distance": 0.439,
+      "elevation": 3,
+      "lat": -36.856925616083444,
+      "lng": 174.7126810932611
     },
     {
       "distance": 0.473,
       "elevation": 3,
-      "lat": -36.857306,
-      "lng": 174.713182
+      "lat": -36.857173383062225,
+      "lng": 174.71288469536174
+    },
+    {
+      "distance": 0.507,
+      "elevation": 3,
+      "lat": -36.85733206596644,
+      "lng": 174.71320423043383
     },
     {
       "distance": 0.541,
       "elevation": 3,
-      "lat": -36.857639,
-      "lng": 174.713466
+      "lat": -36.85758309641903,
+      "lng": 174.71341832247148
+    },
+    {
+      "distance": 0.574,
+      "elevation": 3,
+      "lat": -36.85774829530656,
+      "lng": 174.71372101707829
     },
     {
       "distance": 0.608,
       "elevation": 3,
-      "lat": -36.857897,
-      "lng": 174.71516
+      "lat": -36.857802893745585,
+      "lng": 174.71409404878173
+    },
+    {
+      "distance": 0.642,
+      "elevation": 3,
+      "lat": -36.85783622395969,
+      "lng": 174.71447158354334
     },
     {
       "distance": 0.676,
-      "elevation": 5,
-      "lat": -36.857808,
-      "lng": 174.715236
+      "elevation": 3,
+      "lat": -36.85786955417379,
+      "lng": 174.71484911830495
+    },
+    {
+      "distance": 0.71,
+      "elevation": 4,
+      "lat": -36.85785269879308,
+      "lng": 174.7151978302441
     },
     {
       "distance": 0.743,
-      "elevation": 5,
-      "lat": -36.857692,
-      "lng": 174.715752
+      "elevation": 6,
+      "lat": -36.85772315967252,
+      "lng": 174.71552609237426
+    },
+    {
+      "distance": 0.777,
+      "elevation": 6,
+      "lat": -36.857630182296276,
+      "lng": 174.7158812551987
     },
     {
       "distance": 0.811,
+      "elevation": 7,
+      "lat": -36.857382047676275,
+      "lng": 174.7160475566147
+    },
+    {
+      "distance": 0.845,
       "elevation": 5,
-      "lat": -36.857101,
-      "lng": 174.716222
+      "lat": -36.857109857994864,
+      "lng": 174.7162165019342
     },
     {
       "distance": 0.879,
-      "elevation": 8,
-      "lat": -36.856444,
-      "lng": 174.716015
+      "elevation": 4,
+      "lat": -36.85683129070764,
+      "lng": 174.71618369105565
+    },
+    {
+      "distance": 0.912,
+      "elevation": 7,
+      "lat": -36.85654431124925,
+      "lng": 174.71605869227093
     },
     {
       "distance": 0.946,
-      "elevation": 11,
-      "lat": -36.856141,
-      "lng": 174.715925
+      "elevation": 10,
+      "lat": -36.85626243787372,
+      "lng": 174.71594112453096
     },
     {
-      "distance": 1.014,
+      "distance": 0.98,
       "elevation": 10,
-      "lat": -36.856108,
-      "lng": 174.716144
+      "lat": -36.85611754336966,
+      "lng": 174.7161300519982
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 0.98,
+    "journeyKm": 0.98
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-07-20",
+    "gapSamples": 13,
+    "gapNote": "no-data cells (water/coverage) filled from nearest valid sample"
+  }
 }

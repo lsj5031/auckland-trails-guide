@@ -59,6 +59,9 @@ export const trailInputSchema = z.object({
   familyBiking: z.boolean(),
   paceMinPerKm: z.number().positive().optional(),
   durationMinutes: z.number().positive().optional(),
+  /** Authored journey shape; geometry inference is used when absent.
+   *  'out-and-back-traced': geometry already contains both legs — never doubled. */
+  journeyType: z.enum(['loop', 'one-way', 'out-and-back', 'out-and-back-traced', 'unknown']).optional(),
   parking: parkingSchema,
   source: sourceSchema,
   geometrySource: z.enum(['council', 'official-map-trace', 'osm', 'manual']).optional(),

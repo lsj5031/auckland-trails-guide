@@ -3,7 +3,7 @@
   "name": "Westhaven Path",
   "description": "Westhaven Path is an Auckland Council AKL Paths there and back. Suggested start: 70 Curran Street, Herne Bay. Walking time is about 80 minutes. Cycling time is about 30 minutes. Path type: Shared. Council start marker: Westhaven Path.",
   "durationMinutes": 80,
-  "distanceKm": 7.95,
+  "distanceKm": 3.97,
   "familyBiking": true,
   "difficulty": "Easy",
   "parking": {
@@ -243,94 +243,190 @@
       "lng": 174.739418
     },
     {
-      "distance": 0.274,
+      "distance": 0.137,
       "elevation": 2,
-      "lat": -36.836913,
-      "lng": 174.739815
+      "lat": -36.83901461246558,
+      "lng": 174.7393876651202
+    },
+    {
+      "distance": 0.274,
+      "elevation": 1,
+      "lat": -36.837789768858855,
+      "lng": 174.7395295188858
+    },
+    {
+      "distance": 0.411,
+      "elevation": 2,
+      "lat": -36.83662537390209,
+      "lng": 174.74000430204873
     },
     {
       "distance": 0.548,
       "elevation": 2,
-      "lat": -36.835645,
-      "lng": 174.741024
+      "lat": -36.83568234298007,
+      "lng": 174.7409643767545
     },
     {
-      "distance": 0.822,
+      "distance": 0.684,
+      "elevation": 2,
+      "lat": -36.83520432542841,
+      "lng": 174.74236614362277
+    },
+    {
+      "distance": 0.821,
+      "elevation": 2,
+      "lat": -36.83565528742468,
+      "lng": 174.74322540338358
+    },
+    {
+      "distance": 0.958,
       "elevation": 1,
-      "lat": -36.835766,
-      "lng": 174.743211
+      "lat": -36.836864780524024,
+      "lng": 174.7429409924992
     },
     {
-      "distance": 1.097,
+      "distance": 1.095,
       "elevation": 1,
-      "lat": -36.838403,
-      "lng": 174.742563
+      "lat": -36.83807277993871,
+      "lng": 174.74264414622667
     },
     {
-      "distance": 1.371,
+      "distance": 1.232,
+      "elevation": 1,
+      "lat": -36.838931567289926,
+      "lng": 174.74346481345717
+    },
+    {
+      "distance": 1.369,
       "elevation": 7,
-      "lat": -36.840283,
-      "lng": 174.745044
+      "lat": -36.839748809157655,
+      "lng": 174.74416349051836
     },
     {
-      "distance": 1.645,
+      "distance": 1.506,
+      "elevation": 7,
+      "lat": -36.8405118191432,
+      "lng": 174.74536916397287
+    },
+    {
+      "distance": 1.643,
       "elevation": 2,
-      "lat": -36.841602,
-      "lng": 174.746253
+      "lat": -36.841501947494336,
+      "lng": 174.74615198775808
     },
     {
-      "distance": 1.919,
+      "distance": 1.78,
       "elevation": 2,
-      "lat": -36.84279,
-      "lng": 174.749411
+      "lat": -36.84225090670792,
+      "lng": 174.74723615491246
     },
     {
-      "distance": 2.193,
+      "distance": 1.917,
+      "elevation": 2,
+      "lat": -36.84256502775411,
+      "lng": 174.74871242846245
+    },
+    {
+      "distance": 2.053,
+      "elevation": 7,
+      "lat": -36.843118485808276,
+      "lng": 174.7500611850334
+    },
+    {
+      "distance": 2.19,
+      "elevation": 9,
+      "lat": -36.84381859083018,
+      "lng": 174.75132603483925
+    },
+    {
+      "distance": 2.327,
+      "elevation": 13,
+      "lat": -36.84439894867307,
+      "lng": 174.75249113392306
+    },
+    {
+      "distance": 2.464,
+      "elevation": 13,
+      "lat": -36.84472732163476,
+      "lng": 174.7532407023376
+    },
+    {
+      "distance": 2.601,
       "elevation": 10,
-      "lat": -36.843981,
-      "lng": 174.751613
+      "lat": -36.843553019926425,
+      "lng": 174.753701707989
     },
     {
-      "distance": 2.467,
-      "elevation": 12,
-      "lat": -36.844525,
-      "lng": 174.753308
+      "distance": 2.738,
+      "elevation": 8,
+      "lat": -36.8423818758781,
+      "lng": 174.75417608887457
     },
     {
-      "distance": 2.741,
-      "elevation": 4,
-      "lat": -36.840017,
-      "lng": 174.755134
-    },
-    {
-      "distance": 3.016,
-      "elevation": 4,
-      "lat": -36.841214,
-      "lng": 174.759662
-    },
-    {
-      "distance": 3.29,
-      "elevation": 2,
-      "lat": -36.841795,
-      "lng": 174.761736
-    },
-    {
-      "distance": 3.564,
-      "elevation": 2,
-      "lat": -36.841852,
-      "lng": 174.761907
-    },
-    {
-      "distance": 3.838,
+      "distance": 2.875,
       "elevation": 6,
-      "lat": -36.842657,
-      "lng": 174.764276
+      "lat": -36.84121073182977,
+      "lng": 174.75465046976018
     },
     {
-      "distance": 4.112,
+      "distance": 3.012,
       "elevation": 4,
-      "lat": -36.842684,
-      "lng": 174.765001
+      "lat": -36.84003958778145,
+      "lng": 174.75512485064576
+    },
+    {
+      "distance": 3.149,
+      "elevation": 4,
+      "lat": -36.84039569855075,
+      "lng": 174.75656653720785
+    },
+    {
+      "distance": 3.286,
+      "elevation": 4,
+      "lat": -36.8407818446775,
+      "lng": 174.75802724703402
+    },
+    {
+      "distance": 3.422,
+      "elevation": 4,
+      "lat": -36.84116799080426,
+      "lng": 174.7594879568602
+    },
+    {
+      "distance": 3.559,
+      "elevation": 3,
+      "lat": -36.84157228389805,
+      "lng": 174.76094096868255
+    },
+    {
+      "distance": 3.696,
+      "elevation": 1,
+      "lat": -36.842131241064045,
+      "lng": 174.76209829629067
+    },
+    {
+      "distance": 3.833,
+      "elevation": 4,
+      "lat": -36.84248897749316,
+      "lng": 174.7635700941222
+    },
+    {
+      "distance": 3.97,
+      "elevation": 4,
+      "lat": -36.842674959659526,
+      "lng": 174.76496248814962
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 3.97,
+    "journeyKm": 3.97
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-05-22",
+    "gapSamples": 5,
+    "gapNote": "no-data cells (water/coverage) filled from nearest valid sample"
+  }
 }

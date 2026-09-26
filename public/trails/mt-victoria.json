@@ -3,7 +3,7 @@
   "name": "Takarunga / Mt Victoria Path",
   "description": "Takarunga / Mt Victoria Path is an Auckland Council AKL Paths there and back. Suggested start: 29 King Edward Parade, Devonport. Walking time is about 40 minutes. Path type: Walking. Council start marker: Takarunga / Mt Victoria Path.",
   "durationMinutes": 40,
-  "distanceKm": 3.2,
+  "distanceKm": 1.6,
   "familyBiking": false,
   "difficulty": "Easy",
   "parking": {
@@ -247,94 +247,188 @@
       "lng": 174.80398
     },
     {
+      "distance": 0.055,
+      "elevation": 6,
+      "lat": -36.82961236167864,
+      "lng": 174.80357296070875
+    },
+    {
       "distance": 0.11,
+      "elevation": 9,
+      "lat": -36.82918553483051,
+      "lng": 174.80325733352876
+    },
+    {
+      "distance": 0.166,
       "elevation": 11,
-      "lat": -36.828756,
-      "lng": 174.802955
+      "lat": -36.82875314946891,
+      "lng": 174.80295328440258
     },
     {
       "distance": 0.221,
-      "elevation": 14,
-      "lat": -36.828,
-      "lng": 174.8025
+      "elevation": 13,
+      "lat": -36.82830613847852,
+      "lng": 174.80268425001023
+    },
+    {
+      "distance": 0.276,
+      "elevation": 15,
+      "lat": -36.828081159018744,
+      "lng": 174.80233302134562
     },
     {
       "distance": 0.331,
-      "elevation": 19,
-      "lat": -36.828505,
-      "lng": 174.801461
+      "elevation": 18,
+      "lat": -36.82833868955371,
+      "lng": 174.80180317139346
+    },
+    {
+      "distance": 0.386,
+      "elevation": 21,
+      "lat": -36.82854534043961,
+      "lng": 174.80124769145593
     },
     {
       "distance": 0.441,
-      "elevation": 21,
-      "lat": -36.828569,
-      "lng": 174.797998
+      "elevation": 22,
+      "lat": -36.8286212268836,
+      "lng": 174.80065373703104
+    },
+    {
+      "distance": 0.497,
+      "elevation": 22,
+      "lat": -36.828609040062695,
+      "lng": 174.80003403718803
     },
     {
       "distance": 0.552,
-      "elevation": 30,
-      "lat": -36.828019,
-      "lng": 174.797737
+      "elevation": 22,
+      "lat": -36.82859685324179,
+      "lng": 174.79941433734504
+    },
+    {
+      "distance": 0.607,
+      "elevation": 21,
+      "lat": -36.82858466642089,
+      "lng": 174.79879463750203
     },
     {
       "distance": 0.662,
-      "elevation": 33,
-      "lat": -36.827876,
-      "lng": 174.797768
+      "elevation": 21,
+      "lat": -36.828572479599984,
+      "lng": 174.798174937659
+    },
+    {
+      "distance": 0.717,
+      "elevation": 26,
+      "lat": -36.82823759438823,
+      "lng": 174.79784073297333
     },
     {
       "distance": 0.772,
+      "elevation": 36,
+      "lat": -36.82781717908033,
+      "lng": 174.79787162998568
+    },
+    {
+      "distance": 0.828,
       "elevation": 43,
-      "lat": -36.827852,
-      "lng": 174.79847
+      "lat": -36.827858736037165,
+      "lng": 174.79848806768848
     },
     {
       "distance": 0.883,
-      "elevation": 48,
-      "lat": -36.827688,
-      "lng": 174.799079
+      "elevation": 45,
+      "lat": -36.8277939698922,
+      "lng": 174.79898111941256
+    },
+    {
+      "distance": 0.938,
+      "elevation": 58,
+      "lat": -36.827370510414035,
+      "lng": 174.79888315881166
     },
     {
       "distance": 0.993,
-      "elevation": 63,
-      "lat": -36.827067,
-      "lng": 174.799475
+      "elevation": 62,
+      "lat": -36.827103930392425,
+      "lng": 174.7993731971722
+    },
+    {
+      "distance": 1.048,
+      "elevation": 69,
+      "lat": -36.8269263118928,
+      "lng": 174.79922328109996
     },
     {
       "distance": 1.103,
-      "elevation": 74,
-      "lat": -36.826888,
-      "lng": 174.798793
+      "elevation": 68,
+      "lat": -36.82707258475572,
+      "lng": 174.7987002743246
+    },
+    {
+      "distance": 1.159,
+      "elevation": 78,
+      "lat": -36.826685259539886,
+      "lng": 174.79906040867493
     },
     {
       "distance": 1.214,
       "elevation": 77,
-      "lat": -36.826448,
-      "lng": 174.799588
+      "lat": -36.826565911480145,
+      "lng": 174.79964327100632
+    },
+    {
+      "distance": 1.269,
+      "elevation": 76,
+      "lat": -36.82618398720952,
+      "lng": 174.79926673838645
     },
     {
       "distance": 1.324,
       "elevation": 81,
-      "lat": -36.82658,
-      "lng": 174.799045
+      "lat": -36.82639902397878,
+      "lng": 174.79899289379338
+    },
+    {
+      "distance": 1.379,
+      "elevation": 81,
+      "lat": -36.826668983509386,
+      "lng": 174.79867342051026
     },
     {
       "distance": 1.434,
       "elevation": 85,
-      "lat": -36.826432,
-      "lng": 174.798845
+      "lat": -36.82644189777026,
+      "lng": 174.7988384014865
+    },
+    {
+      "distance": 1.49,
+      "elevation": 77,
+      "lat": -36.82640907413133,
+      "lng": 174.79837099766564
     },
     {
       "distance": 1.545,
       "elevation": 70,
-      "lat": -36.826931,
-      "lng": 174.798254
+      "lat": -36.82687464783813,
+      "lng": 174.79824819904215
     },
     {
-      "distance": 1.655,
-      "elevation": 68,
-      "lat": -36.827106,
-      "lng": 174.798671
+      "distance": 1.6,
+      "elevation": 67,
+      "lat": -36.827112201146825,
+      "lng": 174.79866032024714
     }
-  ]
+  ],
+  "journey": {
+    "type": "one-way",
+    "geometryKm": 1.6,
+    "journeyKm": 1.6
+  },
+  "elevationSource": {
+    "dataset": "nzdem8m",
+    "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
+    "retrievedOn": "2026-05-22"
+  }
 }

@@ -48,6 +48,9 @@ export interface TrailInput {
   paceMinPerKm?: number;
   /** Explicit walking time (minutes); when absent, sync derives pace × distance. */
   durationMinutes?: number;
+  /** Authored journey shape; geometry inference is used when absent.
+   *  "out-and-back-traced": geometry already contains both legs — never doubled. */
+  journeyType?: "loop" | "one-way" | "out-and-back" | "out-and-back-traced" | "unknown";
   parking: {
     name: string;
     description: string;
@@ -95,6 +98,10 @@ export interface Trail extends TrailSummary {
   path: Coordinate[];
   geometry?: TrailGeometrySource;
   elevationProfile: ElevationPoint[];
+  /** Journey accounting; absent in legacy data → treat as unknown. */
+  journey?: TrailJourney;
+  /** Profile-height provenance; absent in legacy data → unassessed. */
+  elevationSource?: ElevationProvenance;
 }
 
 /** Optional per-trail elevation provenance written by the sync pipeline.
@@ -106,4 +113,18 @@ export interface ElevationProvenance {
   description: string;
   /** Retrieval date (YYYY-MM-DD). */
   retrievedOn: string;
+  /** Count of no-data samples (water/coverage gaps) filled from the nearest
+   *  valid sample; absent when there were none. */
+  gapSamples?: number;
+  gapNote?: string;
+}
+
+/** Journey accounting: geometry length vs represented journey distance. */
+export interface TrailJourney {
+  type: "loop" | "one-way" | "out-and-back" | "out-and-back-traced" | "unknown";
+  /** Length of the traced geometry itself (km). */
+  geometryKm: number;
+  /** Distance the elevation chart spans (km); geometry × 2 for outward-only
+   *  out-and-backs whose return leg is constructed in the profile. */
+  journeyKm: number;
 }
