@@ -283,26 +283,40 @@ async function syncTrail(input, existingTrail) {
   const path = resolved.path;
   const { distanceKm, durationMinutes, looksLoop, isOutAndBack } = deriveDistanceDuration(input, path);
 
-  // Elevation. fetchElevations returns null for explicit no-data samples
-  // (e.g. offshore); a required profile must never be generated from missing
-  // data, so any null fails generation with the trail id and coordinates.
+  // Elevation. fetchElevations returns null for explicit no-data samples.
+  // Waterfront and estuary paths legitimately cross cells where the contour
+  // DEM has no land data; those gaps are filled from the nearest valid sample
+  // and RECORDED in elevationSource.gapSamples — never silently coerced to 0.
+  // A profile with no valid samples at all still fails generation.
   let elevations;
+  let gapSamples = 0;
   if (NO_ELEVATION) {
     elevations = path.map(() => 0);
   } else if (resolved.embeddedElevation) {
     elevations = resolved.embeddedElevation;
   } else {
     elevations = await fetchElevations(path);
-    const missing = elevations
-      .map((e, i) => (e === null ? i : -1))
-      .filter((i) => i >= 0);
-    if (missing.length > 0) {
-      const locations = missing.slice(0, 3)
-        .map((i) => `path[${i}] (${path[i].lat}, ${path[i].lng})`)
-        .join(', ');
+    const missing = elevations.map((e, i) => (e === null ? i : -1)).filter((i) => i >= 0);
+    if (missing.length === elevations.length) {
       throw new Error(
-        `${input.id}: ${missing.length} elevation sample(s) have no data ` +
-        `(first: ${locations}). Refusing to generate a profile from missing data.`
+        `${input.id}: every elevation sample has no data — refusing to generate a profile.`
+      );
+    }
+    for (const i of missing) {
+      // Nearest valid elevation by vertex distance (search outward from i).
+      let filled = null;
+      for (let r = 1; r < elevations.length && filled === null; r++) {
+        filled = elevations[i - r] ?? elevations[i + r] ?? null;
+      }
+      if (filled === null) break;
+      elevations[i] = filled;
+      gapSamples++;
+    }
+    if (gapSamples > 0) {
+      const first = missing[0];
+      console.log(
+        `note: ${input.id}: ${gapSamples} no-data sample(s) filled from nearest valid ` +
+        `(water/coverage gap, first at path[${first}])`
       );
     }
   }
@@ -373,7 +387,12 @@ async function syncTrail(input, existingTrail) {
       ? undefined
       : resolved.embeddedElevation
         ? { dataset: 'gpx-embedded', description: 'Elevations embedded in the source GPX trace', retrievedOn: reviewedOn }
-        : { dataset: PRIMARY_DATASET, description: PRIMARY_DATASET_DESCRIPTION, retrievedOn: reviewedOn },
+        : {
+            dataset: PRIMARY_DATASET,
+            description: PRIMARY_DATASET_DESCRIPTION,
+            retrievedOn: reviewedOn,
+            ...(gapSamples > 0 ? { gapSamples, gapNote: 'no-data cells (water/coverage) filled from nearest valid sample' } : {}),
+          },
   };
 }
 

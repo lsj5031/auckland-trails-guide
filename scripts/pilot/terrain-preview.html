@@ -1,0 +1,162 @@
+<!doctype html>
+<!--
+  Milestone B4 — isolated terrain pilot preview (NOT part of the app flow).
+  Serve from the repo root:  npx vite --port=3000
+  Open:                      http://localhost:3000/scripts/pilot/terrain-preview.html
+  Routes: three pilot trails from public/trails/*.json, parking markers,
+  2D/3D toggle, exaggeration fixed at 1.0, and a DEM failure simulation
+  (?failterrain=1) to inspect the flat fallback.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Terrain pilot — Auckland Trails</title>
+<script src="https://unpkg.com/maplibre-gl@6.11.2/dist/maplibre-gl.js"></script>
+<link href="https://unpkg.com/maplibre-gl@6.11.2/dist/maplibre-gl.css" rel="stylesheet" />
+<style>
+  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+  #map { position: absolute; inset: 0; }
+  .panel {
+    position: absolute; top: 12px; left: 12px; z-index: 10;
+    background: rgba(255,255,255,.94); border-radius: 10px; padding: 12px 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25); max-width: 320px; font-size: 13px;
+  }
+  .panel h1 { font-size: 14px; margin: 0 0 8px; }
+  .panel button { margin: 3px 4px 3px 0; padding: 5px 10px; border-radius: 7px;
+    border: 1px solid #9a8; background: #fff; cursor: pointer; font-size: 12px; }
+  .panel button.active { background: #2c6e49; color: #fff; border-color: #2c6e49; }
+  #status { margin-top: 6px; color: #555; }
+  .warn { color: #a33; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="panel">
+  <h1>Terrain pilot (B4) — exaggeration 1.0</h1>
+  <div>
+    <button data-route="rangitoto-summit">Rangitoto</button>
+    <button data-route="mercer-bay-loop">Mercer Bay</button>
+    <button data-route="westhaven-promenade">Westhaven</button>
+  </div>
+  <div>
+    <button id="toggle3d">3D: off</button>
+    <button id="pitchBtn">Pitch 0°</button>
+    <button id="failBtn">Simulate DEM failure</button>
+  </div>
+  <div id="status">Select a route. Toggle 3D to drape terrain (Mapterhorn terrarium, z≤16 source).</div>
+</div>
+<script type="module">
+  const ROUTES = ['rangitoto-summit', 'mercer-bay-loop', 'westhaven-promenade'];
+  const TERRAIN_URL = 'https://tiles.mapterhorn.com/tilejson.json';
+  const params = new URLSearchParams(location.search);
+  const FAIL_TERRAIN = params.get('failterrain') === '1';
+
+  const map = new maplibregl.Map({
+    container: 'map',
+    style: {
+      version: 8,
+      sources: {
+        basemap: {
+          type: 'raster',
+          tiles: ['https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png'],
+          tileSize: 256,
+          attribution: '© OpenStreetMap contributors © CARTO',
+        },
+      },
+      layers: [{ id: 'basemap', type: 'raster', source: 'basemap' }],
+    },
+    center: [174.76, -36.85],
+    zoom: 11,
+    maxPitch: 70,
+  });
+
+  let terrainOn = false;
+  let routeData = {};
+
+  // Wait for style readiness before installing sources/layers (StrictMode-safe
+  // pattern carried into the production migration).
+  map.on('load', async () => {
+    if (!FAIL_TERRAIN) {
+      map.addSource('terrain', { type: 'raster-dem', url: TERRAIN_URL, tileSize: 512 });
+    } else {
+      // Point at an unreachable endpoint to exercise failure behavior.
+      map.addSource('terrain', { type: 'raster-dem', tiles: ['https://localhost:1/{z}/{x}/{y}.webp'], tileSize: 512 });
+    }
+    for (const id of ROUTES) {
+      const res = await fetch(`/trails/${id}.json`);
+      const trail = await res.json();
+      routeData[id] = trail;
+      map.addSource(`route-${id}`, {
+        type: 'geojson',
+        data: { type: 'Feature', properties: { name: trail.name }, geometry: { type: 'LineString', coordinates: trail.path.map(p => [p.lng, p.lat]) } },
+      });
+      map.addLayer({
+        id: `route-${id}`, type: 'line', source: `route-${id}`,
+        paint: { 'line-color': '#d97706', 'line-width': 4, 'line-opacity': 0.9 },
+      });
+      // Parking marker
+      const el = document.createElement('div');
+      el.textContent = '🅿️';
+      el.style.fontSize = '18px';
+      new maplibregl.Marker({ element: el })
+        .setLngLat([trail.parking.coordinate.lng, trail.parking.coordinate.lat])
+        .addTo(map);
+    }
+    setStatus('Routes loaded. Pick one, then toggle 3D.');
+    document.querySelectorAll('[data-route]').forEach(b => b.disabled = false);
+  });
+
+  map.on('error', (e) => {
+    if (e?.sourceId === 'terrain' || /terrain/.test(e?.sourceId ?? '')) {
+      setStatus('⚠ Terrain request failed — staying flat. ' + (e?.error?.message ?? ''), true);
+      if (terrainOn) set3D(false);
+    }
+  });
+
+  function setStatus(msg, warn = false) {
+    document.getElementById('status').textContent = msg;
+    document.getElementById('status').className = warn ? 'warn' : '';
+  }
+
+  function fitRoute(id) {
+    const coords = routeData[id].path.map(p => [p.lng, p.lat]);
+    const b = coords.reduce((acc, c) => acc.extend({ lngLat: c }), new maplibregl.LngLatBounds(coords[0], coords[0]));
+    map.fitBounds(b, { padding: 80, pitch: terrainOn ? 50 : 0, duration: 800 });
+  }
+
+  function set3D(on) {
+    terrainOn = on;
+    if (on) {
+      map.setTerrain({ source: 'terrain', exaggeration: 1.0 });
+    } else {
+      map.setTerrain(null);
+    }
+    const btn = document.getElementById('toggle3d');
+    btn.textContent = `3D: ${on ? 'on' : 'off'}`;
+    btn.classList.toggle('active', on);
+    document.getElementById('pitchBtn').textContent = `Pitch ${terrainOn ? 50 : 0}°`;
+  }
+
+  document.querySelectorAll('[data-route]').forEach((btn) => {
+    btn.disabled = true;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-route]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      fitRoute(btn.dataset.route);
+    });
+  });
+  document.getElementById('toggle3d').addEventListener('click', () => set3D(!terrainOn));
+  document.getElementById('pitchBtn').addEventListener('click', () => {
+    map.easeTo({ pitch: map.getPitch() > 5 ? 0 : 50, duration: 600 });
+  });
+  document.getElementById('failBtn').addEventListener('click', () => {
+    if (terrainOn) set3D(false);
+    map.removeSource('terrain').catch(() => {});
+    map.addSource('terrain', { type: 'raster-dem', tiles: ['https://localhost:1/{z}/{x}/{y}.webp'], tileSize: 512 });
+    set3D(true);
+    setStatus('DEM failure injected — expect a flat, usable map + message.', true);
+  });
+</script>
+</body>
+</html>

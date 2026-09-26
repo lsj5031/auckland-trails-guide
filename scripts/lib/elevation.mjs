@@ -121,6 +121,9 @@ export async function queryOpenTopoData(dataset, locations) {
           Accept: 'application/json',
           'User-Agent': 'auckland-trails-guide',
         },
+        // Node's fetch never times out by default; a stalled connection must
+        // not hang the pipeline forever.
+        signal: AbortSignal.timeout(30_000),
       });
       if (!res.ok) {
         lastError = new Error(`HTTP ${res.status}`);

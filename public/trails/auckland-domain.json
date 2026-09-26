@@ -562,123 +562,183 @@
   "elevationProfile": [
     {
       "distance": 0,
-      "elevation": 60
+      "elevation": 60,
+      "lat": -36.860118,
+      "lng": 174.777788
     },
     {
       "distance": 0.127,
-      "elevation": 58
+      "elevation": 58,
+      "lat": -36.860751,
+      "lng": 174.779484
     },
     {
       "distance": 0.254,
-      "elevation": 56
+      "elevation": 56,
+      "lat": -36.861148,
+      "lng": 174.780482
     },
     {
       "distance": 0.381,
-      "elevation": 46
+      "elevation": 46,
+      "lat": -36.860322,
+      "lng": 174.780092
     },
     {
       "distance": 0.508,
-      "elevation": 44
+      "elevation": 44,
+      "lat": -36.859227,
+      "lng": 174.779501
     },
     {
       "distance": 0.634,
-      "elevation": 37
+      "elevation": 37,
+      "lat": -36.858123,
+      "lng": 174.779089
     },
     {
       "distance": 0.761,
-      "elevation": 43
+      "elevation": 43,
+      "lat": -36.857721,
+      "lng": 174.778295
     },
     {
       "distance": 0.888,
-      "elevation": 27
+      "elevation": 27,
+      "lat": -36.856775,
+      "lng": 174.778343
     },
     {
       "distance": 1.015,
-      "elevation": 41
+      "elevation": 41,
+      "lat": -36.856031,
+      "lng": 174.777133
     },
     {
       "distance": 1.142,
-      "elevation": 31
+      "elevation": 31,
+      "lat": -36.855601,
+      "lng": 174.776442
     },
     {
       "distance": 1.269,
-      "elevation": 22
+      "elevation": 22,
+      "lat": -36.854633,
+      "lng": 174.775509
     },
     {
       "distance": 1.396,
-      "elevation": 20
+      "elevation": 20,
+      "lat": -36.854131,
+      "lng": 174.774438
     },
     {
       "distance": 1.523,
-      "elevation": 20
+      "elevation": 20,
+      "lat": -36.854821,
+      "lng": 174.773767
     },
     {
       "distance": 1.65,
-      "elevation": 24
+      "elevation": 24,
+      "lat": -36.85569,
+      "lng": 174.773364
     },
     {
       "distance": 1.777,
-      "elevation": 35
+      "elevation": 35,
+      "lat": -36.856469,
+      "lng": 174.773433
     },
     {
       "distance": 1.903,
-      "elevation": 44
+      "elevation": 44,
+      "lat": -36.857278,
+      "lng": 174.773525
     },
     {
       "distance": 2.03,
-      "elevation": 57
+      "elevation": 57,
+      "lat": -36.858654,
+      "lng": 174.77385
     },
     {
       "distance": 2.157,
-      "elevation": 58
+      "elevation": 58,
+      "lat": -36.859273,
+      "lng": 174.772645
     },
     {
       "distance": 2.284,
-      "elevation": 58
+      "elevation": 58,
+      "lat": -36.859669,
+      "lng": 174.772073
     },
     {
       "distance": 2.411,
-      "elevation": 60
+      "elevation": 60,
+      "lat": -36.860899,
+      "lng": 174.771562
     },
     {
       "distance": 2.538,
-      "elevation": 65
+      "elevation": 65,
+      "lat": -36.861877,
+      "lng": 174.770905
     },
     {
       "distance": 2.665,
-      "elevation": 63
+      "elevation": 63,
+      "lat": -36.862441,
+      "lng": 174.771376
     },
     {
       "distance": 2.792,
-      "elevation": 62
+      "elevation": 62,
+      "lat": -36.863386,
+      "lng": 174.772209
     },
     {
       "distance": 2.919,
-      "elevation": 61
+      "elevation": 61,
+      "lat": -36.864055,
+      "lng": 174.772907
     },
     {
       "distance": 3.046,
-      "elevation": 60
+      "elevation": 60,
+      "lat": -36.86367,
+      "lng": 174.774455
     },
     {
       "distance": 3.172,
-      "elevation": 60
+      "elevation": 60,
+      "lat": -36.863199,
+      "lng": 174.775605
     },
     {
       "distance": 3.299,
-      "elevation": 60
+      "elevation": 60,
+      "lat": -36.862569,
+      "lng": 174.776582
     },
     {
       "distance": 3.426,
-      "elevation": 60
+      "elevation": 60,
+      "lat": -36.861621,
+      "lng": 174.777412
     },
     {
       "distance": 3.553,
-      "elevation": 60
+      "elevation": 60,
+      "lat": -36.860357,
+      "lng": 174.777327
     },
     {
       "distance": 3.68,
-      "elevation": 60
+      "elevation": 60,
+      "lat": -36.860119,
+      "lng": 174.777773
     }
   ]
 }

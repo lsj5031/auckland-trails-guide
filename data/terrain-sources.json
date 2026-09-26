@@ -1,0 +1,33 @@
+{
+  "$comment": "Pinned terrain source metadata (plan milestone B2/B3). No credentials. `delivery.mapterhorn` is the pilot candidate; the DEM entries document the sources behind committed profiles and the cross-check reference.",
+  "delivery": {
+    "mapterhorn": {
+      "type": "raster-dem",
+      "url": "https://tiles.mapterhorn.com/tilejson.json",
+      "tiles": "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp",
+      "encoding": "terrarium",
+      "tileSize": 512,
+      "maxSourceZoomObserved": 16,
+      "attribution": "© Mapterhorn (mapterhorn.com/attribution)",
+      "license": "Open data; see attribution page. Derived from open DEM sources.",
+      "derivedFrom": "Composite of open elevation sources incl. Copernicus DEM (see mapterhorn.com); not an independent LINZ product for Auckland",
+      "retrievedOn": "2026-09-26",
+      "cost": "free during pilot; Cloudflare R2-backed public endpoint, no SLA"
+    }
+  },
+  "profileSource": {
+    "nzdem8m": {
+      "provider": "OpenTopoData",
+      "description": "LINZ 1:50k 20m contour interpolation — cartographic, not LiDAR",
+      "retrievedOn": "2026-05-01",
+      "caveats": ["contour interpolation", "no-data over water"]
+    }
+  },
+  "referenceDems": {
+    "srtm30m": {
+      "provider": "OpenTopoData",
+      "description": "SRTM GL1 30m — independent cross-check reference",
+      "caveats": ["30m cells", "water masked"]
+    }
+  }
+}

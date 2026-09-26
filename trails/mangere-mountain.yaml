@@ -22,5 +22,5 @@ knownIssues:
   - code: elevation-crosscheck-unassessed
     reason: "Only 7 of ~30 profile samples have comparable SRTM 30m coverage (harbour water masks the reference DEM around the Manukau shoreline); coverage is insufficient to assess, not a pass. Re-run crosscheck when a reference with better coastal coverage is available."
     acknowledgedOn: "2026-09-26"
-    evidenceHash: "2debdbde6cce"
+    evidenceHash: "3d1879e99a97"
     expiresOn: "2026-12-31"

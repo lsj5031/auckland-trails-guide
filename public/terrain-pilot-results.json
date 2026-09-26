@@ -1,0 +1,138 @@
+{
+  "generatedOn": "see git history (deterministic re-run not guaranteed; hosted tiles)",
+  "note": "profile heights are the committed nzdem8m contour interpolation \u2014 this measures delivery fidelity between hosted DEMs and the committed profile, not absolute accuracy",
+  "routes": [
+    {
+      "id": "rangitoto-summit",
+      "label": "Rangitoto summit",
+      "terrainClass": "volcanic",
+      "source": "mapterhorn terrarium tiles (tiles.mapterhorn.com)",
+      "perZoom": {
+        "12": {
+          "n": 208,
+          "compared": 208,
+          "validFraction": 1.0,
+          "biasM": 2.66,
+          "maeM": 3.24,
+          "medianAbsM": 2.11,
+          "rmseM": 4.52,
+          "p95M": 8.08,
+          "maxM": 18.67,
+          "zoom": 12
+        },
+        "14": {
+          "n": 208,
+          "compared": 208,
+          "validFraction": 1.0,
+          "biasM": 2.4,
+          "maeM": 3.15,
+          "medianAbsM": 2.13,
+          "rmseM": 4.35,
+          "p95M": 7.1,
+          "maxM": 18.41,
+          "zoom": 14
+        },
+        "16": {
+          "n": 208,
+          "compared": 208,
+          "validFraction": 1.0,
+          "biasM": 2.4,
+          "maeM": 3.13,
+          "medianAbsM": 2.09,
+          "rmseM": 4.36,
+          "p95M": 7.06,
+          "maxM": 18.52,
+          "zoom": 16
+        }
+      }
+    },
+    {
+      "id": "mercer-bay-loop",
+      "label": "Mercer Bay (coastal cliffs)",
+      "terrainClass": "coast-cliff",
+      "source": "mapterhorn terrarium tiles (tiles.mapterhorn.com)",
+      "perZoom": {
+        "12": {
+          "n": 140,
+          "compared": 140,
+          "validFraction": 1.0,
+          "biasM": 11.02,
+          "maeM": 12.71,
+          "medianAbsM": 6.25,
+          "rmseM": 19.99,
+          "p95M": 49.93,
+          "maxM": 68.96,
+          "zoom": 12
+        },
+        "14": {
+          "n": 140,
+          "compared": 140,
+          "validFraction": 1.0,
+          "biasM": 11.59,
+          "maeM": 12.8,
+          "medianAbsM": 6.51,
+          "rmseM": 20.32,
+          "p95M": 49.13,
+          "maxM": 69.61,
+          "zoom": 14
+        },
+        "16": {
+          "n": 140,
+          "compared": 140,
+          "validFraction": 1.0,
+          "biasM": 11.61,
+          "maeM": 12.83,
+          "medianAbsM": 6.93,
+          "rmseM": 20.34,
+          "p95M": 48.72,
+          "maxM": 69.74,
+          "zoom": 16
+        }
+      }
+    },
+    {
+      "id": "westhaven-promenade",
+      "label": "Westhaven (flat waterfront)",
+      "terrainClass": "flat-waterfront",
+      "source": "mapterhorn terrarium tiles (tiles.mapterhorn.com)",
+      "perZoom": {
+        "12": {
+          "n": 266,
+          "compared": 266,
+          "validFraction": 1.0,
+          "biasM": -2.11,
+          "maeM": 2.46,
+          "medianAbsM": 1.45,
+          "rmseM": 3.5,
+          "p95M": 8.23,
+          "maxM": 8.94,
+          "zoom": 12
+        },
+        "14": {
+          "n": 266,
+          "compared": 266,
+          "validFraction": 1.0,
+          "biasM": -1.92,
+          "maeM": 2.54,
+          "medianAbsM": 1.27,
+          "rmseM": 3.53,
+          "p95M": 8.26,
+          "maxM": 8.8,
+          "zoom": 14
+        },
+        "16": {
+          "n": 266,
+          "compared": 266,
+          "validFraction": 1.0,
+          "biasM": -1.91,
+          "maeM": 2.55,
+          "medianAbsM": 1.25,
+          "rmseM": 3.54,
+          "p95M": 8.25,
+          "maxM": 8.86,
+          "zoom": 16
+        }
+      }
+    }
+  ]
+}

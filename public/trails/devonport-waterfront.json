@@ -134,99 +134,147 @@
   "elevationProfile": [
     {
       "distance": 0,
-      "elevation": 1
+      "elevation": 1,
+      "lat": -36.832444,
+      "lng": 174.796292
     },
     {
       "distance": 0.064,
-      "elevation": 0
+      "elevation": 1,
+      "lat": -36.832662,
+      "lng": 174.797802
     },
     {
       "distance": 0.129,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.832191,
+      "lng": 174.797971
     },
     {
       "distance": 0.193,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.831933,
+      "lng": 174.798158
     },
     {
       "distance": 0.258,
-      "elevation": 3
+      "elevation": 3,
+      "lat": -36.831633,
+      "lng": 174.798716
     },
     {
       "distance": 0.322,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.831822,
+      "lng": 174.800159
     },
     {
       "distance": 0.386,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.831682,
+      "lng": 174.800977
     },
     {
       "distance": 0.451,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.831495,
+      "lng": 174.801694
     },
     {
       "distance": 0.515,
-      "elevation": 3
+      "elevation": 3,
+      "lat": -36.831027,
+      "lng": 174.802643
     },
     {
       "distance": 0.58,
-      "elevation": 4
+      "elevation": 4,
+      "lat": -36.830911,
+      "lng": 174.802649
     },
     {
       "distance": 0.644,
-      "elevation": 4
+      "elevation": 4,
+      "lat": -36.830667,
+      "lng": 174.803137
     },
     {
       "distance": 0.708,
-      "elevation": 3
+      "elevation": 3,
+      "lat": -36.829928,
+      "lng": 174.804065
     },
     {
       "distance": 0.773,
-      "elevation": 1
+      "elevation": 1,
+      "lat": -36.828614,
+      "lng": 174.806286
     },
     {
       "distance": 0.837,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.828297,
+      "lng": 174.806645
     },
     {
       "distance": 0.902,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.828172,
+      "lng": 174.806838
     },
     {
       "distance": 0.966,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.828073,
+      "lng": 174.80716
     },
     {
       "distance": 1.03,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.828031,
+      "lng": 174.8078
     },
     {
       "distance": 1.095,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.828074,
+      "lng": 174.807915
     },
     {
       "distance": 1.159,
-      "elevation": 2
+      "elevation": 2,
+      "lat": -36.828119,
+      "lng": 174.80791
     },
     {
       "distance": 1.224,
-      "elevation": 3
+      "elevation": 3,
+      "lat": -36.828295,
+      "lng": 174.808601
     },
     {
       "distance": 1.288,
-      "elevation": 3
+      "elevation": 3,
+      "lat": -36.828352,
+      "lng": 174.808725
     },
     {
       "distance": 1.352,
-      "elevation": 5
+      "elevation": 5,
+      "lat": -36.828591,
+      "lng": 174.808979
     },
     {
       "distance": 1.417,
-      "elevation": 4
+      "elevation": 4,
+      "lat": -36.829274,
+      "lng": 174.809449
     },
     {
       "distance": 1.481,
-      "elevation": 0
+      "elevation": 4,
+      "lat": -36.830441,
+      "lng": 174.809977
     }
   ]
 }

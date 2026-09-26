@@ -96,20 +96,25 @@ export function resampleXY(xy, spacing) {
   if (xy.length === 0) return [];
   if (xy.length === 1 || spacing <= 0) return [xy[0]];
   const out = [xy[0]];
-  let needed = spacing; // arc-length distance until the next emitted sample
+  // Emit samples at absolute arc-length multiples of `spacing`. Tracking the
+  // absolute target (rather than a per-segment remainder) cannot degenerate:
+  // a remainder formulation can leave the needed-distance at ~0 after float
+  // drift and spin forever, allocating without bound.
+  let total = 0;
+  let next = spacing;
+  const EPS = spacing * 1e-9;
   for (let i = 1; i < xy.length; i++) {
     const ax = xy[i - 1].x, ay = xy[i - 1].y;
     const bx = xy[i].x, by = xy[i].y;
     const segLen = Math.hypot(bx - ax, by - ay);
     if (segLen === 0) continue;
-    let d = 0;
-    while (d + needed <= segLen) {
-      d += needed;
-      const t = d / segLen;
+    const start = total;
+    total += segLen;
+    while (next <= total + EPS) {
+      const t = Math.min(1, (next - start) / segLen);
       out.push({ x: ax + t * (bx - ax), y: ay + t * (by - ay) });
-      needed = spacing;
+      next += spacing;
     }
-    needed -= segLen - d;
   }
   const last = xy[xy.length - 1];
   const lastEmitted = out[out.length - 1];
