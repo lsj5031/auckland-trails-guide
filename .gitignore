@@ -11,3 +11,6 @@ coverage/
 .gpx-cache/
 .council-cache/
 scripts/.osm-cache/
+
+__pycache__/
+.scratch/venv/
