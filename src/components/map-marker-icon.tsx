@@ -1,4 +1,12 @@
-import { renderToStaticMarkup } from 'react-dom/server';
+/**
+ * Static HTML for trail parking markers, shared by the Leaflet and MapLibre
+ * renderers. Plain template string on purpose: the marker is static markup,
+ * and pulling in react-dom/server for it cost ~190 kB of shipped chunk.
+ *
+ * The element is a focusable button so keyboard users can Tab to a trail and
+ * press Enter/Space (activation is wired by the renderers via
+ * handleMarkerKeydown).
+ */
 
 /** Keys that activate a focused trail marker, matching native button behavior. */
 const MARKER_ACTIVATION_KEYS = new Set(['Enter', ' ', 'Spacebar']);
@@ -25,44 +33,19 @@ export function handleMarkerKeydown(
   }
 }
 
-/**
- * Builds the inner HTML for a trail parking marker. The element is a
- * focusable button so keyboard users can Tab to a trail and press Enter/Space.
- */
+/** Escape a value for safe interpolation into the attribute below. */
+function escapeAttr(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
 export function createCustomIconHtml(isActive: boolean, trailName: string): string {
-  return renderToStaticMarkup(
-    <div
-      role="button"
-      tabIndex={0}
-      aria-label={`Select trail: ${trailName}`}
-      aria-current={isActive ? 'true' : undefined}
-      className="trail-marker"
-      style={{
-        width: '32px',
-        height: '32px',
-        borderRadius: '50%',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        cursor: 'pointer',
-        boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-        backgroundColor: isActive ? '#f9a916' : '#27262b',
-      }}
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={isActive ? '#000000' : '#ffffff'}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <polygon points="3 11 22 2 13 21 11 13 3 11" />
-      </svg>
-    </div>,
-  );
+  const label = escapeAttr(`Select trail: ${trailName}`);
+  const background = isActive ? '#f9a916' : '#27262b';
+  const stroke = isActive ? '#000000' : '#ffffff';
+  const current = isActive ? ' aria-current="true"' : '';
+  return `<div role="button" tabindex="0" aria-label="${label}"${current} class="trail-marker" style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); background-color: ${background};"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg></div>`;
 }

@@ -7,7 +7,6 @@ import {
   setWorkerUrl,
   getWorkerUrl,
 } from 'maplibre-gl';
-import type { GeoJSONSource, FlyToOptions } from 'maplibre-gl';
 // Vite bundles the worker (with its shared-chunk imports) and returns the
 // emitted asset URL; maplibre-gl v6 loads its tile/DEM worker as a module
 // Worker and needs this under Vite in both dev and production.
@@ -18,6 +17,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 if (getWorkerUrl() !== maplibreWorkerUrl) {
   setWorkerUrl(maplibreWorkerUrl);
 }
+import type { GeoJSONSource, JumpToOptions, PaddingOptions } from 'maplibre-gl';
 import type { Trail, TrailSummary } from '../types';
 import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_EXAGGERATION, is3dTerrainEnabled, is3dRouteAllowed } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
@@ -58,15 +58,14 @@ function prefersReducedMotion(): boolean {
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-type CameraMove = NonNullable<Parameters<MlMap['jumpTo']>[0]>;
-
-function moveCamera(map: MlMap, options: CameraMove, reducedMotion: boolean): void {
+/** FlyToOptions extends JumpToOptions, so one type serves both motions. */
+function moveCamera(map: MlMap, options: JumpToOptions, reducedMotion: boolean): void {
   if (reducedMotion) map.jumpTo(options);
-  else map.flyTo(options as FlyToOptions);
+  else map.flyTo(options);
 }
 
 /** Layout-aware fit padding: desktop sidebar is 400px; mobile map is the bottom half. */
-function fitPadding(): PaddingOptionsLike {
+function fitPadding(): PaddingOptions {
   const isMobile = window.matchMedia('(max-width: 767px)').matches;
   return isMobile
     ? { top: 40, bottom: Math.round(window.innerHeight * 0.45), left: 40, right: 40 }
@@ -78,9 +77,6 @@ function whenStyleReady(map: MlMap, fn: () => void): void {
   if (map.isStyleLoaded()) fn();
   else map.once('load', fn);
 }
-
-/** Local structural type matching maplibregl.PaddingOptions. */
-type PaddingOptionsLike = { top: number; bottom: number; left: number; right: number };
 
 export default function MapLibreTrailMap({
   summaries,
@@ -115,7 +111,7 @@ export default function MapLibreTrailMap({
 
     const map = new MlMap({
       container,
-      style: getMapLibreStyle() as never,
+      style: getMapLibreStyle(),
       center: [174.77, -36.85],
       zoom: 11,
     });
@@ -167,7 +163,7 @@ export default function MapLibreTrailMap({
 
       // The route source may have missed prop updates that arrived pre-load.
       const source = map.getSource('route') as GeoJSONSource | undefined;
-      source?.setData(routeCollection(latestRef.current.activeTrail) as never);
+      source?.setData(routeCollection(latestRef.current.activeTrail));
     };
 
     // Wait for style readiness before installing sources (plan D1).
@@ -187,7 +183,7 @@ export default function MapLibreTrailMap({
     if (!map) return;
     whenStyleReady(map, () => {
       const source = map.getSource('route') as GeoJSONSource | undefined;
-      source?.setData(routeCollection(activeTrail) as never);
+      source?.setData(routeCollection(activeTrail));
     });
   }, [activeTrail]);
 
@@ -258,7 +254,7 @@ export default function MapLibreTrailMap({
       if (cancelled) return;
       try {
         if (!map.getSource('terrain')) {
-          map.addSource('terrain', TERRAIN_SOURCE as never);
+          map.addSource('terrain', TERRAIN_SOURCE);
         }
         map.setTerrain({ source: 'terrain', exaggeration: TERRAIN_EXAGGERATION });
         if (cancelled) return;

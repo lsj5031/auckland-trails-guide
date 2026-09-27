@@ -1,3 +1,5 @@
+import type { RasterDEMSourceSpecification, StyleSpecification } from 'maplibre-gl';
+
 export interface TileProvider {
   url: string;
   attribution: string;
@@ -30,12 +32,11 @@ const CARTO_TILES = ['a', 'b', 'c', 'd'].map(
 /**
  * Raster base-map style for MapLibre (plan D1: base-map imagery stays separate
  * from elevation data). The Leaflet tile provider's Carto endpoint is
- * expressed as a raster source.
+ * expressed as a raster source. Raster-only — no glyphs/symbol layers.
  */
-export function getMapLibreStyle(): StyleSpecificationLike {
+export function getMapLibreStyle(): StyleSpecification {
   return {
     version: 8,
-    glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
     sources: {
       basemap: {
         type: 'raster',
@@ -52,22 +53,6 @@ export function getMapLibreStyle(): StyleSpecificationLike {
   };
 }
 
-/** Minimal local shape so the app does not need the maplibre-gl types at this level. */
-export interface StyleSpecificationLike {
-  version: 8;
-  glyphs?: string;
-  sources: Record<string, {
-    type: string;
-    tiles?: string[];
-    url?: string;
-    tileSize?: number;
-    attribution?: string;
-    maxzoom?: number;
-    encoding?: string;
-  }>;
-  layers: unknown[];
-}
-
 /**
  * Terrain source for opt-in 3D, pinned from the Milestone B pilot (see
  * data/terrain-sources.json + docs/terrain-provider-decision.md). Terrarium
@@ -75,10 +60,10 @@ export interface StyleSpecificationLike {
  * free public tile service without an SLA — the failure drill in the map
  * component must therefore be real, not theoretical.
  */
-export const TERRAIN_SOURCE = {
-  type: 'raster-dem' as const,
+export const TERRAIN_SOURCE: RasterDEMSourceSpecification = {
+  type: 'raster-dem',
   tiles: ['https://tiles.mapterhorn.com/{z}/{x}/{y}.webp'],
-  encoding: 'terrarium' as const,
+  encoding: 'terrarium',
   tileSize: 512,
   maxzoom: 16,
   attribution: '&copy; <a href="https://mapterhorn.com/attribution">Mapterhorn</a>',
@@ -110,7 +95,7 @@ const STAGE_1_ROUTES = ['rangitoto-summit', 'westhaven-promenade'];
 export function is3dRouteAllowed(id: string): boolean {
   const raw = import.meta.env.VITE_3D_ROUTE_ALLOWLIST;
   if (raw !== undefined && raw.trim() === '') return true;
-  const list: string[] = raw
+  const list = raw
     ? raw.split(',').map((s: string) => s.trim()).filter(Boolean)
     : STAGE_1_ROUTES;
   return list.includes(id);

@@ -170,11 +170,14 @@ export async function queryOpenTopoData(dataset, locations) {
  *
  * Throws when the API cannot provide a response at all — callers that want to
  * proceed without elevation data must opt in explicitly (sync-trails uses
- * --no-elevation for that). Callers decide whether nulls are acceptable for
- * their use (a required profile generation must treat nulls as fatal; the
- * cross-check treats them as unassessed).
+ * --no-elevation for that). Nulls are acceptable only where a caller decides
+ * they are (profile generation treats nulls as fill-from-nearest input; the
+ * cross-check queries the reference dataset via queryOpenTopoData directly).
  */
-export async function fetchElevations(path, { dataset = PRIMARY_DATASET, onNulls } = {}) {
+export async function fetchElevations(path) {
+  // Single dataset by design; the cross-check queries its reference via
+  // queryOpenTopoData directly rather than through this client.
+  const dataset = PRIMARY_DATASET;
   loadVersionedCache(dataset);
 
   const results = new Map();
@@ -214,10 +217,7 @@ export async function fetchElevations(path, { dataset = PRIMARY_DATASET, onNulls
     if (batch + MAX_BATCH < uncached.length) await sleep(1100);
   }
 
-  const out = path.map((_, i) => (results.has(i) ? results.get(i) : null));
-  const nullCount = out.filter((e) => e === null).length;
-  if (nullCount > 0 && onNulls) onNulls(nullCount, out);
-  return out;
+  return path.map((_, i) => (results.has(i) ? results.get(i) : null));
 }
 
 /**

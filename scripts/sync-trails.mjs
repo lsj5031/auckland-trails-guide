@@ -48,16 +48,6 @@ function loadCrosscheckClassifications() {
 const CROSSCHECK = loadCrosscheckClassifications();
 
 /**
- * Terrain-3D eligibility (plan B5/D2): 3D is data-driven from the elevation
- * cross-check — a route whose profile evidence passed the independent reference
- * DEM comparison is eligible; everything else is not (false, not absent, so a
- * missing report can never look like approval).
- */
-function deriveTerrain3d(classification) {
-  return { eligible: classification === 'passed' };
-}
-
-/**
  * Extract the walking time that council-sourced descriptions embed
  * ("Walking time is about N minutes"). Returns null when absent.
  */
@@ -420,7 +410,9 @@ async function syncTrail(input, existingTrail) {
             retrievedOn: reviewedOn,
             ...(gapSamples > 0 ? { gapSamples, gapNote: 'no-data cells (water/coverage) filled from nearest valid sample' } : {}),
           },
-    terrain3d: deriveTerrain3d(CROSSCHECK.get(input.id)),
+    // Terrain-3D eligibility (plan B5/D2): only a passed cross-check grants it —
+    // false, not absent, so a missing report can never look like approval.
+    terrain3d: { eligible: CROSSCHECK.get(input.id) === 'passed' },
   };
 }
 
@@ -615,7 +607,9 @@ async function syncTrailOffline(input, existingTrail) {
     },
     // Preserve committed provenance verbatim (offline never re-queries sources).
     elevationSource: existingTrail.elevationSource,
-    terrain3d: deriveTerrain3d(CROSSCHECK.get(input.id)),
+    // Terrain-3D eligibility (plan B5/D2): only a passed cross-check grants it —
+    // false, not absent, so a missing report can never look like approval.
+    terrain3d: { eligible: CROSSCHECK.get(input.id) === 'passed' },
   };
 }
 
