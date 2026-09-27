@@ -439,7 +439,7 @@
     },
     {
       "distance": 1.96,
-      "elevation": 5,
+      "elevation": 6,
       "lat": -36.929792,
       "lng": 174.455678
     }
@@ -452,11 +452,11 @@
   "elevationSource": {
     "dataset": "nzdem8m",
     "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
-    "retrievedOn": "2026-09-26",
+    "retrievedOn": "2026-09-27",
     "gapSamples": 1,
-    "gapNote": "no-data cells (water/coverage) filled from nearest valid sample"
+    "gapNote": "no-data cells (water/coverage) filled with measured heights from the LINZ LiDAR 1m bare-earth DEM (data/elevation-gap-fills.json)"
   },
   "terrain3d": {
-    "eligible": true
+    "eligible": false
   }
 }

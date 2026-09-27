@@ -292,7 +292,7 @@
     },
     {
       "distance": 1.232,
-      "elevation": 1,
+      "elevation": 2,
       "lat": -36.838931567289926,
       "lng": 174.74346481345717
     },
@@ -316,13 +316,13 @@
     },
     {
       "distance": 1.78,
-      "elevation": 2,
+      "elevation": 1,
       "lat": -36.84225090670792,
       "lng": 174.74723615491246
     },
     {
       "distance": 1.917,
-      "elevation": 2,
+      "elevation": -1,
       "lat": -36.84256502775411,
       "lng": 174.74871242846245
     },
@@ -376,25 +376,25 @@
     },
     {
       "distance": 3.149,
-      "elevation": 4,
+      "elevation": 2,
       "lat": -36.84039569855075,
       "lng": 174.75656653720785
     },
     {
       "distance": 3.286,
-      "elevation": 4,
+      "elevation": 1,
       "lat": -36.8407818446775,
       "lng": 174.75802724703402
     },
     {
       "distance": 3.422,
-      "elevation": 4,
+      "elevation": -1,
       "lat": -36.84116799080426,
       "lng": 174.7594879568602
     },
     {
       "distance": 3.559,
-      "elevation": 3,
+      "elevation": 1,
       "lat": -36.84157228389805,
       "lng": 174.76094096868255
     },
@@ -427,9 +427,9 @@
     "description": "LINZ 1:50k 20m contour interpolation (nzdem8m via OpenTopoData; NOT LiDAR)",
     "retrievedOn": "2026-05-22",
     "gapSamples": 5,
-    "gapNote": "no-data cells (water/coverage) filled from nearest valid sample"
+    "gapNote": "no-data cells (water/coverage) filled with measured heights from the LINZ LiDAR 1m bare-earth DEM (data/elevation-gap-fills.json)"
   },
   "terrain3d": {
-    "eligible": true
+    "eligible": false
   }
 }

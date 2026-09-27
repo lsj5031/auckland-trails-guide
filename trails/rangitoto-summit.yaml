@@ -5,16 +5,24 @@ id: rangitoto-summit
 name: "Rangitoto Island Summit Track"
 description: "Rangitoto Island Summit Track is a return walk to the summit of Rangitoto, Auckland's youngest and largest volcanic cone. Pass through the world's largest pōhutukawa forest and across dramatic lava fields to the 260m summit crater. Walking time is about 2 hours return (includes lava caves detour). Path type: Walking."
 difficulty: Moderate
-distanceKm: 6.2
+distanceKm: 4.7
+durationMinutes: 120
+journeyType: out-and-back
 familyBiking: false
+# The ferry landing on the south coast; the Summit Track's southern end begins
+# 311 m north of it. (The previous coordinate sat 2.6 km inland at 106 m.)
 parking:
   name: "Rangitoto Wharf (Fullers360 Ferry Terminal)"
   description: "Ferry access from Downtown Auckland (Queens Wharf). No dedicated parking on island."
-  coordinate: { lng: 174.867, lat: -36.785 }
+  coordinate: { lng: 174.86253, lat: -36.80914 }
 source:
-  osmWays: [30832966, 30906681, 55678098, 55678101, 754136141, 956449362, 29278941, 30907880, 467032269, 753807387]
+  # Summit Track only: wharf-side southern end to within 20 m of the 248 m
+  # cone high point. Summit Road / Islington Bay Road are vehicle tracks that
+  # were previously stitched in and produced a traverse that never summited.
+  osmWays: [30832966, 30906681]
   sourceUrl: "https://www.openstreetmap.org/way/30832966"
 geometrySource: "osm"
-quality: "partial"
-reviewedOn: "2026-07-19"
-sourceIds: ["way/30832966", "way/30906681", "way/55678098", "way/55678101", "way/754136141", "way/956449362", "way/29278941", "way/30907880", "way/467032269", "way/753807387"]
+quality: "verified"
+reviewedOn: "2026-09-27"
+sourceIds: ["way/30832966", "way/30906681"]
+reviewNotes: "Wharf to summit on OSM Summit Track (way/30832966 + way/30906681). The lava caves detour named in the description is a spur off the track and is not traced here."

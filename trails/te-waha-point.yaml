@@ -13,7 +13,3 @@ parking:
 source:
   osmWays: [52496180, 52496182, 52496183, 689278469, 689278470, 689278471, 689278472, 689278473, 689278474]
   sourceUrl: "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/auckland-west-coast-beaches-and-bush-area/things-to-do/rose-track/"
-knownIssues:
-  - code: elevation-crosscheck
-    reason: "nzdem8m contour-interpolated profile disagrees with SRTM by up to 66m."
-    acknowledgedOn: "2026-08-19"

@@ -15,7 +15,7 @@
         "lat": -36.946204
       }
     },
-    "version": "16a8ba508fa6"
+    "version": "bac85a900460"
   },
   {
     "id": "auckland-domain",
@@ -33,7 +33,7 @@
         "lat": -36.861022
       }
     },
-    "version": "0a8e0c9cb8e6"
+    "version": "3e350e5abf6e"
   },
   {
     "id": "comans-mercer-bay-loop",
@@ -51,7 +51,7 @@
         "lat": -36.970077
       }
     },
-    "version": "d2e775476ff6"
+    "version": "d6cc7732c779"
   },
   {
     "id": "cornwall-park-loop",
@@ -69,7 +69,7 @@
         "lat": -36.896936
       }
     },
-    "version": "28f26925effb"
+    "version": "009ad6ba9074"
   },
   {
     "id": "cossey-massey-loop",
@@ -87,7 +87,7 @@
         "lat": -37.066913
       }
     },
-    "version": "cba6f09d4add"
+    "version": "ddfa9637eeb8"
   },
   {
     "id": "devonport-waterfront",
@@ -105,7 +105,7 @@
         "lat": -36.832444
       }
     },
-    "version": "8316f464c353"
+    "version": "54508bed9aab"
   },
   {
     "id": "duder-farm-loop",
@@ -123,7 +123,7 @@
         "lat": -36.913105
       }
     },
-    "version": "ae76ac058d88"
+    "version": "863b94283e79"
   },
   {
     "id": "henderson-creek",
@@ -141,7 +141,7 @@
         "lat": -36.853324
       }
     },
-    "version": "77c83f392360"
+    "version": "8bb82cc9e2c3"
   },
   {
     "id": "hobsonville-point-coastal",
@@ -159,7 +159,7 @@
         "lat": -36.78851
       }
     },
-    "version": "2c52c3b3bcca"
+    "version": "2428b3b7d39f"
   },
   {
     "id": "karamatura-mount-donald-mclean",
@@ -177,7 +177,7 @@
         "lat": -37.0054
       }
     },
-    "version": "70de2a6d3ada"
+    "version": "133f96b380ab"
   },
   {
     "id": "kitekite-falls",
@@ -195,7 +195,7 @@
         "lat": -36.952304
       }
     },
-    "version": "1c9b9361f627"
+    "version": "a3f06716da91"
   },
   {
     "id": "long-bay-coastal",
@@ -213,7 +213,7 @@
         "lat": -36.682205
       }
     },
-    "version": "9a72f2de3ecc"
+    "version": "f8e72bb67170"
   },
   {
     "id": "mangere-lagoon",
@@ -231,7 +231,7 @@
         "lat": -36.959827
       }
     },
-    "version": "04f6b17beef7"
+    "version": "df83e56c4067"
   },
   {
     "id": "mangere-mountain",
@@ -249,7 +249,7 @@
         "lat": -36.9445
       }
     },
-    "version": "f27a35c2bfce"
+    "version": "bfdac69a1266"
   },
   {
     "id": "maraetai-beach",
@@ -267,7 +267,7 @@
         "lat": -36.879899
       }
     },
-    "version": "362d9a4ab10e"
+    "version": "80525cdec6b0"
   },
   {
     "id": "mercer-bay-loop",
@@ -285,7 +285,7 @@
         "lat": -36.970194
       }
     },
-    "version": "c812a52e50ef"
+    "version": "06e66eca39d4"
   },
   {
     "id": "milford-takapuna-coastal",
@@ -303,7 +303,7 @@
         "lat": -36.764
       }
     },
-    "version": "2fa5e5a7c215"
+    "version": "0ee4543ac5d7"
   },
   {
     "id": "monte-cecilia-park",
@@ -321,7 +321,7 @@
         "lat": -36.8877
       }
     },
-    "version": "5b61edcfeada"
+    "version": "34ccf59f1114"
   },
   {
     "id": "mt-eden-summit",
@@ -339,7 +339,7 @@
         "lat": -36.873295
       }
     },
-    "version": "f552f0812504"
+    "version": "6d493ff420b4"
   },
   {
     "id": "mt-victoria",
@@ -357,7 +357,7 @@
         "lat": -36.829994
       }
     },
-    "version": "8ba4ea5eb651"
+    "version": "72e4a94ce48c"
   },
   {
     "id": "muriwai-gannet",
@@ -375,7 +375,7 @@
         "lat": -36.830371
       }
     },
-    "version": "f7138ce8e86b"
+    "version": "b36db6a60393"
   },
   {
     "id": "north-head",
@@ -393,7 +393,7 @@
         "lat": -36.827926
       }
     },
-    "version": "7d60ed24740a"
+    "version": "61d883958279"
   },
   {
     "id": "omana-perimeter",
@@ -411,7 +411,7 @@
         "lat": -36.878537
       }
     },
-    "version": "34298d57bc02"
+    "version": "2411b8fd8391"
   },
   {
     "id": "omanawanui-track",
@@ -429,7 +429,7 @@
         "lat": -37.039491
       }
     },
-    "version": "81d6aa0e9008"
+    "version": "56b57857c2a7"
   },
   {
     "id": "onepoto-domain",
@@ -447,7 +447,7 @@
         "lat": -36.808515
       }
     },
-    "version": "db13883464d9"
+    "version": "865500e810cd"
   },
   {
     "id": "opanuku-stream",
@@ -465,7 +465,7 @@
         "lat": -36.876875
       }
     },
-    "version": "91113920ea3f"
+    "version": "8486ec2dea61"
   },
   {
     "id": "orakei-basin",
@@ -483,7 +483,7 @@
         "lat": -36.866223
       }
     },
-    "version": "8dee240a1e0a"
+    "version": "66f16b02e316"
   },
   {
     "id": "orewa-estuary",
@@ -501,7 +501,7 @@
         "lat": -36.599077
       }
     },
-    "version": "2dc689b024e3"
+    "version": "b0227cb45d39"
   },
   {
     "id": "otuataua-stonefields",
@@ -519,7 +519,7 @@
         "lat": -36.947
       }
     },
-    "version": "22c40a8bad55"
+    "version": "a35c5e93451b"
   },
   {
     "id": "owairaka-summit",
@@ -537,7 +537,7 @@
         "lat": -36.8803
       }
     },
-    "version": "dc8f5378fd53"
+    "version": "5df62b0de926"
   },
   {
     "id": "pakuranga-rotary-walkway",
@@ -555,7 +555,7 @@
         "lat": -36.908017
       }
     },
-    "version": "5cee7411dc78"
+    "version": "0bd4241a27e4"
   },
   {
     "id": "parnell-judges-bay",
@@ -573,25 +573,25 @@
         "lat": -36.851549
       }
     },
-    "version": "dedc15bb9f60"
+    "version": "c85f049d1465"
   },
   {
     "id": "rangitoto-summit",
     "name": "Rangitoto Island Summit Track",
     "description": "Rangitoto Island Summit Track is a return walk to the summit of Rangitoto, Auckland's youngest and largest volcanic cone. Pass through the world's largest pōhutukawa forest and across dramatic lava fields to the 260m summit crater. Walking time is about 2 hours return (includes lava caves detour). Path type: Walking.",
-    "durationMinutes": 35,
-    "distanceKm": 3.1,
+    "durationMinutes": 120,
+    "distanceKm": 4.7,
     "familyBiking": false,
     "difficulty": "Moderate",
     "parking": {
       "name": "Rangitoto Wharf (Fullers360 Ferry Terminal)",
       "description": "Ferry access from Downtown Auckland (Queens Wharf). No dedicated parking on island.",
       "coordinate": {
-        "lng": 174.867,
-        "lat": -36.785
+        "lng": 174.86253,
+        "lat": -36.80914
       }
     },
-    "version": "1619c1cf06cc"
+    "version": "fa0471cbbffc"
   },
   {
     "id": "shakespear-heritage",
@@ -609,7 +609,7 @@
         "lat": -36.606731
       }
     },
-    "version": "680c8399ca20"
+    "version": "531468539e5f"
   },
   {
     "id": "slip-pipeline-beveridge-loop",
@@ -627,7 +627,7 @@
         "lat": -36.94701
       }
     },
-    "version": "2482948a815a"
+    "version": "fce121b62f7c"
   },
   {
     "id": "st-heliers-achilles-point",
@@ -645,7 +645,7 @@
         "lat": -36.8502
       }
     },
-    "version": "ec598205c154"
+    "version": "16d4c030d9ca"
   },
   {
     "id": "tahuna-torea",
@@ -663,7 +663,7 @@
         "lat": -36.862692
       }
     },
-    "version": "c6556e37f0e8"
+    "version": "fdee37168618"
   },
   {
     "id": "tamaki-drive",
@@ -681,7 +681,7 @@
         "lat": -36.846744
       }
     },
-    "version": "650797139d4b"
+    "version": "23c7fb7dbefc"
   },
   {
     "id": "tapapakanga-coastal-loop",
@@ -699,7 +699,7 @@
         "lat": -36.973726
       }
     },
-    "version": "87ede17c7ecc"
+    "version": "e9c9cc272377"
   },
   {
     "id": "tapapakanga-historic-loop",
@@ -717,7 +717,7 @@
         "lat": -36.974806
       }
     },
-    "version": "ba9e8ea941a6"
+    "version": "7d35ac401d6d"
   },
   {
     "id": "tawharanui-ecology",
@@ -735,7 +735,7 @@
         "lat": -36.369421
       }
     },
-    "version": "950dfa34b975"
+    "version": "c6692c058883"
   },
   {
     "id": "tawharanui-point-loop",
@@ -753,7 +753,7 @@
         "lat": -36.3662
       }
     },
-    "version": "ec5613c78a06"
+    "version": "2bc3216a3a3b"
   },
   {
     "id": "tawhitokino-beach-path",
@@ -771,7 +771,7 @@
         "lat": -36.944101
       }
     },
-    "version": "4f062392b74b"
+    "version": "45730c092ab2"
   },
   {
     "id": "te-ara-ki-uta-ki-tai",
@@ -789,7 +789,7 @@
         "lat": -36.865
       }
     },
-    "version": "3df7189a7c3c"
+    "version": "22b1a4a77e5a"
   },
   {
     "id": "te-atatu-peninsula",
@@ -807,7 +807,7 @@
         "lat": -36.8493
       }
     },
-    "version": "6458f276e6ca"
+    "version": "97c20bbc0514"
   },
   {
     "id": "te-henga-walkway",
@@ -825,7 +825,7 @@
         "lat": -36.8488
       }
     },
-    "version": "7b21befce06c"
+    "version": "233834c8ef7d"
   },
   {
     "id": "te-waha-point",
@@ -843,7 +843,7 @@
         "lat": -36.932
       }
     },
-    "version": "b1098b14ce8d"
+    "version": "5d165a5fae2a"
   },
   {
     "id": "te-whau-pathway",
@@ -861,7 +861,7 @@
         "lat": -36.858
       }
     },
-    "version": "44efbd214fcd"
+    "version": "2b8756bc599c"
   },
   {
     "id": "totara-bridle",
@@ -879,7 +879,7 @@
         "lat": -37.001852
       }
     },
-    "version": "5e6e49227653"
+    "version": "99e1fd73b62e"
   },
   {
     "id": "tuff-crater",
@@ -897,7 +897,7 @@
         "lat": -36.806861
       }
     },
-    "version": "e46dac8c403b"
+    "version": "c98f39365a13"
   },
   {
     "id": "waiatarua-reserve",
@@ -915,7 +915,7 @@
         "lat": -36.88605
       }
     },
-    "version": "6b86ae69d6cb"
+    "version": "adc69b2c8445"
   },
   {
     "id": "wairoa-loop-suspension-bridge",
@@ -933,7 +933,7 @@
         "lat": -37.112037
       }
     },
-    "version": "b0a2ce6d5dac"
+    "version": "2af15d062afa"
   },
   {
     "id": "waitawa-kereru",
@@ -951,7 +951,7 @@
         "lat": -36.931027
       }
     },
-    "version": "45baa6c4045e"
+    "version": "d6b4dde1696b"
   },
   {
     "id": "waterview-shared-path",
@@ -969,7 +969,7 @@
         "lat": -36.872
       }
     },
-    "version": "c42a8d6e56ba"
+    "version": "a1549835e0e9"
   },
   {
     "id": "wenderholm-perimeter",
@@ -987,7 +987,7 @@
         "lat": -36.534493
       }
     },
-    "version": "dd65cb4c6536"
+    "version": "edc703c5614c"
   },
   {
     "id": "weona-westmere-coastal",
@@ -1005,7 +1005,7 @@
         "lat": -36.8535
       }
     },
-    "version": "947d10098cbb"
+    "version": "d9237e96fe19"
   },
   {
     "id": "westhaven-promenade",
@@ -1023,6 +1023,6 @@
         "lat": -36.840121
       }
     },
-    "version": "aa0985aeaa10"
+    "version": "d4c8ccccbef2"
   }
 ]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "scripts/crosscheck-elevation.mjs",
-  "generatedOn": "2026-09-26T21:56:34.087Z",
+  "generatedOn": "2026-09-27T22:06:33.537Z",
   "source": "https://api.opentopodata.org/v1/srtm30m (SRTM GL1 30m DEM)",
   "reference": "committed elevation profiles (LINZ 20m contour interpolation via nzdem8m)",
   "classificationThresholds": {
@@ -97,9 +97,9 @@
     },
     {
       "id": "devonport-waterfront",
-      "inputHash": "be77e4770b93",
+      "inputHash": "833ccd3437cd",
       "classification": "passed",
-      "meanAbsDiffM": 6.5,
+      "meanAbsDiffM": 6.3,
       "maxAbsDiffM": 13,
       "comparedSamples": 30,
       "nullSamples": 0,
@@ -131,7 +131,7 @@
     },
     {
       "id": "henderson-creek",
-      "inputHash": "364a0ee998ef",
+      "inputHash": "4430f02e2e52",
       "classification": "passed",
       "meanAbsDiffM": 7.4,
       "maxAbsDiffM": 13,
@@ -148,9 +148,9 @@
     },
     {
       "id": "hobsonville-point-coastal",
-      "inputHash": "5c90fa7cd220",
+      "inputHash": "0d4ac6c6fef4",
       "classification": "passed",
-      "meanAbsDiffM": 8.8,
+      "meanAbsDiffM": 8.7,
       "maxAbsDiffM": 14,
       "comparedSamples": 30,
       "nullSamples": 0,
@@ -199,24 +199,24 @@
     },
     {
       "id": "long-bay-coastal",
-      "inputHash": "2c3c57235ce9",
+      "inputHash": "b574fc8c80d4",
       "classification": "passed",
-      "meanAbsDiffM": 4.5,
-      "maxAbsDiffM": 12,
+      "meanAbsDiffM": 5.5,
+      "maxAbsDiffM": 13,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.433,
-        "lat": -36.67950317731139,
-        "lng": 174.74761670253443,
-        "profileElevation": 11,
-        "referenceElevation": 23,
-        "absDiffM": 12
+        "distanceKm": 0.541,
+        "lat": -36.678815938837616,
+        "lng": 174.7484680997171,
+        "profileElevation": 2,
+        "referenceElevation": 15,
+        "absDiffM": 13
       }
     },
     {
       "id": "mangere-lagoon",
-      "inputHash": "ff8df9c1c5ed",
+      "inputHash": "dac5de34fb16",
       "classification": "passed",
       "meanAbsDiffM": 4.1,
       "maxAbsDiffM": 11,
@@ -267,26 +267,26 @@
     },
     {
       "id": "mercer-bay-loop",
-      "inputHash": "9865a2c1cf71",
+      "inputHash": "cb3c4f89d957",
       "classification": "flagged",
-      "meanAbsDiffM": 19.4,
+      "meanAbsDiffM": 19.3,
       "maxAbsDiffM": 64,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.928,
-        "lat": -36.976010670025026,
-        "lng": 174.4671656895057,
-        "profileElevation": 138,
-        "referenceElevation": 74,
+        "distanceKm": 1.071,
+        "lat": -36.97535698686828,
+        "lng": 174.46803666886993,
+        "profileElevation": 161,
+        "referenceElevation": 97,
         "absDiffM": 64
       }
     },
     {
       "id": "milford-takapuna-coastal",
-      "inputHash": "d91f251b2b4a",
+      "inputHash": "9f6855f75499",
       "classification": "passed",
-      "meanAbsDiffM": 6.2,
+      "meanAbsDiffM": 6.3,
       "maxAbsDiffM": 13,
       "comparedSamples": 30,
       "nullSamples": 0,
@@ -352,7 +352,7 @@
     },
     {
       "id": "muriwai-gannet",
-      "inputHash": "e7b7a1429075",
+      "inputHash": "9bb45483bdc9",
       "classification": "passed",
       "meanAbsDiffM": 5.6,
       "maxAbsDiffM": 18,
@@ -454,26 +454,26 @@
     },
     {
       "id": "orakei-basin",
-      "inputHash": "33be77f1218d",
+      "inputHash": "8ab6a6cbe7a9",
       "classification": "passed",
-      "meanAbsDiffM": 5.9,
-      "maxAbsDiffM": 13,
+      "meanAbsDiffM": 6.3,
+      "maxAbsDiffM": 16,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
         "distanceKm": 1.115,
         "lat": -36.86567588813777,
         "lng": 174.80926291525938,
-        "profileElevation": 5,
+        "profileElevation": 2,
         "referenceElevation": 18,
-        "absDiffM": 13
+        "absDiffM": 16
       }
     },
     {
       "id": "orewa-estuary",
-      "inputHash": "8d37d8d98e5e",
+      "inputHash": "a86f3498c498",
       "classification": "passed",
-      "meanAbsDiffM": 5.4,
+      "meanAbsDiffM": 5.2,
       "maxAbsDiffM": 11,
       "comparedSamples": 30,
       "nullSamples": 0,
@@ -522,9 +522,9 @@
     },
     {
       "id": "pakuranga-rotary-walkway",
-      "inputHash": "f8d8d00f73f2",
+      "inputHash": "01f92e23454f",
       "classification": "passed",
-      "meanAbsDiffM": 5.9,
+      "meanAbsDiffM": 5.8,
       "maxAbsDiffM": 11,
       "comparedSamples": 30,
       "nullSamples": 0,
@@ -556,18 +556,18 @@
     },
     {
       "id": "rangitoto-summit",
-      "inputHash": "9d5ce1829e53",
+      "inputHash": "97bfb4554ae1",
       "classification": "passed",
-      "meanAbsDiffM": 8.2,
+      "meanAbsDiffM": 11.4,
       "maxAbsDiffM": 20,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 0.107,
-        "lat": -36.785241657558394,
-        "lng": 174.86141930499767,
-        "profileElevation": 158,
-        "referenceElevation": 178,
+        "distanceKm": 2.917,
+        "lat": -36.79144675700869,
+        "lng": 174.85911812212842,
+        "profileElevation": 134,
+        "referenceElevation": 154,
         "absDiffM": 20
       }
     },
@@ -641,7 +641,7 @@
     },
     {
       "id": "tamaki-drive",
-      "inputHash": "401b9cc204c0",
+      "inputHash": "eed7855f9681",
       "classification": "passed",
       "meanAbsDiffM": 4.9,
       "maxAbsDiffM": 11,
@@ -726,19 +726,19 @@
     },
     {
       "id": "tawhitokino-beach-path",
-      "inputHash": "7d8003b37c7d",
+      "inputHash": "a12f8dd91e87",
       "classification": "passed",
-      "meanAbsDiffM": 9.2,
-      "maxAbsDiffM": 29,
+      "meanAbsDiffM": 8.4,
+      "maxAbsDiffM": 16,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 1.75,
-        "lat": -36.936313576464336,
-        "lng": 175.1981948081867,
-        "profileElevation": 37,
-        "referenceElevation": 8,
-        "absDiffM": 29
+        "distanceKm": 1.621,
+        "lat": -36.93704307996905,
+        "lng": 175.1992582002263,
+        "profileElevation": 0,
+        "referenceElevation": 16,
+        "absDiffM": 16
       }
     },
     {
@@ -794,7 +794,7 @@
     },
     {
       "id": "te-waha-point",
-      "inputHash": "e9c0c8f83d99",
+      "inputHash": "5311d3f15976",
       "classification": "passed",
       "meanAbsDiffM": 8.1,
       "maxAbsDiffM": 44,
@@ -811,19 +811,19 @@
     },
     {
       "id": "te-whau-pathway",
-      "inputHash": "6e1f52efc8d5",
+      "inputHash": "51da6e170586",
       "classification": "passed",
-      "meanAbsDiffM": 4.2,
-      "maxAbsDiffM": 10,
+      "meanAbsDiffM": 5.7,
+      "maxAbsDiffM": 12,
       "comparedSamples": 30,
       "nullSamples": 0,
       "worst": {
-        "distanceKm": 2.582,
-        "lat": -36.85954509764834,
-        "lng": 174.6563584161222,
-        "profileElevation": 8,
-        "referenceElevation": 18,
-        "absDiffM": 10
+        "distanceKm": 1.788,
+        "lat": -36.86609653163819,
+        "lng": 174.65542582362812,
+        "profileElevation": 1,
+        "referenceElevation": 13,
+        "absDiffM": 12
       }
     },
     {
@@ -845,9 +845,9 @@
     },
     {
       "id": "tuff-crater",
-      "inputHash": "b20b460a63f7",
+      "inputHash": "565ad9dab05f",
       "classification": "passed",
-      "meanAbsDiffM": 3.1,
+      "meanAbsDiffM": 3.3,
       "maxAbsDiffM": 8,
       "comparedSamples": 30,
       "nullSamples": 0,
@@ -947,9 +947,9 @@
     },
     {
       "id": "weona-westmere-coastal",
-      "inputHash": "8f975b5e3f51",
+      "inputHash": "3e290a83e315",
       "classification": "passed",
-      "meanAbsDiffM": 7.6,
+      "meanAbsDiffM": 8.2,
       "maxAbsDiffM": 13,
       "comparedSamples": 30,
       "nullSamples": 0,
@@ -964,9 +964,9 @@
     },
     {
       "id": "westhaven-promenade",
-      "inputHash": "6ca62b339ed5",
+      "inputHash": "cdeaa44e2c91",
       "classification": "passed",
-      "meanAbsDiffM": 4.1,
+      "meanAbsDiffM": 4.4,
       "maxAbsDiffM": 14,
       "comparedSamples": 30,
       "nullSamples": 0,

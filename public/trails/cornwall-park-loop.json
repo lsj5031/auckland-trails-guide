@@ -400,6 +400,6 @@
     "retrievedOn": "2026-05-22"
   },
   "terrain3d": {
-    "eligible": true
+    "eligible": false
   }
 }

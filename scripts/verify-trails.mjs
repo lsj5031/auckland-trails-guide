@@ -51,12 +51,34 @@ function maxSegmentKm(path) {
 const REQUIRED_FIELDS = ['id', 'name', 'description', 'durationMinutes', 'distanceKm',
   'familyBiking', 'difficulty', 'parking', 'path', 'elevationProfile'];
 
+/**
+ * Shore-side trailheads: a wharf, beach, ferry terminal or estuary sits at sea
+ * level, so a route starting well above this limit means the marker is not on
+ * the landmark it names. 25m clears every legitimate coastal trailhead in the
+ * corpus (highest: a harbour-side park at 18m) while a marker parked inland at
+ * 100m+ fails loudly.
+ */
+const COASTAL_LANDMARK = /(wharf|beach|pier|ferry|harbou?r|coast|estuary|inlet|lagoon)/i;
+const COASTAL_TRAILHEAD_LIMIT_M = 25;
+
+/** Heights a description asserts the route reaches, e.g. "260m summit crater". */
+const HEIGHT_CLAIM = /\b(\d{2,4})\s*(?:m|metres|meters|metre|meter)\b/gi;
+/** How far below a claimed height the profile may sit before the copy is a
+ *  promise the route does not keep. Coarse DEMs under-read steep summits by
+ *  tens of metres (20m contour interpolation), so this is not a tight tolerance
+ *  — it exists to catch a copy that describes terrain the route never climbs. */
+const HEIGHT_CLAIM_TOLERANCE_M = 50;
+
 const issues = [];
 function report(level, trailId, code, message) {
   issues.push({ level, trailId, code, message });
 }
 
 function checkTrail(t) {
+  // No route has completed the independent hosted-terrain assessment yet.
+  if (t.terrain3d?.eligible) {
+    report('ERROR', t.id, 'terrain-approval', '3D approval is unavailable until independent terrain evidence is reviewed; a coarse SRTM pass is insufficient');
+  }
   // 1. Required fields
   for (const f of REQUIRED_FIELDS) {
     if (t[f] === undefined || t[f] === null) {
@@ -126,6 +148,18 @@ function checkTrail(t) {
     }
   }
 
+  // 6b. A trailhead that names a shore-side landmark should sit near sea level.
+  //     A "Wharf"/"Beach"/"Ferry" marker with the route starting tens of metres
+  //     up means the parking coordinate landed on the wrong feature — which
+  //     silently re-anchors a route built by chaining away from that point.
+  const startElevation = t.elevationProfile?.[0]?.elevation;
+  if (COASTAL_LANDMARK.test(t.parking?.name ?? '') &&
+      typeof startElevation === 'number' && startElevation > COASTAL_TRAILHEAD_LIMIT_M) {
+    report('WARN', t.id, 'coastal-trailhead-high',
+      `trailhead "${t.parking.name}" names a coastal landmark but the route starts at ` +
+      `${startElevation}m — check the parking coordinate`);
+  }
+
   // 7. Elevation profile monotonic distance
   if (Array.isArray(t.elevationProfile) && t.elevationProfile.length >= 2) {
     let prev = -Infinity;
@@ -160,6 +194,30 @@ function checkTrail(t) {
     }
   }
 
+  // 8c. A profile with no shape carries no terrain signal. Two shapes read the
+  //     same to a reader: every sample identical, or nearly every sample pinned
+  //     to one number along a trail long enough to have relief. Both mean the
+  //     elevation source returned a flat line rather than terrain — check the
+  //     cross-check evidence that the ground really is level, or refresh the
+  //     source. Short trails are exempt: a 0.6km flat reserve is genuinely flat.
+  if (Array.isArray(t.elevationProfile) && t.elevationProfile.length >= 2) {
+    const el = t.elevationProfile.map((e) => e.elevation);
+    const counts = new Map();
+    for (const v of el) counts.set(v, (counts.get(v) ?? 0) + 1);
+    const [pinnedValue, pinnedCount] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+    const constant = Math.max(...el) - Math.min(...el) === 0;
+    if (constant && t.distanceKm > 1) {
+      report('WARN', t.id, 'flat-profile',
+        `all ${el.length} profile samples read ${pinnedValue}m across ${t.distanceKm}km — ` +
+        `no relief signal; confirm the ground is level or refresh the elevation source`);
+    } else if (pinnedCount / el.length >= 0.8 && t.distanceKm > 2) {
+      report('WARN', t.id, 'flat-profile',
+        `${pinnedCount} of ${el.length} profile samples sit at ${pinnedValue}m across ` +
+        `${t.distanceKm}km — the profile is quantised rather than terrain-shaped; ` +
+        `refresh the elevation source`);
+    }
+  }
+
   // 9. Duration should agree with the walking time stated in the description
   //    (council-sourced trails embed "Walking time is about N minutes").
   const walkMatch = (t.description ?? '').match(/[Ww]alking time is about (\d+)\s*minutes?/);
@@ -168,6 +226,23 @@ function checkTrail(t) {
     if (Math.abs(described - t.durationMinutes) > 10) {
       report('WARN', t.id, 'duration-mismatch',
         `description says ~${described} min but durationMinutes=${t.durationMinutes}`);
+    }
+  }
+
+  // 9b. A height the copy names must be a height the route reaches: a description
+  //     promising a 260m summit over a profile that tops out far below is selling
+  //     terrain the walk never climbs.
+  const profile = Array.isArray(t.elevationProfile) ? t.elevationProfile : [];
+  if (profile.length > 0) {
+    const claims = [...(t.description ?? '').matchAll(HEIGHT_CLAIM)].map((m) => Number(m[1]));
+    if (claims.length > 0) {
+      const claim = Math.max(...claims);
+      const reached = Math.max(...profile.map((e) => e.elevation));
+      if (claim > reached + HEIGHT_CLAIM_TOLERANCE_M) {
+        report('WARN', t.id, 'description-height',
+          `description claims ${claim}m but the route only reaches ${reached}m — ` +
+          `correct the copy or the route`);
+      }
     }
   }
 }

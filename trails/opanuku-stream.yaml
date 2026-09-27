@@ -124,3 +124,7 @@ quality: "partial"
 reviewedOn: "2026-05-22"
 sourceIds: ["council-arcgis:itemid/95:objectid/201", "review-decision:approved-council-candidate"]
 reviewNotes: "Opanuku Stream Path approved in route audit; 3.13 km traced line vs 8.0 km council distance"
+knownIssues:
+  - code: flat-profile
+    reason: "Flat because the elevation source cannot resolve this reach: nzdem8m returns 20.0-20.3m for every sampled point along the path. The ground genuinely is level — the SRTM 30m reference agrees to 1.9m mean, the closest agreement in the corpus, and an independent DEM shows only a couple of metres of relief — but the chart carries no terrain shape. Re-review when a finer elevation source is adopted."
+    acknowledgedOn: "2026-09-27"

@@ -258,7 +258,7 @@
     },
     {
       "distance": 0.254,
-      "elevation": 41,
+      "elevation": 42,
       "lat": -36.83298901594523,
       "lng": 174.42563575028947
     },
@@ -400,6 +400,6 @@
     "retrievedOn": "2026-05-22"
   },
   "terrain3d": {
-    "eligible": true
+    "eligible": false
   }
 }

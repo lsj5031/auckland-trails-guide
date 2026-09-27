@@ -254,3 +254,6 @@ knownIssues:
   - code: council-fidelity
     reason: "Hand-traced geometry is ~5.0km Hausdorff from council OBJECTID 204 (partial/different route); re-trace from council."
     acknowledgedOn: "2026-08-19"
+  - code: flat-profile
+    reason: "24 of 30 samples pin to 20m: the contour-interpolated source bottoms out at the 20m contour across the flat creek valley, so the chart draws a dead-flat 20m for the last ~3km instead of the gentle rise the reference shows. SRTM 30m cross-check passes (7.4m mean, 13m max), so the heights are not badly wrong — the shape is. Re-review when a finer elevation source is adopted."
+    acknowledgedOn: "2026-09-27"

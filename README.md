@@ -49,6 +49,8 @@ npm run check            # tsc + verify-trails + vitest, all together
 - path distance vs declared `distanceKm`
 - long straight-line segments and sparse traces
 - parking near the path start
+- shore-side trailhead names (wharf, beach, ferry, harbour …) whose route starts
+  above 25m — a mis-placed parking marker re-anchors a chained route
 - monotonically-increasing elevation profile distances
 - consistency between `trails/*.yaml` and `public/trails/<id>.json`
 - staleness of `public/route-audit-data.json` vs the trails
@@ -57,6 +59,10 @@ npm run check            # tsc + verify-trails + vitest, all together
 - elevation cross-check against the SRTM 30m reference DEM (profiles disagreeing
   with the independent DEM by more than 25m mean / 50m max are flagged)
 - flat (all-zero) elevation profiles, which now fail the build
+- profiles with no relief signal: every sample identical, or ≥80% of samples
+  pinned to one number on a trail long enough to have relief
+- a height the description promises but the route never climbs (claim more than
+  50m above the profile maximum)
 
 A reviewer can explicitly accept a known warning by adding a `knownIssues` block
 to the trail's YAML (see below); `--strict` still fails on every *un*acknowledged

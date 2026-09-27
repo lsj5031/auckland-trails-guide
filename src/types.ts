@@ -102,9 +102,8 @@ export interface Trail extends TrailSummary {
   journey?: TrailJourney;
   /** Profile-height provenance; absent in legacy data → unassessed. */
   elevationSource?: ElevationProvenance;
-  /** Opt-in 3D terrain eligibility (Milestone B5 decision): true only when the
-   *  elevation cross-check classified this profile as passing the independent
-   *  reference comparison. Absent in legacy data → treat as ineligible. */
+  /** Independent hosted-terrain approval. Currently false for all routes;
+   * a coarse elevation sanity check never grants approval. */
   terrain3d?: { eligible: boolean };
 }
 
