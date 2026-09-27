@@ -117,8 +117,10 @@ export interface ElevationProvenance {
   description: string;
   /** Retrieval date (YYYY-MM-DD). */
   retrievedOn: string;
-  /** Count of no-data samples (water/coverage gaps) filled from the nearest
-   *  valid sample; absent when there were none. */
+  /** Count of no-data samples (water/coverage gaps) filled with measured
+   *  heights from the LINZ LiDAR 1m gap-fill table; absent when there were
+   *  none. Fills are measurements of the same ground from a finer survey,
+   *  never interpolations from neighbouring samples. */
   gapSamples?: number;
   gapNote?: string;
 }

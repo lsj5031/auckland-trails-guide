@@ -21,6 +21,13 @@
       "description": "LINZ 1:50k 20m contour interpolation — cartographic, not LiDAR",
       "retrievedOn": "2026-05-01",
       "caveats": ["contour interpolation", "no-data over water"]
+    },
+    "nzLidar1mGapFill": {
+      "provider": "LINZ (s3://nz-elevation)",
+      "description": "LINZ NZ LiDAR 1m bare-earth DEM — measured fills at nzdem8m no-data cells only (data/elevation-gap-fills.json)",
+      "license": "CC-BY-4.0",
+      "retrievedOn": "2026-09-28",
+      "caveats": ["bare-earth surface: mudflat/seabed under boardwalks, not the walking surface", "gap cells only; primary source remains nzdem8m"]
     }
   },
   "referenceDems": {

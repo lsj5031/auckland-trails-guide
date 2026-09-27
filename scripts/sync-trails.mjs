@@ -20,7 +20,7 @@ import { fetchRelation, fetchWaysById, fetchWaysForTrail } from './lib/overpass.
 import { haversineKm, pathDistanceKm, simplifyPath } from './lib/utils.mjs';
 import { chainWays, dedupePath } from './lib/stitch-ways.mjs';
 import { parseGpx } from './lib/gpx.mjs';
-import { fetchElevations, buildJourneyProfile, inferJourneyType, PRIMARY_DATASET, PRIMARY_DATASET_DESCRIPTION } from './lib/elevation.mjs';
+import { fetchElevations, buildJourneyProfile, inferJourneyType, loadMeasuredGapFills, applyMeasuredGapFills, PRIMARY_DATASET, PRIMARY_DATASET_DESCRIPTION } from './lib/elevation.mjs';
 import { fetchCouncilFeature, councilSourceId } from './lib/council.mjs';
 import { parseTrailYaml } from './lib/schema.mjs';
 
@@ -293,42 +293,22 @@ async function syncTrail(input, existingTrail) {
   const path = resolved.path;
   const { distanceKm, durationMinutes, journeyType, geometryKm } = deriveDistanceDuration(input, path);
 
-  // Elevation. fetchElevations returns null for explicit no-data samples.
-  // Waterfront and estuary paths legitimately cross cells where the contour
-  // DEM has no land data; those gaps are filled from the nearest valid sample
-  // and RECORDED in elevationSource.gapSamples — never silently coerced to 0.
-  // A profile with no valid samples at all still fails generation.
-  let elevations;
+  // Required samples must be measured, never inferred from adjacent vertices.
+  // Explicit no-data cells are filled from the measured LiDAR gap-fill table
+  // (data/elevation-gap-fills.json) when it covers them; anything still
+  // missing fails the build.
   let gapSamples = 0;
-  if (NO_ELEVATION) {
-    elevations = path.map(() => 0);
-  } else if (resolved.embeddedElevation) {
-    elevations = resolved.embeddedElevation;
-  } else {
-    elevations = await fetchElevations(path);
-    const missing = elevations.map((e, i) => (e === null ? i : -1)).filter((i) => i >= 0);
-    if (missing.length === elevations.length) {
-      throw new Error(
-        `${input.id}: every elevation sample has no data — refusing to generate a profile.`
-      );
-    }
-    for (const i of missing) {
-      // Nearest valid elevation by vertex distance (search outward from i).
-      let filled = null;
-      for (let r = 1; r < elevations.length && filled === null; r++) {
-        filled = elevations[i - r] ?? elevations[i + r] ?? null;
-      }
-      if (filled === null) break;
-      elevations[i] = filled;
-      gapSamples++;
-    }
-    if (gapSamples > 0) {
-      const first = missing[0];
-      console.log(
-        `note: ${input.id}: ${gapSamples} no-data sample(s) filled from nearest valid ` +
-        `(water/coverage gap, first at path[${first}])`
-      );
-    }
+  let elevations = NO_ELEVATION
+    ? path.map(() => 0)
+    : resolved.embeddedElevation ?? await fetchElevations(path);
+  if (!NO_ELEVATION && !resolved.embeddedElevation) {
+    const filled = applyMeasuredGapFills(path, elevations, loadMeasuredGapFills());
+    elevations = filled.elevations;
+    gapSamples = filled.gapSamples;
+  }
+  const missing = elevations.findIndex((e) => typeof e !== 'number' || !Number.isFinite(e));
+  if (missing !== -1) {
+    throw new Error(`${input.id}: missing elevation at path[${missing}] (${path[missing].lat}, ${path[missing].lng}); existing output preserved`);
   }
   const elevationProfile = buildJourneyProfile(path, elevations, journeyType, distanceKm);
 

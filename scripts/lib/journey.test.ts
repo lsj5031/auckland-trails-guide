@@ -122,15 +122,10 @@ describe('buildJourneyProfile', () => {
     expect(profile[profile.length - 1].distance).toBeCloseTo(22.2, 1);
   });
 
-  it('missing samples: filled from the nearest valid vertex, then interpolated (never 0)', () => {
+  it('rejects any missing sample instead of fabricating neighbouring heights', () => {
     const path = [P(-36.80, 174.70), P(-36.81, 174.70), P(-36.82, 174.70)];
-    const totalKm = latPathKm(0.01, 2);
-    const profile = buildJourneyProfile(path, [12, null, 24], 'one-way', totalKm);
-    expect(profile[0].elevation).toBe(12);
-    expect(profile[profile.length - 1].elevation).toBe(24);
-    for (const p of profile) {
-      expect(p.elevation).toBeGreaterThanOrEqual(12);
-      expect(p.elevation).toBeLessThanOrEqual(24);
+    for (const elevations of [[12, null, 24], [12, NaN, 24], [12, 24]]) {
+      expect(() => buildJourneyProfile(path, elevations, 'one-way', 2.2)).toThrow(/missing|invalid/);
     }
   });
 

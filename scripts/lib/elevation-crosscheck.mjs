@@ -52,11 +52,11 @@ function loadVersionedCacheInto(map, root, dataset, version) {
     for (const [k, entry] of Object.entries(data.entries ?? {})) {
       if (!entry || typeof entry !== 'object') continue;
       if (entry.elevation === null) {
-        map.set(k, { elevation: null, retrievedAt: entry.retrievedAt ?? null });
+        map.set(k.includes('/') ? k : `${dataset}-v${version}/${k}`, { elevation: null, retrievedAt: entry.retrievedAt ?? null });
         continue;
       }
       if (typeof entry.elevation !== 'number' || !Number.isFinite(entry.elevation)) continue;
-      map.set(k, { elevation: entry.elevation, retrievedAt: entry.retrievedAt ?? null });
+      map.set(k.includes('/') ? k : `${dataset}-v${version}/${k}`, { elevation: entry.elevation, retrievedAt: entry.retrievedAt ?? null });
     }
   }
 }
@@ -67,10 +67,11 @@ function writeBatch(results, retrievedAt) {
   const payload = { entries: {}, retrievedAt, dataset: REFERENCE_DATASET, version: CACHE_VERSION };
   for (const r of results) {
     const k = cacheKey(r.lat, r.lng, REFERENCE_DATASET, CACHE_VERSION);
-    payload.entries[k.split('/')[1]] = {
+    payload.entries[k] = {
       elevation: r.elevation === null ? null : Number(r.elevation),
       retrievedAt,
     };
+    _cache.set(k, payload.entries[k]);
   }
   fs.writeFileSync(
     path.join(dir, `batch-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`),

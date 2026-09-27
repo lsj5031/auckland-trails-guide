@@ -1,0 +1,773 @@
+{
+ "schemaVersion": 1,
+ "generatedOn": "2026-09-27T22:05:50Z",
+ "generator": "scripts/pilot/lidar-gap-fill.py",
+ "source": "LINZ NZ LiDAR 1m bare-earth DEM (s3://nz-elevation, CC-BY-4.0)",
+ "surveys": [
+  "auckland-part-1_2024",
+  "auckland-part-2_2024"
+ ],
+ "note": "Measured heights at coordinates where the primary profile source (nzdem8m, LINZ 20m contour interpolation) has explicit no-data. Heights are sampled from bare-earth LiDAR, so they represent the ground surface (mudflat/seabed under boardwalks), not the walking surface.",
+ "entries": {
+  "-36.59561,174.69233": {
+   "elev": 1.98,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.59576,174.69306": {
+   "elev": 0.4,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.59577,174.69270": {
+   "elev": 0.5,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.59582,174.69329": {
+   "elev": 0.14,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.59589,174.69339": {
+   "elev": 0.01,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.59638,174.67148": {
+   "elev": 3.58,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.59641,174.67163": {
+   "elev": 4.7,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.59701,174.67292": {
+   "elev": 3.73,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60019,174.69709": {
+   "elev": -0.89,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60115,174.68759": {
+   "elev": 7.34,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60129,174.69124": {
+   "elev": 0.74,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60138,174.68688": {
+   "elev": 9.69,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60143,174.68653": {
+   "elev": 6.88,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60150,174.68638": {
+   "elev": 6.35,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60303,174.68650": {
+   "elev": 4.03,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60304,174.68642": {
+   "elev": 4.01,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60304,174.68658": {
+   "elev": 4.23,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60312,174.68668": {
+   "elev": 4.45,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60332,174.68594": {
+   "elev": 3.7,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60336,174.68497": {
+   "elev": 2.28,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60338,174.68480": {
+   "elev": 2.04,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60338,174.68543": {
+   "elev": 3.1,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60398,174.68256": {
+   "elev": 4.05,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60403,174.68259": {
+   "elev": 4.13,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60403,174.68351": {
+   "elev": 4.0,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60415,174.68351": {
+   "elev": 4.41,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.60435,174.68316": {
+   "elev": 4.39,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67550,174.74798": {
+   "elev": 0.29,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67626,174.74831": {
+   "elev": -0.3,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67643,174.74848": {
+   "elev": -0.55,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67649,174.74863": {
+   "elev": -0.59,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67653,174.74866": {
+   "elev": -0.29,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67674,174.74870": {
+   "elev": 0.42,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67758,174.74851": {
+   "elev": -0.08,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67815,174.74859": {
+   "elev": 0.24,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.67873,174.74856": {
+   "elev": 0.61,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.77795,174.77641": {
+   "elev": 0.95,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.77889,174.77768": {
+   "elev": 1.43,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.77971,174.77797": {
+   "elev": 1.37,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.77982,174.77790": {
+   "elev": 0.55,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78013,174.77733": {
+   "elev": 2.21,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78044,174.77722": {
+   "elev": 2.13,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78659,174.66685": {
+   "elev": 8.27,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78662,174.66614": {
+   "elev": 1.88,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78676,174.66656": {
+   "elev": 3.32,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78677,174.66983": {
+   "elev": 0.58,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78679,174.66955": {
+   "elev": 0.72,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78698,174.67001": {
+   "elev": 0.51,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78704,174.67024": {
+   "elev": 0.25,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78705,174.66945": {
+   "elev": 1.03,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78710,174.66916": {
+   "elev": 1.0,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78722,174.67035": {
+   "elev": 0.62,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78735,174.67071": {
+   "elev": 0.16,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78827,174.67146": {
+   "elev": 3.41,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.78832,174.67163": {
+   "elev": 3.45,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.79345,174.67161": {
+   "elev": 5.74,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.80320,174.75793": {
+   "elev": 6.65,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.80331,174.75616": {
+   "elev": 2.71,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.80333,174.75630": {
+   "elev": 2.81,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.80334,174.75604": {
+   "elev": 2.6,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.80351,174.75659": {
+   "elev": 1.99,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.80354,174.75125": {
+   "elev": 1.61,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.80363,174.75667": {
+   "elev": 1.89,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.80392,174.75671": {
+   "elev": 2.14,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.83044,174.80998": {
+   "elev": -1.14,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.83266,174.79780": {
+   "elev": 1.95,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.83512,174.74321": {
+   "elev": 2.39,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.83907,174.74370": {
+   "elev": 2.78,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.84121,174.75966": {
+   "elev": -1.14,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.84234,174.74802": {
+   "elev": -1.14,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.84279,174.74941": {
+   "elev": -0.78,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.84525,174.82723": {
+   "elev": 3.11,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.84966,174.78790": {
+   "elev": 2.2,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.84986,174.78870": {
+   "elev": 1.72,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85558,174.64103": {
+   "elev": 5.23,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85576,174.71236": {
+   "elev": 8.68,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85603,174.71237": {
+   "elev": 4.29,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85619,174.71231": {
+   "elev": 1.14,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85628,174.71223": {
+   "elev": 0.75,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85637,174.64061": {
+   "elev": 4.1,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85666,174.71236": {
+   "elev": 0.55,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85677,174.71254": {
+   "elev": 0.99,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85702,174.71277": {
+   "elev": 0.4,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85715,174.71284": {
+   "elev": 0.53,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85731,174.71318": {
+   "elev": 0.76,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85764,174.71347": {
+   "elev": 0.82,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85773,174.71362": {
+   "elev": 0.77,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85779,174.71395": {
+   "elev": 0.76,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.85790,174.71516": {
+   "elev": 0.39,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86048,174.65707": {
+   "elev": 0.67,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86063,174.65713": {
+   "elev": 0.69,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86068,174.65713": {
+   "elev": 0.7,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86077,174.65709": {
+   "elev": 0.72,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86086,174.65698": {
+   "elev": 0.75,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86313,174.65616": {
+   "elev": 0.83,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86348,174.65630": {
+   "elev": 0.67,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86369,174.65636": {
+   "elev": 0.56,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86382,174.65636": {
+   "elev": 0.42,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86409,174.65629": {
+   "elev": 0.71,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86427,174.65617": {
+   "elev": 1.34,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86435,174.65608": {
+   "elev": 0.59,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86440,174.65603": {
+   "elev": 0.09,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86452,174.65585": {
+   "elev": 0.92,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86478,174.65532": {
+   "elev": 0.95,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86492,174.65517": {
+   "elev": 0.88,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86511,174.65505": {
+   "elev": 0.88,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86537,174.65497": {
+   "elev": 0.95,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86565,174.65500": {
+   "elev": 1.03,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86578,174.80921": {
+   "elev": 0.99,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86614,174.65527": {
+   "elev": 0.8,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86637,174.65532": {
+   "elev": 0.88,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86660,174.65529": {
+   "elev": 1.01,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86756,174.65481": {
+   "elev": 1.19,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86775,174.65480": {
+   "elev": 1.09,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86831,174.65496": {
+   "elev": 1.22,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86834,174.81873": {
+   "elev": 0.91,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86839,174.81873": {
+   "elev": 0.91,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86864,174.65515": {
+   "elev": 1.07,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86871,174.81890": {
+   "elev": 0.91,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86893,174.81892": {
+   "elev": 0.91,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86922,174.81887": {
+   "elev": 0.91,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.86926,174.81851": {
+   "elev": 0.94,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.87342,174.70134": {
+   "elev": 3.54,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.87349,174.70159": {
+   "elev": 4.16,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.87351,174.70195": {
+   "elev": 5.47,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.87356,174.70064": {
+   "elev": 6.49,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89202,174.88822": {
+   "elev": 2.99,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89212,174.87946": {
+   "elev": 2.22,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89212,174.88858": {
+   "elev": 2.81,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89228,174.88996": {
+   "elev": 2.55,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89234,174.88964": {
+   "elev": 3.01,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89242,174.89008": {
+   "elev": 2.49,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89258,174.89012": {
+   "elev": 2.36,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89273,174.89009": {
+   "elev": 2.43,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89277,174.89063": {
+   "elev": 5.3,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89277,174.89078": {
+   "elev": 4.55,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89283,174.89101": {
+   "elev": 3.81,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89306,174.89161": {
+   "elev": 3.25,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89315,174.89360": {
+   "elev": 7.55,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89317,174.89376": {
+   "elev": 7.73,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89320,174.89379": {
+   "elev": 7.7,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89322,174.88993": {
+   "elev": 2.73,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89323,174.89615": {
+   "elev": 2.34,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89327,174.89228": {
+   "elev": 3.31,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89328,174.89597": {
+   "elev": 2.38,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89344,174.89252": {
+   "elev": 3.12,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89375,174.89541": {
+   "elev": 2.69,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89905,174.87823": {
+   "elev": 2.54,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.89911,174.87822": {
+   "elev": 2.54,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90693,174.87128": {
+   "elev": 1.97,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90700,174.86485": {
+   "elev": 0.42,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90701,174.86470": {
+   "elev": 0.5,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90705,174.86465": {
+   "elev": 2.74,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90710,174.86425": {
+   "elev": 3.43,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90716,174.86521": {
+   "elev": 0.49,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90720,174.87112": {
+   "elev": 1.94,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90743,174.86594": {
+   "elev": 1.62,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90774,174.86257": {
+   "elev": 1.51,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90778,174.86189": {
+   "elev": 0.72,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90778,174.87010": {
+   "elev": 1.92,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90782,174.86242": {
+   "elev": 1.78,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90785,174.86225": {
+   "elev": 1.17,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90801,174.86958": {
+   "elev": 1.89,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90810,174.86956": {
+   "elev": 2.65,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90815,174.86731": {
+   "elev": 2.09,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90868,174.86860": {
+   "elev": 2.11,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90874,174.86865": {
+   "elev": 2.51,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90900,174.86964": {
+   "elev": 3.09,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90905,174.86969": {
+   "elev": 2.95,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90940,174.86876": {
+   "elev": 2.19,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90951,174.86878": {
+   "elev": 2.79,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90978,174.86874": {
+   "elev": 1.33,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90989,174.86879": {
+   "elev": 1.07,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.90993,174.86884": {
+   "elev": 1.03,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.91001,174.86997": {
+   "elev": 2.92,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.91002,174.86923": {
+   "elev": 2.45,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.91020,174.87016": {
+   "elev": 2.43,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.92979,174.45568": {
+   "elev": 6.05,
+   "survey": "auckland-part-1_2024"
+  },
+  "-36.93618,175.19776": {
+   "elev": -0.58,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.93647,175.19870": {
+   "elev": 0.98,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.93702,175.19919": {
+   "elev": 0.09,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.93767,175.20089": {
+   "elev": 0.28,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.93879,175.20411": {
+   "elev": -0.05,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.93923,175.20454": {
+   "elev": 0.13,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.93950,175.20400": {
+   "elev": -0.44,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.93997,175.20394": {
+   "elev": 0.29,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.94028,175.20409": {
+   "elev": 0.43,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.94110,175.20546": {
+   "elev": 0.25,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.94353,175.21168": {
+   "elev": 1.05,
+   "survey": "auckland-part-2_2024"
+  },
+  "-36.95937,174.77626": {
+   "elev": 4.76,
+   "survey": "auckland-part-1_2024"
+  }
+ }
+}
