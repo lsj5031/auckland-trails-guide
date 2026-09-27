@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 
 // We import the module dynamically so we can manipulate env vars before it loads
 // But since the providerKey is evaluated at module load time, we'll test the
@@ -17,14 +17,14 @@ describe('tile-provider', () => {
       const { getTileProvider } = await import('./tile-provider');
       const provider = getTileProvider();
       expect(provider.url).toMatch(/^https:\/\//);
-      expect(provider.url).toContain('cartocdn.com');
+      expect(provider.url).toContain('tile.openstreetmap.org');
       expect(provider.url).toContain('{z}/{x}/{y}');
     });
 
     it('returns an attribution string', async () => {
       const { getTileProvider } = await import('./tile-provider');
       const provider = getTileProvider();
-      expect(provider.attribution).toContain('Carto');
+      expect(provider.attribution).toContain('OpenStreetMap');
     });
 
     it('always returns the same provider (memoized)', async () => {
@@ -35,5 +35,29 @@ describe('tile-provider', () => {
       expect(a.url).toBe(b.url);
       expect(a.attribution).toBe(b.attribution);
     });
+  });
+});
+
+ describe('terrain rollout', () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it('requires explicit opt-in', async () => {
+    const { is3dTerrainEnabled } = await import('./tile-provider');
+    for (const value of ['', 'false']) {
+      vi.stubEnv('VITE_ENABLE_3D_TERRAIN', value);
+      expect(is3dTerrainEnabled()).toBe(false);
+    }
+    vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'true');
+    expect(is3dTerrainEnabled()).toBe(true);
+  });
+
+  it('declares a relief layer the style spec will accept', async () => {
+    const { TERRAIN_RELIEF_LAYER, TERRAIN_SOURCE } = await import('./tile-provider');
+    expect(TERRAIN_RELIEF_LAYER).toMatchObject({ type: 'hillshade', source: 'terrain' });
+    const paint = TERRAIN_RELIEF_LAYER.paint as Record<string, number>;
+    // The style spec rejects values above 1 — an invalid paint value surfaces
+    // as an async style error, not a thrown one, so guard it here.
+    expect(paint['hillshade-exaggeration']).toBeGreaterThan(0);
+    expect(paint['hillshade-exaggeration']).toBeLessThanOrEqual(1);
+    expect(TERRAIN_SOURCE.encoding).toBe('terrarium');
   });
 });

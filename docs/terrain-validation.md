@@ -1,3 +1,16 @@
+> Review correction: production 3D is now disabled by default and all route approvals
+> are revoked. The earlier E1/E3 completion claims below are historical evidence,
+> not current release approval. No independent LINZ terrain assessment or physical-device
+> validation has been completed. Missing heights are rejected at generation
+> time; where the primary source has explicit no-data (water/estuary cells),
+> measured heights from the LINZ LiDAR 1m bare-earth DEM fill those cells via
+> `data/elevation-gap-fills.json` (counted per trail in `elevationSource.gapSamples`).
+> Re-enabling requires a separately reviewed evidence-based approval mechanism;
+> a SRTM sanity-check pass or an environment flag alone is insufficient.
+>
+> Regression verification now covers container-based framing, marker disposal,
+> actual terrain/pitch reset on failure, retry, and cache memory/disk round trips.
+
 # Terrain validation — evidence and release record (B4 pilot, E1–E3)
 
 Status: Milestone E record (2026-09-26). Desktop/headless evidence is recorded
@@ -23,13 +36,13 @@ SRTM 30m reference; no independent LiDAR ground truth was fetched):
 
 | Dimension | Criterion | Status | Evidence |
 |---|---|---|---|
-| Height coverage | 100% valid samples, zero silent missing-to-zero | **Met** | Elevation client represents no-data as explicit `null`; gaps are filled from nearest valid sample and counted in `elevationSource.gapSamples`; sync refuses all-zero profiles |
+| Height coverage | 100% valid samples, zero silent missing-to-zero | **Not met for legacy data** | Gap-filled profiles remain recorded; new generation rejects missing samples. No affected route is approved for 3D |
 | Provenance | Known source/version per enabled route | **Met** | `elevationSource` on every trail (dataset, description, retrieval date); `data/terrain-sources.json` pins delivery + profile + reference sources |
 | Terrain delivery vs reference | Stable ground: median ≤2 m, p95 ≤5 m | **Indeterminate** | Pilot measured vs the committed contour-interpolated profile, not LiDAR: MAE ~2.5–3.2 m, p95 ≤8.3 m on stable routes — consistent with the band, not proof of it |
 | Complex terrain | Assessed separately | **Met (by exclusion)** | Mercer Bay class measured p95 ~49 m → ineligible; no aggregate hides it |
 | Horizontal alignment | p95 ≤10 m where reference supports | **Not independently measured** | Cross-check compares heights at profile positions; no independent horizontal reference was run |
 | Staleness | Evidence invalidates on change | **Met** | Cross-check reports carry `inputHash`; verify-trails rejects stale schema/hash; scoped acknowledgements bind `evidenceHash`+`expiresOn` |
-| Eligibility | Unassessed/failed cannot pass via general acknowledgement | **Met** | `terrain3d.eligible` is derived only from cross-check classification `passed`; flags/acks do not grant eligibility |
+| Eligibility | Unassessed/failed cannot pass via general acknowledgement | **Approval withdrawn** | All eligibility stamps are false; coarse SRTM agreement does not establish hosted terrain quality |
 | Profiles | Correct position/distance; deterministic; zoom-independent | **Met** | Journey-aware sampling at exact target distances with lat/lng; fixed DEM source; no camera/zoom involvement (verified in code and by the D smoke test) |
 
 Sparse-class caveat honoured: sample counts and full residual distributions are
@@ -49,7 +62,8 @@ in `public/terrain-pilot-results.json`; p95 is not overinterpreted for the
    SwiftShader GL, production build): map loads; parking-marker selection
    updates the hash; deep link `#/trail/rangitoto-summit` renders the eligible
    route with its 3D toggle; 3D toggles with real Mapterhorn DEM tiles and
-   shows the provenance note; blocked-DEM drill keeps the flat map usable and
+   shows a `role="status"` loading note until the DEM reports in, then the
+   provenance note; blocked-DEM drill keeps the flat map usable and
    shows the retryable alert; retry recovers; reset control is keyboard
    focusable; zero console errors. App tests mock the renderer by design and
    are not treated as renderer validation.
@@ -67,6 +81,48 @@ cold transfer ~596 kB (app+basemap; per-tile terrain transfer sizes are not
 reported cross-origin without Timing-Allow-Origin); 4 DEM + 29 basemap tiles
 for the pitched Rangitoto view. Real-device fps and warm-load numbers remain
 to be recorded; budgets stay provisional until then.
+
+### Relief legibility at true scale
+
+Terrain stays at exaggeration 1.0 (plan B5), so the draped mesh has to carry
+the relief on its own. It did not: for the 260 m Rangitoto cone the pitched
+3D view measured **no more local detail than the flat basemap** — mean
+luminance std 19.3 and mean |detail| 3.46 over the map region (1440×900,
+SwiftShader, 2026-09-27), i.e. the surface read as flat. `setLight` at
+intensity 1.0 produced byte-identical frames, so lighting is not a lever for a
+draped raster.
+
+The renderer now adds a hillshade layer over the *same* DEM while 3D is on
+(`TERRAIN_RELIEF_LAYER`, above the basemap, below the route). Shading only —
+geometry and elevation are unchanged, so B5 is not violated. Measured on the
+same region and camera: std **19.3 → 29.4**, detail **3.46 → 7.10**. The
+basemap is untouched: a 2D frame captured before and after a 3D round trip is
+pixel-identical (max channel difference 0). Values are directional rendering
+measurements, not a perceptual study.
+
+The style spec caps `hillshade-exaggeration` at 1 (values above it fail as an
+*async* style error, not a throw); the unit test holds that bound.
+
+### Transition sequencing (2D ↔ 3D)
+
+Toggling 3D used to be one animation against two clocks: `terrainState` flipped
+to `ok` and the camera eased to 50° as soon as the source was added, while the
+DEM was still in flight. Instrumented with the network throttled to 3 s/tile
+(headless Chrome, SwiftShader, 2026-09-27): the camera settled at **+638 ms**
+and the first DEM tile landed at **+3127 ms**, leaving ~2.5 s of tilted, empty
+plane with no loading affordance — which reads as a hang rather than a load.
+
+The camera now waits. Enabling 3D applies the source, terrain and relief shade
+immediately (so the shade filling in on the *flat* map is the progress signal)
+but holds pitch at 0 until `map.isSourceLoaded('terrain')` reports the first
+tile via `sourcedata`, announced by a `role="status"` note; a 4 s timeout
+(`TERRAIN_SETTLE_TIMEOUT_MS`) guarantees a dead endpoint still gets a camera.
+Measured after the change: fast network — note +82 → +501 ms, pitch then lands
+by ~1.5 s; 3 s/tile — note +39 → +3281 ms, pitch 50 by ~4.1 s, no console
+errors. Re-toggling with warm tiles skips the wait entirely (`isSourceLoaded`
+is already true), so the note never appears twice in a row. Leaving 3D eases
+the camera down first and drops terrain after it lands, so the island does not
+flatten in one frame while still in view.
 
 ## E3 — rollout and rollback
 

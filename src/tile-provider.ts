@@ -1,4 +1,4 @@
-import type { RasterDEMSourceSpecification, StyleSpecification } from 'maplibre-gl';
+import type { LayerSpecification, RasterDEMSourceSpecification, StyleSpecification } from 'maplibre-gl';
 
 export interface TileProvider {
   url: string;
@@ -6,42 +6,32 @@ export interface TileProvider {
 }
 
 const providers: Record<string, TileProvider> = {
-  carto: {
-    url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; <a href="https://carto.com/">Carto</a>',
+  osm: {
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   },
 };
 
-// Read tile provider from Vite env var; falls back to CartoDB
-const providerKey: string = import.meta.env.VITE_TILE_PROVIDER ?? 'carto';
+// Read tile provider from Vite env var; falls back to OpenStreetMap
+const providerKey: string = import.meta.env.VITE_TILE_PROVIDER ?? 'osm';
 
 export function getTileProvider(): TileProvider {
-  return providers[providerKey] ?? providers.carto;
+  return providers[providerKey] ?? providers.osm;
 }
 
-/** Copyrights rendered by the MapLibre attribution control. */
-const MAP_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors ' +
-  '&copy; <a href="https://carto.com/">Carto</a>';
-
-/** Subdomain-expanded Carto raster tiles (MapLibre has no {s} placeholder). */
-const CARTO_TILES = ['a', 'b', 'c', 'd'].map(
-  (s) => `https://${s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png`,
-);
-
-/**
- * Raster base-map style for MapLibre (plan D1: base-map imagery stays separate
- * from elevation data). The Leaflet tile provider's Carto endpoint is
- * expressed as a raster source. Raster-only — no glyphs/symbol layers.
+/** Standard OSM tiles: normal interactive viewing only; no bulk/offline downloads.
+ * Usage policy: https://operations.osmfoundation.org/policies/tiles/
  */
+const MAP_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
 export function getMapLibreStyle(): StyleSpecification {
   return {
     version: 8,
     sources: {
       basemap: {
         type: 'raster',
-        tiles: CARTO_TILES,
-        tileSize: 512,
+        tiles: [providers.osm.url],
+        tileSize: 256,
         attribution: MAP_ATTRIBUTION,
         maxzoom: 19,
       },
@@ -73,13 +63,39 @@ export const TERRAIN_SOURCE: RasterDEMSourceSpecification = {
 export const TERRAIN_EXAGGERATION = 1.0;
 
 /**
+ * Hillshade over the same DEM, shown only while 3D is on. Terrain at true
+ * scale (B5: exaggeration 1.0) leaves slopes too gentle for the draped mesh to
+ * shade itself — a 260 m cone over a 4 km island measured as no more local
+ * detail than the flat basemap. This shades the unchanged geometry, so relief
+ * reads without bending the surface. Hillshade exaggeration is capped at 1.0
+ * by the style spec; it controls shading strength, not surface height.
+ */
+export const TERRAIN_RELIEF_LAYER: LayerSpecification = {
+  id: 'relief-hillshade',
+  type: 'hillshade',
+  source: 'terrain',
+  paint: {
+    'hillshade-exaggeration': 1,
+    'hillshade-shadow-color': '#3E3325',
+    'hillshade-highlight-color': '#FFFDF7',
+    'hillshade-accent-color': '#2B2419',
+    'hillshade-illumination-direction': 315,
+  },
+};
+
+/**
  * Rollout flag for opt-in 3D terrain (plan E3.3/E3.5). The per-route
  * eligibility stamp decides WHICH routes offer 3D; this flag decides whether
  * the app offers it at all. Rolling back to flat behaviour is a one-line env
  * change (VITE_ENABLE_3D_TERRAIN=false), not a code revert.
  */
 export function is3dTerrainEnabled(): boolean {
-  return import.meta.env.VITE_ENABLE_3D_TERRAIN !== 'false';
+  return import.meta.env.VITE_ENABLE_3D_TERRAIN === 'true';
+}
+
+/** Local preview only: production builds must still satisfy every release gate. */
+export function is3dTerrainPreview(): boolean {
+  return import.meta.env.DEV && import.meta.env.VITE_PREVIEW_3D_TERRAIN === 'true';
 }
 
 /**

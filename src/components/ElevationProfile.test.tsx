@@ -50,4 +50,33 @@ describe('ElevationProfile', () => {
     expect(screen.getByText('0.0km')).toBeInTheDocument();
     expect(screen.getByText('4.0km')).toBeInTheDocument();
   });
+
+  // A flat trail (e.g. a stream path on level ground) must not advertise a
+  // rise it does not have.
+  it('draws a flat profile on its own axis value, not at the top of a padded range', () => {
+    const flat: ElevationPoint[] = [
+      { distance: 0, elevation: 20 },
+      { distance: 1.5, elevation: 20 },
+      { distance: 3.0, elevation: 20 },
+    ];
+    const { container } = render(<ElevationProfile data={flat} />);
+
+    // The axis brackets the data value instead of counting up from it.
+    expect(screen.getByText('18')).toBeInTheDocument();
+    expect(screen.getByText('22')).toBeInTheDocument();
+    expect(screen.queryByText('24')).not.toBeInTheDocument();
+
+    // The line sits exactly on the gridline labelled 20.
+    const gridLineY = Number(
+      [...container.querySelectorAll('g')]
+        .find((g) => g.textContent === '20')
+        ?.querySelector('line')
+        ?.getAttribute('y1'),
+    );
+    const lineYs = [...(container.querySelector('path[stroke="#000000"]')?.getAttribute('d') ?? '')
+      .matchAll(/[ML][\d.]+,([\d.]+)/g)]
+      .map((m) => Number(m[1]));
+    expect(lineYs).not.toHaveLength(0);
+    expect(lineYs.every((y) => y === gridLineY)).toBe(true);
+  });
 });

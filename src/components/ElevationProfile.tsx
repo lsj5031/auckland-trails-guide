@@ -26,8 +26,16 @@ export default function ElevationProfile({ data }: ElevationProfileProps) {
     if (!data || data.length === 0) {
       return { points: [], pathD: '', areaD: '', yMin: 0, yMax: 0, xMin: 0, xMax: 0 };
     }
-    const yMin = Math.min(...data.map((d) => d.elevation));
-    const yMax = Math.max(...data.map((d) => d.elevation));
+    const dataMin = Math.min(...data.map((d) => d.elevation));
+    const dataMax = Math.max(...data.map((d) => d.elevation));
+    // A trail with no elevation change has no natural range: the line would
+    // land on the top edge of a 1m band while the axis counted up from the
+    // data value, advertising a rise that does not exist. Give flat data a 4m
+    // band around it (clamped at sea level) so the line sits on its own axis
+    // value and the ticks stay whole metres.
+    const flat = dataMax === dataMin;
+    const yMin = flat ? Math.max(0, Math.round(dataMin) - 2) : dataMin;
+    const yMax = flat ? yMin + 4 : dataMax;
     const xMin = data[0].distance;
     const xMax = data[data.length - 1].distance;
     const yRange = yMax - yMin || 1;

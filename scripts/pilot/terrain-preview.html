@@ -59,9 +59,9 @@
       sources: {
         basemap: {
           type: 'raster',
-          tiles: ['https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png'],
+          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
           tileSize: 256,
-          attribution: '© OpenStreetMap contributors © CARTO',
+          attribution: '© OpenStreetMap contributors',
         },
       },
       layers: [{ id: 'basemap', type: 'raster', source: 'basemap' }],
@@ -78,10 +78,10 @@
   // pattern carried into the production migration).
   map.on('load', async () => {
     if (!FAIL_TERRAIN) {
-      map.addSource('terrain', { type: 'raster-dem', url: TERRAIN_URL, tileSize: 512 });
+      map.addSource('terrain', { type: 'raster-dem', url: TERRAIN_URL, tileSize: 512, encoding: 'terrarium' });
     } else {
       // Point at an unreachable endpoint to exercise failure behavior.
-      map.addSource('terrain', { type: 'raster-dem', tiles: ['https://localhost:1/{z}/{x}/{y}.webp'], tileSize: 512 });
+      map.addSource('terrain', { type: 'raster-dem', tiles: ['https://localhost:1/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium' });
     }
     for (const id of ROUTES) {
       const res = await fetch(`/trails/${id}.json`);
@@ -121,7 +121,7 @@
 
   function fitRoute(id) {
     const coords = routeData[id].path.map(p => [p.lng, p.lat]);
-    const b = coords.reduce((acc, c) => acc.extend({ lngLat: c }), new maplibregl.LngLatBounds(coords[0], coords[0]));
+    const b = coords.reduce((acc, c) => acc.extend(c), new maplibregl.LngLatBounds(coords[0], coords[0]));
     map.fitBounds(b, { padding: 80, pitch: terrainOn ? 50 : 0, duration: 800 });
   }
 
@@ -132,6 +132,7 @@
     } else {
       map.setTerrain(null);
     }
+    map.easeTo({ pitch: on ? 50 : 0, duration: 600 });
     const btn = document.getElementById('toggle3d');
     btn.textContent = `3D: ${on ? 'on' : 'off'}`;
     btn.classList.toggle('active', on);
@@ -152,8 +153,8 @@
   });
   document.getElementById('failBtn').addEventListener('click', () => {
     if (terrainOn) set3D(false);
-    map.removeSource('terrain').catch(() => {});
-    map.addSource('terrain', { type: 'raster-dem', tiles: ['https://localhost:1/{z}/{x}/{y}.webp'], tileSize: 512 });
+    if (map.getSource('terrain')) map.removeSource('terrain');
+    map.addSource('terrain', { type: 'raster-dem', tiles: ['https://localhost:1/{z}/{x}/{y}.webp'], tileSize: 512, encoding: 'terrarium' });
     set3D(true);
     setStatus('DEM failure injected — expect a flat, usable map + message.', true);
   });

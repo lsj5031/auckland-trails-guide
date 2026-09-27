@@ -256,3 +256,11 @@ scripts/
 ## License
 
 MIT
+### Local 3D preview in the main app
+
+Set `VITE_PREVIEW_3D_TERRAIN=true` in the ignored `.env.development.local`
+file and run `npm run dev`. Select a trail, then use the map's 3D button.
+The app labels this as unvalidated terrain and allows visual testing of all
+selected trails without modifying their approval data. Remove the setting
+or set it to `false` to disable the preview. Production builds ignore this
+switch and continue to require production rollout and route approval gates.

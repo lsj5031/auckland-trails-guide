@@ -19,7 +19,7 @@ if (getWorkerUrl() !== maplibreWorkerUrl) {
 }
 import type { GeoJSONSource, JumpToOptions, PaddingOptions } from 'maplibre-gl';
 import type { Trail, TrailSummary } from '../types';
-import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_EXAGGERATION, is3dTerrainEnabled, is3dRouteAllowed } from '../tile-provider';
+import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION, is3dTerrainEnabled, is3dRouteAllowed, is3dTerrainPreview } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
 import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
 import type { TrailMapProps } from './LeafletTrailMap';
@@ -64,18 +64,31 @@ function moveCamera(map: MlMap, options: JumpToOptions, reducedMotion: boolean):
   else map.flyTo(options);
 }
 
-/** Layout-aware fit padding: desktop sidebar is 400px; mobile map is the bottom half. */
-function fitPadding(): PaddingOptions {
-  const isMobile = window.matchMedia('(max-width: 767px)').matches;
-  return isMobile
-    ? { top: 40, bottom: Math.round(window.innerHeight * 0.45), left: 40, right: 40 }
-    : { top: 80, bottom: 80, left: 440, right: 80 };
+/** Panels are outside the map; reserve only a bounded margin inside its container. */
+function fitPadding(map: MlMap): PaddingOptions {
+  const { clientWidth, clientHeight } = map.getContainer();
+  const horizontal = Math.min(80, clientWidth * 0.15);
+  const vertical = Math.min(80, clientHeight * 0.15);
+  return { top: vertical, bottom: vertical, left: horizontal, right: horizontal };
 }
 
 /** Run once the style is ready (sources/layers need it; camera math does not). */
 function whenStyleReady(map: MlMap, fn: () => void): void {
   if (map.isStyleLoaded()) fn();
   else map.once('load', fn);
+}
+
+/** Longest the camera waits flat for DEM data before pitching anyway. */
+const TERRAIN_SETTLE_TIMEOUT_MS = 4000;
+
+/** Shade the draped surface so real relief reads at exaggeration 1.0. */
+function addReliefShading(map: MlMap): void {
+  if (map.getLayer(TERRAIN_RELIEF_LAYER.id)) return;
+  map.addLayer(TERRAIN_RELIEF_LAYER, map.getLayer('route-outline') ? 'route-outline' : undefined);
+}
+
+function removeReliefShading(map: MlMap): void {
+  if (map.getLayer(TERRAIN_RELIEF_LAYER.id)) map.removeLayer(TERRAIN_RELIEF_LAYER.id);
 }
 
 export default function MapLibreTrailMap({
@@ -95,6 +108,7 @@ export default function MapLibreTrailMap({
 
   const [mode3d, setMode3d] = useState(false);
   const [terrainState, setTerrainState] = useState<'idle' | 'loading' | 'ok' | 'failed'>('idle');
+  const [terrainError, setTerrainError] = useState('');
   const [webglLost, setWebglLost] = useState(false);
   const [mapKey, setMapKey] = useState(0);
 
@@ -102,7 +116,8 @@ export default function MapLibreTrailMap({
   const latestRef = useRef({ summaries, activeTrail, activeTrailId, filterFamilyBiking, searchQuery, reducedMotion });
   latestRef.current = { summaries, activeTrail, activeTrailId, filterFamilyBiking, searchQuery, reducedMotion };
 
-  const markersRef = useRef<HTMLElement[]>([]);
+  const markersRef = useRef<Marker[]>([]);
+  const terrainRunRef = useRef(0);
 
   // ── Map lifecycle (StrictMode-safe: every effect cleans up fully) ──
   useEffect(() => {
@@ -124,9 +139,20 @@ export default function MapLibreTrailMap({
     map.on('webglcontextlost', onContextLost);
     const onError = (e: unknown) => {
       // Terrain/DEM tile failures flip the retryable drill; a single bad
-      // basemap tile is non-fatal and must not take the map down.
+      // basemap tile is non-fatal and must not take the map down. Match the
+      // terrain source by id, and by wording specific to terrain failures —
+      // the previous /dem/ test also matched unrelated layer ids such as
+      // "demo-layer" and would kill 3D over an unrelated style error.
       const msg = String((e as { error?: { message?: string } })?.error?.message ?? '');
-      if (/dem|terrain|mapterhorn/i.test(msg)) setTerrainState('failed');
+      if ((e as { sourceId?: string })?.sourceId === 'terrain'
+        || /terrain|mapterhorn|terrarium|raster-dem/i.test(msg)) {
+        map.setTerrain(null);
+        removeReliefShading(map);
+        map.jumpTo({ pitch: 0 });
+        setMode3d(false);
+        setTerrainError(msg || 'The terrain tile request failed.');
+        setTerrainState('failed');
+      }
     };
     map.on('error', onError);
 
@@ -209,10 +235,10 @@ export default function MapLibreTrailMap({
           );
         });
       }
-      new Marker({ element })
+      const marker = new Marker({ element })
         .setLngLat([summary.parking.coordinate.lng, summary.parking.coordinate.lat])
         .addTo(map);
-      markersRef.current.push(element);
+      markersRef.current.push(marker);
     }
 
     return () => {
@@ -238,17 +264,28 @@ export default function MapLibreTrailMap({
   // ── 3D terrain opt-in (plan B5/D2: flat default, exaggeration 1.0) ──
   // The rollout flag (E3) gates the feature; the data stamp gates the route;
   // the stage allowlist paces the expansion.
-  const terrain3dEligible = is3dTerrainEnabled()
-    && (activeTrail?.terrain3d?.eligible ?? false)
-    && (!activeTrailId || is3dRouteAllowed(activeTrailId));
+  const terrainPreview = is3dTerrainPreview();
+  const terrain3dEligible = !!activeTrail && (terrainPreview || (
+    is3dTerrainEnabled()
+    && (activeTrail.terrain3d?.eligible ?? false)
+    && is3dRouteAllowed(activeTrail.id)
+  ));
   useEffect(() => {
     const map = mapRef.current;
     if (!mode3d || !map) return;
-    if (!is3dTerrainEnabled()) return;
+    if (!is3dTerrainEnabled() && !is3dTerrainPreview()) return;
+    // Lets a deferred 2D teardown see whether a newer 3D run took the map:
+    // React runs the next effect body only after this cleanup has returned.
+    const token = ++terrainRunRef.current;
     // terrainState is already 'loading': the handlers that raise mode3d set
     // it, and this effect only transitions loading→ok/failed asynchronously.
     let cancelled = false;
+    let settled = false;
+    let settleTimer: number | undefined;
     const rm = latestRef.current.reducedMotion;
+    // Read at call time: a newer 3D run bumps the token, which cancels this
+    // run's deferred teardown.
+    const superseded = () => terrainRunRef.current !== token;
 
     const enable = () => {
       if (cancelled) return;
@@ -258,12 +295,45 @@ export default function MapLibreTrailMap({
         }
         map.setTerrain({ source: 'terrain', exaggeration: TERRAIN_EXAGGERATION });
         if (cancelled) return;
+        // Shading is cosmetic: if it fails, keep the pitched terrain rather
+        // than dropping the whole view to flat.
+        try { addReliefShading(map); } catch { /* terrain still renders */ }
+      } catch (error) {
+        if (!cancelled) {
+          map.setTerrain(null);
+          removeReliefShading(map);
+          map.jumpTo({ pitch: 0 });
+          setMode3d(false);
+          setTerrainError(error instanceof Error ? error.message : String(error));
+          setTerrainState('failed');
+        }
+        return;
+      }
+
+      // Pitch only once there is elevation data to reveal. Before it, the
+      // camera lands on an empty plane and the view reads as a hang (measured:
+      // pitch settled at +638 ms, first DEM tile at +3127 ms on a 3 s/tile
+      // connection). The relief shade appearing on the flat map meanwhile is
+      // the progress signal; the timeout keeps a dead endpoint from hanging.
+      const reveal = () => {
+        if (cancelled || settled) return;
+        settled = true;
+        window.clearTimeout(settleTimer);
+        map.off('sourcedata', onFirstTile);
         setTerrainState('ok');
         // Visual-context pitch, tuned ~50° per plan D2.
         if (rm) map.jumpTo({ pitch: 50 });
         else map.easeTo({ pitch: 50, duration: 600 });
-      } catch {
-        if (!cancelled) setTerrainState('failed');
+      };
+      const onFirstTile = (event: unknown) => {
+        const data = event as { sourceId?: string; tile?: unknown };
+        if (data.sourceId === 'terrain' && data.tile) reveal();
+      };
+
+      if (map.isSourceLoaded('terrain')) reveal();
+      else {
+        map.on('sourcedata', onFirstTile);
+        settleTimer = window.setTimeout(reveal, TERRAIN_SETTLE_TIMEOUT_MS);
       }
     };
 
@@ -273,14 +343,29 @@ export default function MapLibreTrailMap({
 
     return () => {
       cancelled = true;
-      if (mapRef.current === map) {
+      window.clearTimeout(settleTimer);
+      if (mapRef.current !== map) return;
+      const dropTerrain = () => {
         try {
           map.setTerrain(null);
-          if (map.getPitch() !== 0) {
-            if (rm) map.jumpTo({ pitch: 0 });
-            else map.easeTo({ pitch: 0, duration: 400 });
-          }
+          removeReliefShading(map);
         } catch { /* style/context may already be gone during unmount */ }
+      };
+      if (rm || map.getPitch() === 0) {
+        try { if (map.getPitch() !== 0) map.jumpTo({ pitch: 0 }); } catch { /* gone */ }
+        dropTerrain();
+        return;
+      }
+      // Land the camera first: removing terrain mid-pitch flattens the surface
+      // in one frame while still looking down at it.
+      try {
+        map.easeTo({ pitch: 0, duration: 400 });
+        window.setTimeout(() => {
+          if (superseded() || mapRef.current !== map) return;
+          dropTerrain();
+        }, 400);
+      } catch {
+        dropTerrain();
       }
     };
   }, [mode3d, mapKey]);
@@ -302,7 +387,7 @@ export default function MapLibreTrailMap({
     if (pts.length === 0) return;
     const b = new LngLatBounds(pts[0], pts[0]);
     for (const p of pts) b.extend(p);
-    const cam = map.cameraForBounds(b, { padding: fitPadding() });
+    const cam = map.cameraForBounds(b, { padding: fitPadding(map) });
     if (!cam || cam.center === undefined || cam.zoom === undefined) return;
     moveCamera(map, { center: cam.center, zoom: cam.zoom }, rm);
   }
@@ -320,7 +405,7 @@ export default function MapLibreTrailMap({
     const b = new LngLatBounds(pts[0], pts[0]);
     for (const p of pts) b.extend(p);
     const cam = map.cameraForBounds(b, {
-      padding: fitPadding(),
+      padding: fitPadding(map),
       maxZoom: ctx.searchQuery || ctx.filterFamilyBiking ? 13 : 11,
     });
     if (!cam || cam.center === undefined || cam.zoom === undefined) return;
@@ -339,10 +424,14 @@ export default function MapLibreTrailMap({
   };
 
   const handleRetryTerrain = () => {
-    // Off→on across a tick re-runs the terrain effect cleanly.
+    if (!terrain3dEligible) return;
+    const map = mapRef.current;
+    // A layer still referencing the source would make removeSource throw.
+    if (map) removeReliefShading(map);
+    if (map?.getSource('terrain')) map.removeSource('terrain');
+    setTerrainError('');
     setTerrainState('loading');
-    setMode3d(false);
-    window.setTimeout(() => setMode3d(true), 0);
+    setMode3d(true);
   };
 
   const handleWebglRetry = () => {
@@ -408,6 +497,14 @@ export default function MapLibreTrailMap({
         >
           ⤾
         </button>
+        {mode3d && terrainState === 'loading' && (
+          <p
+            role="status"
+            className="whitespace-nowrap rounded-md border border-subtle-ash bg-white/95 px-3 py-1.5 text-xs font-medium text-midnight-ink shadow-sm"
+          >
+            Loading 3D terrain…
+          </p>
+        )}
       </div>
 
       {terrainState === 'failed' && (
@@ -417,6 +514,7 @@ export default function MapLibreTrailMap({
         >
           <p className="text-sm text-midnight-ink">
             3D terrain is unavailable right now — showing the flat map.
+            {terrainError && <span className="block mt-1 text-xs">{terrainError}</span>}
           </p>
           <button
             type="button"
@@ -428,11 +526,17 @@ export default function MapLibreTrailMap({
         </div>
       )}
 
+      {terrainPreview && activeTrail && (
+        <div role="status" className="absolute bottom-14 left-3 right-3 rounded bg-amber-50 px-3 py-2 text-xs text-amber-950 shadow">
+          Local 3D preview — unvalidated terrain. For visual testing only.
+        </div>
+      )}
+
       {/* 3D provenance note (plan D2: visual context only) */}
       {mode3d && terrainState === 'ok' && activeTrail && (
         <p className="absolute bottom-3 left-3 z-10 max-w-xs rounded-md bg-white/90 px-3 py-1.5 text-xs text-stone-400 shadow-sm">
           3D terrain is visual context only — profile heights come from
-          {' '}{activeTrail.elevationSource?.dataset ?? 'a vetted DEM'}; the chart stays the source of truth.
+          {' '}{activeTrail.elevationSource?.dataset ?? 'a vetted DEM'}; both views are approximate.
         </p>
       )}
     </div>
