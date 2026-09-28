@@ -212,11 +212,12 @@ node scripts/retrace-council.mjs --only <id>             # write
 
 ## Deploying to Cloudflare
 
-> **Status — `cf-migration` branch, cutover not done yet.** This branch builds with
-> the Cloudflare Vite Plugin and deploys with [`cf`](https://github.com/cloudflare/cf)
-> to a Cloudflare **Worker** with static assets. `master` still deploys to
-> Cloudflare **Pages** with Wrangler, and nothing has been deleted or re-pointed.
-> Don't cut over until you've read the checklist below.
+> **Status — `cf-migration`, deployed, Pages not yet retired.** The site is live
+> at <https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev>, served by a
+> Cloudflare **Worker** with static assets via [`cf`](https://github.com/cloudflare/cf).
+> The legacy `auckland-trails-guide` Pages project is untouched and still serves
+> `master.auckland-trails-guide.pages.dev`. Nothing has been deleted or
+> re-pointed — finish the checklist below.
 
 ### Build output
 
@@ -225,7 +226,7 @@ node scripts/retrace-council.mjs --only <id>             # write
 which has no Cloudflare Vite Plugin — so `wrangler pages deploy dist` from this
 branch would upload stale files.
 
-### Deploy with cf (pending cutover)
+### Deploy with cf
 
 ```bash
 npm install -g cf          # once; needs Node 22+
@@ -239,13 +240,19 @@ the plugin probing for Cloudflare Containers, which this project doesn't use.
 
 ### Cutover checklist (Pages → Workers)
 
-1. `cf auth login`
-2. `npm run build && npm run deploy` — first real deploy
-3. Verify the new `https://auckland-trails-guide.<subdomain>.workers.dev` URL.
-   **`*.pages.dev` is not carried over** — that's the one user-visible change.
-4. Re-point bookmarks/scripts (`master.auckland-trails-guide.pages.dev` today).
-5. Delete the `auckland-trails-guide` Pages project in the Cloudflare dashboard (manual).
-6. Only then remove Wrangler: `npm uninstall -g wrangler`
+1. [x] `cf auth login`
+2. [x] `npm run build && npm run deploy` — first real deploy
+3. [ ] Browser-verify the live URL (trail count, a trail detail, `/route-audit`,
+       no console errors)
+4. [ ] Re-point bookmarks/scripts away from `master.auckland-trails-guide.pages.dev`
+5. [ ] Delete the `auckland-trails-guide` Pages project in the Cloudflare dashboard (manual)
+6. [ ] Only then remove Wrangler: `npm uninstall -g wrangler`
+
+Note: `public/_redirects` was removed as part of step 2 — the Workers API rejects
+its catch-all rule (error 100324) and canonicalises a narrow one into a 307 that
+breaks `/route-audit`. SPA fallback now comes from `notFoundHandling`. If `master`
+is ever deployed to Pages again, `/route-audit` will 404 there (hash routes are
+unaffected).
 
 ### Legacy: Pages via Wrangler (`master` only)
 

@@ -120,17 +120,17 @@ npm run deploy              # = cf deploy; add --dry-run to build only
 Auth (once per machine): `cf auth login`. The Wrangler OAuth token on this
 machine expired 2026-08-28, so `npx wrangler ...` needs a re-login too.
 
-Until the cutover happens the live site is still on Pages, which `cf` refuses to
-deploy ("Legacy Pages is not supported in `cf`"). Deploying this branch with
-Wrangler would upload stale files, so confirm with the user before deploying
-either way.
+`cf` cannot deploy the legacy Pages project ("Legacy Pages is not supported in
+`cf`"), and deploying this branch with Wrangler would upload stale `dist/` — so
+`npm run deploy` is the only correct command from this branch.
 
-**Pages (`master`, current live site):**
-- A unique hash URL (e.g., `https://a1b2c3d4.auckland-trails-guide.pages.dev`)
+**Workers — live:**
+- `https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev`
+- Worker name: `auckland-trails-guide` (read the URL from the `cf deploy` output)
+
+**Pages — legacy, still exists until the checklist item in the README is done:**
 - The `master` alias: `https://master.auckland-trails-guide.pages.dev`
-
-**Workers (this branch, after cutover):** read the URL from the `cf deploy`
-output — `*.pages.dev` is not carried over to Workers.
+- A unique hash URL (e.g., `https://a1b2c3d4.auckland-trails-guide.pages.dev`)
 
 ---
 
@@ -138,19 +138,22 @@ output — `*.pages.dev` is not carried over to Workers.
 
 After deploying, verify the live site:
 
-1. Navigate to the deployment URL
+1. Navigate to the deployment URL (Workers first — that's what this branch ships)
 2. Check the trail count in the sidebar footer
 3. Click through a few trails — map renders, detail card shows, elevation works
-4. If a new trail was added, find it and verify all details
-5. Check browser console for errors (F12 → Console)
-6. Verify the family biking filter works correctly
+4. Open `/route-audit` directly — it must render the audit view, **not** redirect
+   to `/` (a 307 here means `_redirects` came back; it must stay deleted)
+5. If a new trail was added, find it and verify all details
+6. Check browser console for errors (F12 → Console)
+7. Verify the family biking filter works correctly
 
 Use the `browser-use` agent for automated verification:
 
 ```
-Navigate to https://master.auckland-trails-guide.pages.dev
+Navigate to https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev
 Click the new trail in the sidebar
 Verify map shows path, detail card shows correct distance, no console errors
+Also check https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev/route-audit
 ```
 
 ---
@@ -170,13 +173,16 @@ Fix type errors. Common causes:
 ### cf deploy fails
 
 ```bash
-cf auth login      # re-authenticate; run `cf whoami`-style checks via `cf user`
+cf auth login      # re-authenticate
 cf deploy --dry-run
 ```
 
-A build-time `[vite:css] [postcss] ... got null` error means `@tailwindcss/vite`
-is older than 4.3.3 and clashes with the Cloudflare plugin's module hooks — keep
-it at `^4.3.3`.
+- `[100324] Invalid _redirects configuration: Infinite loop detected` — `public/_redirects`
+  is a Pages-only file; the Workers API rejects `/* /index.html 200` at upload.
+  It must stay deleted (SPA fallback is `notFoundHandling`), not restored.
+- A build-time `[vite:css] [postcss] ... got null` error means `@tailwindcss/vite`
+  is older than 4.3.3 and clashes with the Cloudflare plugin's module hooks — keep
+  it at `^4.3.3`.
 
 ### Wrangler deploy fails
 

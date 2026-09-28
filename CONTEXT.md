@@ -109,15 +109,19 @@ See README.md "Syncing trail geometry" and "Adding a Trail" sections for the ful
 
 ## Deploy
 
-- **Platform**: Cloudflare Pages on `master`; this branch prepares the move to a
-  Cloudflare Worker with static assets via [`cf`](https://github.com/cloudflare/cf)
-  — cutover not done yet (see README → Deploying to Cloudflare)
-- **Config**: `wrangler.toml` (Pages, `master` only) + `cloudflare.config.ts` (cf/Workers)
-- **SPA fallback**: `public/_redirects` for Pages; `assets.notFoundHandling:
-  "single-page-application"` for Workers (Workers flags `/* /index.html 200` as an
-  infinite loop and ignores it — harmless)
-- **Headers**: `public/_headers` works on both (3 rules, parsed by Workers too)
+- **Platform**: Cloudflare Worker with static assets — live since this branch's
+  first `cf deploy`. The legacy Pages project still exists and serves
+  `master.auckland-trails-guide.pages.dev` until it is deleted (README →
+  Deploying to Cloudflare)
+- **Config**: `cloudflare.config.ts` (cf/Workers) + `wrangler.toml` (Pages, `master` only)
+- **SPA fallback**: `assets.notFoundHandling: "single-page-application"` — there
+  is **no `public/_redirects`**: Workers rejects the Pages catch-all
+  `/* /index.html 200` (API error 100324, "infinite loop") at upload time, and a
+  narrow `/route-audit /index.html 200` rule came back as a 307 to `/`, which
+  would break `App.tsx`'s `pathname === '/route-audit'` check. Routing is
+  hash-based (`src/route.ts`), so every real request is `/` anyway. Consequence:
+  if `master` is ever deployed to Pages again, `/route-audit` 404s there.
+- **Headers**: `public/_headers` — 3 cache rules, confirmed applied on Workers
 - **Build**: `npm run build` → `.cloudflare/output/v0/workers/default/assets/`
   (`dist/` on `master`, which has no Cloudflare Vite Plugin)
-- **Deploy**: `npm run deploy` (= `cf deploy`) once cut over;
-  `wrangler pages deploy dist` until then
+- **Deploy**: `npm run deploy` (= `cf deploy`)
