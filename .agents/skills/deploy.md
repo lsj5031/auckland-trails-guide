@@ -125,6 +125,7 @@ machine expired 2026-08-28, so `npx wrangler ...` needs a re-login too.
 `npm run deploy` is the only correct command from this branch.
 
 **Workers — live:**
+- `https://trail.liu.nz` — canonical; `domains` in `cloudflare.config.ts`
 - `https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev`
 - Worker name: `auckland-trails-guide` (read the URL from the `cf deploy` output)
 
@@ -138,7 +139,8 @@ machine expired 2026-08-28, so `npx wrangler ...` needs a re-login too.
 
 After deploying, verify the live site:
 
-1. Navigate to the deployment URL (Workers first — that's what this branch ships)
+1. Navigate to <https://trail.liu.nz> (the canonical URL — the workers.dev URL
+   serves the same build)
 2. Check the trail count in the sidebar footer
 3. Click through a few trails — map renders, detail card shows, elevation works
 4. Open `/route-audit` directly — it must render the audit view, **not** redirect
@@ -150,15 +152,33 @@ After deploying, verify the live site:
 Use the `browser-use` agent for automated verification:
 
 ```
-Navigate to https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev
+Navigate to https://trail.liu.nz
 Click the new trail in the sidebar
 Verify map shows path, detail card shows correct distance, no console errors
-Also check https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev/route-audit
+Also check https://trail.liu.nz/route-audit
 ```
 
 ---
 
 ## Troubleshooting
+
+### workers.dev / Preview URLs silently turned off after adding `domains`
+
+`cf` (like Wrangler) defaults `workers_dev` and `preview_urls` to **false once
+routes exist**. Adding a custom domain creates a route, so the next deploy
+disables both with only a `▲` warning — the site then answers
+`error code: 1042` on workers.dev. `cloudflare.config.ts` sets
+`"workersDev": true` / `"previewUrls": true` explicitly for this reason; if the
+warning reappears, check that those keys are still there.
+
+### Domain already has DNS records (error 100117)
+
+Attaching a hostname that still has an externally-managed CNAME/A record fails
+with `100117`. For `trail.liu.nz` the record belonged to the legacy Pages
+project: delete the domain from the project
+(`cf pages projects domains delete <domain> --project-name auckland-trails-guide -f`)
+and remove the leftover CNAME (`cf dns records delete <id> -z liu.nz -f`)
+before re-running `cf deploy`.
 
 ### Build fails with TypeScript errors
 

@@ -113,6 +113,19 @@ See README.md "Syncing trail geometry" and "Adding a Trail" sections for the ful
   first `cf deploy`. The legacy Pages project still exists and serves
   `master.auckland-trails-guide.pages.dev` until it is deleted (README →
   Deploying to Cloudflare)
+- **Custom domain**: `trail.liu.nz`, moved off the Pages project 2026-09-29 —
+  `cloudflare.config.ts` → `"domains": ["trail.liu.nz"]` (becomes
+  `routes: [{ pattern, custom_domain: true }]`). It also sets
+  `"workersDev": true` / `"previewUrls": true` explicitly: with routes present,
+  `cf` defaults both to **false** and silently kills the workers.dev URL
+  (error 1042). The Pages project now has no custom domain and no CNAME.
+- **3D terrain on the deployed site**: the live build **is** current (the map
+  chunk ships the terrain/hillshade code), but no 3D toggle appears — by design:
+  `VITE_ENABLE_3D_TERRAIN` is unset at build time, all 57 routes carry
+  `terrain3d.eligible: false` (approvals revoked; `scripts/verify-trails.mjs:79`
+  errors on any trail that claims one), and `.env.development.local`'s
+  `VITE_PREVIEW_3D_TERRAIN=true` is DEV-only, so **dev shows 3D and production
+  never will** until approvals land. Details: `docs/terrain-validation.md`.
 - **Config**: `cloudflare.config.ts` (cf/Workers) + `wrangler.toml` (Pages, `master` only)
 - **SPA fallback**: `assets.notFoundHandling: "single-page-application"` — there
   is **no `public/_redirects`**: Workers rejects the Pages catch-all

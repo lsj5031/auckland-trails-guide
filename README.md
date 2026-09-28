@@ -212,12 +212,13 @@ node scripts/retrace-council.mjs --only <id>             # write
 
 ## Deploying to Cloudflare
 
-> **Status — `cf-migration`, deployed, Pages not yet retired.** The site is live
-> at <https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev>, served by a
-> Cloudflare **Worker** with static assets via [`cf`](https://github.com/cloudflare/cf).
-> The legacy `auckland-trails-guide` Pages project is untouched and still serves
-> `master.auckland-trails-guide.pages.dev`. Nothing has been deleted or
-> re-pointed — finish the checklist below.
+> **Status — `cf-migration`, live on Workers, Pages not yet retired.** The site
+> is live at <https://trail.liu.nz> (its custom domain, moved off the Pages
+> project) and <https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev>,
+> served by a Cloudflare **Worker** with static assets via
+> [`cf`](https://github.com/cloudflare/cf). The legacy `auckland-trails-guide`
+> Pages project still serves `master.auckland-trails-guide.pages.dev`, but has no
+> custom domain left. Nothing has been deleted — finish the checklist below.
 
 ### Build output
 
@@ -242,11 +243,14 @@ the plugin probing for Cloudflare Containers, which this project doesn't use.
 
 1. [x] `cf auth login`
 2. [x] `npm run build && npm run deploy` — first real deploy
-3. [ ] Browser-verify the live URL (trail count, a trail detail, `/route-audit`,
-       no console errors)
-4. [ ] Re-point bookmarks/scripts away from `master.auckland-trails-guide.pages.dev`
-5. [ ] Delete the `auckland-trails-guide` Pages project in the Cloudflare dashboard (manual)
-6. [ ] Only then remove Wrangler: `npm uninstall -g wrangler`
+3. [x] Move `trail.liu.nz` from Pages to the Worker (`domains` in
+       `cloudflare.config.ts`; the Pages domain entry and its CNAME had to go
+       first — API error 100117, "hostname already has externally managed DNS")
+4. [ ] Browser-verify <https://trail.liu.nz> (trail count, a trail detail,
+       `/route-audit`, no console errors)
+5. [ ] Re-point bookmarks/scripts away from `master.auckland-trails-guide.pages.dev`
+6. [ ] Delete the `auckland-trails-guide` Pages project in the Cloudflare dashboard (manual)
+7. [ ] Only then remove Wrangler: `npm uninstall -g wrangler`
 
 Note: `public/_redirects` was removed as part of step 2 — the Workers API rejects
 its catch-all rule (error 100324) and canonicalises a narrow one into a 307 that
