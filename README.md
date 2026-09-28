@@ -4,7 +4,7 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 
 ## Features
 
-- **Interactive Map** — Leaflet map with CartoDB tiles (no API key required)
+- **Interactive Map** — MapLibre GL map with OpenStreetMap tiles (no API key required)
 - **57 Auckland Trails** — curated walks from central city to west coast
 - **Family Biking Filter** — shows only trails suitable for kids on bikes
 - **Elevation Profiles** — per-trail elevation charts (hand-rolled SVG)
@@ -18,7 +18,7 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 | Framework | React 19 + TypeScript |
 | Build | Vite 6 |
 | Styling | Tailwind CSS v4 |
-| Maps | Leaflet + react-leaflet (CartoDB tiles) |
+| Maps | MapLibre GL main map (OSM tiles); Leaflet for the `/route-audit` tool |
 | Charts | Hand-rolled SVG |
 | Icons | Lucide React |
 | Deploy | Cloudflare Pages |
@@ -120,6 +120,15 @@ After the first run, OSM data and elevations are cached locally (`.osm-cache/`, 
 geometry/elevation (no network), so CI runs it and fails the build if the
 regenerated `public/` data differs from what is committed — i.e. when a
 `trails/*.yaml` edit wasn't followed by `npm run sync-trails`.
+
+### Local 3D preview in the main app
+
+Set `VITE_PREVIEW_3D_TERRAIN=true` in the ignored `.env.development.local`
+file and run `npm run dev`. Select a trail, then use the map's 3D button.
+The app labels this as unvalidated terrain and allows visual testing of all
+selected trails without modifying their approval data. Remove the setting
+or set it to `false` to disable the preview. Production builds ignore this
+switch and continue to require production rollout and route approval gates.
 
 ## Adding a Trail
 
@@ -232,7 +241,7 @@ src/
   App.tsx                  Root layout: sidebar + map
   utils.ts                 cn() helper, bounding-box math
   components/
-    Map.tsx                Leaflet map with trail polylines + markers
+    Map.tsx                Map renderer dispatcher (lazy MapLibre, WebGL check)
     Sidebar.tsx            Trail list, detail view, parking card
     ElevationProfile.tsx   Hand-rolled SVG elevation chart
 public/
@@ -262,11 +271,3 @@ scripts/
 ## License
 
 MIT
-### Local 3D preview in the main app
-
-Set `VITE_PREVIEW_3D_TERRAIN=true` in the ignored `.env.development.local`
-file and run `npm run dev`. Select a trail, then use the map's 3D button.
-The app labels this as unvalidated terrain and allows visual testing of all
-selected trails without modifying their approval data. Remove the setting
-or set it to `false` to disable the preview. Production builds ignore this
-switch and continue to require production rollout and route approval gates.

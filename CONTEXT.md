@@ -15,7 +15,7 @@ Core entity is `Trail` (defined in `src/types.ts`):
 - **familyBiking** — Boolean; if true, the trail card shows a "Family Bike" badge, and a filter button hides non-bike trails
 - **difficulty** — One of "Easy" / "Moderate" / "Hard" (shown as a badge)
 - **parking** — `{ name, description, coordinate }` rendered in the detail card with a "Get Directions" link (Google Maps)
-- **path** — Array of `{ lng, lat }` waypoints rendered as Leaflet polylines
+- **path** — Array of `{ lng, lat }` waypoints rendered as map polylines
 - **elevationProfile** — Array of `{ distance(km), elevation(m) }` points rendered as a hand-rolled SVG area chart
 
 ## Architecture

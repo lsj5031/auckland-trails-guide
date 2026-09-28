@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "node -e \"const fs=require('fs');['dist'].forEach(d=>fs.rmSync(d,{recursive:true,force:true}))\"",
-    "lint": "tsc --noEmit",
+    "lint": "eslint . && tsc --noEmit",
     "test": "vitest run",
     "sync-trails": "node scripts/sync-trails.mjs",
     "verify": "node scripts/verify-trails.mjs",

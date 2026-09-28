@@ -22,7 +22,7 @@ import type { Trail, TrailSummary } from '../types';
 import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION, is3dTerrainEnabled, is3dRouteAllowed, is3dTerrainPreview } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
 import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
-import type { TrailMapProps } from './LeafletTrailMap';
+import type { TrailMapProps } from './Map';
 
 /** Minimal local GeoJSON shape for the route source. */
 interface RouteCollection {

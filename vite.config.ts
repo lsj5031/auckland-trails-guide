@@ -39,6 +39,12 @@ export default defineConfig(() => {
       __AUDIT_DATA_VERSION__: JSON.stringify(auditDataVersion()),
     },
     plugins: [react(), tailwindcss()],
+    build: {
+      // maplibre-gl is code-split and lazy-loaded (see components/Map.tsx) but
+      // still ships as one ~1 MB chunk; the default 500 kB threshold only
+      // re-reports that on every build.
+      chunkSizeWarningLimit: 1100,
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify — file watching is disabled to prevent flickering during agent edits.
