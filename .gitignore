@@ -14,3 +14,11 @@ scripts/.osm-cache/
 
 __pycache__/
 .scratch/venv/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+
+# cf: build output, local runtime state, generated Worker types
+.cloudflare/

@@ -109,7 +109,15 @@ See README.md "Syncing trail geometry" and "Adding a Trail" sections for the ful
 
 ## Deploy
 
-- **Platform**: Cloudflare Pages
-- **Config**: `wrangler.toml` (build command, output dir)
-- **SPA fallback**: `public/_redirects` → `/* /index.html 200`
-- **Build**: `npm run build` → outputs to `dist/`
+- **Platform**: Cloudflare Pages on `master`; this branch prepares the move to a
+  Cloudflare Worker with static assets via [`cf`](https://github.com/cloudflare/cf)
+  — cutover not done yet (see README → Deploying to Cloudflare)
+- **Config**: `wrangler.toml` (Pages, `master` only) + `cloudflare.config.ts` (cf/Workers)
+- **SPA fallback**: `public/_redirects` for Pages; `assets.notFoundHandling:
+  "single-page-application"` for Workers (Workers flags `/* /index.html 200` as an
+  infinite loop and ignores it — harmless)
+- **Headers**: `public/_headers` works on both (3 rules, parsed by Workers too)
+- **Build**: `npm run build` → `.cloudflare/output/v0/workers/default/assets/`
+  (`dist/` on `master`, which has no Cloudflare Vite Plugin)
+- **Deploy**: `npm run deploy` (= `cf deploy`) once cut over;
+  `wrangler pages deploy dist` until then

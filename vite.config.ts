@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import {defineConfig} from 'vite';
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 const rootDir = dirname(fileURLToPath(import.meta.url));
 
 /** 12-char hex hash of one or more files, matching what sync-trails emits. */
@@ -38,7 +40,7 @@ export default defineConfig(() => {
       __SUMMARIES_VERSION__: JSON.stringify(summariesVersion()),
       __AUDIT_DATA_VERSION__: JSON.stringify(auditDataVersion()),
     },
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), cloudflare()],
     build: {
       // maplibre-gl is code-split and lazy-loaded (see components/Map.tsx) but
       // still ships as one ~1 MB chunk; the default 500 kB threshold only

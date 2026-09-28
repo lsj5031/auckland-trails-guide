@@ -306,8 +306,11 @@ After deploying (Step 7), navigate to the deployed URL and:
 git add trails/trail-id.yaml public/trails/trail-id.json public/trail-summaries.json public/route-audit-data.json
 git commit -m "feat(trails): add Trail Name (X.Xkm)"
 npm run build
-npx wrangler pages deploy dist --project-name=auckland-trails-guide
+npm run deploy              # this branch: cf → Worker (build lands in .cloudflare/output/)
+# master instead: npx wrangler pages deploy dist --project-name=auckland-trails-guide
 ```
+
+Full workflow, auth and cutover status: see the `deploy` skill.
 
 ---
 
@@ -458,8 +461,8 @@ npm run check
 # Regenerate route audit
 node scripts/build-route-audit-view.mjs
 
-# Build & deploy
-npm run build && npx wrangler pages deploy dist --project-name=auckland-trails-guide
+# Build & deploy (this branch: cf → Worker; master: npx wrangler pages deploy dist)
+npm run build && npm run deploy
 
 # Dev server
 npm run dev

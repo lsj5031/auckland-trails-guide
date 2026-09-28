@@ -1,7 +1,14 @@
 # Deploy the Auckland Trails Guide
 
-Use this skill when deploying the project to Cloudflare Pages. Covers the full
+Use this skill when deploying the project to Cloudflare. Covers the full
 commit → build → deploy → verify workflow.
+
+> **Migration status (`cf-migration` branch):** build output moved from `dist/`
+> to `.cloudflare/output/v0/workers/default/assets/`, and the deploy command is
+> `cf deploy` (`npm run deploy`). On `master` the old flow still applies
+> (`npm run build` → `dist/` → `npx wrangler pages deploy dist`). Match the flow
+> to the branch you are on. Cutover checklist: README → Deploying to Cloudflare.
+> Nothing has been cut over yet — the live site is still Pages.
 
 ---
 
@@ -91,23 +98,39 @@ Examples:
 npm run build
 ```
 
-This produces the `dist/` directory. Verify it created `dist/index.html`:
+On this branch the Cloudflare Vite Plugin owns the output, writing the Cloudflare
+Build Output to `.cloudflare/output/v0/workers/default/assets/` — **not** `dist/`:
 
 ```bash
-ls dist/index.html
+ls .cloudflare/output/v0/workers/default/assets/index.html
 ```
+
+(`master` has no Cloudflare Vite Plugin and still produces `dist/index.html`.
+A `failed to connect to the docker API` line after the build is harmless — the
+plugin probing for Cloudflare Containers, which this project doesn't use.)
 
 ---
 
-## Step 5: Deploy to Cloudflare Pages
+## Step 5: Deploy
 
 ```bash
-npx wrangler pages deploy dist --project-name=auckland-trails-guide
+npm run deploy              # = cf deploy; add --dry-run to build only
 ```
 
-The deployment URL will be printed. Two URLs are available:
+Auth (once per machine): `cf auth login`. The Wrangler OAuth token on this
+machine expired 2026-08-28, so `npx wrangler ...` needs a re-login too.
+
+Until the cutover happens the live site is still on Pages, which `cf` refuses to
+deploy ("Legacy Pages is not supported in `cf`"). Deploying this branch with
+Wrangler would upload stale files, so confirm with the user before deploying
+either way.
+
+**Pages (`master`, current live site):**
 - A unique hash URL (e.g., `https://a1b2c3d4.auckland-trails-guide.pages.dev`)
 - The `master` alias: `https://master.auckland-trails-guide.pages.dev`
+
+**Workers (this branch, after cutover):** read the URL from the `cf deploy`
+output — `*.pages.dev` is not carried over to Workers.
 
 ---
 
@@ -144,9 +167,21 @@ Fix type errors. Common causes:
 - a `public/trails/<id>.json` file is invalid JSON from a failed sync
 - A YAML field changed format and the generated JSON doesn't match `types.ts`
 
+### cf deploy fails
+
+```bash
+cf auth login      # re-authenticate; run `cf whoami`-style checks via `cf user`
+cf deploy --dry-run
+```
+
+A build-time `[vite:css] [postcss] ... got null` error means `@tailwindcss/vite`
+is older than 4.3.3 and clashes with the Cloudflare plugin's module hooks — keep
+it at `^4.3.3`.
+
 ### Wrangler deploy fails
 
-Check `wrangler.toml` for correct project name. Verify Cloudflare auth:
+Check `wrangler.toml` for correct project name. Verify Cloudflare auth (the
+token on this machine expired 2026-08-28, so this needs a re-login):
 
 ```bash
 npx wrangler whoami
@@ -179,11 +214,14 @@ Then commit the updated JSON.
 ## Quick Reference
 
 ```bash
-# Full deploy pipeline
+# Full deploy pipeline (this branch — cf/Workers)
 npm run check && \
   git add trails/ public/trails/ public/trail-summaries.json public/route-audit-data.json && \
   git commit -m "feat: description" && \
-  npm run build && \
+  npm run deploy
+
+# Legacy pipeline (master — Wrangler/Pages)
+npm run build && \
   npx wrangler pages deploy dist --project-name=auckland-trails-guide
 ```
 

@@ -28,7 +28,7 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 ```bash
 npm install
 npm run dev        # dev server at http://localhost:3000
-npm run build      # production build to dist/
+npm run build      # production build (see "Deploying" for where it lands)
 npm run preview    # preview production build
 ```
 
@@ -210,7 +210,49 @@ node scripts/retrace-council.mjs --only <id> --dry-run   # preview
 node scripts/retrace-council.mjs --only <id>             # write
 ```
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare
+
+> **Status — `cf-migration` branch, cutover not done yet.** This branch builds with
+> the Cloudflare Vite Plugin and deploys with [`cf`](https://github.com/cloudflare/cf)
+> to a Cloudflare **Worker** with static assets. `master` still deploys to
+> Cloudflare **Pages** with Wrangler, and nothing has been deleted or re-pointed.
+> Don't cut over until you've read the checklist below.
+
+### Build output
+
+`npm run build` writes to `.cloudflare/output/v0/workers/default/assets/`
+(cf's Build Output), **not** `dist/`. `dist/` is only produced on `master`,
+which has no Cloudflare Vite Plugin — so `wrangler pages deploy dist` from this
+branch would upload stale files.
+
+### Deploy with cf (pending cutover)
+
+```bash
+npm install -g cf          # once; needs Node 22+
+cf auth login               # once — the Wrangler OAuth token expired 2026-08-28
+npm run build
+npm run deploy              # = cf deploy; --dry-run builds without uploading
+```
+
+A `failed to connect to the docker API` line after the build is harmless: it's
+the plugin probing for Cloudflare Containers, which this project doesn't use.
+
+### Cutover checklist (Pages → Workers)
+
+1. `cf auth login`
+2. `npm run build && npm run deploy` — first real deploy
+3. Verify the new `https://auckland-trails-guide.<subdomain>.workers.dev` URL.
+   **`*.pages.dev` is not carried over** — that's the one user-visible change.
+4. Re-point bookmarks/scripts (`master.auckland-trails-guide.pages.dev` today).
+5. Delete the `auckland-trails-guide` Pages project in the Cloudflare dashboard (manual).
+6. Only then remove Wrangler: `npm uninstall -g wrangler`
+
+### Legacy: Pages via Wrangler (`master` only)
+
+```bash
+npm install -g wrangler
+wrangler pages deploy dist --project-name=auckland-trails-guide
+```
 
 ### Automatic (via Git)
 
@@ -220,13 +262,6 @@ node scripts/retrace-council.mjs --only <id>             # write
    - **Build command:** `npm run build`
    - **Output directory:** `dist`
 4. Deploy
-
-### Manual (via Wrangler CLI)
-
-```bash
-npm install -g wrangler
-wrangler pages deploy dist --project-name=auckland-trails-guide
-```
 
 ### Environment Variables
 
