@@ -23,7 +23,7 @@ import { parseGpx } from './lib/gpx.mjs';
 import { fetchElevations, buildJourneyProfile, inferJourneyType, loadMeasuredGapFills, applyMeasuredGapFills, PRIMARY_DATASET, PRIMARY_DATASET_DESCRIPTION } from './lib/elevation.mjs';
 import { fetchCouncilFeature, councilSourceId } from './lib/council.mjs';
 import { parseTrailYaml } from './lib/schema.mjs';
-import { APPROVED_3D_ROUTES } from './lib/terrain3d-approvals.mjs';
+import { APPROVED_3D_ROUTES, is3dApproved } from './lib/terrain3d-approvals.mjs';
 
 const TRAILS_DIR = path.join(import.meta.dirname, '..', 'trails');
 const OUTPUT_DIR = path.join(import.meta.dirname, '..', 'public', 'trails');
@@ -386,7 +386,7 @@ async function syncTrail(input, existingTrail) {
           },
     // Approval is a data decision held in lib/terrain3d-approvals.mjs;
     // verify-trails errors if this stamp ever disagrees with it.
-    terrain3d: { eligible: APPROVED_3D_ROUTES.includes(input.id) },
+    terrain3d: { eligible: is3dApproved(input.id) },
   };
 }
 
@@ -583,7 +583,7 @@ async function syncTrailOffline(input, existingTrail) {
     elevationSource: existingTrail.elevationSource,
     // Approval is a data decision held in lib/terrain3d-approvals.mjs;
     // verify-trails errors if this stamp ever disagrees with it.
-    terrain3d: { eligible: APPROVED_3D_ROUTES.includes(input.id) },
+    terrain3d: { eligible: is3dApproved(input.id) },
   };
 }
 

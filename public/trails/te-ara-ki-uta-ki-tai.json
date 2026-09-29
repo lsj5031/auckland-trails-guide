@@ -416,6 +416,6 @@
     "retrievedOn": "2026-07-20"
   },
   "terrain3d": {
-    "eligible": false
+    "eligible": true
   }
 }

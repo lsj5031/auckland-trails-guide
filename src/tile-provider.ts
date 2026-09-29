@@ -1,5 +1,4 @@
 import type { LayerSpecification, RasterDEMSourceSpecification, StyleSpecification } from 'maplibre-gl';
-import { APPROVED_3D_ROUTES } from '../scripts/lib/terrain3d-approvals.mjs';
 
 export interface TileProvider {
   url: string;
@@ -13,11 +12,8 @@ const providers: Record<string, TileProvider> = {
   },
 };
 
-// Read tile provider from Vite env var; falls back to OpenStreetMap
-const providerKey: string = import.meta.env.VITE_TILE_PROVIDER ?? 'osm';
-
 export function getTileProvider(): TileProvider {
-  return providers[providerKey] ?? providers.osm;
+  return providers.osm;
 }
 
 /** Standard OSM tiles: normal interactive viewing only; no bulk/offline downloads.
@@ -92,28 +88,6 @@ export const TERRAIN_RELIEF_LAYER: LayerSpecification = {
  */
 export function is3dTerrainEnabled(): boolean {
   return import.meta.env.VITE_ENABLE_3D_TERRAIN !== 'false';
-}
-
-/** Local preview only: production builds must still satisfy every release gate. */
-export function is3dTerrainPreview(): boolean {
-  return import.meta.env.DEV && import.meta.env.VITE_PREVIEW_3D_TERRAIN === 'true';
-}
-
-/**
- * Staged rollout (plan E3.3/E3.4): by default 3D is offered only on the
- * approved routes (scripts/lib/terrain3d-approvals.mjs — shared with the data
- * stamp, so approval and availability cannot drift apart). Override per build
- * with VITE_3D_ROUTE_ALLOWLIST (comma-separated ids); setting it to an empty
- * value allows every stamp-eligible route. The per-route data stamp remains
- * the permanent gate.
- */
-export function is3dRouteAllowed(id: string): boolean {
-  const raw = import.meta.env.VITE_3D_ROUTE_ALLOWLIST;
-  if (raw !== undefined && raw.trim() === '') return true;
-  const list = raw
-    ? raw.split(',').map((s: string) => s.trim()).filter(Boolean)
-    : APPROVED_3D_ROUTES;
-  return list.includes(id);
 }
 
 /**

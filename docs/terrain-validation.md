@@ -1,11 +1,13 @@
-> Review correction (updated 2026-09-29): production 3D is **enabled by
-> default** — `is3dTerrainEnabled()` is true unless a build sets
-> `VITE_ENABLE_3D_TERRAIN=false` — and a route offers it only when approved in
-> `scripts/lib/terrain3d-approvals.mjs` (today: the two stage-1 pilot routes).
-> sync-trails stamps `terrain3d.eligible` from that list and verify-trails
-> errors if stamp and list disagree, so widening the rollout is a reviewed data
-> change (add the id, re-run `npm run sync-trails -- --offline`), not a code
-> change. The earlier E1/E3 completion claims below are historical evidence,
+> Review correction (updated 2026-09-29): production 3D is **enabled on every
+> route** — `is3dTerrainEnabled()` is true unless a build sets
+> `VITE_ENABLE_3D_TERRAIN=false` (the rollback switch), and the per-route
+> `terrain3d.eligible` stamp comes from
+> `scripts/lib/terrain3d-approvals.mjs`, where `APPROVE_ALL_ROUTES = true`
+> today. sync-trails stamps from that file and verify-trails errors if stamp
+> and approval disagree, so changing the rollout is a reviewed data change
+> (`APPROVE_ALL_ROUTES = false` + edit the list, re-run
+> `npm run sync-trails -- --offline`), not a code change. The earlier E1/E3
+> completion claims below are historical evidence,
 > not release approval: no independent LINZ terrain assessment or physical-device
 > validation has been completed, and a SRTM sanity-check pass alone is still
 > insufficient to approve a new route. Missing heights are rejected at generation
@@ -133,16 +135,16 @@ flatten in one frame while still in view.
 
 1. Data-integrity fixes landed independently (Milestones A–C, separate commits).
 2. Terrain prototype stayed out of the main flow (static pilot page, B4).
-3. Production renderer is gated by `VITE_ENABLE_3D_TERRAIN` (default on), the
-   per-route `terrain3d.eligible` stamp (approved routes only —
-   `scripts/lib/terrain3d-approvals.mjs`), and the
-   stage-1 allowlist (`VITE_3D_ROUTE_ALLOWLIST`, defaulting to the approved
-   routes) — so the initial release enables 3D only on
-   approved pilot routes per plan E3.3, while the other routes
-   wait for device validation. The stage-1 negative is browser-tested: a
-   non-stage eligible route shows no 3D toggle.
-4. Expansion to further routes = re-run cross-check + regenerate + widen the
-   allowlist (or clear it); mixed eligibility is explicit and expected.
+3. Production renderer is gated by two things: `VITE_ENABLE_3D_TERRAIN`
+   (default on; the rollback switch) and the per-route `terrain3d.eligible`
+   stamp generated from `scripts/lib/terrain3d-approvals.mjs`
+   (`APPROVE_ALL_ROUTES = true` today, so every route gets the toggle). The
+   old third gate — the `VITE_3D_ROUTE_ALLOWLIST` env var — was removed as
+   redundant with the approvals file. The negative case is unit-tested: an
+   ineligible route shows no 3D toggle.
+4. Narrowing or expanding the rollout = edit `APPROVE_ALL_ROUTES` /
+   `APPROVED_3D_ROUTES` and re-run `npm run sync-trails -- --offline`;
+   mixed eligibility is explicit and expected.
 5. **Rollback proof (executed 2026-09-26)**: with `VITE_ENABLE_3D_TERRAIN=false`
    the app serves flat — no 3D toggle is rendered anywhere, the map itself
    still works, verified in a real browser against the production build.

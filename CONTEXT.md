@@ -40,14 +40,14 @@ ErrorBoundary.tsx  (wraps entire App)
   - set → `TrailDetailView` (shows trail name, badges, description, parking with directions, elevation chart)
 - **Map.tsx** reads both state values. It dims inactive trails and also dims non-family-biking trails when the filter is active. Parking markers are hidden for dimmed/filtered trails.
 - **trail-repository.ts** fetches `public/trail-summaries.json` (list metadata) and per-trail `public/trails/<id>.json` (geometry, on demand) behind `loadTrailSummaries()` and `getTrailById()` — a seam that isolates data source decisions. Today it loads static JSON; a future API adapter would implement the same interface.
-- **tile-provider.ts** wraps the CartoDB raster tile URL and attribution behind `getTileProvider()`. Configurable via the `VITE_TILE_PROVIDER` env var.
+- **tile-provider.ts** wraps the OpenStreetMap raster tile URL and attribution behind `getTileProvider()`.
 - **ErrorBoundary.tsx** wraps the entire app with a styled fallback UI (refresh button, expandable error details).
 
 ### Architectural seams
 
 1. **TrailRepository** (`src/trail-repository.ts`) — Interface: `loadTrailSummaries(): Promise<TrailSummary[]>` and `getTrailById(id: string): Promise<Trail | undefined>`. Currently fetches static JSON from `public/`; `getTrailById` downloads only the selected trail's geometry. To swap in a remote API, replace the implementation behind these functions — no callers need to change.
 
-2. **TileProvider** (`src/tile-provider.ts`) — Interface: `getTileProvider(): { url: string, attribution: string }`. Currently returns CartoDB Voyager. Additional providers can be added to the `providers` map. Switched via `VITE_TILE_PROVIDER` env var.
+2. **TileProvider** (`src/tile-provider.ts`) — Interface: `getTileProvider(): { url: string, attribution: string }`. Currently returns OpenStreetMap. Additional providers can be added to the `providers` map (pick one in `getTileProvider()`).
 
 ## Design Decisions
 
@@ -120,15 +120,16 @@ See README.md "Syncing trail geometry" and "Adding a Trail" sections for the ful
   `"workersDev": true` / `"previewUrls": true` explicitly: with routes present,
   `cf` defaults both to **false** and silently kills the workers.dev URL
   (error 1042).
-- **3D terrain**: **enabled by default** in production — `is3dTerrainEnabled()`
-  is true unless the build sets `VITE_ENABLE_3D_TERRAIN=false`, and the toggle
-  appears on routes approved in `scripts/lib/terrain3d-approvals.mjs`
-  (currently `rangitoto-summit` + `westhaven-promenade`). sync-trails stamps
-  `terrain3d.eligible` from that list; verify-trails errors if the stamp and
-  the list disagree. To widen: add the id, run
-  `npm run sync-trails -- --offline`. Note `.env.development.local`'s
-  `VITE_PREVIEW_3D_TERRAIN=true` is a separate DEV-only path that shows 3D on
-  *unapproved* routes too. Details: `docs/terrain-validation.md`.
+- **3D terrain**: **enabled on every route** in production — the gates are
+  `is3dTerrainEnabled()` (true unless the build sets
+  `VITE_ENABLE_3D_TERRAIN=false`; the rollback switch) and the route's
+  `terrain3d.eligible` stamp. sync-trails stamps the flag from
+  `scripts/lib/terrain3d-approvals.mjs` (`APPROVE_ALL_ROUTES = true` today);
+  verify-trails errors if stamp and approval disagree. To narrow: set
+  `APPROVE_ALL_ROUTES = false` + edit the list, run
+  `npm run sync-trails -- --offline`. There is **no** dev-only preview and no
+  allowlist env var — dev and prod use the same gates. Details:
+  `docs/terrain-validation.md`.
 - **Config**: `cloudflare.config.ts` (cf/Workers). `wrangler.toml` was deleted
   2026-09-29 with the Pages project — it had no effect on the build (verified
   by rebuilding without it)

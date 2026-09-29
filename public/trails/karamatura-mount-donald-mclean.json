@@ -847,6 +847,6 @@
     "retrievedOn": "2026-08-19"
   },
   "terrain3d": {
-    "eligible": false
+    "eligible": true
   }
 }

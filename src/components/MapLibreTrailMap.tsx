@@ -19,7 +19,7 @@ if (getWorkerUrl() !== maplibreWorkerUrl) {
 }
 import type { GeoJSONSource, JumpToOptions, PaddingOptions } from 'maplibre-gl';
 import type { Trail, TrailSummary } from '../types';
-import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION, is3dTerrainEnabled, is3dRouteAllowed, is3dTerrainPreview } from '../tile-provider';
+import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION, is3dTerrainEnabled } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
 import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
 import type { TrailMapProps } from './Map';
@@ -261,19 +261,16 @@ export default function MapLibreTrailMap({
     frameTrailheads(map, { summaries, filterFamilyBiking, searchQuery, reducedMotion });
   }, [activeTrailId, activeTrail, filterFamilyBiking, searchQuery, reducedMotion, summaries, mapKey]);
 
-  // ── 3D terrain opt-in (plan B5/D2: flat default, exaggeration 1.0) ──
-  // The rollout flag (E3) gates the feature; the data stamp gates the route;
-  // the stage allowlist paces the expansion.
-  const terrainPreview = is3dTerrainPreview();
-  const terrain3dEligible = !!activeTrail && (terrainPreview || (
-    is3dTerrainEnabled()
-    && (activeTrail.terrain3d?.eligible ?? false)
-    && is3dRouteAllowed(activeTrail.id)
-  ));
+  // ── 3D terrain (plan B5/D2: exaggeration 1.0) ──
+  // The rollout flag gates the feature; terrain3d.eligible (stamped from
+  // scripts/lib/terrain3d-approvals.mjs) gates the route.
+  const terrain3dEligible = !!activeTrail
+    && is3dTerrainEnabled()
+    && (activeTrail.terrain3d?.eligible ?? false);
   useEffect(() => {
     const map = mapRef.current;
     if (!mode3d || !map) return;
-    if (!is3dTerrainEnabled() && !is3dTerrainPreview()) return;
+    if (!is3dTerrainEnabled()) return;
     // Lets a deferred 2D teardown see whether a newer 3D run took the map:
     // React runs the next effect body only after this cleanup has returned.
     const token = ++terrainRunRef.current;
@@ -523,12 +520,6 @@ export default function MapLibreTrailMap({
           >
             Retry
           </button>
-        </div>
-      )}
-
-      {terrainPreview && activeTrail && (
-        <div role="status" className="absolute bottom-14 left-3 right-3 rounded bg-amber-50 px-3 py-2 text-xs text-amber-950 shadow">
-          Local 3D preview — unvalidated terrain. For visual testing only.
         </div>
       )}
 

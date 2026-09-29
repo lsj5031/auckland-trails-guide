@@ -121,14 +121,14 @@ geometry/elevation (no network), so CI runs it and fails the build if the
 regenerated `public/` data differs from what is committed — i.e. when a
 `trails/*.yaml` edit wasn't followed by `npm run sync-trails`.
 
-### Local 3D preview in the main app
+### 3D terrain
 
-Set `VITE_PREVIEW_3D_TERRAIN=true` in the ignored `.env.development.local`
-file and run `npm run dev`. Select a trail, then use the map's 3D button.
-The app labels this as unvalidated terrain and allows visual testing of all
-selected trails without modifying their approval data. Remove the setting
-or set it to `false` to disable the preview. Production builds ignore this
-switch and continue to require production rollout and route approval gates.
+The 3D button appears on every trail in `npm run dev` and in production alike —
+same two gates everywhere: `VITE_ENABLE_3D_TERRAIN` (the rollback switch) and
+the route's `terrain3d.eligible` stamp, generated from
+`scripts/lib/terrain3d-approvals.mjs`. There is no dev-only preview mode; if a
+route lacks the button, approve it in that file and re-run
+`npm run sync-trails -- --offline`.
 
 ## Adding a Trail
 
@@ -269,10 +269,9 @@ and the machine's Wrangler OAuth token expired 2026-08-28.
 
 ### Environment Variables
 
-Build-time vars (`VITE_MAPBOX_ACCESS_TOKEN`, `VITE_ENABLE_3D_TERRAIN`,
-`VITE_3D_ROUTE_ALLOWLIST`) are read from the shell that runs `npm run deploy`.
-None are required by default — the app uses free CartoDB tiles, and 3D terrain
-ships **enabled** (roll back with `VITE_ENABLE_3D_TERRAIN=false`).
+Exactly one: `VITE_ENABLE_3D_TERRAIN` is read by the build that runs
+`npm run deploy`. Nothing is required by default — 3D terrain ships **enabled**,
+and `"false"` is the rollback to flat maps with no code revert.
 
 ## Project Structure
 

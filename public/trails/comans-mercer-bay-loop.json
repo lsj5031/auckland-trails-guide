@@ -670,6 +670,6 @@
     "retrievedOn": "2026-09-27"
   },
   "terrain3d": {
-    "eligible": false
+    "eligible": true
   }
 }

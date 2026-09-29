@@ -160,20 +160,13 @@ it('keeps 3D when an unrelated style error merely mentions a dem-like name', () 
   expect(map.pitch).toBe(50);
 });
 
-it('offers local 3D for an unapproved route without enabling production rollout', () => {
-  vi.stubEnv('DEV', true);
-  vi.stubEnv('VITE_PREVIEW_3D_TERRAIN', 'true');
-  vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'false');
-  render(<TrailMap {...props} activeTrail={{ ...trail, terrain3d: { eligible: false } }} />);
-  expect(screen.getByRole('status')).toHaveTextContent('unvalidated terrain');
-  fireEvent.click(screen.getByRole('button', { name: 'Switch to 3D terrain view' }));
-  expect(state.maps[0].setTerrain).toHaveBeenLastCalledWith({ source: 'terrain', exaggeration: 1 });
-});
-
-it('ignores the preview switch in production for an unapproved route', () => {
-  vi.stubEnv('DEV', false);
-  vi.stubEnv('VITE_PREVIEW_3D_TERRAIN', 'true');
+it('offers no 3D toggle for a route that has not been approved', () => {
   render(<TrailMap {...props} activeTrail={{ ...trail, terrain3d: { eligible: false } }} />);
   expect(screen.queryByRole('button', { name: 'Switch to 3D terrain view' })).not.toBeInTheDocument();
-  expect(screen.queryByText(/Local 3D preview/)).not.toBeInTheDocument();
+});
+
+it('renders flat when the rollback flag is set', () => {
+  vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'false');
+  render(<TrailMap {...props} />);
+  expect(screen.queryByRole('button', { name: 'Switch to 3D terrain view' })).not.toBeInTheDocument();
 });

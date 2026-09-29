@@ -15,7 +15,7 @@ import { parse as parseYaml } from 'yaml';
 import { parseTrailYaml } from './lib/schema.mjs';
 import { fidelityMetrics } from './lib/fidelity.mjs';
 import { elevationInputHash, AUDIT_SCHEMA_VERSION } from './lib/audit-meta.mjs';
-import { APPROVED_3D_ROUTES } from './lib/terrain3d-approvals.mjs';
+import { is3dApproved } from './lib/terrain3d-approvals.mjs';
 
 const GENERATED_DIR = 'public/trails';
 const AUDIT_FILE = 'public/route-audit-data.json';
@@ -78,7 +78,7 @@ function report(level, trailId, code, message) {
 function checkTrail(t) {
   // Approval lives in lib/terrain3d-approvals.mjs; the generated stamp must
   // agree with it in both directions.
-  const approved3d = APPROVED_3D_ROUTES.includes(t.id);
+  const approved3d = is3dApproved(t.id);
   if (!!t.terrain3d?.eligible !== approved3d) {
     report('ERROR', t.id, 'terrain-approval', approved3d
       ? 'approved for 3D but terrain3d.eligible is false — re-run `npm run sync-trails -- --offline`'
