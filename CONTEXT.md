@@ -120,16 +120,13 @@ See README.md "Syncing trail geometry" and "Adding a Trail" sections for the ful
   `"workersDev": true` / `"previewUrls": true` explicitly: with routes present,
   `cf` defaults both to **false** and silently kills the workers.dev URL
   (error 1042).
-- **3D terrain**: **enabled on every route** in production — the gates are
-  `is3dTerrainEnabled()` (true unless the build sets
-  `VITE_ENABLE_3D_TERRAIN=false`; the rollback switch) and the route's
-  `terrain3d.eligible` stamp. sync-trails stamps the flag from
+- **3D terrain**: **enabled on every route**, in dev and prod alike — the only
+  gate is the route's `terrain3d.eligible` stamp, generated from
   `scripts/lib/terrain3d-approvals.mjs` (`APPROVE_ALL_ROUTES = true` today);
-  verify-trails errors if stamp and approval disagree. To narrow: set
+  verify-trails errors if stamp and approval disagree. No feature flag, no
+  allowlist env var, no dev-only preview. To narrow: set
   `APPROVE_ALL_ROUTES = false` + edit the list, run
-  `npm run sync-trails -- --offline`. There is **no** dev-only preview and no
-  allowlist env var — dev and prod use the same gates. Details:
-  `docs/terrain-validation.md`.
+  `npm run sync-trails -- --offline`. Details: `docs/terrain-validation.md`.
 - **Config**: `cloudflare.config.ts` (cf/Workers). `wrangler.toml` was deleted
   2026-09-29 with the Pages project — it had no effect on the build (verified
   by rebuilding without it)

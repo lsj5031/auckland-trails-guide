@@ -4,8 +4,8 @@
  *
  *   - scripts/sync-trails.mjs   stamps `eligible` from `is3dApproved(id)`
  *   - scripts/verify-trails.mjs errors when stamp and approval disagree
- *   - src/tile-provider.ts      gates only on the stamp (+ the
- *     VITE_ENABLE_3D_TERRAIN rollback switch) — no separate allowlist
+ *   - src/components/MapLibreTrailMap.tsx gates solely on the stamp —
+ *     no feature flag, no allowlist, no dev-only preview
  *
  * APPROVE_ALL_ROUTES ships 3D on every trail, matching `npm run dev`. Set it
  * to false and edit APPROVED_3D_ROUTES to narrow the rollout, then re-run

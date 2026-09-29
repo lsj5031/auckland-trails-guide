@@ -1,13 +1,12 @@
 > Review correction (updated 2026-09-29): production 3D is **enabled on every
-> route** — `is3dTerrainEnabled()` is true unless a build sets
-> `VITE_ENABLE_3D_TERRAIN=false` (the rollback switch), and the per-route
-> `terrain3d.eligible` stamp comes from
-> `scripts/lib/terrain3d-approvals.mjs`, where `APPROVE_ALL_ROUTES = true`
+> route** — the only gate is the per-route `terrain3d.eligible` stamp, generated
+> from `scripts/lib/terrain3d-approvals.mjs`, where `APPROVE_ALL_ROUTES = true`
 > today. sync-trails stamps from that file and verify-trails errors if stamp
 > and approval disagree, so changing the rollout is a reviewed data change
 > (`APPROVE_ALL_ROUTES = false` + edit the list, re-run
-> `npm run sync-trails -- --offline`), not a code change. The earlier E1/E3
-> completion claims below are historical evidence,
+> `npm run sync-trails -- --offline`), not a code change. There is no feature
+> flag and no rollback switch either — a bad change is fixed forward. The
+> earlier E1/E3 completion claims below are historical evidence,
 > not release approval: no independent LINZ terrain assessment or physical-device
 > validation has been completed, and a SRTM sanity-check pass alone is still
 > insufficient to approve a new route. Missing heights are rejected at generation
@@ -135,13 +134,13 @@ flatten in one frame while still in view.
 
 1. Data-integrity fixes landed independently (Milestones A–C, separate commits).
 2. Terrain prototype stayed out of the main flow (static pilot page, B4).
-3. Production renderer is gated by two things: `VITE_ENABLE_3D_TERRAIN`
-   (default on; the rollback switch) and the per-route `terrain3d.eligible`
-   stamp generated from `scripts/lib/terrain3d-approvals.mjs`
-   (`APPROVE_ALL_ROUTES = true` today, so every route gets the toggle). The
-   old third gate — the `VITE_3D_ROUTE_ALLOWLIST` env var — was removed as
-   redundant with the approvals file. The negative case is unit-tested: an
-   ineligible route shows no 3D toggle.
+3. Production renderer is gated by one thing: the per-route
+   `terrain3d.eligible` stamp generated from
+   `scripts/lib/terrain3d-approvals.mjs` (`APPROVE_ALL_ROUTES = true` today,
+   so every route gets the toggle). The old feature flag
+   (`VITE_ENABLE_3D_TERRAIN`) and the allowlist (`VITE_3D_ROUTE_ALLOWLIST`)
+   were deleted as redundant. The negative case is unit-tested: an ineligible
+   route shows no 3D toggle.
 4. Narrowing or expanding the rollout = edit `APPROVE_ALL_ROUTES` /
    `APPROVED_3D_ROUTES` and re-run `npm run sync-trails -- --offline`;
    mixed eligibility is explicit and expected.
@@ -150,6 +149,8 @@ flatten in one frame while still in view.
    still works, verified in a real browser against the production build.
    Rolling back data is by restoring the previous immutable generated JSON
    (per-trail files are content-hashed by the summaries' `version` field).
+   Superseded 2026-09-29: the flag was deleted, so this is historical — bad
+   changes are fixed forward; the data-restore path above still applies.
 6. Failure review: DEM tile failures surface as a retryable alert (drill-tested);
    context loss is caught and offers recovery; no new telemetry platform was
    introduced — review is via the existing audit artifacts and manual reports.

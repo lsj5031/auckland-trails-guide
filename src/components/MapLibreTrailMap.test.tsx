@@ -55,7 +55,6 @@ function firstTerrainTile(map: MapDouble) {
 }
 beforeEach(() => {
   state.maps = []; state.markers = [];
-  vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'true');
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
 });
 afterEach(() => {
@@ -162,11 +161,5 @@ it('keeps 3D when an unrelated style error merely mentions a dem-like name', () 
 
 it('offers no 3D toggle for a route that has not been approved', () => {
   render(<TrailMap {...props} activeTrail={{ ...trail, terrain3d: { eligible: false } }} />);
-  expect(screen.queryByRole('button', { name: 'Switch to 3D terrain view' })).not.toBeInTheDocument();
-});
-
-it('renders flat when the rollback flag is set', () => {
-  vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'false');
-  render(<TrailMap {...props} />);
   expect(screen.queryByRole('button', { name: 'Switch to 3D terrain view' })).not.toBeInTheDocument();
 });

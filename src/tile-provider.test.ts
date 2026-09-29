@@ -1,8 +1,8 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
-// We import the module dynamically so we can manipulate env vars before it loads
-// But since the providerKey is evaluated at module load time, we'll test the
-// exported function behavior and structure instead.
+// The module is imported dynamically to keep the door open for per-env
+// behavior; today the exports are plain constants, so structure is what we
+// assert.
 
 describe('tile-provider', () => {
   describe('getTileProvider', () => {
@@ -39,20 +39,6 @@ describe('tile-provider', () => {
 });
 
  describe('terrain rollout', () => {
-  afterEach(() => vi.unstubAllEnvs());
-  it('is enabled by default and still honours an explicit rollback', async () => {
-    const { is3dTerrainEnabled } = await import('./tile-provider');
-    // Enabled unless the build opts out — the feature must not need an env var
-    // to reach production.
-    expect(is3dTerrainEnabled()).toBe(true);
-    vi.stubEnv('VITE_ENABLE_3D_TERRAIN', '');
-    expect(is3dTerrainEnabled()).toBe(true);
-    vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'false');
-    expect(is3dTerrainEnabled()).toBe(false);
-    vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'true');
-    expect(is3dTerrainEnabled()).toBe(true);
-  });
-
   it('declares a relief layer the style spec will accept', async () => {
     const { TERRAIN_RELIEF_LAYER, TERRAIN_SOURCE } = await import('./tile-provider');
     expect(TERRAIN_RELIEF_LAYER).toMatchObject({ type: 'hillshade', source: 'terrain' });

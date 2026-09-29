@@ -123,12 +123,11 @@ regenerated `public/` data differs from what is committed — i.e. when a
 
 ### 3D terrain
 
-The 3D button appears on every trail in `npm run dev` and in production alike —
-same two gates everywhere: `VITE_ENABLE_3D_TERRAIN` (the rollback switch) and
-the route's `terrain3d.eligible` stamp, generated from
-`scripts/lib/terrain3d-approvals.mjs`. There is no dev-only preview mode; if a
-route lacks the button, approve it in that file and re-run
-`npm run sync-trails -- --offline`.
+The 3D button appears on every trail in `npm run dev` and in production alike:
+the single gate is the route's `terrain3d.eligible` stamp, generated from
+`scripts/lib/terrain3d-approvals.mjs`. There is no feature flag, allowlist, or
+dev-only preview mode; if a route lacks the button, approve it in that file and
+re-run `npm run sync-trails -- --offline`.
 
 ## Adding a Trail
 
@@ -269,9 +268,8 @@ and the machine's Wrangler OAuth token expired 2026-08-28.
 
 ### Environment Variables
 
-Exactly one: `VITE_ENABLE_3D_TERRAIN` is read by the build that runs
-`npm run deploy`. Nothing is required by default — 3D terrain ships **enabled**,
-and `"false"` is the rollback to flat maps with no code revert.
+None — the build takes no env vars, and there is no rollback flag: a bad 3D
+change gets fixed forward.
 
 ## Project Structure
 

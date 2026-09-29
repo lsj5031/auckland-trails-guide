@@ -19,7 +19,7 @@ if (getWorkerUrl() !== maplibreWorkerUrl) {
 }
 import type { GeoJSONSource, JumpToOptions, PaddingOptions } from 'maplibre-gl';
 import type { Trail, TrailSummary } from '../types';
-import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION, is3dTerrainEnabled } from '../tile-provider';
+import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
 import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
 import type { TrailMapProps } from './Map';
@@ -262,15 +262,12 @@ export default function MapLibreTrailMap({
   }, [activeTrailId, activeTrail, filterFamilyBiking, searchQuery, reducedMotion, summaries, mapKey]);
 
   // ── 3D terrain (plan B5/D2: exaggeration 1.0) ──
-  // The rollout flag gates the feature; terrain3d.eligible (stamped from
-  // scripts/lib/terrain3d-approvals.mjs) gates the route.
-  const terrain3dEligible = !!activeTrail
-    && is3dTerrainEnabled()
-    && (activeTrail.terrain3d?.eligible ?? false);
+  // terrain3d.eligible (stamped from scripts/lib/terrain3d-approvals.mjs) is
+  // the only gate: no feature flag, no allowlist.
+  const terrain3dEligible = !!activeTrail && (activeTrail.terrain3d?.eligible ?? false);
   useEffect(() => {
     const map = mapRef.current;
     if (!mode3d || !map) return;
-    if (!is3dTerrainEnabled()) return;
     // Lets a deferred 2D teardown see whether a newer 3D run took the map:
     // React runs the next effect body only after this cleanup has returned.
     const token = ++terrainRunRef.current;

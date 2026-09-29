@@ -81,16 +81,6 @@ export const TERRAIN_RELIEF_LAYER: LayerSpecification = {
 };
 
 /**
- * Rollout flag for 3D terrain (plan E3.3/E3.5): **enabled by default**. The
- * per-route approval stamp decides WHICH routes offer 3D; this flag decides
- * whether the app offers it at all. Roll back to flat behaviour with one env
- * change (VITE_ENABLE_3D_TERRAIN=false), not a code revert.
- */
-export function is3dTerrainEnabled(): boolean {
-  return import.meta.env.VITE_ENABLE_3D_TERRAIN !== 'false';
-}
-
-/**
  * WebGL capability probe. A flat MapLibre view is NOT a non-WebGL fallback
  * (plan D3): callers must offer the retained Leaflet map instead.
  * Returns false only for the two permanent outcomes (no context, context
