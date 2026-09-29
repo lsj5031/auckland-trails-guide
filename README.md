@@ -212,20 +212,20 @@ node scripts/retrace-council.mjs --only <id>             # write
 
 ## Deploying to Cloudflare
 
-> **Status — `cf-migration`, live on Workers, Pages not yet retired.** The site
-> is live at <https://trail.liu.nz> (its custom domain, moved off the Pages
-> project) and <https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev>,
-> served by a Cloudflare **Worker** with static assets via
-> [`cf`](https://github.com/cloudflare/cf). The legacy `auckland-trails-guide`
-> Pages project still serves `master.auckland-trails-guide.pages.dev`, but has no
-> custom domain left. Nothing has been deleted — finish the checklist below.
+> **Status — cut over to Cloudflare Workers (2026-09-29); Pages retired.** The
+> site is live at <https://trail.liu.nz> (its custom domain) and
+> <https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev>, served by a
+> Cloudflare **Worker** with static assets via [`cf`](https://github.com/cloudflare/cf).
+> The legacy `auckland-trails-guide` Pages project, `wrangler.toml`, and global
+> Wrangler are gone, so `master.auckland-trails-guide.pages.dev` no longer
+> resolves. Remaining checklist items are below.
 
 ### Build output
 
 `npm run build` writes to `.cloudflare/output/v0/workers/default/assets/`
-(cf's Build Output), **not** `dist/`. `dist/` is only produced on `master`,
-which has no Cloudflare Vite Plugin — so `wrangler pages deploy dist` from this
-branch would upload stale files.
+(cf's Build Output), **not** `dist/`. `dist/` was the Pages output directory and
+exists only on `master`; with Pages retired there is nothing left to upload with
+Wrangler.
 
 ### Deploy with cf
 
@@ -249,8 +249,10 @@ the plugin probing for Cloudflare Containers, which this project doesn't use.
 4. [ ] Browser-verify <https://trail.liu.nz> (trail count, a trail detail,
        `/route-audit`, no console errors)
 5. [ ] Re-point bookmarks/scripts away from `master.auckland-trails-guide.pages.dev`
-6. [ ] Delete the `auckland-trails-guide` Pages project in the Cloudflare dashboard (manual)
-7. [ ] Only then remove Wrangler: `npm uninstall -g wrangler`
+6. [x] Delete the `auckland-trails-guide` Pages project (done with
+       `cf pages projects delete … -f`; the alias URL no longer resolves)
+7. [x] Remove Wrangler: `npm uninstall -g wrangler` (plus `wrangler.toml`, which
+       had no effect on the build — verified by rebuilding without it)
 
 Note: `public/_redirects` was removed as part of step 2 — the Workers API rejects
 its catch-all rule (error 100324) and canonicalises a narrow one into a 307 that
@@ -258,25 +260,19 @@ breaks `/route-audit`. SPA fallback now comes from `notFoundHandling`. If `maste
 is ever deployed to Pages again, `/route-audit` will 404 there (hash routes are
 unaffected).
 
-### Legacy: Pages via Wrangler (`master` only)
+### Retired: Wrangler / Pages
 
-```bash
-npm install -g wrangler
-wrangler pages deploy dist --project-name=auckland-trails-guide
-```
-
-### Automatic (via Git)
-
-1. Push this repo to GitHub/GitLab
-2. In Cloudflare Pages dashboard: **Create a project** → connect your git repo
-3. Build settings are auto-detected from `wrangler.toml`:
-   - **Build command:** `npm run build`
-   - **Output directory:** `dist`
-4. Deploy
+The `auckland-trails-guide` Pages project, `wrangler.toml`, and global Wrangler
+were removed on 2026-09-29 — `cf deploy` from this branch is the only deploy
+path. Deploying `master` the old way is no longer possible: the project is gone
+and the machine's Wrangler OAuth token expired 2026-08-28.
 
 ### Environment Variables
 
-Set `VITE_MAPBOX_ACCESS_TOKEN` in the Cloudflare Pages dashboard if you switch to Mapbox tiles (the app currently uses free CartoDB tiles and does not need this).
+Build-time vars (`VITE_MAPBOX_ACCESS_TOKEN`, `VITE_ENABLE_3D_TERRAIN`,
+`VITE_3D_ROUTE_ALLOWLIST`) are read from the shell that runs `npm run deploy`.
+None are required by default — the app uses free CartoDB tiles, and 3D terrain
+ships **enabled** (roll back with `VITE_ENABLE_3D_TERRAIN=false`).
 
 ## Project Structure
 

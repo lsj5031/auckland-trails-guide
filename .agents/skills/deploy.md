@@ -3,12 +3,11 @@
 Use this skill when deploying the project to Cloudflare. Covers the full
 commit → build → deploy → verify workflow.
 
-> **Migration status (`cf-migration` branch):** build output moved from `dist/`
-> to `.cloudflare/output/v0/workers/default/assets/`, and the deploy command is
-> `cf deploy` (`npm run deploy`). On `master` the old flow still applies
-> (`npm run build` → `dist/` → `npx wrangler pages deploy dist`). Match the flow
-> to the branch you are on. Cutover checklist: README → Deploying to Cloudflare.
-> Nothing has been cut over yet — the live site is still Pages.
+> **Migration status: cut over (2026-09-29).** The site is served by a Worker
+> (`cf deploy`, output `.cloudflare/output/v0/workers/default/assets/`). The
+> legacy Pages project, `wrangler.toml`, and global Wrangler are gone — any
+> `wrangler` / `pages deploy` instruction in older notes is dead, and this skill
+> is the only deploy path. Background: README → Deploying to Cloudflare.
 
 ---
 
@@ -117,21 +116,17 @@ plugin probing for Cloudflare Containers, which this project doesn't use.)
 npm run deploy              # = cf deploy; add --dry-run to build only
 ```
 
-Auth (once per machine): `cf auth login`. The Wrangler OAuth token on this
-machine expired 2026-08-28, so `npx wrangler ...` needs a re-login too.
-
-`cf` cannot deploy the legacy Pages project ("Legacy Pages is not supported in
-`cf`"), and deploying this branch with Wrangler would upload stale `dist/` — so
-`npm run deploy` is the only correct command from this branch.
+Auth (once per machine): `cf auth login`. Wrangler is uninstalled and its OAuth
+token on this machine expired 2026-08-28 — `cf` is the only deploy tool here.
 
 **Workers — live:**
 - `https://trail.liu.nz` — canonical; `domains` in `cloudflare.config.ts`
 - `https://auckland-trails-guide.8scms9knt8xcaev53874.workers.dev`
 - Worker name: `auckland-trails-guide` (read the URL from the `cf deploy` output)
 
-**Pages — legacy, still exists until the checklist item in the README is done:**
-- The `master` alias: `https://master.auckland-trails-guide.pages.dev`
-- A unique hash URL (e.g., `https://a1b2c3d4.auckland-trails-guide.pages.dev`)
+**Pages — retired:** the `auckland-trails-guide` project was deleted
+(2026-09-29), so `master.auckland-trails-guide.pages.dev` and its hash aliases
+no longer resolve.
 
 ---
 
@@ -204,19 +199,11 @@ cf deploy --dry-run
   is older than 4.3.3 and clashes with the Cloudflare plugin's module hooks — keep
   it at `^4.3.3`.
 
-### Wrangler deploy fails
-
-Check `wrangler.toml` for correct project name. Verify Cloudflare auth (the
-token on this machine expired 2026-08-28, so this needs a re-login):
-
-```bash
-npx wrangler whoami
-```
-
 ### Browser shows old content
 
-Cloudflare Pages caches aggressively. Wait 1-2 minutes for the deployment
-to propagate. Use the hash URL (not `master`) for immediate verification.
+HTML ships `max-age=0, must-revalidate`, so a normal reload is enough; edge
+caches settle within a minute or two of a deploy. If workers.dev answers
+`error code: 1042`, see the workers.dev entry above.
 
 ### Route audit data is stale
 
@@ -240,19 +227,15 @@ Then commit the updated JSON.
 ## Quick Reference
 
 ```bash
-# Full deploy pipeline (this branch — cf/Workers)
+# Full deploy pipeline (cf/Workers — the only path)
 npm run check && \
   git add trails/ public/trails/ public/trail-summaries.json public/route-audit-data.json && \
   git commit -m "feat: description" && \
   npm run deploy
-
-# Legacy pipeline (master — Wrangler/Pages)
-npm run build && \
-  npx wrangler pages deploy dist --project-name=auckland-trails-guide
 ```
 
 ## Git Safety
 
-- Never `git push --force` — this project deploys from `master`
+- Never `git push --force` — deploys run from this branch with `cf deploy`
 - Always run `npm run check` before committing
 - The pre-commit hook runs lint-staged (Prettier, tsc) automatically

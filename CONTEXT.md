@@ -109,24 +109,29 @@ See README.md "Syncing trail geometry" and "Adding a Trail" sections for the ful
 
 ## Deploy
 
-- **Platform**: Cloudflare Worker with static assets — live since this branch's
-  first `cf deploy`. The legacy Pages project still exists and serves
-  `master.auckland-trails-guide.pages.dev` until it is deleted (README →
-  Deploying to Cloudflare)
+- **Platform**: Cloudflare Worker with static assets — the site is live at
+  `https://trail.liu.nz` (custom domain) and the workers.dev URL. The legacy
+  Pages project was **deleted** 2026-09-29, along with `wrangler.toml` and the
+  global `wrangler` install, so `cf deploy` is the only deploy path
+  (README → Deploying to Cloudflare)
 - **Custom domain**: `trail.liu.nz`, moved off the Pages project 2026-09-29 —
   `cloudflare.config.ts` → `"domains": ["trail.liu.nz"]` (becomes
   `routes: [{ pattern, custom_domain: true }]`). It also sets
   `"workersDev": true` / `"previewUrls": true` explicitly: with routes present,
   `cf` defaults both to **false** and silently kills the workers.dev URL
-  (error 1042). The Pages project now has no custom domain and no CNAME.
-- **3D terrain on the deployed site**: the live build **is** current (the map
-  chunk ships the terrain/hillshade code), but no 3D toggle appears — by design:
-  `VITE_ENABLE_3D_TERRAIN` is unset at build time, all 57 routes carry
-  `terrain3d.eligible: false` (approvals revoked; `scripts/verify-trails.mjs:79`
-  errors on any trail that claims one), and `.env.development.local`'s
-  `VITE_PREVIEW_3D_TERRAIN=true` is DEV-only, so **dev shows 3D and production
-  never will** until approvals land. Details: `docs/terrain-validation.md`.
-- **Config**: `cloudflare.config.ts` (cf/Workers) + `wrangler.toml` (Pages, `master` only)
+  (error 1042).
+- **3D terrain**: **enabled by default** in production — `is3dTerrainEnabled()`
+  is true unless the build sets `VITE_ENABLE_3D_TERRAIN=false`, and the toggle
+  appears on routes approved in `scripts/lib/terrain3d-approvals.mjs`
+  (currently `rangitoto-summit` + `westhaven-promenade`). sync-trails stamps
+  `terrain3d.eligible` from that list; verify-trails errors if the stamp and
+  the list disagree. To widen: add the id, run
+  `npm run sync-trails -- --offline`. Note `.env.development.local`'s
+  `VITE_PREVIEW_3D_TERRAIN=true` is a separate DEV-only path that shows 3D on
+  *unapproved* routes too. Details: `docs/terrain-validation.md`.
+- **Config**: `cloudflare.config.ts` (cf/Workers). `wrangler.toml` was deleted
+  2026-09-29 with the Pages project — it had no effect on the build (verified
+  by rebuilding without it)
 - **SPA fallback**: `assets.notFoundHandling: "single-page-application"` — there
   is **no `public/_redirects`**: Workers rejects the Pages catch-all
   `/* /index.html 200` (API error 100324, "infinite loop") at upload time, and a
