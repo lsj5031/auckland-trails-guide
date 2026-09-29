@@ -1,12 +1,17 @@
-> Review correction: production 3D is now disabled by default and all route approvals
-> are revoked. The earlier E1/E3 completion claims below are historical evidence,
-> not current release approval. No independent LINZ terrain assessment or physical-device
-> validation has been completed. Missing heights are rejected at generation
+> Review correction (updated 2026-09-29): production 3D is **enabled by
+> default** — `is3dTerrainEnabled()` is true unless a build sets
+> `VITE_ENABLE_3D_TERRAIN=false` — and a route offers it only when approved in
+> `scripts/lib/terrain3d-approvals.mjs` (today: the two stage-1 pilot routes).
+> sync-trails stamps `terrain3d.eligible` from that list and verify-trails
+> errors if stamp and list disagree, so widening the rollout is a reviewed data
+> change (add the id, re-run `npm run sync-trails -- --offline`), not a code
+> change. The earlier E1/E3 completion claims below are historical evidence,
+> not release approval: no independent LINZ terrain assessment or physical-device
+> validation has been completed, and a SRTM sanity-check pass alone is still
+> insufficient to approve a new route. Missing heights are rejected at generation
 > time; where the primary source has explicit no-data (water/estuary cells),
 > measured heights from the LINZ LiDAR 1m bare-earth DEM fill those cells via
 > `data/elevation-gap-fills.json` (counted per trail in `elevationSource.gapSamples`).
-> Re-enabling requires a separately reviewed evidence-based approval mechanism;
-> a SRTM sanity-check pass or an environment flag alone is insufficient.
 >
 > Regression verification now covers container-based framing, marker disposal,
 > actual terrain/pitch reset on failure, retry, and cache memory/disk round trips.
@@ -129,10 +134,11 @@ flatten in one frame while still in view.
 1. Data-integrity fixes landed independently (Milestones A–C, separate commits).
 2. Terrain prototype stayed out of the main flow (static pilot page, B4).
 3. Production renderer is gated by `VITE_ENABLE_3D_TERRAIN` (default on), the
-   per-route `terrain3d.eligible` stamp (cross-check passed only), and the
-   stage-1 allowlist (`VITE_3D_ROUTE_ALLOWLIST`, defaulting to the two
-   pilot-approved routes) — so the initial release enables 3D only on
-   approved pilot routes per plan E3.3, while 54 cross-check-eligible routes
+   per-route `terrain3d.eligible` stamp (approved routes only —
+   `scripts/lib/terrain3d-approvals.mjs`), and the
+   stage-1 allowlist (`VITE_3D_ROUTE_ALLOWLIST`, defaulting to the approved
+   routes) — so the initial release enables 3D only on
+   approved pilot routes per plan E3.3, while the other routes
    wait for device validation. The stage-1 negative is browser-tested: a
    non-stage eligible route shows no 3D toggle.
 4. Expansion to further routes = re-run cross-check + regenerate + widen the

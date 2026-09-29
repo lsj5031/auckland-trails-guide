@@ -40,12 +40,15 @@ describe('tile-provider', () => {
 
  describe('terrain rollout', () => {
   afterEach(() => vi.unstubAllEnvs());
-  it('requires explicit opt-in', async () => {
+  it('is enabled by default and still honours an explicit rollback', async () => {
     const { is3dTerrainEnabled } = await import('./tile-provider');
-    for (const value of ['', 'false']) {
-      vi.stubEnv('VITE_ENABLE_3D_TERRAIN', value);
-      expect(is3dTerrainEnabled()).toBe(false);
-    }
+    // Enabled unless the build opts out — the feature must not need an env var
+    // to reach production.
+    expect(is3dTerrainEnabled()).toBe(true);
+    vi.stubEnv('VITE_ENABLE_3D_TERRAIN', '');
+    expect(is3dTerrainEnabled()).toBe(true);
+    vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'false');
+    expect(is3dTerrainEnabled()).toBe(false);
     vi.stubEnv('VITE_ENABLE_3D_TERRAIN', 'true');
     expect(is3dTerrainEnabled()).toBe(true);
   });

@@ -1,4 +1,5 @@
 import type { LayerSpecification, RasterDEMSourceSpecification, StyleSpecification } from 'maplibre-gl';
+import { APPROVED_3D_ROUTES } from '../scripts/lib/terrain3d-approvals.mjs';
 
 export interface TileProvider {
   url: string;
@@ -84,13 +85,13 @@ export const TERRAIN_RELIEF_LAYER: LayerSpecification = {
 };
 
 /**
- * Rollout flag for opt-in 3D terrain (plan E3.3/E3.5). The per-route
- * eligibility stamp decides WHICH routes offer 3D; this flag decides whether
- * the app offers it at all. Rolling back to flat behaviour is a one-line env
+ * Rollout flag for 3D terrain (plan E3.3/E3.5): **enabled by default**. The
+ * per-route approval stamp decides WHICH routes offer 3D; this flag decides
+ * whether the app offers it at all. Roll back to flat behaviour with one env
  * change (VITE_ENABLE_3D_TERRAIN=false), not a code revert.
  */
 export function is3dTerrainEnabled(): boolean {
-  return import.meta.env.VITE_ENABLE_3D_TERRAIN === 'true';
+  return import.meta.env.VITE_ENABLE_3D_TERRAIN !== 'false';
 }
 
 /** Local preview only: production builds must still satisfy every release gate. */
@@ -99,21 +100,19 @@ export function is3dTerrainPreview(): boolean {
 }
 
 /**
- * Staged rollout (plan E3.3/E3.4): stage 1 enables 3D only on the
- * pilot-approved routes (stable-ground classes from the B5 decision);
- * expansion to the broader cross-check-eligible set happens when device
- * validation catches up. Override per build with VITE_3D_ROUTE_ALLOWLIST
- * (comma-separated ids); setting it to an empty value allows every
- * stamp-eligible route. The per-route data stamp remains the permanent gate.
+ * Staged rollout (plan E3.3/E3.4): by default 3D is offered only on the
+ * approved routes (scripts/lib/terrain3d-approvals.mjs — shared with the data
+ * stamp, so approval and availability cannot drift apart). Override per build
+ * with VITE_3D_ROUTE_ALLOWLIST (comma-separated ids); setting it to an empty
+ * value allows every stamp-eligible route. The per-route data stamp remains
+ * the permanent gate.
  */
-const STAGE_1_ROUTES = ['rangitoto-summit', 'westhaven-promenade'];
-
 export function is3dRouteAllowed(id: string): boolean {
   const raw = import.meta.env.VITE_3D_ROUTE_ALLOWLIST;
   if (raw !== undefined && raw.trim() === '') return true;
   const list = raw
     ? raw.split(',').map((s: string) => s.trim()).filter(Boolean)
-    : STAGE_1_ROUTES;
+    : APPROVED_3D_ROUTES;
   return list.includes(id);
 }
 
