@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Map as MlMap,
   Marker,
-  AttributionControl,
   LngLatBounds,
   setWorkerUrl,
   getWorkerUrl,
@@ -73,9 +72,10 @@ function fitPadding(map: MlMap): PaddingOptions {
 }
 
 /** Run once the style is ready (sources/layers need it; camera math does not). */
-function whenStyleReady(map: MlMap, fn: () => void): void {
+function whenStyleReady(map: MlMap, fn: () => void): () => void {
   if (map.isStyleLoaded()) fn();
   else map.once('load', fn);
+  return () => { map.off('load', fn); };
 }
 
 /** Longest the camera waits flat for DEM data before pitching anyway. */
@@ -122,7 +122,7 @@ export default function MapLibreTrailMap({
   // ── Map lifecycle (StrictMode-safe: every effect cleans up fully) ──
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return undefined;
+    if (webglLost || !container) return undefined;
 
     const map = new MlMap({
       container,
@@ -131,11 +131,13 @@ export default function MapLibreTrailMap({
       zoom: 11,
     });
     mapRef.current = map;
-    // Component-rendered controls replace the built-in navigation control so
-    // labels and focus behavior stay accessible (plan D2).
-    map.addControl(new AttributionControl({ compact: true }), 'bottom-right');
 
-    const onContextLost = () => setWebglLost(true);
+    const onContextLost = () => {
+      setMode3d(false);
+      setTerrainState('idle');
+      setTerrainError('');
+      setWebglLost(true);
+    };
     map.on('webglcontextlost', onContextLost);
     const onError = (e: unknown) => {
       // Terrain/DEM tile failures flip the retryable drill; a single bad
@@ -193,25 +195,28 @@ export default function MapLibreTrailMap({
     };
 
     // Wait for style readiness before installing sources (plan D1).
-    whenStyleReady(map, onStyleReady);
+    const cancelStyleReady = whenStyleReady(map, onStyleReady);
 
     return () => {
+      cancelStyleReady();
+      map.off('webglcontextlost', onContextLost);
+      map.off('error', onError);
       for (const el of markersRef.current) el.remove();
       markersRef.current = [];
       map.remove();
       mapRef.current = null;
     };
-  }, [mapKey]);
+  }, [mapKey, webglLost]);
 
   // ── Route data updates (never move the camera) ──
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    whenStyleReady(map, () => {
+    return whenStyleReady(map, () => {
       const source = map.getSource('route') as GeoJSONSource | undefined;
       source?.setData(routeCollection(activeTrail));
     });
-  }, [activeTrail]);
+  }, [activeTrail, mapKey, webglLost]);
 
   // ── Parking markers: DOM elements so they stay keyboard operable ──
   useEffect(() => {
@@ -276,6 +281,7 @@ export default function MapLibreTrailMap({
     let cancelled = false;
     let settled = false;
     let settleTimer: number | undefined;
+    let onFirstTile: ((event: unknown) => void) | undefined;
     const rm = latestRef.current.reducedMotion;
     // Read at call time: a newer 3D run bumps the token, which cancels this
     // run's deferred teardown.
@@ -313,13 +319,13 @@ export default function MapLibreTrailMap({
         if (cancelled || settled) return;
         settled = true;
         window.clearTimeout(settleTimer);
-        map.off('sourcedata', onFirstTile);
+        if (onFirstTile) map.off('sourcedata', onFirstTile);
         setTerrainState('ok');
         // Visual-context pitch, tuned ~50° per plan D2.
         if (rm) map.jumpTo({ pitch: 50 });
         else map.easeTo({ pitch: 50, duration: 600 });
       };
-      const onFirstTile = (event: unknown) => {
+      onFirstTile = (event: unknown) => {
         const data = event as { sourceId?: string; tile?: unknown };
         if (data.sourceId === 'terrain' && data.tile) reveal();
       };
@@ -333,11 +339,13 @@ export default function MapLibreTrailMap({
 
     // The source needs style readiness; DEM tile failures surface via the
     // map 'error' handler and flip the retryable drill.
-    whenStyleReady(map, enable);
+    const cancelStyleReady = whenStyleReady(map, enable);
 
     return () => {
       cancelled = true;
+      cancelStyleReady();
       window.clearTimeout(settleTimer);
+      if (onFirstTile) map.off('sourcedata', onFirstTile);
       if (mapRef.current !== map) return;
       const dropTerrain = () => {
         try {
@@ -383,7 +391,7 @@ export default function MapLibreTrailMap({
     for (const p of pts) b.extend(p);
     const cam = map.cameraForBounds(b, { padding: fitPadding(map) });
     if (!cam || cam.center === undefined || cam.zoom === undefined) return;
-    moveCamera(map, { center: cam.center, zoom: cam.zoom }, rm);
+    moveCamera(map, { center: cam.center, zoom: cam.zoom, bearing: cam.bearing }, rm);
   }
 
   function frameTrailheads(
@@ -403,7 +411,7 @@ export default function MapLibreTrailMap({
       maxZoom: ctx.searchQuery || ctx.filterFamilyBiking ? 13 : 11,
     });
     if (!cam || cam.center === undefined || cam.zoom === undefined) return;
-    moveCamera(map, { center: cam.center, zoom: cam.zoom }, ctx.reducedMotion);
+    moveCamera(map, { center: cam.center, zoom: cam.zoom, bearing: cam.bearing }, ctx.reducedMotion);
   }
 
   // ── Control handlers ──
@@ -463,7 +471,23 @@ export default function MapLibreTrailMap({
       <div key={mapKey} ref={containerRef} className="w-full h-full" style={{ zIndex: 0 }} />
 
       {/* Accessible map controls (plan D2) */}
-      <div className="absolute right-3 top-3 z-10 flex flex-col items-end gap-2">
+      <div className="absolute right-3 top-3 z-10 flex flex-col items-end gap-2 [&>button]:min-h-11 [&>button]:min-w-11">
+        <button
+          type="button"
+          onClick={() => mapRef.current?.zoomIn({ duration: reducedMotion ? 0 : 300 })}
+          aria-label="Zoom in"
+          className="rounded-md border border-subtle-ash bg-white/95 px-2.5 py-1.5 text-sm font-medium shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sunset-orange"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          onClick={() => mapRef.current?.zoomOut({ duration: reducedMotion ? 0 : 300 })}
+          aria-label="Zoom out"
+          className="rounded-md border border-subtle-ash bg-white/95 px-2.5 py-1.5 text-sm font-medium shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sunset-orange"
+        >
+          −
+        </button>
         {terrain3dEligible && (
           <button
             type="button"
@@ -480,6 +504,11 @@ export default function MapLibreTrailMap({
           onClick={() => {
             const map = mapRef.current;
             if (!map) return;
+            setMode3d(false);
+            setTerrainState('idle');
+            // Bounds fitting uses a flat camera; restore that view before
+            // framing so a previous pitch/rotation cannot crop the route.
+            map.jumpTo({ pitch: 0, bearing: 0 });
             if (activeTrailId && activeTrail && activeTrail.path.length > 0) {
               frameRoute(map, activeTrail, reducedMotion);
             } else {

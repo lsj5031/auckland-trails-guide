@@ -10,6 +10,12 @@ interface TrailDetailViewProps {
 
 export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const elevationCounts = new Map<number, number>();
+  for (const point of trail.elevationProfile) {
+    elevationCounts.set(point.elevation, (elevationCounts.get(point.elevation) ?? 0) + 1);
+  }
+  const flatProfile = trail.elevationProfile.length >= 2
+    && Math.max(...elevationCounts.values()) >= trail.elevationProfile.length * 0.8;
 
   // Move focus into the detail view when it mounts (e.g. after selecting a
   // trail from the map via keyboard) so screen-reader and keyboard users land
@@ -19,7 +25,7 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
   }, []);
 
   return (
-    <div className="w-full h-full bg-parchment-base text-midnight-ink border-r border-subtle-ash flex flex-col transition-all">
+    <div className="w-full h-full overflow-y-auto bg-parchment-base text-midnight-ink border-r border-subtle-ash">
       <div className="p-6 border-b border-subtle-ash bg-clean-canvas text-midnight-ink">
         <button
           onClick={onBack}
@@ -66,7 +72,22 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
         </p>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+      <div className="p-6 space-y-6">
+        {trail.access && (
+          <section aria-labelledby="access-heading" className="rounded-[4px] border border-subtle-ash bg-clean-canvas p-4">
+            <h3 id="access-heading" className="text-[18px] font-bold mb-3">Before you go</h3>
+            <ul className="list-disc pl-5 space-y-2 text-[14px] leading-[1.71]">
+              {trail.access.notes.map((note) => <li key={note}>{note}</li>)}
+            </ul>
+            <a href={trail.access.sourceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-bold underline">
+              Official visitor information
+            </a>
+            <p className="mt-2 text-xs leading-[1.5] text-charcoal-accent">
+              Advice checked <time dateTime={trail.access.checkedOn}>{trail.access.checkedOn}</time>.
+              {' '}Conditions can change; check the official page before travelling.
+            </p>
+          </section>
+        )}
         {trail.familyBiking && (
           <div className="bg-clean-canvas rounded-[4px] p-4 flex items-start border border-subtle-ash">
             <div className="bg-goldenrod-pop p-2 rounded-[4px] mr-3 text-midnight-ink shrink-0">
@@ -119,7 +140,27 @@ export default function TrailDetailView({ trail, onBack }: TrailDetailViewProps)
 
         <div>
           <ElevationProfile data={trail.elevationProfile} />
+          {flatProfile && (
+            <p className="mt-3 text-sm leading-[1.5] text-charcoal-accent">
+              This elevation source shows little variation along the route. A flat profile does not confirm step-free access or gentle gradients.
+            </p>
+          )}
+          {trail.elevationSource && (
+            <p className="mt-2 text-xs leading-[1.5] text-charcoal-accent">
+              Heights are approximate. {trail.elevationSource.description}
+            </p>
+          )}
         </div>
+        {trail.geometry && (
+          <section aria-label="Route information" className="border-t border-subtle-ash pt-4 text-xs leading-[1.5] text-charcoal-accent">
+            {trail.geometry.sourceUrl && /^https?:\/\//.test(trail.geometry.sourceUrl) && (
+              <a href={trail.geometry.sourceUrl} target="_blank" rel="noreferrer" className="text-sm font-bold underline">Route geometry source</a>
+            )}
+            {trail.geometry.reviewedOn && (
+              <p className="mt-2">Geometry reviewed <time dateTime={trail.geometry.reviewedOn}>{trail.geometry.reviewedOn}</time>. This is not a current track status check.</p>
+            )}
+          </section>
+        )}
       </div>
     </div>
   );

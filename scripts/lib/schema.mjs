@@ -64,6 +64,11 @@ export const trailInputSchema = z.object({
   journeyType: z.enum(['loop', 'one-way', 'out-and-back', 'out-and-back-traced', 'unknown']).optional(),
   parking: parkingSchema,
   source: sourceSchema,
+  access: z.object({
+    notes: z.array(z.string().min(1)).min(1),
+    sourceUrl: z.string().url().refine((url) => new URL(url).protocol === 'https:', 'Use an HTTPS visitor page'),
+    checkedOn: z.string().date(),
+  }).strict().optional(),
   geometrySource: z.enum(['council', 'official-map-trace', 'osm', 'manual']).optional(),
   quality: z.enum(['verified', 'partial', 'manual-review-needed']).optional(),
   reviewedOn: z.string().optional(),

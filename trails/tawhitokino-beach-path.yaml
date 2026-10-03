@@ -10,6 +10,11 @@ parking:
   name: "Waiti Bay Car Park"
   description: "Gravel parking at the end of Kawakawa Bay Coast Road, with public toilet facilities."
   coordinate: { lng: 175.211874, lat: -36.944101 }
+access:
+  notes:
+    - "Accessible at low tide only. Check local tide times and plan both the outward and return coastal crossings before setting out."
+  sourceUrl: "https://www.aucklandcouncil.govt.nz/en/parks-recreation/find-park-beach/park-detail/229.html"
+  checkedOn: "2026-10-03"
 source:
   manual:
     - [175.211874, -36.944101]

@@ -177,7 +177,7 @@
         "lat": -37.0054
       }
     },
-    "version": "70de2a6d3ada"
+    "version": "2ad77fefbd5d"
   },
   {
     "id": "kitekite-falls",
@@ -578,7 +578,7 @@
   {
     "id": "rangitoto-summit",
     "name": "Rangitoto Island Summit Track",
-    "description": "Rangitoto Island Summit Track is a return walk to the summit of Rangitoto, Auckland's youngest and largest volcanic cone. Pass through the world's largest pōhutukawa forest and across dramatic lava fields to the 260m summit crater. Walking time is about 2 hours return (includes lava caves detour). Path type: Walking.",
+    "description": "A return walk through pōhutukawa forest and lava fields to the summit of Rangitoto, Auckland's youngest and largest volcanic cone. DOC allows about 2 hours return for the summit track; allow extra time for the lava caves and crater rim side trips.",
     "durationMinutes": 120,
     "distanceKm": 4.7,
     "familyBiking": false,
@@ -591,7 +591,7 @@
         "lat": -36.80914
       }
     },
-    "version": "d9c3c394230d"
+    "version": "78bbbd0995a2"
   },
   {
     "id": "shakespear-heritage",
@@ -771,7 +771,7 @@
         "lat": -36.944101
       }
     },
-    "version": "63b2a520bf1e"
+    "version": "d28911f3e186"
   },
   {
     "id": "te-ara-ki-uta-ki-tai",

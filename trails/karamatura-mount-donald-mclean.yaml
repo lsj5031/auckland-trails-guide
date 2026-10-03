@@ -10,6 +10,12 @@ parking:
   name: "Karamatura Valley carpark"
   description: "Carpark at the end of Huia Road in the Karamatura Valley."
   coordinate: { lng: 174.5453, lat: -37.0054 }
+access:
+  notes:
+    - "Check Auckland Council's current open and closed track information before visiting the Waitākere Ranges. Clean footwear and equipment to help prevent kauri dieback."
+    - "The mapped line does not include the connection from the carpark to the track. Follow local signs; do not treat the gap on the map as a walkable shortcut."
+  sourceUrl: "https://www.aucklandcouncil.govt.nz/en/parks-recreation/find-park-beach/park-detail/212.html"
+  checkedOn: "2026-10-03"
 source:
   manual:
     - [174.537773, -37.014533]

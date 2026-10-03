@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { loadTrailSummaries, getTrailById } from './trail-repository';
 import type { Coordinate, Trail } from './types';
 
@@ -27,6 +27,47 @@ async function loadAllTrails(): Promise<Trail[]> {
   const trails = await Promise.all(summaries.map((summary) => getTrailById(summary.id)));
   return trails.filter((trail): trail is Trail => trail !== undefined);
 }
+
+describe('loading recovery', () => {
+  beforeEach(() => vi.resetModules());
+  afterEach(() => vi.restoreAllMocks());
+
+  it('retries summaries after a rejected request, including dependent trail loads', async () => {
+    const repository = await import('./trail-repository');
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('offline'));
+    const summariesRequest = repository.loadTrailSummaries();
+    const trailRequest = repository.getTrailById('cornwall-park-loop');
+    expect(repository.loadTrailSummaries()).toBe(summariesRequest);
+    await expect(summariesRequest).rejects.toThrow('offline');
+    await expect(trailRequest).rejects.toThrow('offline');
+
+    expect((await repository.getTrailById('cornwall-park-loop'))?.id).toBe('cornwall-park-loop');
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+  });
+
+  it('retries a failed trail request and keeps successful data cached', async () => {
+    const repository = await import('./trail-repository');
+    await repository.loadTrailSummaries();
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('', { status: 503 }));
+    const failed = repository.getTrailById('cornwall-park-loop');
+    expect(repository.getTrailById('cornwall-park-loop')).toBe(failed);
+    await expect(failed).rejects.toThrow('503');
+
+    const retry = repository.getTrailById('cornwall-park-loop');
+    expect((await retry)?.id).toBe('cornwall-park-loop');
+    expect(repository.getTrailById('cornwall-park-loop')).toBe(retry);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it('retries missing trail files instead of caching their absence', async () => {
+    const repository = await import('./trail-repository');
+    await repository.loadTrailSummaries();
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('', { status: 404 }));
+    await expect(repository.getTrailById('cornwall-park-loop')).resolves.toBeUndefined();
+    expect((await repository.getTrailById('cornwall-park-loop'))?.id).toBe('cornwall-park-loop');
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+});
 
 describe('trail-repository', () => {
   describe('loadTrailSummaries', () => {

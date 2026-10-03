@@ -1,7 +1,7 @@
 > Decision superseded after implementation review: these comparisons are exploratory
-> evidence only. They do not approve Mapterhorn terrain for production. All routes
-> are currently ineligible and 3D defaults off pending independent reference checks,
-> resolved height coverage and device validation. The historical pilot results below
+> evidence only. As of 2026-09-29, every route offers optional 3D, starting in 2D.
+> Availability is a product rollout decision, not independent terrain validation;
+> independent reference checks and physical-device validation remain open. The historical pilot results below
 > remain available for the next assessment.
 
 # Terrain provider decision — pilot results (Milestone B5)

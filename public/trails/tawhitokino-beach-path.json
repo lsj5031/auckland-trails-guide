@@ -103,6 +103,13 @@
     "sourceUrl": "https://mapspublic.aklc.govt.nz/arcgis/rest/services/Applications/AucklandPaths/MapServer/9/query?where=OBJECTID%3D433",
     "notes": "Tāwhitokino Beach Walk synced directly from Auckland Council GIS data (OBJECTID 433)."
   },
+  "access": {
+    "notes": [
+      "Accessible at low tide only. Check local tide times and plan both the outward and return coastal crossings before setting out."
+    ],
+    "sourceUrl": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/find-park-beach/park-detail/229.html",
+    "checkedOn": "2026-10-03"
+  },
   "elevationProfile": [
     {
       "distance": 0,

@@ -1,3 +1,6 @@
+import { normalizeDiscoveryFilters } from './trail-filters';
+import type { DifficultyFilter, MaxDuration, TrailSort } from './trail-filters';
+
 /** Hash shown when the list view (no selected trail) is active. */
 export const LIST_HASH = '#/';
 
@@ -6,6 +9,9 @@ export interface RouteState {
   trailId: string | null;
   familyBiking: boolean;
   query: string;
+  maxDuration?: MaxDuration;
+  difficulty?: DifficultyFilter;
+  sort?: TrailSort;
 }
 
 function safeDecode(value: string): string | null {
@@ -33,10 +39,18 @@ export function trailHashFor(trailId: string): string {
 export function parseHash(hash: string): RouteState {
   const [path, queryString] = hash.split('?');
   const params = new URLSearchParams(queryString ?? '');
+  const { maxDuration, difficulty, sort } = normalizeDiscoveryFilters({
+    maxDuration: params.get('maxDuration'),
+    difficulty: params.get('difficulty'),
+    sort: params.get('sort'),
+  });
   return {
     trailId: parseTrailIdFromHash(path),
     familyBiking: params.get('family') === '1',
     query: params.get('q') ?? '',
+    ...(maxDuration !== 'all' && { maxDuration }),
+    ...(difficulty !== 'all' && { difficulty }),
+    ...(sort !== 'default' && { sort }),
   };
 }
 
@@ -46,6 +60,10 @@ export function hashFor(state: RouteState): string {
   const params = new URLSearchParams();
   if (state.familyBiking) params.set('family', '1');
   if (state.query) params.set('q', state.query);
+  const { maxDuration, difficulty, sort } = normalizeDiscoveryFilters(state);
+  if (maxDuration !== 'all') params.set('maxDuration', String(maxDuration));
+  if (difficulty !== 'all') params.set('difficulty', difficulty);
+  if (sort !== 'default') params.set('sort', sort);
   const queryString = params.toString();
   return queryString ? `${base}?${queryString}` : base;
 }

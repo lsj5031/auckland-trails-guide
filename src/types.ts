@@ -37,6 +37,13 @@ export interface TrailSource {
   sourceUrl?: string;
 }
 
+/** Dated planning advice from an official visitor page; not live track status. */
+export interface TrailAccess {
+  notes: string[];
+  sourceUrl: string;
+  checkedOn: string;
+}
+
 /** What an author writes in trails/*.yaml (the input to sync-trails). */
 export interface TrailInput {
   id: string;
@@ -57,6 +64,7 @@ export interface TrailInput {
     coordinate: Coordinate;
   };
   source: TrailSource;
+  access?: TrailAccess;
   /** Geometry provenance authored in YAML; sync falls back to computed values. */
   geometrySource?: TrailGeometrySource["source"];
   quality?: TrailGeometryQuality;
@@ -97,13 +105,13 @@ export interface TrailSummary {
 export interface Trail extends TrailSummary {
   path: Coordinate[];
   geometry?: TrailGeometrySource;
+  access?: TrailAccess;
   elevationProfile: ElevationPoint[];
   /** Journey accounting; absent in legacy data → treat as unknown. */
   journey?: TrailJourney;
   /** Profile-height provenance; absent in legacy data → unassessed. */
   elevationSource?: ElevationProvenance;
-  /** Independent hosted-terrain approval. Currently false for all routes;
-   * a coarse elevation sanity check never grants approval. */
+  /** Availability of the optional terrain view; not independent quality validation. */
   terrain3d?: { eligible: boolean };
 }
 

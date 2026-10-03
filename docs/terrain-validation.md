@@ -23,6 +23,30 @@ Status: Milestone E record (2026-09-26). Desktop/headless evidence is recorded
 here; named physical-device checks remain open (no device access in this
 environment) and are listed under "Open device checks" below.
 
+## Local follow-up checks — 2026-10-03
+
+Current local work passes lint/typecheck, 167 tests, strict trail verification
+(six acknowledged issues), byte-identical offline regeneration and production
+build. Browser checks used Chrome for Testing 153.0.8010.36 on macOS arm64,
+against the Vite development server, at 1440×900 and 390×844 with DPR 2.
+
+- Easy walks up to 60 minutes produce 28 cards and 28 map markers; URL state
+  restores the controls, Clear filters restores all 57, and empty results leave
+  zero markers. The narrow guide panel scrolls to its last card and to visitor
+  advice without horizontal overflow.
+- Simulated transient summary and trail fetch failures display errors; Retry
+  fetches successfully, and selected-trail/back navigation preserves discovery
+  state. No unhandled page errors were observed in those checks.
+- Rangitoto reveals real hosted terrain at pitch 50. Zoom changes the camera
+  by ±1; Reset returns pitch/bearing to 0 and detaches terrain. Forcing actual
+  WebGL context loss with `WEBGL_lose_context` shows the recovery screen; Retry
+  creates one canvas and one selected marker, starting flat. Map controls
+  measure 44×44 CSS pixels, and only one attribution control is present.
+
+These are local browser/interaction checks, not physical-phone performance
+measurements or independent terrain accuracy validation. The production site
+has not been updated by this follow-up; device checks below remain open.
+
 ## Running the B4 pilot preview
 
 ```bash

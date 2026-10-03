@@ -124,4 +124,25 @@ describe('TrailDetailView', () => {
     render(<TrailDetailView trail={createMockTrail({ name: 'Coastal Path' })} onBack={vi.fn()} />);
     expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
   });
+
+  it('distinguishes dated visitor advice from geometry review', () => {
+    const trail = createMockTrail({
+      access: { notes: ['Cross the coast at low tide.'], sourceUrl: 'https://www.aucklandcouncil.govt.nz/park', checkedOn: '2026-10-03' },
+      geometry: { source: 'osm', quality: 'partial', reviewedOn: '2026-08-19', sourceIds: [], sourceUrl: 'https://www.openstreetmap.org/way/1' },
+    });
+    render(<TrailDetailView trail={trail} onBack={vi.fn()} />);
+    expect(screen.getByText('Cross the coast at low tide.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Official visitor information' })).toHaveAttribute('href', trail.access!.sourceUrl);
+    expect(screen.getByRole('link', { name: 'Route geometry source' })).toHaveAttribute('href', trail.geometry!.sourceUrl);
+    expect(screen.getByText(/This is not a current track status check/)).toHaveTextContent('2026-08-19');
+    expect(screen.getByText(/Advice checked/)).toHaveTextContent('2026-10-03');
+  });
+
+  it.each([[8, true], [7, false]])('warns about limited relief only when at least 80%% of samples repeat (%s)', (repeated, warning) => {
+    const trail = createMockTrail({
+      elevationProfile: Array.from({ length: 10 }, (_, index) => ({ distance: index / 10, elevation: index < repeated ? 20 : 20 + index })),
+    });
+    render(<TrailDetailView trail={trail} onBack={vi.fn()} />);
+    expect(!!screen.queryByText(/A flat profile does not confirm step-free access/)).toBe(warning);
+  });
 });

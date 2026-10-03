@@ -359,6 +359,7 @@ async function syncTrail(input, existingTrail) {
     parking: input.parking,
     path,
     geometry,
+    access: input.access,
     elevationProfile,
     journey: {
       type: journeyType,
@@ -573,6 +574,7 @@ async function syncTrailOffline(input, existingTrail) {
     parking: input.parking,
     path: resolved.path,
     geometry,
+    access: input.access,
     elevationProfile: existingTrail.elevationProfile,
     journey: {
       type: journeyType,

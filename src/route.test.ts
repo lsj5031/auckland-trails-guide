@@ -111,4 +111,13 @@ describe('hashFor', () => {
     const state = { trailId: 'mt-eden-summit', familyBiking: true, query: 'te wha + more' };
     expect(parseHash(hashFor(state))).toEqual(state);
   });
+
+  it('preserves discovery filters and ignores invalid values', () => {
+    expect(parseHash('#/trail/mt-eden-summit?maxDuration=90&difficulty=Moderate&sort=distance')).toEqual({
+      trailId: 'mt-eden-summit', familyBiking: false, query: '', maxDuration: 90, difficulty: 'Moderate', sort: 'distance',
+    });
+    expect(hashFor({ ...list, maxDuration: 60, difficulty: 'Easy', sort: 'name' })).toBe('#/?maxDuration=60&difficulty=Easy&sort=name');
+    expect(parseHash('#/?maxDuration=91&difficulty=extreme&sort=nearby')).toEqual(list);
+    expect(hashFor({ ...list, maxDuration: 'all', difficulty: 'all', sort: 'default' })).toBe('#/');
+  });
 });

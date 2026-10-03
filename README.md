@@ -7,21 +7,24 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 - **Interactive Map** — MapLibre GL map with OpenStreetMap tiles (no API key required)
 - **57 Auckland Trails** — curated walks from central city to west coast
 - **Family Biking Filter** — shows only trails suitable for kids on bikes
+- **Trail Discovery** — filter by duration and difficulty; sort by duration, distance or name, with shareable URL state
 - **Elevation Profiles** — per-trail elevation charts (hand-rolled SVG)
 - **Parking Locations** — pinpoints with Google Maps directions link
-- **Responsive Layout** — sidebar on desktop, stacked on mobile
+- **Visitor Advice** — dated official access notes on reviewed trails, plus route sources and geometry review dates
+- **Responsive Layout** — sidebar on desktop, scrollable guide above the map on mobile
+- **Recovery Controls** — retry failed trail downloads or a lost map context; accessible map zoom and reset
 
 ## Tech Stack
 
 | Layer | Choice |
 |-------|--------|
 | Framework | React 19 + TypeScript |
-| Build | Vite 6 |
+| Build | Vite 7 |
 | Styling | Tailwind CSS v4 |
 | Maps | MapLibre GL main map (OSM tiles); Leaflet for the `/route-audit` tool |
 | Charts | Hand-rolled SVG |
 | Icons | Lucide React |
-| Deploy | Cloudflare Pages |
+| Deploy | Cloudflare Worker with static assets |
 
 ## Getting Started
 
@@ -178,6 +181,10 @@ quality: partial             # verified | partial | manual-review-needed
 reviewedOn: "2026-08-19"
 sourceIds: ["relation/12345"]
 reviewNotes: "How the geometry was derived."
+access:                      # optional: dated planning advice, not live track status
+  notes: ["Check tide times before the coastal crossing."]
+  sourceUrl: "https://www.aucklandcouncil.govt.nz/en/parks-recreation.html"
+  checkedOn: "2026-10-03"   # date the visitor page was checked, separate from geometry review
 paceMinPerKm: 12              # optional: overrides the per-difficulty pace
 knownIssues:                 # warnings a reviewer has explicitly accepted
   - code: long-segment
@@ -186,6 +193,11 @@ knownIssues:                 # warnings a reviewer has explicitly accepted
 ```
 
 Legacy trails were migrated to YAML in the `trails/` directory. Adding a trail now means creating a `trails/<id>.yaml` file and running `npm run sync-trails`.
+
+Access advice is initially recorded for Rangitoto, Tāwhitokino and Karamatura.
+Other trails do not imply a current access check. The 3D availability stamp also
+does not certify terrain quality; independent terrain and physical-phone checks
+remain open in `docs/terrain-validation.md`.
 
 For a new Auckland Council trail, scaffold the YAML straight from the council
 ArcGIS layer instead of hand-tracing:

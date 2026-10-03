@@ -2,7 +2,8 @@ import React, { useId } from 'react';
 import type { TrailSummary } from '../types';
 import { Clock, Map as MapIcon, Bike, ArrowRight, Search, X } from 'lucide-react';
 import { cn } from '../utils';
-import { trailMatchesFilters } from '../trail-filters';
+import { filterAndSortTrails } from '../trail-filters';
+import type { DifficultyFilter, MaxDuration, TrailSort } from '../trail-filters';
 
 interface TrailListViewProps {
   summaries: TrailSummary[];
@@ -11,6 +12,13 @@ interface TrailListViewProps {
   onFilterChange: (v: boolean) => void;
   searchQuery: string;
   onSearchChange: (v: string) => void;
+  maxDuration?: MaxDuration;
+  onMaxDurationChange?: (v: MaxDuration) => void;
+  difficulty?: DifficultyFilter;
+  onDifficultyChange?: (v: DifficultyFilter) => void;
+  sort?: TrailSort;
+  onSortChange?: (v: TrailSort) => void;
+  onClearFilters?: () => void;
   onPreloadMap?: () => void;
   onPreloadDetailView?: () => void;
 }
@@ -22,21 +30,37 @@ export default function TrailListView({
   onFilterChange,
   searchQuery,
   onSearchChange,
+  maxDuration = 'all',
+  onMaxDurationChange,
+  difficulty = 'all',
+  onDifficultyChange,
+  sort = 'default',
+  onSortChange,
+  onClearFilters,
   onPreloadMap,
   onPreloadDetailView,
 }: TrailListViewProps) {
   const searchId = useId();
 
-  const filteredTrails = summaries.filter((trail) =>
-    trailMatchesFilters(trail, filterFamilyBiking, searchQuery),
-  );
+  const filteredTrails = filterAndSortTrails(summaries, {
+    familyBiking: filterFamilyBiking, query: searchQuery, maxDuration, difficulty, sort,
+  });
+  const hasFilters = filterFamilyBiking || searchQuery || maxDuration !== 'all' || difficulty !== 'all' || sort !== 'default';
+  const clearFilters = () => {
+    if (onClearFilters) { onClearFilters(); return; }
+    onFilterChange(false);
+    onSearchChange('');
+    onMaxDurationChange?.('all');
+    onDifficultyChange?.('all');
+    onSortChange?.('default');
+  };
+  const selectClassName = 'w-full min-w-0 min-h-11 rounded border border-charcoal-accent bg-parchment-base px-1 py-1.5 text-[12px] text-midnight-ink focus:outline-none focus:ring-2 focus:ring-charcoal-accent';
 
   return (
-    <div className="w-full h-full bg-parchment-base border-r border-subtle-ash flex flex-col transition-all">
-      <div className="p-6 border-b border-subtle-ash bg-clean-canvas">
+    <div className="w-full h-full overflow-y-auto md:overflow-hidden bg-parchment-base border-r border-subtle-ash flex flex-col transition-all">
+      <div className="shrink-0 p-4 md:p-6 border-b border-subtle-ash bg-clean-canvas">
         <h1 className="text-[30px] font-bold text-midnight-ink leading-[1.15] tracking-[-0.017em]">
-          Auckland Trail<br />
-          Guide
+          Auckland Trail<span className="md:block"> Guide</span>
         </h1>
         <p className="text-[14px] text-midnight-ink opacity-80 mt-1 leading-[1.71]">
           Interactive guide to ~1.5 hour walks.
@@ -70,7 +94,37 @@ export default function TrailListView({
           )}
         </div>
 
-        <div className="mt-4 flex items-center">
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <label className="min-w-0 text-[12px] text-midnight-ink">
+            Max duration
+            <select aria-label="Maximum duration" value={maxDuration} onChange={(e) => onMaxDurationChange?.(e.target.value === 'all' ? 'all' : Number(e.target.value) as MaxDuration)} className={selectClassName}>
+              <option value="all">All durations</option>
+              <option value="60">≤60 min</option>
+              <option value="90">≤90 min</option>
+              <option value="120">≤120 min</option>
+            </select>
+          </label>
+          <label className="min-w-0 text-[12px] text-midnight-ink">
+            Difficulty
+            <select value={difficulty} onChange={(e) => onDifficultyChange?.(e.target.value as DifficultyFilter)} className={selectClassName}>
+              <option value="all">All levels</option>
+              <option value="Easy">Easy</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </label>
+          <label className="min-w-0 text-[12px] text-midnight-ink">
+            Sort by
+            <select value={sort} onChange={(e) => onSortChange?.(e.target.value as TrailSort)} className={selectClassName}>
+              <option value="default">Guide order</option>
+              <option value="duration">Duration</option>
+              <option value="distance">Distance</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="mt-3 flex items-center justify-between gap-2">
           <button
             onClick={() => onFilterChange(!filterFamilyBiking)}
             aria-pressed={filterFamilyBiking}
@@ -84,10 +138,13 @@ export default function TrailListView({
             <Bike className="w-4 h-4 mr-2" />
             Family Biking
           </button>
+          {hasFilters && filteredTrails.length > 0 && (
+            <button onClick={clearFilters} className="text-[12px] text-midnight-ink underline underline-offset-2">Clear filters</button>
+          )}
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-3">
+      <div className="shrink-0 md:shrink md:flex-1 md:overflow-y-auto p-4 space-y-3">
         {filteredTrails.length === 0 ? (
           <div className="text-center py-12 px-4">
             <Bike className="w-12 h-12 text-charcoal-accent mx-auto mb-3 opacity-50" />
@@ -95,10 +152,7 @@ export default function TrailListView({
               No trails match your current filters.
             </p>
             <button
-              onClick={() => {
-                onFilterChange(false);
-                onSearchChange('');
-              }}
+              onClick={clearFilters}
               className="text-midnight-ink font-bold text-[14px] mt-2 hover:underline opacity-80"
             >
               Clear filters
@@ -147,7 +201,7 @@ export default function TrailListView({
           ))
         )}
       </div>
-      <div className="p-6 bg-deep-plum border-t border-subtle-ash mt-auto text-midnight-ink">
+      <div className="shrink-0 p-4 md:p-6 bg-deep-plum border-t border-subtle-ash mt-auto text-midnight-ink">
         <div className="text-[12px] font-bold leading-[1.5]">
           <span>
             {filteredTrails.length} {filteredTrails.length === 1 ? 'trail' : 'trails'} available

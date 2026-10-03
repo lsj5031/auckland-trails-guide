@@ -1,8 +1,27 @@
 # Auckland Trails Guide — detailed improvement plan
 
-Status: proposed implementation backlog; no application changes implemented by this document.
+Status: historical terrain plan, with current follow-up work recorded below.
 
 Prepared: 2026-09-26. Research and evidence: [3D terrain quality research](./3d-terrain-quality-plan.md). That document contains primary-source links and the recorded verification baseline. Findings apply to the working tree reviewed during that investigation; recheck affected files before implementation because other edits may be in progress.
+
+## Follow-up implementation — 2026-10-03
+
+Local implementation adds retryable trail loading, cancellation-safe terrain
+listeners, map context-loss recovery, accessible zoom/reset, duration/difficulty
+filters and sorting shared with URL/map state, and scrollable mobile panels.
+Trail details expose route sources and review dates separately from dated
+visitor advice. Official visitor pages were checked for Rangitoto, Tāwhitokino
+and Huia/Karamatura; these notes do not assert live track status.
+
+Remaining data work is explicit: establish the Karamatura carpark connector
+against trustworthy geometry, reconcile DOC's 7 km Rangitoto return walk with
+the current 4.7 km trace, and measure better profile sources for Henderson
+Creek/Opanuku. No coordinates or heights have been guessed to close these
+issues. Continue with the existing pinned LINZ LiDAR sampling tools before
+changing sources. Nearby sorting remains conditional on a location feature.
+Physical iPhone/Android and independent terrain validation remain open;
+headless/narrow-viewport checks cannot close them. No custom hosting, backend,
+offline maps, deployment or release is included in this follow-up.
 
 ## Outcome and investment decision
 

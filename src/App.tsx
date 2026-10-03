@@ -6,6 +6,8 @@ import ErrorBoundary from './components/ErrorBoundary';
 import { hashFor, parseHash } from './route';
 import type { RouteState } from './route';
 import { scheduleWhenIdle } from './utils';
+import { filterAndSortTrails } from './trail-filters';
+import type { DifficultyFilter, MaxDuration, TrailSort } from './trail-filters';
 
 const loadMap = () => import('./components/Map');
 const TrailMap = React.lazy(loadMap);
@@ -20,8 +22,18 @@ export default function App() {
   const activeTrailId = route.trailId;
   const filterFamilyBiking = route.familyBiking;
   const searchQuery = route.query;
+  const maxDuration = route.maxDuration ?? 'all';
+  const difficulty = route.difficulty ?? 'all';
+  const sort = route.sort ?? 'default';
   const [summaries, setSummaries] = useState<TrailSummary[] | null>(null);
   const [trailsById, setTrailsById] = useState<Record<string, Trail | undefined>>({});
+  const [summariesError, setSummariesError] = useState(false);
+  const [trailErrors, setTrailErrors] = useState<Record<string, string | undefined>>({});
+  const [summariesAttempt, setSummariesAttempt] = useState(0);
+  const [trailAttempt, setTrailAttempt] = useState(0);
+  const visibleSummaries = React.useMemo(() => filterAndSortTrails(summaries ?? [], {
+    familyBiking: filterFamilyBiking, query: searchQuery, maxDuration, difficulty, sort,
+  }), [summaries, filterFamilyBiking, searchQuery, maxDuration, difficulty, sort]);
 
   // Load the lightweight list metadata once, deferring the fetch until the
   // browser is idle after first paint so the list renders without waiting on
@@ -31,13 +43,15 @@ export default function App() {
     const cancelIdle = scheduleWhenIdle(() => {
       loadTrailSummaries().then((loaded) => {
         if (!cancelled) setSummaries(loaded);
+      }).catch(() => {
+        if (!cancelled) setSummariesError(true);
       });
     });
     return () => {
       cancelled = true;
       cancelIdle();
     };
-  }, []);
+  }, [summariesAttempt]);
 
   // Fetch the selected trail's geometry on demand, caching each result by id
   // so returning to a previously viewed trail needs no extra request.
@@ -45,10 +59,20 @@ export default function App() {
     if (!activeTrailId) return;
     let cancelled = false;
     getTrailById(activeTrailId).then((trail) => {
-      if (!cancelled) setTrailsById((previous) => ({ ...previous, [activeTrailId]: trail }));
+      if (cancelled) return;
+      if (trail) {
+        setTrailsById((previous) => ({ ...previous, [activeTrailId]: trail }));
+        setTrailErrors((previous) => ({ ...previous, [activeTrailId]: undefined }));
+      } else {
+        setTrailErrors((previous) => ({ ...previous, [activeTrailId]: 'This trail’s details are currently unavailable. Try again or choose another trail.' }));
+      }
+    }).catch(() => {
+      if (!cancelled) {
+        setTrailErrors((previous) => ({ ...previous, [activeTrailId]: 'We couldn’t load this trail. Check your connection and try again.' }));
+      }
     });
     return () => { cancelled = true; };
-  }, [activeTrailId]);
+  }, [activeTrailId, trailAttempt]);
 
   // Keep the selected trail, filter, and search in sync with the URL hash
   // (deep links, back/forward).
@@ -78,6 +102,11 @@ export default function App() {
     updateRoute({ ...route, query });
   }, [route, updateRoute]);
 
+  const handleMaxDurationChange = (value: MaxDuration) => updateRoute({ ...route, maxDuration: value });
+  const handleDifficultyChange = (value: DifficultyFilter) => updateRoute({ ...route, difficulty: value });
+  const handleSortChange = (value: TrailSort) => updateRoute({ ...route, sort: value });
+  const handleClearFilters = () => updateRoute({ trailId: route.trailId, familyBiking: false, query: '' });
+
   if (window.location.pathname === '/route-audit') {
     return (
       <ErrorBoundary>
@@ -91,10 +120,23 @@ export default function App() {
   if (!summaries) {
     return (
       <div className="flex h-[100dvh] w-full items-center justify-center bg-parchment-base text-midnight-ink font-sans">
-        <div className="flex items-center gap-2 text-sm text-stone-400">
-          <div className="h-1.5 w-1.5 rounded-full bg-stone-300 animate-pulse" />
-          <span>Loading trails…</span>
-        </div>
+        {summariesError ? (
+          <div className="max-w-md p-6 text-center">
+            <h1 className="text-2xl font-bold mb-2">Unable to load trails</h1>
+            <p role="alert" className="text-sm mb-4">Check your connection and try again.</p>
+            <button
+              className="px-4 py-1.5 text-sm font-bold bg-sunset-orange rounded-full border border-charcoal-accent/20 hover:opacity-90"
+              onClick={() => { setSummariesError(false); setSummariesAttempt((attempt) => attempt + 1); }}
+            >
+              Retry
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 text-sm text-stone-400">
+            <div className="h-1.5 w-1.5 rounded-full bg-stone-300 animate-pulse" />
+            <span>Loading trails…</span>
+          </div>
+        )}
       </div>
     );
   }
@@ -104,25 +146,38 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="flex h-[100dvh] w-full bg-parchment-base text-midnight-ink font-sans flex-col md:flex-row">
-        <div className="w-full h-1/2 md:h-full md:w-[400px] flex-shrink-0 z-10 shadow-xl overflow-hidden">
+        <div className="w-full h-[60%] md:h-full md:w-[400px] flex-shrink-0 z-10 shadow-xl overflow-hidden">
           <Sidebar
             summaries={summaries}
             activeTrailId={activeTrailId}
             activeTrail={activeTrail}
+            trailError={activeTrailId ? trailErrors[activeTrailId] : undefined}
+            onRetryTrail={() => {
+              if (!activeTrailId) return;
+              setTrailErrors((previous) => ({ ...previous, [activeTrailId]: undefined }));
+              setTrailAttempt((attempt) => attempt + 1);
+            }}
             onTrailSelect={handleTrailSelect}
             filterFamilyBiking={filterFamilyBiking}
             onFilterChange={handleFilterChange}
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
+            maxDuration={maxDuration}
+            onMaxDurationChange={handleMaxDurationChange}
+            difficulty={difficulty}
+            onDifficultyChange={handleDifficultyChange}
+            sort={sort}
+            onSortChange={handleSortChange}
+            onClearFilters={handleClearFilters}
             onPreloadMap={preloadMap}
             onPreloadDetailView={preloadDetailView}
           />
         </div>
 
-        <div className="flex-1 relative h-1/2 md:h-full w-full">
+        <div className="flex-1 relative h-[40%] md:h-full w-full">
           <Suspense fallback={<MapFallback />}>
             <TrailMap
-              summaries={summaries}
+              summaries={visibleSummaries}
               activeTrail={activeTrail ?? null}
               activeTrailId={activeTrailId}
               onTrailSelect={handleTrailSelect}

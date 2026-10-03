@@ -21,7 +21,10 @@ async function fetchJson<T>(url: string): Promise<T> {
 
 export function loadTrailSummaries(): Promise<TrailSummary[]> {
   if (!summariesPromise) {
-    summariesPromise = fetchJson<TrailSummary[]>(`/trail-summaries.json?v=${__SUMMARIES_VERSION__}`);
+    summariesPromise = fetchJson<TrailSummary[]>(`/trail-summaries.json?v=${__SUMMARIES_VERSION__}`).catch((error) => {
+      summariesPromise = null;
+      throw error;
+    });
   }
   return summariesPromise;
 }
@@ -29,7 +32,14 @@ export function loadTrailSummaries(): Promise<TrailSummary[]> {
 /** Fetch one trail's full geometry; resolves undefined when the id is unknown. */
 export function getTrailById(id: string): Promise<Trail | undefined> {
   if (!trailPromises.has(id)) {
-    trailPromises.set(id, resolveTrail(id));
+    trailPromises.set(id, resolveTrail(id).then((trail) => {
+      // Missing files may become available after a retry, just like failed requests.
+      if (!trail) trailPromises.delete(id);
+      return trail;
+    }).catch((error) => {
+      trailPromises.delete(id);
+      throw error;
+    }));
   }
   return trailPromises.get(id)!;
 }
