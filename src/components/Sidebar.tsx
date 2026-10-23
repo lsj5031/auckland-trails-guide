@@ -25,6 +25,7 @@ interface SidebarProps {
   onClearFilters: () => void;
   onPreloadMap?: () => void;
   onPreloadDetailView?: () => void;
+  onOpenMap?: () => void;
 }
 
 export default function Sidebar({
@@ -47,6 +48,7 @@ export default function Sidebar({
   onClearFilters,
   onPreloadMap,
   onPreloadDetailView,
+  onOpenMap,
 }: SidebarProps) {
   const summary = activeTrailId
     ? summaries.find((trail) => trail.id === activeTrailId)
@@ -56,15 +58,21 @@ export default function Sidebar({
     if (!activeTrail) {
       if (trailError) {
         return (
-          <div className="h-full w-full bg-parchment-base text-midnight-ink p-6 border-r border-subtle-ash">
-            <button onClick={() => onTrailSelect(null)} className="text-sm text-charcoal-accent hover:text-midnight-ink mb-4">
-              Back to trails
-            </button>
-            <h2 className="text-2xl font-bold mb-2">Unable to load {summary.name}</h2>
-            <p role="alert" className="text-sm leading-relaxed mb-4">{trailError}</p>
-            <button onClick={onRetryTrail} className="px-4 py-1.5 text-sm font-bold bg-sunset-orange rounded-full border border-charcoal-accent/20 hover:opacity-90">
-              Retry
-            </button>
+          <div className="relative flex h-full w-full flex-col justify-center overflow-hidden bg-parchment-base px-7 text-midnight-ink">
+            <div className="topo pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+            <div className="reveal relative">
+              <button onClick={() => onTrailSelect(null)} className="mb-6 font-mono text-[9px] uppercase tracking-[0.16em] text-charcoal-accent transition-colors hover:text-midnight-ink">
+                Back to trails
+              </button>
+              <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-sunset-orange">Record unavailable</p>
+              <h2 className="mt-3 font-display text-[clamp(2rem,5vw,2.7rem)] font-normal leading-[1.02] tracking-[-0.03em]">
+                Unable to load {summary.name}
+              </h2>
+              <p role="alert" className="mt-4 text-[12.5px] leading-[1.65] text-charcoal-accent">{trailError}</p>
+              <button onClick={onRetryTrail} className="mt-6 inline-flex min-h-10 items-center rounded-full bg-sunset-orange px-5 text-[10px] font-semibold uppercase tracking-[0.12em] text-midnight-ink transition-transform hover:-translate-y-0.5 active:translate-y-0">
+                Retry
+              </button>
+            </div>
           </div>
         );
       }
@@ -73,7 +81,7 @@ export default function Sidebar({
     }
     return (
       <Suspense fallback={<DetailViewFallback />}>
-        <TrailDetailView trail={activeTrail} onBack={() => onTrailSelect(null)} />
+        <TrailDetailView trail={activeTrail} onBack={() => onTrailSelect(null)} onOpenMap={onOpenMap} />
       </Suspense>
     );
   }
@@ -95,15 +103,17 @@ export default function Sidebar({
       onClearFilters={onClearFilters}
       onPreloadMap={onPreloadMap}
       onPreloadDetailView={onPreloadDetailView}
+      onOpenMap={onOpenMap}
     />
   );
 }
 
 function DetailViewFallback() {
   return (
-    <div className="flex items-center justify-center h-full w-full bg-parchment-base">
-      <div className="flex items-center gap-2 text-sm text-stone-400">
-        <div className="h-1.5 w-1.5 rounded-full bg-stone-300 animate-pulse" />
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-parchment-base">
+      <div className="topo pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="relative flex items-center gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-charcoal-accent">
+        <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-sunset-orange" />
         <span>Loading trail…</span>
       </div>
     </div>

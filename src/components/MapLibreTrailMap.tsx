@@ -17,6 +17,7 @@ if (getWorkerUrl() !== maplibreWorkerUrl) {
   setWorkerUrl(maplibreWorkerUrl);
 }
 import type { GeoJSONSource, JumpToOptions, PaddingOptions } from 'maplibre-gl';
+import { AlertTriangle, Compass, Minus, Mountain, Plus, RotateCcw } from 'lucide-react';
 import type { Trail, TrailSummary } from '../types';
 import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
@@ -166,9 +167,9 @@ export default function MapLibreTrailMap({
         source: 'route',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': '#000000',
-          'line-width': 10,
-          'line-opacity': 0.8,
+          'line-color': '#fbf9f3',
+          'line-width': 9,
+          'line-opacity': 0.95,
         },
       });
       map.addLayer({
@@ -177,9 +178,9 @@ export default function MapLibreTrailMap({
         source: 'route',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': '#f9a916',
+          'line-color': '#d95c2b',
           'line-width': 4,
-          'line-opacity': 0.9,
+          'line-opacity': 1,
         },
       });
       map.on('click', 'route-line', () => {
@@ -445,17 +446,21 @@ export default function MapLibreTrailMap({
 
   if (webglLost) {
     return (
-      <div className="h-full w-full flex items-center justify-center bg-parchment-base text-center px-6">
-        <div>
-          <p className="text-sm font-medium text-midnight-ink">3D map unavailable</p>
-          <p className="mt-1 text-sm text-stone-400">
+      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-parchment-base px-6 text-center">
+        <div className="topo pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+        <div className="reveal relative max-w-sm">
+          <div className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-subtle-ash bg-clean-canvas text-charcoal-accent">
+            <Mountain className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <p className="mt-5 font-display text-[30px] leading-none tracking-[-0.02em] text-midnight-ink">3D map unavailable</p>
+          <p className="mt-3 text-[12.5px] leading-[1.6] text-charcoal-accent">
             The map renderer lost its graphics context. Use the trail list to
             browse routes, distances, and parking details, or try the map again.
           </p>
           <button
             type="button"
             onClick={handleWebglRetry}
-            className="mt-3 rounded-md border border-subtle-ash bg-white px-3 py-1.5 text-sm font-medium hover:bg-parchment-base"
+            className="mt-5 inline-flex min-h-10 items-center rounded-full border border-charcoal-accent px-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-midnight-ink transition-colors hover:bg-midnight-ink hover:text-clean-canvas"
           >
             Try the map again
           </button>
@@ -465,66 +470,110 @@ export default function MapLibreTrailMap({
   }
 
   const toggleLabel = mode3d ? 'Switch to flat 2D map' : 'Switch to 3D terrain view';
+  const controlClass = 'grid h-10 w-10 place-items-center text-midnight-ink transition-colors hover:bg-parchment-base focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sunset-orange disabled:opacity-40';
 
   return (
-    <div className="flex-1 relative h-full w-full bg-parchment-base">
+    <div className="relative h-full w-full flex-1 overflow-hidden bg-[#e9e3d5]">
       <div key={mapKey} ref={containerRef} className="w-full h-full" style={{ zIndex: 0 }} />
 
-      {/* Accessible map controls (plan D2) */}
-      <div className="absolute right-3 top-3 z-10 flex flex-col items-end gap-2 [&>button]:min-h-11 [&>button]:min-w-11">
-        <button
-          type="button"
-          onClick={() => mapRef.current?.zoomIn({ duration: reducedMotion ? 0 : 300 })}
-          aria-label="Zoom in"
-          className="rounded-md border border-subtle-ash bg-white/95 px-2.5 py-1.5 text-sm font-medium shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sunset-orange"
-        >
-          +
-        </button>
-        <button
-          type="button"
-          onClick={() => mapRef.current?.zoomOut({ duration: reducedMotion ? 0 : 300 })}
-          aria-label="Zoom out"
-          className="rounded-md border border-subtle-ash bg-white/95 px-2.5 py-1.5 text-sm font-medium shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sunset-orange"
-        >
-          −
-        </button>
-        {terrain3dEligible && (
+      {/* Paper-toned edge shading gives the raster basemap a printed atlas quality. */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{ boxShadow: 'inset 0 0 130px rgba(23, 32, 26, 0.16), inset 0 0 24px rgba(23, 32, 26, 0.06)' }}
+        aria-hidden="true"
+      />
+
+      {/* Editorial map index card */}
+      <div className="pointer-events-none absolute left-3 top-3 z-10 hidden md:block">
+        <div className="reveal rounded-xl border border-white/70 bg-parchment-base/85 px-4 py-3 shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md">
+          <p className="flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.2em] text-charcoal-accent">
+            <span className="h-1 w-1 rounded-full bg-sunset-orange" aria-hidden="true" />
+            Trail atlas · Auckland
+          </p>
+          <p className="mt-1.5 flex items-baseline gap-1.5">
+            <span className="font-display text-[26px] leading-none tracking-[-0.02em] text-midnight-ink">
+              {activeTrailId ? (activeTrail ? activeTrail.distanceKm.toFixed(1) : '01') : String(summaries.length).padStart(2, '0')}
+            </span>
+            <span className="font-mono text-[7.5px] uppercase tracking-[0.14em] text-charcoal-accent/80">
+              {activeTrailId ? 'km in focus' : summaries.length === 0 ? 'no trailheads' : 'trailheads in view'}
+            </span>
+          </p>
+          <p className="mt-1.5 text-[9px] leading-[1.4] text-charcoal-accent/75">
+            {activeTrailId
+              ? 'Select a marker or return to the index'
+              : summaries.length === 0
+                ? 'Clear the filters to reveal trailheads'
+                : 'Select a marker to open the guide'}
+          </p>
+        </div>
+      </div>
+
+      {/* Accessible map controls */}
+      <div className="absolute right-3 top-3 z-10 flex flex-col items-end gap-2">
+        <div className="flex flex-col divide-y divide-subtle-ash/60 overflow-hidden rounded-xl border border-white/70 bg-clean-canvas/90 shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md">
           <button
             type="button"
-            onClick={handleToggle3d}
-            aria-pressed={mode3d}
-            aria-label={toggleLabel}
-            className="rounded-md border border-subtle-ash bg-white/95 px-3 py-1.5 text-sm font-semibold shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sunset-orange"
+            onClick={() => mapRef.current?.zoomIn({ duration: reducedMotion ? 0 : 300 })}
+            aria-label="Zoom in"
+            title="Zoom in"
+            className={controlClass}
           >
-            {mode3d ? '2D' : '3D'}
+            <Plus className="h-4 w-4" aria-hidden="true" />
           </button>
-        )}
-        <button
-          type="button"
-          onClick={() => {
-            const map = mapRef.current;
-            if (!map) return;
-            setMode3d(false);
-            setTerrainState('idle');
-            // Bounds fitting uses a flat camera; restore that view before
-            // framing so a previous pitch/rotation cannot crop the route.
-            map.jumpTo({ pitch: 0, bearing: 0 });
-            if (activeTrailId && activeTrail && activeTrail.path.length > 0) {
-              frameRoute(map, activeTrail, reducedMotion);
-            } else {
-              frameTrailheads(map, { summaries, filterFamilyBiking, searchQuery, reducedMotion });
-            }
-          }}
-          aria-label="Reset map view"
-          className="rounded-md border border-subtle-ash bg-white/95 px-2.5 py-1.5 text-sm font-medium shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sunset-orange"
-        >
-          ⤾
-        </button>
+          <button
+            type="button"
+            onClick={() => mapRef.current?.zoomOut({ duration: reducedMotion ? 0 : 300 })}
+            aria-label="Zoom out"
+            title="Zoom out"
+            className={controlClass}
+          >
+            <Minus className="h-4 w-4" aria-hidden="true" />
+          </button>
+          {terrain3dEligible && (
+            <button
+              type="button"
+              onClick={handleToggle3d}
+              aria-pressed={mode3d}
+              aria-label={toggleLabel}
+              title={toggleLabel}
+              className={`${controlClass} gap-0.5`}
+            >
+              <Mountain className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="font-mono text-[6.5px] font-medium uppercase tracking-[0.12em]" aria-hidden="true">
+                {mode3d ? '2D' : '3D'}
+              </span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              const map = mapRef.current;
+              if (!map) return;
+              setMode3d(false);
+              setTerrainState('idle');
+              // Bounds fitting uses a flat camera; restore that view before
+              // framing so a previous pitch/rotation cannot crop the route.
+              map.jumpTo({ pitch: 0, bearing: 0 });
+              if (activeTrailId && activeTrail && activeTrail.path.length > 0) {
+                frameRoute(map, activeTrail, reducedMotion);
+              } else {
+                frameTrailheads(map, { summaries, filterFamilyBiking, searchQuery, reducedMotion });
+              }
+            }}
+            aria-label="Reset map view"
+            title="Reset map view"
+            className={controlClass}
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
         {mode3d && terrainState === 'loading' && (
           <p
             role="status"
-            className="whitespace-nowrap rounded-md border border-subtle-ash bg-white/95 px-3 py-1.5 text-xs font-medium text-midnight-ink shadow-sm"
+            className="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/70 bg-clean-canvas/90 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.14em] text-charcoal-accent shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md"
           >
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sunset-orange" aria-hidden="true" />
             Loading 3D terrain…
           </p>
         )}
@@ -533,25 +582,48 @@ export default function MapLibreTrailMap({
       {terrainState === 'failed' && (
         <div
           role="alert"
-          className="absolute left-1/2 top-3 z-10 -translate-x-1/2 rounded-md border border-subtle-ash bg-white/95 px-4 py-2 shadow-md"
+          className="absolute left-1/2 top-3 z-10 w-[min(92%,430px)] -translate-x-1/2 rounded-xl border border-subtle-ash bg-clean-canvas/95 p-3.5 shadow-[0_18px_50px_-24px_rgba(23,32,26,0.5)] backdrop-blur-md"
         >
-          <p className="text-sm text-midnight-ink">
-            3D terrain is unavailable right now — showing the flat map.
-            {terrainError && <span className="block mt-1 text-xs">{terrainError}</span>}
-          </p>
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-sunset-orange" aria-hidden="true" />
+            <p className="text-[12px] leading-[1.5] text-midnight-ink">
+              3D terrain is unavailable right now — showing the flat map.
+              {terrainError && <span className="mt-1 block font-mono text-[8px] leading-[1.5] text-charcoal-accent/75">{terrainError}</span>}
+            </p>
+          </div>
           <button
             type="button"
             onClick={handleRetryTerrain}
-            className="ml-2 text-sm font-medium text-sunset-orange underline hover:no-underline"
+            className="ml-[26px] mt-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-sunset-orange underline decoration-sunset-orange/30 underline-offset-4 hover:decoration-sunset-orange"
           >
             Retry
           </button>
         </div>
       )}
 
+      {/* Map legend and compass */}
+      {!activeTrailId && (
+        <div className="pointer-events-none absolute bottom-4 left-4 z-10 hidden items-center gap-2 md:flex">
+          <div className="grid h-10 w-10 place-items-center rounded-full border border-white/70 bg-parchment-base/85 text-charcoal-accent shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md" aria-hidden="true">
+            <Compass className="h-4 w-4" />
+          </div>
+          <div className="flex items-center gap-3 rounded-full border border-white/70 bg-parchment-base/85 px-3.5 py-2 shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md">
+            <span className="flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.12em] text-charcoal-accent">
+              <span className="h-2 w-2 rounded-full bg-midnight-ink ring-2 ring-clean-canvas" aria-hidden="true" />
+              Trailhead
+            </span>
+            <span className="h-3 w-px bg-subtle-ash" aria-hidden="true" />
+            <span className="flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.12em] text-charcoal-accent">
+              <span className="h-0.5 w-4 rounded-full bg-sunset-orange" aria-hidden="true" />
+              Route
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* 3D provenance note (plan D2: visual context only) */}
       {mode3d && terrainState === 'ok' && activeTrail && (
-        <p className="absolute bottom-3 left-3 z-10 max-w-xs rounded-md bg-white/90 px-3 py-1.5 text-xs text-stone-400 shadow-sm">
+        <p className="absolute bottom-3 left-3 z-10 max-w-xs rounded-lg border border-white/60 bg-parchment-base/85 px-3 py-2 text-[10px] leading-[1.5] text-charcoal-accent shadow-sm backdrop-blur-md md:bottom-[76px] md:left-4">
           3D terrain is visual context only — profile heights come from
           {' '}{activeTrail.elevationSource?.dataset ?? 'a vetted DEM'}; both views are approximate.
         </p>

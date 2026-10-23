@@ -1,4 +1,5 @@
-import React, { useState, Suspense, useEffect } from 'react';
+import React, { useState, Suspense, useEffect, useRef } from 'react';
+import { X } from 'lucide-react';
 import { getTrailById, loadTrailSummaries } from './trail-repository';
 import type { Trail, TrailSummary } from './types';
 import Sidebar from './components/Sidebar';
@@ -31,6 +32,8 @@ export default function App() {
   const [trailErrors, setTrailErrors] = useState<Record<string, string | undefined>>({});
   const [summariesAttempt, setSummariesAttempt] = useState(0);
   const [trailAttempt, setTrailAttempt] = useState(0);
+  const [mobileMapOpen, setMobileMapOpen] = useState(false);
+  const mobileMapDialogRef = useRef<HTMLDivElement | null>(null);
   const visibleSummaries = React.useMemo(() => filterAndSortTrails(summaries ?? [], {
     familyBiking: filterFamilyBiking, query: searchQuery, maxDuration, difficulty, sort,
   }), [summaries, filterFamilyBiking, searchQuery, maxDuration, difficulty, sort]);
@@ -90,6 +93,17 @@ export default function App() {
     }
   }, []);
 
+  // The mobile map is a full-screen overlay; Escape returns to the index.
+  useEffect(() => {
+    if (!mobileMapOpen) return undefined;
+    mobileMapDialogRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMapOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMapOpen]);
+
   const handleTrailSelect = React.useCallback((id: string | null) => {
     updateRoute({ ...route, trailId: id });
   }, [route, updateRoute]);
@@ -119,22 +133,36 @@ export default function App() {
 
   if (!summaries) {
     return (
-      <div className="flex h-[100dvh] w-full items-center justify-center bg-parchment-base text-midnight-ink font-sans">
+      <div className="relative flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-parchment-base font-sans text-midnight-ink">
+        <div className="topo pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
+        <div className="grain-overlay" aria-hidden="true" />
         {summariesError ? (
-          <div className="max-w-md p-6 text-center">
-            <h1 className="text-2xl font-bold mb-2">Unable to load trails</h1>
-            <p role="alert" className="text-sm mb-4">Check your connection and try again.</p>
+          <div className="reveal relative max-w-md px-6 text-center">
+            <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-charcoal-accent/75">Field guide unavailable</p>
+            <h1 className="mt-4 font-display text-[clamp(2.4rem,7vw,3.6rem)] font-normal leading-[0.95] tracking-[-0.03em]">
+              Unable to load trails
+            </h1>
+            <p role="alert" className="mt-4 text-[13px] leading-[1.6] text-charcoal-accent">Check your connection and try again.</p>
             <button
-              className="px-4 py-1.5 text-sm font-bold bg-sunset-orange rounded-full border border-charcoal-accent/20 hover:opacity-90"
+              className="mt-6 inline-flex min-h-10 items-center rounded-full bg-sunset-orange px-5 text-[10px] font-semibold uppercase tracking-[0.12em] text-midnight-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
               onClick={() => { setSummariesError(false); setSummariesAttempt((attempt) => attempt + 1); }}
             >
               Retry
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-2 text-sm text-stone-400">
-            <div className="h-1.5 w-1.5 rounded-full bg-stone-300 animate-pulse" />
-            <span>Loading trails…</span>
+          <div className="reveal relative text-center">
+            <p className="flex items-center justify-center gap-2 font-mono text-[8px] uppercase tracking-[0.2em] text-charcoal-accent/80">
+              <span className="h-1.5 w-1.5 rounded-full bg-sunset-orange" aria-hidden="true" />
+              Tāmaki Makaurau · Aotearoa
+            </p>
+            <p className="mt-4 font-display text-[clamp(2.6rem,8vw,4rem)] font-normal leading-[0.92] tracking-[-0.035em]">
+              Auckland Trail <span className="italic text-charcoal-accent">Guide</span>
+            </p>
+            <div className="mx-auto mt-8 h-px w-40 overflow-hidden bg-subtle-ash" aria-hidden="true">
+              <div className="h-full w-1/2 bg-sunset-orange" style={{ animation: 'loader-drift 1.6s ease-in-out infinite' }} />
+            </div>
+            <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.2em] text-charcoal-accent/75">Loading trails…</p>
           </div>
         )}
       </div>
@@ -145,8 +173,8 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="flex h-[100dvh] w-full bg-parchment-base text-midnight-ink font-sans flex-col md:flex-row">
-        <div className="w-full h-[60%] md:h-full md:w-[400px] flex-shrink-0 z-10 shadow-xl overflow-hidden">
+      <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-parchment-base font-sans text-midnight-ink md:flex-row">
+        <div className="relative z-10 h-full w-full shrink-0 overflow-hidden border-b border-subtle-ash md:h-full md:w-[440px] md:border-b-0 md:border-r">
           <Sidebar
             summaries={summaries}
             activeTrailId={activeTrailId}
@@ -171,10 +199,11 @@ export default function App() {
             onClearFilters={handleClearFilters}
             onPreloadMap={preloadMap}
             onPreloadDetailView={preloadDetailView}
+            onOpenMap={() => setMobileMapOpen(true)}
           />
         </div>
 
-        <div className="flex-1 relative h-[40%] md:h-full w-full">
+        <div className="relative hidden min-h-0 w-full flex-1 md:block md:h-full">
           <Suspense fallback={<MapFallback />}>
             <TrailMap
               summaries={visibleSummaries}
@@ -186,6 +215,43 @@ export default function App() {
             />
           </Suspense>
         </div>
+
+        {mobileMapOpen && (
+          <div
+            ref={mobileMapDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Trail map"
+            tabIndex={-1}
+            className="fixed inset-0 z-50 flex flex-col bg-parchment-base outline-none md:hidden"
+          >
+            <div className="relative min-h-0 flex-1">
+              <Suspense fallback={<MapFallback />}>
+                <TrailMap
+                  summaries={visibleSummaries}
+                  activeTrail={activeTrail ?? null}
+                  activeTrailId={activeTrailId}
+                  onTrailSelect={(id) => {
+                    handleTrailSelect(id);
+                    setMobileMapOpen(false);
+                  }}
+                  filterFamilyBiking={filterFamilyBiking}
+                  searchQuery={searchQuery}
+                />
+              </Suspense>
+              <button
+                type="button"
+                onClick={() => setMobileMapOpen(false)}
+                className="absolute left-3 top-3 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/70 bg-clean-canvas/90 px-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-midnight-ink shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md transition-colors hover:bg-clean-canvas"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                Close map
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="grain-overlay" aria-hidden="true" />
       </div>
     </ErrorBoundary>
   );
@@ -193,69 +259,33 @@ export default function App() {
 
 function MapFallback() {
   return (
-    <div className="relative h-full w-full bg-[#e8e4db] overflow-hidden">
-      {/* Tile grid mimicking Leaflet's unloaded tiles */}
+    <div className="relative h-full w-full overflow-hidden bg-[#e9e3d5]">
+      <div className="topo absolute inset-0 opacity-80" aria-hidden="true" />
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 opacity-40"
         style={{
           backgroundImage: [
-            'linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px)',
-            'linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px)',
+            'linear-gradient(rgba(71,82,63,0.12) 1px, transparent 1px)',
+            'linear-gradient(90deg, rgba(71,82,63,0.12) 1px, transparent 1px)',
           ].join(', '),
-          backgroundSize: '64px 64px',
+          backgroundSize: '72px 72px',
         }}
+        aria-hidden="true"
       />
-
-      {/* Terrain blobs — subtle land-mass suggestions */}
-      <div
-        className="absolute inset-0 opacity-30"
-        style={{
-          backgroundImage: [
-            'radial-gradient(ellipse at 18% 22%, #d4c9b4 0%, transparent 40%)',
-            'radial-gradient(ellipse at 55% 65%, #c9d19c 0%, transparent 45%)',
-            'radial-gradient(ellipse at 78% 18%, #d4c9b4 0%, transparent 35%)',
-            'radial-gradient(ellipse at 35% 78%, #c9d19c 0%, transparent 40%)',
-            'radial-gradient(ellipse at 8% 55%, #d4c9b4 0%, transparent 30%)',
-            'radial-gradient(ellipse at 65% 40%, #c9d19c 0%, transparent 35%)',
-          ].join(', '),
-        }}
-      />
-
-      {/* Diagonal shimmer sweep */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.25) 45%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.25) 55%, transparent 75%)',
-          backgroundSize: '250% 100%',
-          animation: 'map-shimmer 2.8s ease-in-out infinite',
-        }}
-      />
-
-      {/* Loading badge — sits where Leaflet attribution normally lives */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2">
-        <div className="bg-white/80 backdrop-blur-sm rounded-md px-3 py-1.5 shadow-sm border border-subtle-ash/30">
-          <div className="flex items-center gap-2 text-xs font-medium text-stone-400">
-            <div className="h-1.5 w-1.5 rounded-full bg-stone-300 animate-pulse" />
-            <span>Loading map…</span>
-          </div>
+      <div className="absolute inset-0 grid place-items-center">
+        <div className="flex items-center gap-2 rounded-full border border-white/70 bg-clean-canvas/85 px-4 py-2 shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sunset-orange" aria-hidden="true" />
+          <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-charcoal-accent">Loading map…</span>
         </div>
       </div>
-
-      {/* Keyframe for the shimmer */}
-      <style>{`
-@keyframes map-shimmer {
-  0%   { background-position: 250% 0; }
-  100% { background-position: -250% 0; }
-}
-`}</style>
     </div>
   );
 }
 
 function RouteAuditFallback() {
   return (
-    <div className="h-[100dvh] grid place-items-center bg-parchment-base text-midnight-ink">
-      <span className="text-sm font-bold uppercase tracking-wider">Loading route audit…</span>
+    <div className="grid h-[100dvh] place-items-center bg-parchment-base text-midnight-ink">
+      <span className="font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-charcoal-accent">Loading route audit…</span>
     </div>
   );
 }

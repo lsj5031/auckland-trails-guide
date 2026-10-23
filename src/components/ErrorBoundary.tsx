@@ -16,26 +16,27 @@ export default class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex h-[100dvh] w-full items-center justify-center bg-parchment-base text-midnight-ink font-sans p-6">
-          <div className="max-w-md text-center">
-            <div className="text-4xl mb-4">🌿</div>
-            <h1 className="text-[24px] font-bold mb-2">Something went wrong</h1>
-            <p className="text-[14px] opacity-80 leading-[1.71] mb-4">
+        <div className="relative flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-parchment-base p-6 font-sans text-midnight-ink">
+          <div className="topo pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+          <div className="reveal relative max-w-md text-center">
+            <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-sunset-orange">Off the trail</p>
+            <h1 className="mt-3 font-display text-[clamp(2.3rem,6vw,3.2rem)] font-normal leading-[1.02] tracking-[-0.03em]">Something went wrong</h1>
+            <p className="mt-3 text-[13px] leading-[1.65] text-charcoal-accent">
               An unexpected error occurred while loading the trail guide.
               Try refreshing the page.
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center px-4 py-1.5 text-[14px] font-bold bg-sunset-orange text-midnight-ink hover:opacity-90 transition-opacity rounded-full border border-charcoal-accent/20"
+              className="mt-6 inline-flex min-h-10 items-center rounded-full bg-sunset-orange px-5 text-[10px] font-semibold uppercase tracking-[0.12em] text-midnight-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
             >
               Refresh page
             </button>
             {this.state.error && (
-              <details className="mt-4 text-left">
-                <summary className="text-[12px] opacity-60 cursor-pointer hover:opacity-100 transition-opacity">
+              <details className="mt-5 text-left">
+                <summary className="cursor-pointer font-mono text-[8px] uppercase tracking-[0.14em] text-charcoal-accent/70 transition-colors hover:text-charcoal-accent">
                   Error details
                 </summary>
-                <pre className="mt-2 text-[11px] opacity-60 overflow-auto p-2 bg-subtle-ash rounded-[4px]">
+                <pre className="mt-2 overflow-auto rounded-lg border border-subtle-ash bg-clean-canvas p-3 font-mono text-[10px] leading-[1.5] text-charcoal-accent">
                   {this.state.error.message}
                 </pre>
               </details>
