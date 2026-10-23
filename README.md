@@ -2,6 +2,15 @@
 
 Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by family biking, view elevation profiles, and get driving directions to parking.
 
+## Demo
+
+[![Demo of the Auckland Trail Guide: filtered trail index, elevation profile and 3D terrain](demo-video/poster.jpg)](demo-video/auckland-trails-guide-demo.mp4)
+
+A 37-second walkthrough of the live site — filter the index to family biking,
+search for a trail, read its access, elevation and parking notes, then tilt the
+map into 3D terrain. The video is silent with on-screen captions; click the
+poster to play it.
+
 ## Features
 
 - **Interactive Map** — MapLibre GL map on OpenFreeMap vector tiles (OpenStreetMap data, no API key) re-themed to the guide palette, with trailhead clustering and opt-in 3D terrain
