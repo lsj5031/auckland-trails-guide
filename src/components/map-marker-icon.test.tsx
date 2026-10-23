@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
+import { createClusterIconHtml, createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
 
 describe('handleMarkerKeydown', () => {
   const makeEvent = (key: string) => ({
@@ -28,6 +28,22 @@ describe('handleMarkerKeydown', () => {
 
     expect(event.originalEvent.preventDefault).not.toHaveBeenCalled();
     expect(onActivate).not.toHaveBeenCalled();
+  });
+});
+
+describe('createClusterIconHtml', () => {
+  it('renders a focusable cluster button with a zoom label', () => {
+    const html = createClusterIconHtml(7);
+    expect(html).toContain('role="button"');
+    expect(html).toContain('tabindex="0"');
+    expect(html).toContain('aria-label="Cluster of 7 trailheads. Zoom in for individual trails."');
+    expect(html).toContain('class="trail-cluster"');
+    expect(html).toContain('>7<');
+  });
+
+  it('normalises absurd counts for the visible label', () => {
+    expect(createClusterIconHtml(0)).toContain('>1<');
+    expect(createClusterIconHtml(4.8)).toContain('>4<');
   });
 });
 

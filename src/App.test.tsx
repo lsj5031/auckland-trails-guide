@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import App from './App';
 import * as repository from './trail-repository';
 import type { TrailMapProps } from './components/Map';
@@ -126,6 +126,20 @@ describe('App', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: /Auckland Trail/ })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+  });
+
+  it('opens a focus-trapped mobile map and restores focus after Escape', async () => {
+    render(<App />);
+    const trigger = await screen.findByRole('button', { name: 'Map' });
+    trigger.focus();
+    fireEvent.click(trigger);
+
+    const dialog = await screen.findByRole('dialog', { name: 'Trail map' });
+    expect(dialog).toHaveFocus();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await waitFor(() => expect(trigger).toHaveFocus());
   });
 
   it('persists the family-biking filter to the hash', async () => {

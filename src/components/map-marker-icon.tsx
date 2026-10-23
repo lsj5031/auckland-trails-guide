@@ -42,6 +42,12 @@ function escapeAttr(value: string): string {
     .replaceAll('>', '&gt;');
 }
 
+export function createClusterIconHtml(count: number): string {
+  const safeCount = Math.max(1, Math.floor(count));
+  const label = escapeAttr(`Cluster of ${safeCount} trailheads. Zoom in for individual trails.`);
+  return `<div role="button" tabindex="0" aria-label="${label}" class="trail-cluster" style="width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; background-color: #fbf9f3; color: #17201a; border: 1.5px solid #17201a; box-shadow: 0 10px 18px -8px rgb(23 32 26 / 0.55), 0 0 0 4px rgb(251 249 243 / 0.32);"><span aria-hidden="true" style="font-family: 'IBM Plex Mono', monospace; font-size: ${safeCount > 99 ? 9 : 11}px; font-weight: 500; letter-spacing: 0.02em;">${safeCount}</span></div>`;
+}
+
 export function createCustomIconHtml(isActive: boolean, trailName: string): string {
   const label = escapeAttr(`Select trail: ${trailName}`);
   const background = isActive ? '#d95c2b' : '#17201a';

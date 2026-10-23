@@ -34,6 +34,7 @@ export default function App() {
   const [trailAttempt, setTrailAttempt] = useState(0);
   const [mobileMapOpen, setMobileMapOpen] = useState(false);
   const mobileMapDialogRef = useRef<HTMLDivElement | null>(null);
+  const mapTriggerRef = useRef<HTMLElement | null>(null);
   const visibleSummaries = React.useMemo(() => filterAndSortTrails(summaries ?? [], {
     familyBiking: filterFamilyBiking, query: searchQuery, maxDuration, difficulty, sort,
   }), [summaries, filterFamilyBiking, searchQuery, maxDuration, difficulty, sort]);
@@ -93,16 +94,54 @@ export default function App() {
     }
   }, []);
 
-  // The mobile map is a full-screen overlay; Escape returns to the index.
+  const openMobileMap = React.useCallback(() => {
+    mapTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setMobileMapOpen(true);
+  }, []);
+
+  const closeMobileMap = React.useCallback((restoreFocus = true) => {
+    setMobileMapOpen(false);
+    if (restoreFocus) {
+      window.requestAnimationFrame(() => mapTriggerRef.current?.focus());
+    }
+  }, []);
+
+  // The mobile map is a full-screen dialog: trap Tab inside it, lock the page
+  // behind it, close on Escape, and return focus to the trigger afterwards.
   useEffect(() => {
     if (!mobileMapOpen) return undefined;
-    mobileMapDialogRef.current?.focus();
+    const dialog = mobileMapDialogRef.current;
+    dialog?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileMapOpen(false);
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMobileMap(true);
+        return;
+      }
+      if (event.key !== 'Tab' || !dialog) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || active === dialog)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileMapOpen]);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileMapOpen, closeMobileMap]);
 
   const handleTrailSelect = React.useCallback((id: string | null) => {
     updateRoute({ ...route, trailId: id });
@@ -199,7 +238,7 @@ export default function App() {
             onClearFilters={handleClearFilters}
             onPreloadMap={preloadMap}
             onPreloadDetailView={preloadDetailView}
-            onOpenMap={() => setMobileMapOpen(true)}
+            onOpenMap={openMobileMap}
           />
         </div>
 
@@ -241,7 +280,7 @@ export default function App() {
               </Suspense>
               <button
                 type="button"
-                onClick={() => setMobileMapOpen(false)}
+                onClick={() => closeMobileMap(true)}
                 className="absolute left-3 top-3 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/70 bg-clean-canvas/90 px-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-midnight-ink shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md transition-colors hover:bg-clean-canvas"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />

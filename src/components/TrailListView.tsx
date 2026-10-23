@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import type { TrailSummary } from '../types';
 import { Clock, Map as MapIcon, Bike, ArrowUpRight, Search, X, ChevronDown, Compass } from 'lucide-react';
 import { cn } from '../utils';
@@ -45,6 +45,21 @@ export default function TrailListView({
   onOpenMap,
 }: TrailListViewProps) {
   const searchId = useId();
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // `/` jumps to search from anywhere on the page that is not already a form
+  // field, matching the shortcut convention used by search-led sites.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      event.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const filteredTrails = filterAndSortTrails(summaries, {
     familyBiking: filterFamilyBiking, query: searchQuery, maxDuration, difficulty, sort,
@@ -61,6 +76,12 @@ export default function TrailListView({
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden bg-parchment-base transition-all">
+      <p className="sr-only" role="status" aria-atomic="true">
+        {hasFilters
+          ? `${filteredTrails.length} ${filteredTrails.length === 1 ? 'trail' : 'trails'} match your filters.`
+          : `${filteredTrails.length} trails in the guide.`}
+      </p>
+
       <header className="relative shrink-0 overflow-hidden border-b border-subtle-ash bg-clean-canvas">
         <div className="topo pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
         <div className="relative px-5 pb-5 pt-5 md:px-6 md:pb-6 md:pt-6">
@@ -89,12 +110,14 @@ export default function TrailListView({
             <span>Curated · mapped</span>
           </div>
 
-          <div className="reveal reveal-3 relative mt-5">
+          <div className="reveal reveal-3 group relative mt-5">
             <label htmlFor={searchId} className="sr-only">Search trails</label>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal-accent/75" aria-hidden="true" />
             <input
               id={searchId}
+              ref={searchRef}
               type="text"
+              aria-keyshortcuts="/"
               placeholder="Search trails by name or description…"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
@@ -106,7 +129,7 @@ export default function TrailListView({
                 'hover:border-charcoal-accent/50 focus:border-charcoal-accent focus:bg-clean-canvas focus:outline-none focus:ring-4 focus:ring-charcoal-accent/10',
               )}
             />
-            {searchQuery && (
+            {searchQuery ? (
               <button
                 onClick={() => onSearchChange('')}
                 className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-charcoal-accent/70 transition-colors hover:bg-pale-earth hover:text-midnight-ink"
@@ -114,6 +137,13 @@ export default function TrailListView({
               >
                 <X className="h-3.5 w-3.5" />
               </button>
+            ) : (
+              <kbd
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-subtle-ash bg-clean-canvas px-1.5 py-0.5 font-mono text-[8px] text-charcoal-accent/70 transition-opacity duration-200 group-focus-within:opacity-0 md:block"
+              >
+                /
+              </kbd>
             )}
           </div>
 

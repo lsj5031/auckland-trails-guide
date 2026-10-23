@@ -70,6 +70,18 @@ describe('TrailListView', () => {
     const input = screen.getByPlaceholderText(/Search trails/);
     expect(input).toBeInTheDocument();
     expect(input).toHaveValue('');
+    expect(input).toHaveAttribute('aria-keyshortcuts', '/');
+  });
+
+  it('focuses search with the slash shortcut', () => {
+    render(<TrailListView {...defaultProps()} />);
+    fireEvent.keyDown(window, { key: '/' });
+    expect(screen.getByPlaceholderText(/Search trails/)).toHaveFocus();
+  });
+
+  it('announces the filtered result count politely', () => {
+    render(<TrailListView {...defaultProps({ searchQuery: 'Coastal' })} />);
+    expect(screen.getByRole('status')).toHaveTextContent('1 trail match your filters.');
   });
 
   it('filters trails by name when searching', () => {

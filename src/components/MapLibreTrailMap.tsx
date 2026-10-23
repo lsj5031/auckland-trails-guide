@@ -21,7 +21,9 @@ import { AlertTriangle, Compass, Minus, Mountain, Plus, RotateCcw } from 'lucide
 import type { Trail, TrailSummary } from '../types';
 import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION } from '../tile-provider';
 import { trailMatchesFilters } from '../trail-filters';
-import { createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
+import { clusterMapPoints } from '../map-clustering';
+import type { MapCluster, MapPoint } from '../map-clustering';
+import { createClusterIconHtml, createCustomIconHtml, handleMarkerKeydown } from './map-marker-icon';
 import type { TrailMapProps } from './Map';
 
 /** Minimal local GeoJSON shape for the route source. */
@@ -50,6 +52,23 @@ function routeCollection(trail: Trail | null): RouteCollection {
 
 function lngLatPts(trail: Trail): [number, number][] {
   return trail.path.map((p) => [p.lng, p.lat]);
+}
+
+/** Marker clustering radius in screen pixels. */
+const CLUSTER_RADIUS_PX = 44;
+const CLUSTER_MAX_ZOOM = 15;
+
+/** Project a trailhead into screen space. Tests without `project` fall back to singles. */
+function projectTrailhead(summary: TrailSummary, map: MlMap): MapPoint<TrailSummary> | null {
+  if (typeof map.project !== 'function') return null;
+  try {
+    const { lng, lat } = summary.parking.coordinate;
+    const point = map.project([lng, lat]);
+    if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) return null;
+    return { item: summary, x: point.x, y: point.y, lng, lat };
+  } catch {
+    return null;
+  }
 }
 
 /** Reduced motion is read once per mount; live preference changes reload the page. */
@@ -220,36 +239,104 @@ export default function MapLibreTrailMap({
   }, [activeTrail, mapKey, webglLost]);
 
   // ── Parking markers: DOM elements so they stay keyboard operable ──
+  // In overview mode nearby trailheads collapse into a single cluster marker
+  // that zooms in on activation. A selected trail always gets its own marker.
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return undefined;
 
-    for (const summary of summaries) {
-      const isActive = summary.id === activeTrailId;
-      if (activeTrailId && !isActive) continue;
-      if (!trailMatchesFilters(summary, filterFamilyBiking, searchQuery)) continue;
+    const visible = summaries.filter((summary) => trailMatchesFilters(summary, filterFamilyBiking, searchQuery));
 
+    // The ref is the single source of truth: both this effect and the map
+    // lifecycle effect can clear markers, and the second pass must see none.
+    const clearMarkers = () => {
+      const markers = markersRef.current;
+      markersRef.current = [];
+      for (const marker of markers) marker.remove();
+    };
+
+    const appendMarker = (element: HTMLElement, lng: number, lat: number) => {
+      const marker = new Marker({ element })
+        .setLngLat([lng, lat])
+        .addTo(map);
+      markersRef.current.push(marker);
+    };
+
+    const addTrailMarker = (summary: TrailSummary, isActive: boolean) => {
       const element = document.createElement('div');
       element.innerHTML = createCustomIconHtml(isActive, summary.name);
       const button = element.firstElementChild as HTMLElement | null;
       if (button) {
-        button.addEventListener('click', () => selectRef.current(summary.id));
+        const select = () => selectRef.current(summary.id);
+        button.addEventListener('click', select);
         button.addEventListener('keydown', (event) => {
           handleMarkerKeydown(
             { originalEvent: { key: event.key, preventDefault: () => event.preventDefault() } },
-            () => selectRef.current(summary.id),
+            select,
           );
         });
       }
-      const marker = new Marker({ element })
-        .setLngLat([summary.parking.coordinate.lng, summary.parking.coordinate.lat])
-        .addTo(map);
-      markersRef.current.push(marker);
-    }
+      appendMarker(element, summary.parking.coordinate.lng, summary.parking.coordinate.lat);
+    };
+
+    const addClusterMarker = (cluster: MapCluster<TrailSummary>) => {
+      const element = document.createElement('div');
+      element.innerHTML = createClusterIconHtml(cluster.items.length);
+      const button = element.firstElementChild as HTMLElement | null;
+      if (button) {
+        const zoomToCluster = () => {
+          const currentZoom = typeof map.getZoom === 'function' ? map.getZoom() : 11;
+          const camera = {
+            center: [cluster.lng, cluster.lat] as [number, number],
+            zoom: Math.min(currentZoom + 2, CLUSTER_MAX_ZOOM),
+          };
+          if (latestRef.current.reducedMotion) map.jumpTo(camera);
+          else map.easeTo({ ...camera, duration: 600 });
+        };
+        button.addEventListener('click', zoomToCluster);
+        button.addEventListener('keydown', (event) => {
+          handleMarkerKeydown(
+            { originalEvent: { key: event.key, preventDefault: () => event.preventDefault() } },
+            zoomToCluster,
+          );
+        });
+      }
+      appendMarker(element, cluster.lng, cluster.lat);
+    };
+
+    const renderMarkers = () => {
+      clearMarkers();
+
+      if (activeTrailId) {
+        const active = visible.find((summary) => summary.id === activeTrailId);
+        if (active) addTrailMarker(active, true);
+        return;
+      }
+
+      const projected = visible.map((summary) => projectTrailhead(summary, map));
+      if (projected.some((point) => point === null)) {
+        // Fallback for renderers without screen projection (and unit tests):
+        // every trailhead stays individually reachable.
+        for (const summary of visible) addTrailMarker(summary, false);
+        return;
+      }
+
+      for (const cluster of clusterMapPoints(projected as MapPoint<TrailSummary>[], CLUSTER_RADIUS_PX)) {
+        if (cluster.items.length === 1) addTrailMarker(cluster.items[0].item, false);
+        else addClusterMarker(cluster);
+      }
+    };
+
+    renderMarkers();
+    map.on('moveend', renderMarkers);
+    map.on('resize', renderMarkers);
 
     return () => {
-      for (const el of markersRef.current) el.remove();
-      markersRef.current = [];
+      if (mapRef.current === map) {
+        map.off('moveend', renderMarkers);
+        map.off('resize', renderMarkers);
+      }
+      clearMarkers();
     };
   }, [summaries, activeTrailId, filterFamilyBiking, searchQuery, mapKey]);
 
@@ -495,7 +582,7 @@ export default function MapLibreTrailMap({
               {activeTrailId ? (activeTrail ? activeTrail.distanceKm.toFixed(1) : '01') : String(summaries.length).padStart(2, '0')}
             </span>
             <span className="font-mono text-[7.5px] uppercase tracking-[0.14em] text-charcoal-accent/80">
-              {activeTrailId ? 'km in focus' : summaries.length === 0 ? 'no trailheads' : 'trailheads in view'}
+              {activeTrailId ? 'km in focus' : summaries.length === 0 ? 'no trailheads' : 'trailheads'}
             </span>
           </p>
           <p className="mt-1.5 text-[9px] leading-[1.4] text-charcoal-accent/75">
@@ -503,7 +590,7 @@ export default function MapLibreTrailMap({
               ? 'Select a marker or return to the index'
               : summaries.length === 0
                 ? 'Clear the filters to reveal trailheads'
-                : 'Select a marker to open the guide'}
+                : 'Select a marker to zoom or open the guide'}
           </p>
         </div>
       </div>
@@ -603,14 +690,19 @@ export default function MapLibreTrailMap({
 
       {/* Map legend and compass */}
       {!activeTrailId && (
-        <div className="pointer-events-none absolute bottom-4 left-4 z-10 hidden items-center gap-2 md:flex">
-          <div className="grid h-10 w-10 place-items-center rounded-full border border-white/70 bg-parchment-base/85 text-charcoal-accent shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md" aria-hidden="true">
+        <div className="pointer-events-none absolute bottom-14 left-3 z-10 flex items-center gap-2 md:bottom-4 md:left-4">
+          <div className="hidden h-10 w-10 place-items-center rounded-full border border-white/70 bg-parchment-base/85 text-charcoal-accent shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md md:grid" aria-hidden="true">
             <Compass className="h-4 w-4" />
           </div>
           <div className="flex items-center gap-3 rounded-full border border-white/70 bg-parchment-base/85 px-3.5 py-2 shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md">
             <span className="flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.12em] text-charcoal-accent">
               <span className="h-2 w-2 rounded-full bg-midnight-ink ring-2 ring-clean-canvas" aria-hidden="true" />
               Trailhead
+            </span>
+            <span className="h-3 w-px bg-subtle-ash" aria-hidden="true" />
+            <span className="flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.12em] text-charcoal-accent">
+              <span className="grid h-3.5 w-3.5 place-items-center rounded-full border border-charcoal-accent bg-clean-canvas font-mono text-[6px] leading-none text-midnight-ink" aria-hidden="true">3</span>
+              Cluster
             </span>
             <span className="h-3 w-px bg-subtle-ash" aria-hidden="true" />
             <span className="flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.12em] text-charcoal-accent">
