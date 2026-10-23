@@ -48,6 +48,9 @@ vi.mock('maplibre-gl', () => ({
     remove = vi.fn();
     addLayer(layer: { id: string }, _beforeId?: string) { this.layers[layer.id] = layer; }
     getLayer(id: string) { return this.layers[id]; }
+    getStyle() {
+      return { layers: [{ id: 'water', type: 'fill', source: 'openmaptiles', 'source-layer': 'water' }] };
+    }
     removeLayer(id: string) { delete this.layers[id]; }
     off(name: string, callback: Callback) {
       this.events[name]?.delete(callback);
@@ -140,6 +143,7 @@ it('keeps terrain attached until the camera lands when leaving 3D', () => {
   act(() => { vi.advanceTimersByTime(400); });
   expect(map.setTerrain).toHaveBeenLastCalledWith(null);
   expect(map.layers['relief-hillshade']).toBeUndefined();
+  expect(map.layers['relief-water-mask']).toBeUndefined();
   vi.useRealTimers();
 });
 
@@ -167,8 +171,13 @@ it('shades real relief while 3D is on and drops the shade when terrain fails', (
   const map = state.maps[0];
   fireEvent.click(screen.getByRole('button', { name: 'Switch to 3D terrain view' }));
   expect(map.layers['relief-hillshade']).toMatchObject({ type: 'hillshade', source: 'terrain' });
+  // The DEM carries bathymetry; flat water is repainted above the shade.
+  expect(map.layers['relief-water-mask']).toMatchObject({
+    type: 'fill', source: 'openmaptiles', 'source-layer': 'water',
+  });
   act(() => map.emit('error', { sourceId: 'terrain', error: new Error('HTTP 503') }));
   expect(map.layers['relief-hillshade']).toBeUndefined();
+  expect(map.layers['relief-water-mask']).toBeUndefined();
   expect(screen.getByRole('alert')).toBeInTheDocument();
 });
 

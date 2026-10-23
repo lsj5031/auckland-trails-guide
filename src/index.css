@@ -191,10 +191,6 @@
 
 /* ── Map surface ───────────────────────────────────────────────────── */
 
-.maplibregl-canvas {
-  filter: saturate(0.62) sepia(0.07) contrast(1.03) brightness(1.03);
-}
-
 .maplibregl-ctrl-attrib,
 .maplibregl-ctrl-bottom-left,
 .maplibregl-ctrl-bottom-right {

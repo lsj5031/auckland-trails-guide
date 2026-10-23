@@ -5,6 +5,14 @@ import { describe, it, expect } from 'vitest';
 // assert.
 
 describe('tile-provider', () => {
+  describe('getMapLibreStyle', () => {
+    it('uses the key-free OpenFreeMap vector style', async () => {
+      const { getMapLibreStyle, MAP_STYLE_URL } = await import('./tile-provider');
+      expect(getMapLibreStyle()).toBe(MAP_STYLE_URL);
+      expect(MAP_STYLE_URL).toBe('https://tiles.openfreemap.org/styles/positron');
+    });
+  });
+
   describe('getTileProvider', () => {
     it('returns an object with url and attribution', async () => {
       const { getTileProvider } = await import('./tile-provider');

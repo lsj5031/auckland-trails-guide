@@ -98,16 +98,144 @@ function whenStyleReady(map: MlMap, fn: () => void): () => void {
   return () => { map.off('load', fn); };
 }
 
+const BASEMAP_THEME = {
+  background: '#f2ecdf',
+  water: '#aec8c2',
+  waterway: '#9fbab2',
+  park: '#d8e3c6',
+  wood: '#c2d3ab',
+  residential: '#e9e1d1',
+  building: '#e3dac9',
+  buildingOutline: '#d1c6b0',
+  roadCasing: '#c6b99f',
+  road: '#fffdf7',
+  path: '#c7b99f',
+  rail: '#b9ad96',
+  railDash: '#f8f2e5',
+  boundary: '#a99d85',
+  label: '#3d493b',
+  labelHalo: '#f2ecdf',
+  waterLabel: '#47645c',
+  roadLabel: '#626d5c',
+  placeLabel: '#364335',
+} as const;
+
+/**
+ * Re-theme OpenFreeMap Positron to the field-guide palette. The hosted style
+ * is deliberately used as the base (so labels, glyphs and shields keep
+ * working), then this pass replaces its cool greys with warm paper, sage and
+ * moss, and removes POI/housenumber/transport clutter. Failures are cosmetic:
+ * if a future style renames a layer, the map keeps working in its base colours.
+ */
+function applyBasemapTheme(map: MlMap): void {
+  if (typeof map.getStyle !== 'function') return;
+  const layers = map.getStyle()?.layers ?? [];
+
+  for (const layer of layers) {
+    try {
+      const sourceLayer = 'source-layer' in layer ? layer['source-layer'] : undefined;
+      const id = layer.id;
+
+      if (layer.type === 'symbol') {
+        if (
+          sourceLayer === 'poi'
+          || sourceLayer === 'housenumber'
+          || sourceLayer === 'transit'
+          || sourceLayer === 'aerodrome_label'
+          || id === 'airport'
+          || id.startsWith('highway-shield')
+          || id === 'road_shield_us'
+        ) {
+          map.setLayoutProperty(id, 'visibility', 'none');
+          continue;
+        }
+        const labelColor = sourceLayer === 'water_name' || sourceLayer === 'waterway'
+          ? BASEMAP_THEME.waterLabel
+          : sourceLayer === 'transportation_name'
+            ? BASEMAP_THEME.roadLabel
+            : sourceLayer === 'place'
+              ? BASEMAP_THEME.placeLabel
+              : BASEMAP_THEME.label;
+        map.setPaintProperty(id, 'text-color', labelColor);
+        map.setPaintProperty(id, 'text-halo-color', BASEMAP_THEME.labelHalo);
+        map.setPaintProperty(id, 'text-halo-width', 1.2);
+        map.setPaintProperty(id, 'text-halo-blur', 0.15);
+        continue;
+      }
+
+      if (id.startsWith('aeroway')) {
+        map.setLayoutProperty(id, 'visibility', 'none');
+        continue;
+      }
+
+      if (layer.type === 'background') {
+        map.setPaintProperty(id, 'background-color', BASEMAP_THEME.background);
+        continue;
+      }
+
+      if (layer.type === 'fill') {
+        if (id === 'water') map.setPaintProperty(id, 'fill-color', BASEMAP_THEME.water);
+        else if (id === 'park') map.setPaintProperty(id, 'fill-color', BASEMAP_THEME.park);
+        else if (id === 'landcover_wood') map.setPaintProperty(id, 'fill-color', BASEMAP_THEME.wood);
+        else if (id === 'landuse_residential') map.setPaintProperty(id, 'fill-color', BASEMAP_THEME.residential);
+        else if (id === 'building') {
+          map.setPaintProperty(id, 'fill-color', BASEMAP_THEME.building);
+          map.setPaintProperty(id, 'fill-outline-color', BASEMAP_THEME.buildingOutline);
+        } else if (id === 'road_area_pier') {
+          map.setPaintProperty(id, 'fill-color', BASEMAP_THEME.road);
+        }
+        continue;
+      }
+
+      if (layer.type === 'line') {
+        if (id === 'waterway') map.setPaintProperty(id, 'line-color', BASEMAP_THEME.waterway);
+        else if (id.includes('casing')) map.setPaintProperty(id, 'line-color', BASEMAP_THEME.roadCasing);
+        else if (id.startsWith('railway')) map.setPaintProperty(id, 'line-color', id.includes('dashline') ? BASEMAP_THEME.railDash : BASEMAP_THEME.rail);
+        else if (id.startsWith('boundary')) map.setPaintProperty(id, 'line-color', BASEMAP_THEME.boundary);
+        else if (id === 'highway_path') map.setPaintProperty(id, 'line-color', BASEMAP_THEME.path);
+        else map.setPaintProperty(id, 'line-color', BASEMAP_THEME.road);
+        continue;
+      }
+    } catch {
+      // A renamed/removed layer must never block the map from finishing setup.
+    }
+  }
+}
+
 /** Longest the camera waits flat for DEM data before pitching anyway. */
 const TERRAIN_SETTLE_TIMEOUT_MS = 4000;
+
+/**
+ * The DEM also carries bathymetry. Shaded sea floor reads as phantom land and
+ * exposes the DEM tile seams as hard wedges across open water, so the draped
+ * water polygons are repainted flat above the shade.
+ */
+const TERRAIN_WATER_MASK_ID = 'relief-water-mask';
 
 /** Shade the draped surface so real relief reads at exaggeration 1.0. */
 function addReliefShading(map: MlMap): void {
   if (map.getLayer(TERRAIN_RELIEF_LAYER.id)) return;
-  map.addLayer(TERRAIN_RELIEF_LAYER, map.getLayer('route-outline') ? 'route-outline' : undefined);
+  const before = map.getLayer('route-outline') ? 'route-outline' : undefined;
+  map.addLayer(TERRAIN_RELIEF_LAYER, before);
+
+  const water = map.getStyle()?.layers?.find((layer) => layer.id === 'water');
+  if (water && 'source' in water && water.source) {
+    try {
+      map.addLayer({
+        id: TERRAIN_WATER_MASK_ID,
+        type: 'fill',
+        source: water.source,
+        'source-layer': water['source-layer'],
+        paint: { 'fill-color': BASEMAP_THEME.water },
+      }, before);
+    } catch {
+      // A style without a flat water fill just keeps the shaded sea floor.
+    }
+  }
 }
 
 function removeReliefShading(map: MlMap): void {
+  if (map.getLayer(TERRAIN_WATER_MASK_ID)) map.removeLayer(TERRAIN_WATER_MASK_ID);
   if (map.getLayer(TERRAIN_RELIEF_LAYER.id)) map.removeLayer(TERRAIN_RELIEF_LAYER.id);
 }
 
@@ -179,6 +307,7 @@ export default function MapLibreTrailMap({
     map.on('error', onError);
 
     const onStyleReady = () => {
+      applyBasemapTheme(map);
       map.addSource('route', { type: 'geojson', data: routeCollection(latestRef.current.activeTrail) });
       map.addLayer({
         id: 'route-outline',
@@ -560,10 +689,10 @@ export default function MapLibreTrailMap({
   const controlClass = 'grid h-10 w-10 place-items-center text-midnight-ink transition-colors hover:bg-parchment-base focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sunset-orange disabled:opacity-40';
 
   return (
-    <div className="relative h-full w-full flex-1 overflow-hidden bg-[#e9e3d5]">
+    <div className="relative h-full w-full flex-1 overflow-hidden bg-[#f2ecdf]">
       <div key={mapKey} ref={containerRef} className="w-full h-full" style={{ zIndex: 0 }} />
 
-      {/* Paper-toned edge shading gives the raster basemap a printed atlas quality. */}
+      {/* Paper-toned edge shading gives the basemap a printed atlas quality. */}
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{ boxShadow: 'inset 0 0 130px rgba(23, 32, 26, 0.16), inset 0 0 24px rgba(23, 32, 26, 0.06)' }}

@@ -1,4 +1,4 @@
-import type { LayerSpecification, RasterDEMSourceSpecification, StyleSpecification } from 'maplibre-gl';
+import type { LayerSpecification, RasterDEMSourceSpecification } from 'maplibre-gl';
 
 export interface TileProvider {
   url: string;
@@ -12,32 +12,27 @@ const providers: Record<string, TileProvider> = {
   },
 };
 
+/**
+ * The Leaflet route-audit tool still uses raster OSM tiles. Standard OSM
+ * tiles: normal interactive viewing only; no bulk/offline downloads.
+ * Usage policy: https://operations.osmfoundation.org/policies/tiles/
+ */
 export function getTileProvider(): TileProvider {
   return providers.osm;
 }
 
-/** Standard OSM tiles: normal interactive viewing only; no bulk/offline downloads.
- * Usage policy: https://operations.osmfoundation.org/policies/tiles/
+/**
+ * OpenFreeMap's public vector tiles: free, no registration or API key, and
+ * commercial use allowed. Attribution is carried by the style and must stay
+ * visible: OpenFreeMap © OpenMapTiles · Data from OpenStreetMap.
+ *
+ * The Positron style is the neutral base; MapLibreTrailMap re-themes its
+ * layers to the field-guide palette after the style loads.
  */
-const MAP_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 
-export function getMapLibreStyle(): StyleSpecification {
-  return {
-    version: 8,
-    sources: {
-      basemap: {
-        type: 'raster',
-        tiles: [providers.osm.url],
-        tileSize: 256,
-        attribution: MAP_ATTRIBUTION,
-        maxzoom: 19,
-      },
-    },
-    layers: [
-      { id: 'background', type: 'background', paint: { 'background-color': '#f4f1ec' } },
-      { id: 'basemap', type: 'raster', source: 'basemap' },
-    ],
-  };
+export function getMapLibreStyle(): string {
+  return MAP_STYLE_URL;
 }
 
 /**
@@ -72,10 +67,12 @@ export const TERRAIN_RELIEF_LAYER: LayerSpecification = {
   type: 'hillshade',
   source: 'terrain',
   paint: {
-    'hillshade-exaggeration': 1,
-    'hillshade-shadow-color': '#3E3325',
-    'hillshade-highlight-color': '#FFFDF7',
-    'hillshade-accent-color': '#2B2419',
+    // Softer than the spec maximum so the drape keeps the field-guide greens
+    // and creams instead of reading as a monochrome snow field at pitch 50.
+    'hillshade-exaggeration': 0.55,
+    'hillshade-shadow-color': '#6A5C47',
+    'hillshade-highlight-color': '#F7ECD7',
+    'hillshade-accent-color': '#3A3022',
     'hillshade-illumination-direction': 315,
   },
 };

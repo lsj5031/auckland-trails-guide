@@ -4,7 +4,7 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 
 ## Features
 
-- **Interactive Map** — MapLibre GL map with OpenStreetMap tiles (no API key required)
+- **Interactive Map** — MapLibre GL map on OpenFreeMap vector tiles (OpenStreetMap data, no API key) re-themed to the guide palette, with trailhead clustering and opt-in 3D terrain
 - **57 Auckland Trails** — curated walks from central city to west coast
 - **Family Biking Filter** — shows only trails suitable for kids on bikes
 - **Trail Discovery** — filter by duration and difficulty; sort by duration, distance or name, with shareable URL state
@@ -21,7 +21,7 @@ Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by
 | Framework | React 19 + TypeScript |
 | Build | Vite 7 |
 | Styling | Tailwind CSS v4 |
-| Maps | MapLibre GL main map (OSM tiles); Leaflet for the `/route-audit` tool |
+| Maps | MapLibre GL main map (OpenFreeMap vector tiles); Leaflet + OSM raster tiles for the `/route-audit` tool |
 | Charts | Hand-rolled SVG |
 | Icons | Lucide React |
 | Deploy | Cloudflare Worker with static assets |

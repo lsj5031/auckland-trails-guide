@@ -298,7 +298,7 @@ export default function App() {
 
 function MapFallback() {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#e9e3d5]">
+    <div className="relative h-full w-full overflow-hidden bg-[#f2ecdf]">
       <div className="topo absolute inset-0 opacity-80" aria-hidden="true" />
       <div
         className="absolute inset-0 opacity-40"
