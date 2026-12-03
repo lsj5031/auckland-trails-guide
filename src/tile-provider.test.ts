@@ -58,3 +58,36 @@ describe('tile-provider', () => {
     expect(TERRAIN_SOURCE.encoding).toBe('terrarium');
   });
 });
+
+ describe('aerial imagery (issue #1 pilot)', () => {
+  it('points at the LINZ aerial XYZ endpoint as webp tiles', async () => {
+    const { AERIAL_SOURCE } = await import('./tile-provider');
+    expect(AERIAL_SOURCE.type).toBe('raster');
+    const tiles = AERIAL_SOURCE.tiles as string[];
+    expect(tiles).toHaveLength(1);
+    expect(tiles[0]).toMatch(/^https:\/\/basemaps\.linz\.govt\.nz\/v1\/tiles\/aerial\//);
+    expect(tiles[0]).toContain('{z}/{x}/{y}.webp');
+    // Standard access is keyed: cache misses 400 without the api parameter.
+    expect(tiles[0]).toContain('api=');
+    expect(AERIAL_SOURCE.tileSize).toBe(256);
+  });
+
+  it('stays inside the served zoom range and carries the required attribution', async () => {
+    const { AERIAL_SOURCE } = await import('./tile-provider');
+    // LINZ serves Web Mercator to z22; maxzoom 21 mirrors the editor-layer-index
+    // entry and keeps the source from requesting a level the tiler may reject.
+    expect(AERIAL_SOURCE.maxzoom).toBe(21);
+    expect(AERIAL_SOURCE.attribution).toContain('LINZ');
+    expect(AERIAL_SOURCE.attribution).toContain('CC BY 4.0');
+    expect(AERIAL_SOURCE.attribution).toContain('href=');
+  });
+
+  it('reserves ids that cannot collide with the terrain stack', async () => {
+    const { AERIAL_SOURCE_ID, AERIAL_LAYER_ID } = await import('./tile-provider');
+    expect(AERIAL_SOURCE_ID).not.toBe('terrain');
+    expect(AERIAL_LAYER_ID).not.toBe('relief-hillshade');
+    expect(AERIAL_LAYER_ID).not.toBe('relief-water-mask');
+    expect(AERIAL_LAYER_ID).not.toBe('route-line');
+    expect(AERIAL_LAYER_ID).not.toBe('route-outline');
+  });
+});

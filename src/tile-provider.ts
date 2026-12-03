@@ -1,4 +1,4 @@
-import type { LayerSpecification, RasterDEMSourceSpecification } from 'maplibre-gl';
+import type { LayerSpecification, RasterDEMSourceSpecification, RasterSourceSpecification } from 'maplibre-gl';
 
 export interface TileProvider {
   url: string;
@@ -75,6 +75,39 @@ export const TERRAIN_RELIEF_LAYER: LayerSpecification = {
     'hillshade-accent-color': '#3A3022',
     'hillshade-illumination-direction': 315,
   },
+};
+
+/**
+ * LINZ aerial imagery, opt-in only (issue #1 pilot). Served from LINZ
+ * Basemaps as Web Mercator XYZ webp tiles.
+ *
+ * Access needs a key: LINZ standard access allocates a dynamic key without
+ * registration (1,000 req/min, 1M req/month, renewed after 90 days). The
+ * constant below is the example key LINZ publishes in its own docs examples
+ * — pilot-only scaffolding, not an entitlement: before this ships beyond the
+ * pilot, register with basemaps@linz.govt.nz for our own key. Measured at
+ * Mercer Bay (2026-12-04): requests WITHOUT a key return `400 API Key
+ * Invalid: missing` on any CloudFront cache miss — the key-free 200s seen
+ * first were cached responses, not open access. Cache misses with the docs
+ * key return 200 at z14–z18 (~15 KB/tile at z16).
+ *
+ * Attribution is carried by the source and must stay visible:
+ * "Sourced from LINZ CC BY 4.0 — Imagery Basemap contributors".
+ * See docs/aerial-imagery-flyover-pilot.md.
+ */
+export const AERIAL_SOURCE_ID = 'aerial';
+export const AERIAL_LAYER_ID = 'aerial-imagery';
+
+/** LINZ's published docs example key — see the caveat above. */
+export const AERIAL_DOCS_KEY = 'd01hep5551e30kxb7w85hck49tp';
+
+export const AERIAL_SOURCE: RasterSourceSpecification = {
+  type: 'raster',
+  tiles: [`https://basemaps.linz.govt.nz/v1/tiles/aerial/WebMercatorQuad/{z}/{x}/{y}.webp?api=${AERIAL_DOCS_KEY}`],
+  tileSize: 256,
+  maxzoom: 21,
+  attribution:
+    'Sourced from <a href="https://www.linz.govt.nz/data/licensing-and-using-data/attributing-elevation-or-aerial-imagery-data" target="_blank" rel="noopener">LINZ</a> CC BY 4.0 — Imagery Basemap contributors',
 };
 
 /**
