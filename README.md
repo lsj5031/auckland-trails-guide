@@ -1,5 +1,9 @@
 # Auckland Trails Guide
 
+**Live site: [trail.liu.nz](https://trail.liu.nz)** — open it in any browser, no install.
+
+[![Live site](https://img.shields.io/badge/live-trail.liu.nz-1f6f43)](https://trail.liu.nz) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Interactive map and guide to ~1.5 hour walks in Auckland, New Zealand. Filter by family biking, view elevation profiles, and get driving directions to parking.
 
 ## Demo
