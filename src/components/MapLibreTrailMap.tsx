@@ -17,9 +17,18 @@ if (getWorkerUrl() !== maplibreWorkerUrl) {
   setWorkerUrl(maplibreWorkerUrl);
 }
 import type { GeoJSONSource, JumpToOptions, PaddingOptions } from 'maplibre-gl';
-import { AlertTriangle, Compass, Minus, Mountain, Plus, RotateCcw } from 'lucide-react';
+import { AlertTriangle, Compass, Minus, Mountain, Play, Plus, RotateCcw, Satellite, Square } from 'lucide-react';
 import type { Trail, TrailSummary } from '../types';
-import { getMapLibreStyle, TERRAIN_SOURCE, TERRAIN_RELIEF_LAYER, TERRAIN_EXAGGERATION } from '../tile-provider';
+import {
+  getMapLibreStyle,
+  TERRAIN_SOURCE,
+  TERRAIN_RELIEF_LAYER,
+  TERRAIN_EXAGGERATION,
+  AERIAL_SOURCE,
+  AERIAL_SOURCE_ID,
+  AERIAL_LAYER_ID,
+} from '../tile-provider';
+import { planFlyover, sampleFlyover, staticPitchedFrame } from '../flyover';
 import { trailMatchesFilters } from '../trail-filters';
 import { clusterMapPoints } from '../map-clustering';
 import type { MapCluster, MapPoint } from '../map-clustering';
@@ -239,6 +248,35 @@ function removeReliefShading(map: MlMap): void {
   if (map.getLayer(TERRAIN_RELIEF_LAYER.id)) map.removeLayer(TERRAIN_RELIEF_LAYER.id);
 }
 
+/** Longest the camera waits for the first imagery tile before declaring the layer ready. */
+const AERIAL_SETTLE_TIMEOUT_MS = 6000;
+
+/**
+ * Insert the aerial photo just below the first symbol layer, so basemap
+ * labels and road casing keep rendering above it (a hybrid look) while every
+ * fill and line of the atlas is covered. With no symbol layer in the style,
+ * slide in below the route layers instead, then on top.
+ */
+function imageryInsertLayerId(map: MlMap): string | undefined {
+  const symbol = map.getStyle()?.layers?.find((layer) => layer.type === 'symbol');
+  if (symbol) return symbol.id;
+  return map.getLayer('route-outline') ? 'route-outline' : undefined;
+}
+
+/** Framing camera for a route's bounds, shared by the flat view and the flyover. */
+function routeCamera(
+  map: MlMap,
+  trail: Trail,
+): { center: [number, number]; zoom: number; bearing: number | undefined } | null {
+  const pts = lngLatPts(trail);
+  if (pts.length === 0) return null;
+  const b = new LngLatBounds(pts[0], pts[0]);
+  for (const p of pts) b.extend(p);
+  const cam = map.cameraForBounds(b, { padding: fitPadding(map) });
+  if (!cam || cam.center === undefined || cam.zoom === undefined) return null;
+  return { center: cam.center as [number, number], zoom: cam.zoom, bearing: cam.bearing };
+}
+
 export default function MapLibreTrailMap({
   summaries,
   activeTrail,
@@ -260,12 +298,31 @@ export default function MapLibreTrailMap({
   const [webglLost, setWebglLost] = useState(false);
   const [mapKey, setMapKey] = useState(0);
 
+  // Opt-in aerial imagery (issue #1 pilot). Unlike the 3D pitch, the layer is
+  // not route-specific, so it survives trail changes; only tile failure or
+  // the user turns it off.
+  const [aerial, setAerial] = useState(false);
+  const [aerialState, setAerialState] = useState<'idle' | 'loading' | 'ok' | 'failed'>('idle');
+  const [aerialError, setAerialError] = useState('');
+
+  // User-started route flyover: 'playing' animates the camera, 'static' is
+  // the reduced-motion still frame, 'idle' does nothing.
+  const [flyover, setFlyover] = useState<'idle' | 'playing' | 'static'>('idle');
+  // Bumped when a flyover stops so the frozen marker layer re-renders once.
+  const [markerEpoch, setMarkerEpoch] = useState(0);
+
   // Latest values for map-event callbacks without re-initialising the map.
   const latestRef = useRef({ summaries, activeTrail, activeTrailId, filterFamilyBiking, searchQuery, reducedMotion });
   latestRef.current = { summaries, activeTrail, activeTrailId, filterFamilyBiking, searchQuery, reducedMotion };
 
   const markersRef = useRef<Marker[]>([]);
   const terrainRunRef = useRef(0);
+  // The live flyover: its map (so a remounted map's stale frame dies quietly)
+  // and the latest requestAnimationFrame id for cancellation.
+  const flyoverRef = useRef<{ map: MlMap; raf: number } | null>(null);
+  // Read inside the marker renderer, which must not rebuild markers under a
+  // moving camera (a moveend fires per frame during the flyover).
+  const flyoverActiveRef = useRef(false);
 
   // ── Map lifecycle (StrictMode-safe: every effect cleans up fully) ──
   useEffect(() => {
@@ -294,6 +351,22 @@ export default function MapLibreTrailMap({
       // the previous /dem/ test also matched unrelated layer ids such as
       // "demo-layer" and would kill 3D over an unrelated style error.
       const msg = String((e as { error?: { message?: string } })?.error?.message ?? '');
+      // Aerial imagery falls back instead of failing loudly: drop the layer
+      // and source, keep the atlas basemap fully usable, offer a retry. Only
+      // react while the layer is actually up, so a stray mention of LINZ in
+      // an unrelated error cannot flip the toggle on its own.
+      if ((e as { sourceId?: string })?.sourceId === AERIAL_SOURCE_ID
+        || /aerial|linz/i.test(msg)) {
+        if (!map.getLayer(AERIAL_LAYER_ID)) return;
+        try {
+          map.removeLayer(AERIAL_LAYER_ID);
+          if (map.getSource(AERIAL_SOURCE_ID)) map.removeSource(AERIAL_SOURCE_ID);
+        } catch { /* the layer may already be gone during teardown */ }
+        setAerial(false);
+        setAerialError(msg || 'The aerial imagery request failed.');
+        setAerialState('failed');
+        return;
+      }
       if ((e as { sourceId?: string })?.sourceId === 'terrain'
         || /terrain|mapterhorn|terrarium|raster-dem/i.test(msg)) {
         map.setTerrain(null);
@@ -350,6 +423,14 @@ export default function MapLibreTrailMap({
       cancelStyleReady();
       map.off('webglcontextlost', onContextLost);
       map.off('error', onError);
+      // A pending flyover frame must not touch a removed map.
+      const flight = flyoverRef.current;
+      if (flight && flight.map === map) {
+        window.cancelAnimationFrame(flight.raf);
+        flyoverRef.current = null;
+        flyoverActiveRef.current = false;
+        setFlyover('idle');
+      }
       for (const el of markersRef.current) el.remove();
       markersRef.current = [];
       map.remove();
@@ -434,6 +515,10 @@ export default function MapLibreTrailMap({
     };
 
     const renderMarkers = () => {
+      // A flyover fires moveend per frame; rebuilding markers mid-flight would
+      // thrash the DOM at animation rate. The stop path bumps markerEpoch to
+      // re-render once the camera is still again.
+      if (flyoverActiveRef.current) return;
       clearMarkers();
 
       if (activeTrailId) {
@@ -467,7 +552,7 @@ export default function MapLibreTrailMap({
       }
       clearMarkers();
     };
-  }, [summaries, activeTrailId, filterFamilyBiking, searchQuery, mapKey]);
+  }, [summaries, activeTrailId, filterFamilyBiking, searchQuery, mapKey, markerEpoch]);
 
   // ── Reframe on deliberate selection/filter changes only ──
   useEffect(() => {
@@ -589,8 +674,9 @@ export default function MapLibreTrailMap({
     };
   }, [mode3d, mapKey]);
 
-  // A new selection always starts flat (plan D2: 3D is a deliberate opt-in).
-  // Reset during render — no extra effect, no cascading render.
+  // A new selection always starts flat (plan D2: 3D is a deliberate opt-in)
+  // and cancels a running flyover — the flight is tied to the route it was
+  // started from. Reset during render — no extra effect, no cascading render.
   const [lastTrailId, setLastTrailId] = useState(activeTrailId);
   if (lastTrailId !== activeTrailId) {
     setLastTrailId(activeTrailId);
@@ -598,16 +684,169 @@ export default function MapLibreTrailMap({
       setMode3d(false);
       setTerrainState('idle');
     }
+    const flight = flyoverRef.current;
+    if (flight) {
+      window.cancelAnimationFrame(flight.raf);
+      flyoverRef.current = null;
+    }
+    if (flyoverActiveRef.current) {
+      flyoverActiveRef.current = false;
+      setMarkerEpoch((epoch) => epoch + 1);
+    }
+    if (flyover !== 'idle') setFlyover('idle');
   }
+
+  // ── Opt-in aerial imagery (issue #1 pilot) ──
+  // The LINZ endpoint is a free public tile service without an SLA, so the
+  // failure drill is real: any tile error drops the layer and source and
+  // leaves the OpenFreeMap basemap exactly as it was.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!aerial || !map) return undefined;
+    let cancelled = false;
+    let settled = false;
+    let settleTimer: number | undefined;
+    let onFirstTile: ((event: unknown) => void) | undefined;
+
+    const reveal = () => {
+      if (cancelled || settled) return;
+      settled = true;
+      window.clearTimeout(settleTimer);
+      if (onFirstTile) map.off('sourcedata', onFirstTile);
+      setAerialState('ok');
+    };
+
+    const enable = () => {
+      if (cancelled) return;
+      try {
+        if (!map.getSource(AERIAL_SOURCE_ID)) map.addSource(AERIAL_SOURCE_ID, AERIAL_SOURCE);
+        if (!map.getLayer(AERIAL_LAYER_ID)) {
+          map.addLayer(
+            { id: AERIAL_LAYER_ID, type: 'raster', source: AERIAL_SOURCE_ID },
+            imageryInsertLayerId(map),
+          );
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setAerial(false);
+          setAerialError(error instanceof Error ? error.message : String(error));
+          setAerialState('failed');
+        }
+        return;
+      }
+      onFirstTile = (event: unknown) => {
+        const data = event as { sourceId?: string; tile?: unknown };
+        if (data.sourceId === AERIAL_SOURCE_ID && data.tile) reveal();
+      };
+      if (map.isSourceLoaded(AERIAL_SOURCE_ID)) reveal();
+      else {
+        map.on('sourcedata', onFirstTile);
+        settleTimer = window.setTimeout(reveal, AERIAL_SETTLE_TIMEOUT_MS);
+      }
+    };
+
+    const cancelStyleReady = whenStyleReady(map, enable);
+
+    return () => {
+      cancelled = true;
+      cancelStyleReady();
+      window.clearTimeout(settleTimer);
+      if (onFirstTile) map.off('sourcedata', onFirstTile);
+      if (mapRef.current !== map) return;
+      try {
+        if (map.getLayer(AERIAL_LAYER_ID)) map.removeLayer(AERIAL_LAYER_ID);
+        if (map.getSource(AERIAL_SOURCE_ID)) map.removeSource(AERIAL_SOURCE_ID);
+      } catch { /* style may already be gone during unmount */ }
+    };
+  }, [aerial, mapKey]);
+
+  // ── Route flyover (issue #1 pilot) ──
+  // Camera-only: it never attaches or detaches terrain. With 3D already on it
+  // flies the same draped surface at the shared 50° pitch; with 3D off it
+  // pitches the flat map the same way, so the two controls compose.
+  const stopFlyover = React.useCallback(() => {
+    const flight = flyoverRef.current;
+    flyoverRef.current = null;
+    if (flight) window.cancelAnimationFrame(flight.raf);
+    if (flyoverActiveRef.current) {
+      flyoverActiveRef.current = false;
+      // One marker refresh now that the camera is still again.
+      setMarkerEpoch((epoch) => epoch + 1);
+    }
+    setFlyover('idle');
+  }, []);
+
+  const startFlyover = React.useCallback(() => {
+    const map = mapRef.current;
+    const trail = latestRef.current.activeTrail;
+    if (!map || !trail || trail.path.length < 2) return;
+    const camera = routeCamera(map, trail);
+    if (!camera) return;
+
+    // Reduced motion gets the still frame the pilot promises: the whole route
+    // pitched into view, no animation, announced with a status note.
+    if (latestRef.current.reducedMotion) {
+      const frame = staticPitchedFrame(trail.path, camera.zoom);
+      map.jumpTo({
+        center: [frame.center.lng, frame.center.lat] as [number, number],
+        zoom: frame.zoom,
+        pitch: frame.pitch,
+        bearing: frame.bearing,
+      });
+      setFlyover('static');
+      return;
+    }
+
+    const plan = planFlyover(trail.path, { baseZoom: camera.zoom });
+    flyoverActiveRef.current = true;
+    setFlyover('playing');
+    // The first animation frame's timestamp starts the clock, so playback is
+    // fully determined by rAF timestamps (and trivially testable).
+    let startedAt: number | null = null;
+    const tick = (now: number) => {
+      const flight = flyoverRef.current;
+      // A remounted/replaced map leaves a stale frame pending: die quietly.
+      if (!flight || flight.map !== map) return;
+      if (startedAt === null) startedAt = now;
+      const elapsed = now - startedAt;
+      const frame = sampleFlyover(plan, elapsed);
+      try {
+        map.jumpTo({
+          center: [frame.center.lng, frame.center.lat] as [number, number],
+          zoom: frame.zoom,
+          pitch: frame.pitch,
+          bearing: frame.bearing,
+        });
+      } catch {
+        stopFlyover();
+        return;
+      }
+      if (elapsed >= plan.durationMs) {
+        stopFlyover();
+        return;
+      }
+      flight.raf = window.requestAnimationFrame(tick);
+    };
+    flyoverRef.current = { map, raf: window.requestAnimationFrame(tick) };
+  }, [stopFlyover]);
+
+  // Escape stops the flight, matching the mobile map dialog's Escape affordance.
+  useEffect(() => {
+    if (flyover !== 'playing') return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        stopFlyover();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [flyover, stopFlyover]);
 
   // ── Camera helpers ──
   function frameRoute(map: MlMap, trail: Trail, rm: boolean) {
-    const pts = lngLatPts(trail);
-    if (pts.length === 0) return;
-    const b = new LngLatBounds(pts[0], pts[0]);
-    for (const p of pts) b.extend(p);
-    const cam = map.cameraForBounds(b, { padding: fitPadding(map) });
-    if (!cam || cam.center === undefined || cam.zoom === undefined) return;
+    const cam = routeCamera(map, trail);
+    if (!cam) return;
     moveCamera(map, { center: cam.center, zoom: cam.zoom, bearing: cam.bearing }, rm);
   }
 
@@ -651,6 +890,31 @@ export default function MapLibreTrailMap({
     setTerrainError('');
     setTerrainState('loading');
     setMode3d(true);
+  };
+
+  const handleToggleAerial = () => {
+    if (aerial) {
+      setAerial(false);
+      setAerialState('idle');
+      setAerialError('');
+    } else {
+      setAerial(true);
+      setAerialState('loading');
+    }
+  };
+
+  const handleRetryAerial = () => {
+    const map = mapRef.current;
+    // A layer still referencing the source would make removeSource throw.
+    if (map) {
+      try {
+        if (map.getLayer(AERIAL_LAYER_ID)) map.removeLayer(AERIAL_LAYER_ID);
+        if (map.getSource(AERIAL_SOURCE_ID)) map.removeSource(AERIAL_SOURCE_ID);
+      } catch { /* nothing to tear down */ }
+    }
+    setAerialError('');
+    setAerialState('loading');
+    setAerial(true);
   };
 
   const handleWebglRetry = () => {
@@ -762,9 +1026,23 @@ export default function MapLibreTrailMap({
           )}
           <button
             type="button"
+            onClick={handleToggleAerial}
+            aria-pressed={aerial}
+            aria-label={aerial ? 'Show atlas basemap' : 'Show aerial imagery'}
+            title={aerial ? 'Show atlas basemap' : 'Show aerial imagery'}
+            className={`${controlClass} gap-0.5`}
+          >
+            <Satellite className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="font-mono text-[6.5px] font-medium uppercase tracking-[0.12em]" aria-hidden="true">
+              {aerial ? 'MAP' : 'AIR'}
+            </span>
+          </button>
+          <button
+            type="button"
             onClick={() => {
               const map = mapRef.current;
               if (!map) return;
+              stopFlyover();
               setMode3d(false);
               setTerrainState('idle');
               // Bounds fitting uses a flat camera; restore that view before
@@ -793,29 +1071,87 @@ export default function MapLibreTrailMap({
             Loading 3D terrain…
           </p>
         )}
-      </div>
 
-      {terrainState === 'failed' && (
-        <div
-          role="alert"
-          className="absolute left-1/2 top-3 z-10 w-[min(92%,430px)] -translate-x-1/2 rounded-xl border border-subtle-ash bg-clean-canvas/95 p-3.5 shadow-[0_18px_50px_-24px_rgba(23,32,26,0.5)] backdrop-blur-md"
-        >
-          <div className="flex items-start gap-2.5">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-sunset-orange" aria-hidden="true" />
-            <p className="text-[12px] leading-[1.5] text-midnight-ink">
-              3D terrain is unavailable right now — showing the flat map.
-              {terrainError && <span className="mt-1 block font-mono text-[8px] leading-[1.5] text-charcoal-accent/75">{terrainError}</span>}
-            </p>
-          </div>
+        {aerial && aerialState === 'loading' && (
+          <p
+            role="status"
+            className="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/70 bg-clean-canvas/90 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.14em] text-charcoal-accent shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md"
+          >
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sunset-orange" aria-hidden="true" />
+            Loading aerial imagery…
+          </p>
+        )}
+
+        {flyover === 'static' && (
+          <p
+            role="status"
+            className="max-w-[240px] rounded-lg border border-white/70 bg-clean-canvas/90 px-3 py-2 text-[10px] leading-[1.5] text-charcoal-accent shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md"
+          >
+            Reduced motion is on, so the flyover is a still 3D view of the route.
+          </p>
+        )}
+
+        {activeTrail && activeTrail.path.length >= 2 && (
           <button
             type="button"
-            onClick={handleRetryTerrain}
-            className="ml-[26px] mt-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-sunset-orange underline decoration-sunset-orange/30 underline-offset-4 hover:decoration-sunset-orange"
+            onClick={flyover === 'playing' ? stopFlyover : startFlyover}
+            aria-label={flyover === 'playing' ? 'Stop the route flyover' : 'Fly over this route'}
+            title={flyover === 'playing' ? 'Stop the route flyover' : 'Fly over this route'}
+            className="flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-white/70 bg-clean-canvas/90 px-4 font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-midnight-ink shadow-[0_18px_50px_-28px_rgba(23,32,26,0.55)] backdrop-blur-md transition-colors hover:bg-clean-canvas focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sunset-orange"
           >
-            Retry
+            {flyover === 'playing'
+              ? <Square className="h-3 w-3" aria-hidden="true" />
+              : <Play className="h-3 w-3" aria-hidden="true" />}
+            {flyover === 'playing' ? 'Stop flyover' : 'Fly the route'}
           </button>
-        </div>
-      )}
+        )}
+      </div>
+
+      <div className="absolute left-1/2 top-3 z-10 flex w-[min(92%,430px)] -translate-x-1/2 flex-col gap-2">
+        {terrainState === 'failed' && (
+          <div
+            role="alert"
+            className="rounded-xl border border-subtle-ash bg-clean-canvas/95 p-3.5 shadow-[0_18px_50px_-24px_rgba(23,32,26,0.5)] backdrop-blur-md"
+          >
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-sunset-orange" aria-hidden="true" />
+              <p className="text-[12px] leading-[1.5] text-midnight-ink">
+                3D terrain is unavailable right now — showing the flat map.
+                {terrainError && <span className="mt-1 block font-mono text-[8px] leading-[1.5] text-charcoal-accent/75">{terrainError}</span>}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleRetryTerrain}
+              className="ml-[26px] mt-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-sunset-orange underline decoration-sunset-orange/30 underline-offset-4 hover:decoration-sunset-orange"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
+        {aerialState === 'failed' && (
+          <div
+            role="alert"
+            className="rounded-xl border border-subtle-ash bg-clean-canvas/95 p-3.5 shadow-[0_18px_50px_-24px_rgba(23,32,26,0.5)] backdrop-blur-md"
+          >
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-sunset-orange" aria-hidden="true" />
+              <p className="text-[12px] leading-[1.5] text-midnight-ink">
+                Aerial imagery is unavailable right now — showing the atlas basemap.
+                {aerialError && <span className="mt-1 block font-mono text-[8px] leading-[1.5] text-charcoal-accent/75">{aerialError}</span>}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleRetryAerial}
+              className="ml-[26px] mt-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-sunset-orange underline decoration-sunset-orange/30 underline-offset-4 hover:decoration-sunset-orange"
+            >
+              Retry aerial imagery
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* Map legend and compass */}
       {!activeTrailId && (
@@ -847,6 +1183,15 @@ export default function MapLibreTrailMap({
         <p className="absolute bottom-3 left-3 z-10 max-w-xs rounded-lg border border-white/60 bg-parchment-base/85 px-3 py-2 text-[10px] leading-[1.5] text-charcoal-accent shadow-sm backdrop-blur-md md:bottom-[76px] md:left-4">
           3D terrain is visual context only — profile heights come from
           {' '}{activeTrail.elevationSource?.dataset ?? 'a vetted DEM'}; both views are approximate.
+        </p>
+      )}
+
+      {/* Aerial provenance note (issue #1 pilot): imagery is context, never
+          evidence about the committed profile heights. */}
+      {aerialState === 'ok' && (
+        <p className="absolute bottom-3 right-3 z-10 max-w-[240px] rounded-lg border border-white/60 bg-parchment-base/85 px-3 py-2 text-[10px] leading-[1.5] text-charcoal-accent shadow-sm backdrop-blur-md md:bottom-[76px] md:right-4">
+          Aerial imagery: Sourced from LINZ CC BY 4.0 — visual context only;
+          profile heights are unchanged.
         </p>
       )}
     </div>

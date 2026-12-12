@@ -40,14 +40,16 @@ ErrorBoundary.tsx  (wraps entire App)
   - set → `TrailDetailView` (shows trail name, badges, description, parking with directions, elevation chart)
 - **Map.tsx** reads both state values. It dims inactive trails and also dims non-family-biking trails when the filter is active. Parking markers are hidden for dimmed/filtered trails.
 - **trail-repository.ts** fetches `public/trail-summaries.json` (list metadata) and per-trail `public/trails/<id>.json` (geometry, on demand) behind `loadTrailSummaries()` and `getTrailById()` — a seam that isolates data source decisions. Today it loads static JSON; a future API adapter would implement the same interface.
-- **tile-provider.ts** wraps the OpenStreetMap raster tile URL and attribution behind `getTileProvider()`.
+- **tile-provider.ts** wraps the map's tile/style sources behind exported constants: the OpenFreeMap vector style, the Mapterhorn terrain DEM (with its relief hillshade layer), and the opt-in LINZ aerial imagery source (pilot).
 - **ErrorBoundary.tsx** wraps the entire app with a styled fallback UI (refresh button, expandable error details).
 
 ### Architectural seams
 
 1. **TrailRepository** (`src/trail-repository.ts`) — Interface: `loadTrailSummaries(): Promise<TrailSummary[]>` and `getTrailById(id: string): Promise<Trail | undefined>`. Currently fetches static JSON from `public/`; `getTrailById` downloads only the selected trail's geometry. To swap in a remote API, replace the implementation behind these functions — no callers need to change.
 
-2. **TileProvider** (`src/tile-provider.ts`) — Interface: `getTileProvider(): { url: string, attribution: string }`. Currently returns OpenStreetMap. Additional providers can be added to the `providers` map (pick one in `getTileProvider()`).
+2. **TileProvider** (`src/tile-provider.ts`) — Exported source constants: `MAP_STYLE_URL` (OpenFreeMap Positron), `TERRAIN_SOURCE`/`TERRAIN_RELIEF_LAYER`/`TERRAIN_EXAGGERATION` (Mapterhorn DEM + hillshade), and `AERIAL_SOURCE`/`AERIAL_SOURCE_ID`/`AERIAL_LAYER_ID` (LINZ aerial, opt-in pilot). Each carries its own attribution; the map component installs them behind user toggles with failure fallbacks.
+
+3. **Flyover** (`src/flyover.ts`) — Pure camera-plan maths for the 15-second route flyover (issue #1 pilot): path metrics, smoothed tangential bearings (circular mean, no wrap flips), frame sampling, the reduced-motion still frame, and the eye-altitude/clearance check that mirrors MapLibre's `getCameraAltitude()`. No MapLibre import — the map component applies frames with `jumpTo`.
 
 ## Design Decisions
 
@@ -105,7 +107,7 @@ See README.md "Syncing trail geometry" and "Adding a Trail" sections for the ful
 - **Test files** are co-located next to their source files (e.g., `ElevationProfile.test.tsx` next to `ElevationProfile.tsx`)
 - **Test helpers**: `src/__tests__/trail-helpers.ts` provides `createMockTrail()` and `createMockTrails()` for reusable test data
 - **Setup**: `src/test-setup.ts` imports jest-dom matchers and stubs `fetch` to serve the trail JSON files from disk
-- **Coverage**: trail-repository, tile-provider, ElevationProfile, TrailListView, TrailDetailView
+- **Coverage**: trail-repository, tile-provider, flyover, ElevationProfile, TrailListView, TrailDetailView, the MapLibre map component (framing, terrain lifecycle, aerial fallback, flyover controls)
 
 ## Deploy
 

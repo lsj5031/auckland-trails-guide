@@ -18,6 +18,7 @@ poster to play it.
 ## Features
 
 - **Interactive Map** — MapLibre GL map on OpenFreeMap vector tiles (OpenStreetMap data, no API key) re-themed to the guide palette, with trailhead clustering and opt-in 3D terrain
+- **Aerial Imagery & Flyover (pilot)** — opt-in LINZ aerial imagery with automatic fallback to the atlas basemap, and a user-started 15-second route flyover (static still frame under reduced motion) — see `docs/aerial-imagery-flyover-pilot.md`
 - **57 Auckland Trails** — curated walks from central city to west coast
 - **Family Biking Filter** — shows only trails suitable for kids on bikes
 - **Trail Discovery** — filter by duration and difficulty; sort by duration, distance or name, with shareable URL state
@@ -144,6 +145,26 @@ the single gate is the route's `terrain3d.eligible` stamp, generated from
 `scripts/lib/terrain3d-approvals.mjs`. There is no feature flag, allowlist, or
 dev-only preview mode; if a route lacks the button, approve it in that file and
 re-run `npm run sync-trails -- --offline`.
+
+### Aerial imagery and route flyover (pilot)
+
+Two opt-in map controls, prototyped for Mercer Bay Loop in issue #1 and
+available on every route:
+
+- **Aerial imagery** (satellite button) swaps the atlas basemap for LINZ
+  aerial photography, keeping labels, roads and the route above it. Tile
+  failures fall back to the basemap automatically with a retryable alert —
+  the drill is real, because LINZ standard access is keyed (the pilot uses
+  LINZ's published docs example key; register a site key before expanding).
+  See `docs/aerial-imagery-flyover-pilot.md` for access findings, measured
+  tile cost and the fallback evidence.
+- **Route flyover** ("Fly the route") flies the camera along the selected
+  route for 15 seconds at the shared 50° pitch, with smooth bearings and a
+  Stop control (Escape works too). Under `prefers-reduced-motion` it shows a
+  still pitched view of the whole route instead of animating.
+
+Both are camera/layer context only: neither changes route geometry nor the
+committed elevation profile.
 
 ## Adding a Trail
 

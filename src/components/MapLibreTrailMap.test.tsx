@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi, type Mock } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { createMockTrail } from '../__tests__/trail-helpers';
 
 type Callback = (event?: unknown) => void;
@@ -8,7 +8,13 @@ interface MapDouble {
   emit: (name: string, event?: unknown) => void;
   on: (name: string, callback: Callback) => void;
   sources: Record<string, { setData: Mock }>;
+  /** The spec each addSource was called with, by source id. */
+  sourceSpecs: Record<string, unknown>;
   layers: Record<string, unknown>;
+  /** Layer ids in insertion order, honouring beforeId. */
+  layerOrder: string[];
+  /** Every addLayer call with its beforeId, for layer-placement assertions. */
+  layerInserts: { id: string; beforeId?: string }[];
   pitch: number;
   cameraForBounds: Mock;
   setTerrain: Mock;
@@ -17,6 +23,8 @@ interface MapDouble {
   remove: Mock;
   zoomIn: Mock;
   zoomOut: Mock;
+  setPaintProperty: Mock;
+  setLayoutProperty: Mock;
 }
 const state = vi.hoisted(() => ({ maps: [] as MapDouble[], markers: [] as { remove: Mock }[], width: 390, height: 422, styleLoaded: true }));
 vi.mock('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url', () => ({ default: 'worker.js' }));
@@ -29,8 +37,10 @@ vi.mock('maplibre-gl', () => ({
   },
   Map: class {
     events: Record<string, Set<Callback>> = {}; sources: Record<string, { setData: Mock }> = {};
+    sourceSpecs: Record<string, unknown> = {};
     onceEvents: Record<string, Set<Callback>> = {};
-    layers: Record<string, unknown> = {}; pitch = 0;
+    layers: Record<string, unknown> = {}; layerOrder: string[] = []; layerInserts: { id: string; beforeId?: string }[] = []; pitch = 0;
+    setPaintProperty = vi.fn(); setLayoutProperty = vi.fn();
     constructor() { state.maps.push(this); }
     on(name: string, ...args: (Callback | string)[]) {
       (this.events[name] ??= new Set()).add(args.at(-1) as Callback);
@@ -46,12 +56,28 @@ vi.mock('maplibre-gl', () => ({
     isStyleLoaded() { return state.styleLoaded; }
     addControl() {}
     remove = vi.fn();
-    addLayer(layer: { id: string }, _beforeId?: string) { this.layers[layer.id] = layer; }
+    addSource(id: string, spec?: unknown) {
+      this.sources[id] = { setData: vi.fn() };
+      this.sourceSpecs[id] = spec;
+    }
+    addLayer(layer: { id: string }, beforeId?: string) {
+      this.layers[layer.id] = layer;
+      this.layerInserts.push({ id: layer.id, beforeId });
+      const at = beforeId ? this.layerOrder.indexOf(beforeId) : -1;
+      if (at === -1) this.layerOrder.push(layer.id);
+      else this.layerOrder.splice(at, 0, layer.id);
+    }
     getLayer(id: string) { return this.layers[id]; }
     getStyle() {
-      return { layers: [{ id: 'water', type: 'fill', source: 'openmaptiles', 'source-layer': 'water' }] };
+      return { layers: [
+        { id: 'water', type: 'fill', source: 'openmaptiles', 'source-layer': 'water' },
+        { id: 'place-label', type: 'symbol', source: 'openmaptiles', 'source-layer': 'place' },
+      ] };
     }
-    removeLayer(id: string) { delete this.layers[id]; }
+    removeLayer(id: string) {
+      delete this.layers[id];
+      this.layerOrder = this.layerOrder.filter((id2) => id2 !== id);
+    }
     off(name: string, callback: Callback) {
       this.events[name]?.delete(callback);
       this.onceEvents[name]?.delete(callback);
@@ -59,9 +85,8 @@ vi.mock('maplibre-gl', () => ({
     // False until a test delivers the first DEM tile: the map holds the camera
     // flat until the source reports loaded.
     isSourceLoaded() { return false; }
-    addSource(id: string) { this.sources[id] = { setData: vi.fn() }; }
     getSource(id: string) { return this.sources[id]; }
-    removeSource(id: string) { delete this.sources[id]; }
+    removeSource(id: string) { delete this.sources[id]; delete this.sourceSpecs[id]; }
     getContainer() { return { clientWidth: state.width, clientHeight: state.height }; }
     cameraForBounds = vi.fn(() => ({ center: [174.7, -36.8], zoom: 12, bearing: 0 }));
     setTerrain = vi.fn();
@@ -314,4 +339,220 @@ it('resets a pitched route to a flat north-up framed view', () => {
   expect(map.setTerrain).toHaveBeenLastCalledWith(null);
   expect(screen.getByRole('button', { name: 'Switch to 3D terrain view' })).toHaveAttribute('aria-pressed', 'false');
   expect(screen.queryByText(/3D terrain is visual context only/)).not.toBeInTheDocument();
+});
+
+describe('aerial imagery (issue #1 pilot)', () => {
+  /** Deliver the first imagery tile — the signal the aerial note waits for. */
+  function firstAerialTile(map: MapDouble) {
+    act(() => map.emit('sourcedata', { sourceId: 'aerial', tile: {} }));
+  }
+
+  it('ships no aerial source or layer by default', () => {
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    expect(map.sourceSpecs.aerial).toBeUndefined();
+    expect(map.layers['aerial-imagery']).toBeUndefined();
+    expect(screen.queryByRole('button', { name: 'Show aerial imagery' })).toBeInTheDocument();
+  });
+
+  it('adds the LINZ raster layer beneath the first symbol layer on toggle', () => {
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Show aerial imagery' }));
+    expect(map.sourceSpecs.aerial).toMatchObject({
+      type: 'raster',
+      tileSize: 256,
+      maxzoom: 21,
+    });
+    const spec = map.sourceSpecs.aerial as { tiles: string[]; attribution: string };
+    expect(spec.tiles[0]).toContain('basemaps.linz.govt.nz');
+    // Attribution rides on the source, so MapLibre's control shows it.
+    expect(spec.attribution).toContain('LINZ');
+    // Below the first symbol layer: labels stay legible over the photo.
+    expect(map.layerInserts.find((insert) => insert.id === 'aerial-imagery')?.beforeId).toBe('place-label');
+    // Toggling flips the accessible name to the layer it switches back to.
+    expect(screen.getByRole('button', { name: 'Show atlas basemap' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Loading aerial imagery…');
+  });
+
+  it('clears the loading note on the first imagery tile and credits LINZ', () => {
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Show aerial imagery' }));
+    firstAerialTile(map);
+    expect(screen.queryByText('Loading aerial imagery…')).not.toBeInTheDocument();
+    expect(screen.getByText(/Aerial imagery: Sourced from LINZ CC BY 4.0/)).toBeInTheDocument();
+  });
+
+  it('falls back to the basemap on a tile failure and retries with a fresh source', () => {
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Show aerial imagery' }));
+    expect(map.layers['aerial-imagery']).toBeDefined();
+    act(() => map.emit('error', { sourceId: 'aerial', error: new Error('HTTP 503') }));
+    // The imagery is gone, the atlas basemap is untouched, the toggle is off.
+    expect(map.layers['aerial-imagery']).toBeUndefined();
+    expect(map.sources.aerial).toBeUndefined();
+    expect(map.layers['route-line']).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Show aerial imagery' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('alert')).toHaveTextContent('Aerial imagery is unavailable right now');
+    fireEvent.click(screen.getByRole('button', { name: 'Retry aerial imagery' }));
+    expect(map.sourceSpecs.aerial).toBeDefined();
+    expect(map.layers['aerial-imagery']).toBeDefined();
+    firstAerialTile(map);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('never reacts to an aerial-sounding error while the layer is off', () => {
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    act(() => map.emit('error', { error: new Error('linz style layer rejected') }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(map.layers['aerial-imagery']).toBeUndefined();
+  });
+
+  it('keeps aerial imagery attached across a trail selection', () => {
+    const view = render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Show aerial imagery' }));
+    firstAerialTile(map);
+    const nextTrail = createMockTrail({ id: 'next-trail', terrain3d: { eligible: true } });
+    view.rerender(<TrailMap {...props} activeTrail={nextTrail} activeTrailId={nextTrail.id} />);
+    expect(map.layers['aerial-imagery']).toBeDefined();
+    expect(map.sources.aerial).toBeDefined();
+  });
+
+  it('drops only the imagery when it fails while 3D terrain is flying', () => {
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to 3D terrain view' }));
+    firstTerrainTile(map);
+    fireEvent.click(screen.getByRole('button', { name: 'Show aerial imagery' }));
+    act(() => map.emit('error', { sourceId: 'aerial', error: new Error('HTTP 503') }));
+    expect(map.setTerrain).not.toHaveBeenCalledWith(null);
+    expect(map.pitch).toBe(50);
+    expect(map.layers['relief-hillshade']).toBeDefined();
+    expect(screen.getByRole('alert')).toHaveTextContent('Aerial imagery is unavailable');
+  });
+});
+
+describe('route flyover (issue #1 pilot)', () => {
+  /** Stubbed rAF: frames fire only when a test delivers a timestamp. */
+  function stubRaf() {
+    const pending = new Map<number, (t: number) => void>();
+    let nextId = 1;
+    const raf = vi.fn((cb: (t: number) => void) => {
+      pending.set(nextId, cb);
+      return nextId++;
+    });
+    const caf = vi.fn((id: number) => { pending.delete(id); });
+    vi.stubGlobal('requestAnimationFrame', raf);
+    vi.stubGlobal('cancelAnimationFrame', caf);
+    const fire = (t: number) => {
+      const callbacks = [...pending.values()];
+      pending.clear();
+      for (const cb of callbacks) cb(t);
+    };
+    return { raf, caf, fire, pendingCount: () => pending.size };
+  }
+
+  it('offers no flyover without a selected route', () => {
+    render(<TrailMap {...props} activeTrail={null} activeTrailId={null} />);
+    expect(screen.queryByRole('button', { name: 'Fly over this route' })).not.toBeInTheDocument();
+  });
+
+  it('flies the route on demand at the shared pitch and offers Stop', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const raf = stubRaf();
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Fly over this route' }));
+    expect(raf.raf).toHaveBeenCalled();
+    raf.fire(0);
+    // First frame: pitched camera at the route start.
+    const first = map.jumpTo.mock.calls.at(-1)![0] as { pitch: number; center: [number, number] };
+    expect(first.pitch).toBe(50);
+    expect(first.center[0]).toBeCloseTo(174.77, 3);
+    expect(screen.getByRole('button', { name: 'Stop the route flyover' })).toBeInTheDocument();
+
+    act(() => raf.fire(5_000));
+    const mid = map.jumpTo.mock.calls.at(-1)![0] as { pitch: number; bearing: number };
+    expect(mid.pitch).toBe(50);
+    expect(Number.isFinite(mid.bearing)).toBe(true);
+    // Markers are not rebuilt while the camera moves.
+    expect(state.markers).toHaveLength(1);
+    // The 15 s plan ends the flight on its own (state needs act to flush).
+    act(() => raf.fire(20_000));
+    expect(screen.getByRole('button', { name: 'Fly over this route' })).toBeInTheDocument();
+    expect(raf.caf).toHaveBeenCalled();
+  });
+
+  it('stops on demand and stops moving', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const raf = stubRaf();
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Fly over this route' }));
+    raf.fire(0);
+    const callsAtStop = map.jumpTo.mock.calls.length;
+    fireEvent.click(screen.getByRole('button', { name: 'Stop the route flyover' }));
+    expect(raf.caf).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Fly over this route' })).toBeInTheDocument();
+    // Late frames the stop cancelled must never reach the camera.
+    raf.fire(6_000);
+    raf.fire(9_000);
+    expect(map.jumpTo.mock.calls).toHaveLength(callsAtStop);
+  });
+
+  it('stops on Escape', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const raf = stubRaf();
+    render(<TrailMap {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Fly over this route' }));
+    expect(screen.getByRole('button', { name: 'Stop the route flyover' })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.getByRole('button', { name: 'Fly over this route' })).toBeInTheDocument();
+    raf.fire(4_000);
+    expect(raf.pendingCount()).toBe(0);
+  });
+
+  it('replaces the flight with a still 3D view under reduced motion', () => {
+    // beforeEach stubs matchMedia to matches: true — reduced motion is on.
+    const raf = stubRaf();
+    render(<TrailMap {...props} />);
+    const map = state.maps[0];
+    fireEvent.click(screen.getByRole('button', { name: 'Fly over this route' }));
+    expect(raf.raf).not.toHaveBeenCalled();
+    expect(map.pitch).toBe(50);
+    // One jump from the mount framing, one for the still frame.
+    expect(map.jumpTo).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('status')).toHaveTextContent('Reduced motion is on');
+    expect(screen.getByRole('button', { name: 'Fly over this route' })).toBeInTheDocument();
+  });
+
+  it('cancels the flight when another trail is selected', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const raf = stubRaf();
+    const view = render(<TrailMap {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Fly over this route' }));
+    act(() => raf.fire(0));
+    const nextTrail = createMockTrail({ id: 'next-trail', terrain3d: { eligible: true } });
+    view.rerender(<TrailMap {...props} activeTrail={nextTrail} activeTrailId={nextTrail.id} />);
+    expect(raf.caf).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Fly over this route' })).toBeInTheDocument();
+    raf.fire(7_000);
+    expect(raf.pendingCount()).toBe(0);
+  });
+
+  it('leaves no pending frames behind on unmount', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const raf = stubRaf();
+    const view = render(<TrailMap {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Fly over this route' }));
+    raf.fire(0);
+    view.unmount();
+    expect(raf.caf).toHaveBeenCalled();
+    raf.fire(3_000);
+    expect(raf.pendingCount()).toBe(0);
+  });
 });
